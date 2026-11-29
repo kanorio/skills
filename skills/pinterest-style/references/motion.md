@@ -20,12 +20,15 @@ Motion here is quick and light, like flipping through pictures: tiles rise into 
 | `.tile-media::after` | the scrim fades in | hover, focus inside the tile |
 | `.tile .save` | fades in and drops 4px into place | hover, focus inside the tile |
 | `.save.pop` | squeezes to 0.9 and springs back | pressing Save |
+| like (heart) | fills red | pressing it |
 | `.btn:active` | scales to 0.96 | press |
-| `.suggest` | drops 6px and fades in | focusing the search |
+| `.suggest`, `.menu-pop` | drops 6px and fades in | focusing the search, opening a "⋯" or filter menu |
 | `.sheet` | slides in from the right | opening the menu |
 | `.toast` | rises 16px and fades in | saving, sharing |
 | `.board:hover .cover img` | darkens a little | hover |
-| `.tab`, FAQ chevron | the ink underline appears; the chevron turns | select, open |
+| `.tab`, category tabs | the ink underline appears | select |
+| FAQ plus, chosen "+" chip | the plus turns 45 degrees into a cross | open, choose |
+| `.cat-tile`, `.rchip` | the scrim deepens; the chip darkens a little | hover |
 
 Nothing loops and nothing moves on its own: no auto-advancing carousels, parallax, infinite scroll or video backgrounds. "See more ideas" is a button.
 
@@ -35,4 +38,4 @@ Nothing loops and nothing moves on its own: no auto-advancing carousels, paralla
 - Without JavaScript the wall is CSS columns and every view is visible in order; nothing is hidden waiting for a reveal.
 - `prefers-reduced-motion: reduce` removes every animation and transition; the Save pill still appears on hover, instantly.
 - Animate only `opacity`, `transform`, `filter` and background colours of small controls. Layout and type sizes never animate.
-- The toast is the only fixed element, and it exists only for a few seconds after an action. Do not add fixed bars, `background-attachment: fixed` or sticky bottom bars: full-page screenshots and some phones paint them only on the first screen.
+- The fixed elements are the phone tab bar (bottom, below 600px; the page keeps room for it) and the toast, which exists only for a few seconds after an action and sits above the tab bar. Never use `background-attachment: fixed` (full-page screenshots paint it only on the first screen); a bar fixed to the bottom of the screen is fine when the brief needs one, as long as it adds `data-capture-hide` or sits at `bottom: 0` and leaves room for the footer.

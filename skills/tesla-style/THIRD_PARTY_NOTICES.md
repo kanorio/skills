@@ -4,7 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Montserrat**: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+- **Rethink Sans**: Copyright 2022 The Rethink Sans Project Authors (https://github.com/hans-thiessen/Rethink-Sans) (https://github.com/hans-thiessen/Rethink-Sans)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -18,7 +18,11 @@ Motion here is small and helpful: things that float pop in, hearts beat once, th
 | The active view | fades in and rises 8px (`view-in`) | every route change, including the first load |
 | Search panels, popovers, dialogs | fade and grow from 98 percent (`pop`) | opening |
 | The search bar | turns gray, the chosen segment lifts white, the orb widens to show "Search" | opening a segment |
-| The compact search pill | pops into the header center | the hero search bar scrolls out of view on home |
+| The compact search pill | pops into the header center | the search bar scrolls out of view on home; always on inner pages |
+| Anchor bar on detail pages | slides down from the top (`transform`) | the photos scroll out of view |
+| Raised icons in tabs and categories | grow 8 percent | hovering the tab or category |
+| Time slots | the border darkens, the chosen one gets a dark ring | hovering, choosing |
+| Back to top | pops in | scrolling past 900px on an article |
 | Hearts | fill coral and beat once (`beat`) | saving |
 | Card arrows | fade in | hovering a card or focusing an arrow |
 | Card photos and rails | scroll with snap, smoothly | arrows, swipes, trackpads |
@@ -32,7 +36,7 @@ No parallax, no autoplaying carousels, no scroll-jacking, no animated gradients,
 
 ## Why keyframes
 
-Every entrance is a keyframe animation, not a transition on a class. A class added while the page loads does not run a transition, so a transition-based entrance would never play on the first view; keyframes run every time the element is shown.
+Every entrance is a keyframe animation, not a transition on a class. A class added while the page loads does not run a transition, so a transition-based entrance would never play on the first view; keyframes run every time the element is shown. The view entrance uses `animation-fill-mode: backwards`, not `both`: a transform held after the animation would turn the view into the containing block of the fixed phone bars and booking cards, and they would scroll away with the page. The anchor bar is the one transition, because it only changes after the visitor scrolls.
 
 ## Fallbacks
 

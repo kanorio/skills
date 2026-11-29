@@ -1,39 +1,39 @@
 # Motion
 
-Motion in this style is smooth and quiet, like a well-made instrument: the gradient drifts slowly, cards float into place once, and every interaction answers in a quarter of a second. Nothing bounces, flashes or loops for attention.
+Motion in this style is smooth and quiet, like a well-made instrument: the ribbon drifts slowly, the first screen rises into place once, and every interaction answers in a quarter of a second. Nothing bounces, flashes or loops for attention.
 
 ## Tokens
 
 | Token | Value | Use |
 |---|---|---|
-| `--dur-fast` | 150ms | hover and press colors, border changes |
-| `--dur-base` | 240ms | the hover arrow, the tile plus, card lifts, FAQ icons, the header turning solid |
+| `--dur-fast` | 150ms | hover and press colors, border changes, the expand square turning indigo |
+| `--dur-base` | 240ms | the hover arrow, plus turning into minus, the Products menu, chevrons |
 | `--dur-slow` | 700ms | entrances and reveals |
 | `--ease` | cubic-bezier(0.25, 1, 0.5, 1) | everything (a quick start and a long, soft landing) |
 
-The hero cards float in over 900ms, 140ms apart; the wash drifts over 28 seconds and back.
+The ribbon drifts 1.5 percent left and right over 26 seconds.
 
 ## What moves
 
 | Element | Effect | Trigger |
 |---|---|---|
-| `.wash::before` | slides 3 percent left and right inside its ribbon | always, only with motion allowed (the one loop) |
-| `.enter` (ticker, headline, buttons) | fades in and rises 18px, staggered by `--i` | page load, as keyframes |
-| `.hero-art .ui` | fades in, rises 28px and settles from 98 percent scale, staggered | page load, as keyframes |
+| `.ribbon use` | slides 1.5 percent left and right | always, only with motion allowed (the one loop) |
+| `.enter` (ticker, headline, buttons, browser frame, cards) | fades in and rises 18px, staggered by `--i` | page load, as keyframes |
 | `.reveal` | fades in and rises 18px | entering the viewport, once |
 | `[data-count]` | counts up to the figure in the markup over 1.6s | page load, once |
 | `.ar` hover arrow | the stem draws in and the chevron moves 3px right | hover and focus on its link or button |
-| `.tile .plus` | turns 90 degrees | hover on the tile |
-| `.card3d` | straightens from -8 to -4 degrees and lifts 6px | hover on its tile |
-| `.story` | lifts 2px, shadow deepens | hover |
-| Header | turns white and blurred with a hairline | scrolled past 8px |
-| FAQ icon | plus turns 45 degrees into a cross | open |
+| `.tile .sq` | fills with indigo, the icon turns white | hover and focus on the tile |
+| `.pcard` | lifts 6px | hover on its tile |
+| `.stile` | lifts 2px | hover |
+| `#mega` | fades in and drops 6px | Products hover or click |
+| `.pm` | the vertical bar turns flat: plus becomes minus | an accordion or FAQ item opens |
+| `.chev` | turns 180 degrees | the Products menu opens |
 
-Entrances use `@keyframes`, not transitions on a class added at load: a class added in the same frame as the first paint never transitions. No parallax, no scroll-jacking, no cursor-following glows, no carousels.
+Entrances use `@keyframes`, not transitions on a class added at load: a class added in the same frame as the first paint never transitions. No parallax, no scroll-jacking, no cursor-following glows, no auto-playing carousels.
 
 ## Fallbacks
 
-- Entrance and reveal styles apply only under the `js` class, so everything is visible without JavaScript.
+- Entrance and reveal styles apply only under the `js` class, so everything is visible without JavaScript; a script error before the first view renders removes the class.
 - A timer marks every `.reveal` as revealed after 2.5 seconds, in case the observer never fires (sandboxed frames, print, screenshots).
-- `prefers-reduced-motion: reduce` sets every duration to 1ms, stops the wash drift, skips the ticker count and shows the cards in place.
+- `prefers-reduced-motion: reduce` sets every duration to 1ms, stops the ribbon drift and skips the ticker count.
 - Animate only `opacity` and `transform`. Never animate the gradient colors, blur radius or layout properties.

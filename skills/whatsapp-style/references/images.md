@@ -1,6 +1,6 @@
 # Pictures and images
 
-This style shows everyday life with the conversation laid over it: warm, candid photographs of homes, hands and places, with the interface (bubbles, chip cards, phones) drawn on top in code. The pictures never carry text; the bubbles do.
+This style shows everyday life with the conversation laid over it: warm, candid photographs of homes, hands and places, with the interface (bubbles, chip cards, phones) drawn on top in code. The pictures never carry text; the bubbles do. A second, smaller language is flat illustration: simple objects in bright green and lime with a thick ink outline, used for help topics and empty spaces.
 
 ## The photographic language
 
@@ -16,8 +16,11 @@ This style shows everyday life with the conversation laid over it: warm, candid 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
 | Hero | 2:1 | 1600 x 800 or larger | `.hero-card > img` | `object-position: 70% 50%`; it is cropped taller on phones, so keep the subject inside the middle 50 percent. A dark gradient is added in CSS on the left (and from the bottom on phones). |
-| Row photo | 4:3.2 | 1200 x 900 | `.photo > img` | The chip card covers the lower left corner; keep that corner calm. |
-| Note card and article | 4:3 (card), 16:10 (article) | 900 x 675 | `.note-card img`, `#note-img` | One subject, centred. The same file serves both crops. |
+| Row photo | 4:3.2 | 1200 x 900 | `.photo > img` | The chip card covers the lower left corner; keep that corner calm. On the dark page two bubbles overlap the top left and bottom right corners. |
+| Trade card | 4:3 | 900 x 675 | `.gcard-media img` | Stands in the bright green top half like a screen; one subject, centred. |
+| Discover card | 1:0.76 | 900 x 675 | `.dcard img` | A calm photo with room around the subject. |
+| Notes row | 16:9 (16:8 when large) | 900 x 675 | `.post > img` | The same file serves the row and the large first note. |
+| Article | 16:9 | 900 x 675 | `#note-img` | One subject, centred. |
 | Photo inside a bubble | 4:3 | 800 x 600 | `.bubble .pic` | The picture a customer would send: close, simple, a little imperfect. |
 | Avatars | 1:1, shown as circles | drawn SVG, or 160 x 160 photos | `svg.av` with `.p1`…`.p8`, or `<img class="av">` | Use real portraits only of the user's own people, with permission. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The hero colours, the headline and two bubbles. Export as PNG for production. |
@@ -42,7 +45,11 @@ Keep the template's stand-ins, or render new ones the same way: a warm gradient 
 
 Never hotlink stock photos, and never use photographs, logos, stickers or interface screenshots from a real company, messaging app or photographer unless the user supplies them with permission.
 
+## Flat illustrations
+
+The 404 has one large inline drawing (`svg.ill`: a speech bubble with typing dots, a dashed path, an open toolbox and a wrench) and the help topics use three `<symbol>`s (`#ill-cal`, `#ill-tag`, `#ill-box`): everyday objects filled with `--green` and `--lime`, outlined in 3 to 4px `--line` (ink in light, warm white in dark) with round joins; the large one can add `--paper` for a white bubble. Draw new ones the same way: one object, two fills, no text, no gradients, no shading. Never trace an app's logo or icon.
+
 ## Wordmark and favicon
 
-- The wordmark (`.logo`) is a speech bubble with a small house inside (`#i-mark`) followed by the name as live text at 600, both in `--green-ink` (bright `--green` on the ink footer). Replace the symbol with the brand's own mark at the same 32px size, or with a simple speech-bubble shape holding one symbol from the business.
+- The wordmark (`.logo`) is a speech bubble with a small house inside (`#i-mark`) followed by the name as live text at 600, in `--green-ink` in the header and white in the footer. Replace the symbol with the brand's own mark at the same 32px size, or with a simple speech-bubble shape holding one symbol from the business.
 - The favicon (`illustrations/mark.svg`) is the same mark on a cream tile.

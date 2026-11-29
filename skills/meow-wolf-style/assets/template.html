@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Oddloom: immersive art worlds you can walk into</title>
+<meta name="description" content="Oddloom builds walk-in art worlds with hundreds of artists. Six worlds in six cities: open every door, follow the story, or just get lost.">
+<meta property="og:title" content="Oddloom: immersive art worlds you can walk into">
+<meta property="og:description" content="Six walk-in art worlds built by a loom of artists. Tickets, late nights, workshops and group visits.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- Tokens: dark is the default; light turns ink and night bands lavender.
+   Three zones keep their colors in both themes: .dz (dark: header, sub-navigation, photo heads, portal bands, footer),
+   .pz (paper: white content sections with lavender clouds) and the fixed accents. ---------- */
+:root {
+  --black: oklch(0% 0 0); --ink: oklch(13% 0.015 290); --navy: oklch(21% 0.07 282); --indigo: oklch(34.4% 0.145 274); --teal: oklch(55.5% 0.11 229);
+  --plum: oklch(35% 0.16 300); --grape: oklch(44% 0.2 330); --magenta: oklch(58% 0.23 355); --magenta-hi: oklch(64% 0.24 355); --magenta-ink: oklch(52% 0.2 357);
+  --pink: oklch(74% 0.17 355); --cyan: oklch(80% 0.13 210); --green: oklch(50% 0.13 148);
+  --paper: oklch(100% 0 0); --cloud: oklch(95.5% 0.016 300); --paper-text: oklch(17% 0.03 292); --paper-muted: oklch(40% 0.04 292);
+  --on-dark: oklch(100% 0 0); --on-dark-muted: oklch(86% 0.02 300); --on-dark-line: oklch(100% 0 0 / 0.2);
+  --bg: var(--ink); --band: var(--navy); --band-2: var(--indigo); --surface: oklch(19% 0.035 290); --surface-2: oklch(25% 0.05 290);
+  --text: var(--on-dark); --muted: var(--on-dark-muted); --border: oklch(32% 0.05 290); --border-strong: oklch(56% 0.06 295);
+  --accent: var(--pink); --field: oklch(16% 0.03 290); --field-line: oklch(56% 0.06 295); --swirl: oklch(100% 0 0 / 0.08);
+  --ok: oklch(85% 0.17 150); --err: oklch(80% 0.14 20);
+  --shadow-card: 0 18px 40px oklch(0% 0 0 / 0.4); --shadow-overlay: 0 30px 80px oklch(0% 0 0 / 0.6);
+  --r-control: 8px; --r-pill: 999px; --r-card: 18px; --r-media: 0px; --r-panel: 22px;
+  --fast: 160ms; --base: 320ms; --slow: 700ms; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --f: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 48px); --max: 1280px; --edge-h: clamp(36px, 7vw, 110px);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: oklch(98.6% 0.007 300); --band: oklch(94.5% 0.028 300); --band-2: oklch(91% 0.04 290); --surface: oklch(100% 0 0); --surface-2: oklch(95% 0.02 300);
+  --text: var(--paper-text); --muted: var(--paper-muted); --border: oklch(88% 0.03 300); --border-strong: oklch(62% 0.06 300);
+  --accent: var(--magenta-ink); --field: oklch(100% 0 0); --field-line: oklch(62% 0.06 300); --swirl: oklch(35% 0.16 300 / 0.07);
+  --ok: oklch(46% 0.13 150); --err: oklch(50% 0.2 25);
+  --shadow-card: 0 14px 32px oklch(30% 0.1 300 / 0.14);
+  color-scheme: light;
+}
+.dz { --text: var(--on-dark); --muted: var(--on-dark-muted); --border: var(--on-dark-line); --border-strong: oklch(100% 0 0 / 0.5); --accent: var(--pink); --field: oklch(13% 0.02 290 / 0.55); --field-line: oklch(100% 0 0 / 0.45); --err: oklch(82% 0.13 20); --ok: oklch(85% 0.17 150); color: var(--text); }
+.pz { --text: var(--paper-text); --muted: var(--paper-muted); --border: oklch(88% 0.02 300); --border-strong: oklch(60% 0.05 300); --accent: var(--magenta-ink); --surface: var(--paper); --surface-2: var(--cloud); --field: var(--paper); --field-line: oklch(60% 0.05 300); --swirl: var(--cloud); --err: oklch(50% 0.2 25); --ok: oklch(46% 0.13 150); color: var(--text); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.5 var(--f); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: 0; margin: 0 0 0.45em; text-wrap: balance; }
+.display { font-size: clamp(2.5rem, 1.7rem + 2.6vw, 3.75rem); line-height: 1.08; }
+.h1 { font-size: clamp(2.25rem, 1.7rem + 1.6vw, 3rem); }
+h2, .h2 { font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.75rem); }
+h3, .h3 { font-size: 1.25rem; }
+.lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); max-width: 62ch; }
+.kicker { font-weight: 700; font-size: 0.8125rem; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.7rem; }
+.muted { color: var(--muted); }
+.wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; position: relative; }
+.narrow { max-width: 760px; }
+.center { text-align: center; }
+.center .lead { margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 60; background: var(--magenta); color: #fff; padding: 10px 18px; border-radius: var(--r-pill); font-weight: 700; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.pz :focus-visible, :root[data-theme="light"] :focus-visible { outline-color: var(--plum); }
+:root[data-theme="light"] .dz :focus-visible { outline-color: var(--cyan); }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.center .row { justify-content: center; }
+
+/* ---------- Bands and the liquid edge: each band draws a wave of its own color up into the band above ---------- */
+.section { position: relative; padding: clamp(64px, 8vw, 112px) 0 calc(var(--edge-h) + clamp(32px, 4vw, 56px)); }
+.tight { padding-top: clamp(40px, 5vw, 64px); }
+.b-ink { background: var(--bg); --edge: var(--bg); }
+.b-night { background: linear-gradient(180deg, var(--band), var(--band-2)); --edge: var(--band); }
+.b-portal { background: linear-gradient(180deg, var(--plum) 0%, var(--grape) 62%, oklch(50% 0.22 350) 100%); --edge: var(--plum); --accent: #fff; }
+.b-cool { background: linear-gradient(170deg, var(--plum) 0%, var(--indigo) 50%, var(--teal) 100%); --edge: var(--plum); --accent: #fff; }
+.b-paper { background: var(--paper); --edge: var(--paper); }
+.b-black { background: var(--black); --edge: var(--black); }
+.edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--edge-h); overflow: hidden; color: var(--edge); pointer-events: none; }
+.edge.flip { transform: scaleX(-1); }
+.edge svg { width: 200%; max-width: none; height: 100%; fill: currentColor; animation: flow 70s linear infinite; }
+@keyframes flow { to { transform: translateX(-50%); } }
+.goo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; color: var(--swirl); pointer-events: none; }
+.squig { position: absolute; width: clamp(110px, 15vw, 200px); color: oklch(100% 0 0 / 0.18); pointer-events: none; }
+.squig.tr { top: 24px; right: 2%; }
+
+/* ---------- Buttons, chips and the segmented switch ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0 1.75rem; border-radius: var(--r-pill); border: 2px solid transparent; font: 600 1rem/1.1 var(--f); text-decoration: none; cursor: pointer; transition: background-color var(--fast), color var(--fast), box-shadow var(--base), transform var(--fast) var(--ease); }
+.btn:active { transform: translateY(1px); }
+.btn-pink { background: var(--magenta); color: #fff; }
+.btn-pink:hover { background: var(--magenta-hi); box-shadow: 0 0 0 4px oklch(63% 0.24 355 / 0.25), 0 0 28px oklch(63% 0.24 355 / 0.55); }
+.btn-ghost { background: #fff; color: var(--magenta-ink); border-color: var(--magenta); }
+.btn-ghost:hover { background: oklch(96% 0.03 355); box-shadow: 0 0 24px oklch(63% 0.24 355 / 0.45); }
+.btn-lg { min-height: 54px; padding: 0 2rem; font-size: 1.0625rem; }
+.btn-sm { min-height: 44px; padding: 0 1.5rem; font-size: 0.9375rem; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.btn .icon { transition: transform var(--fast) var(--ease); }
+.btn:hover .icon { transform: translateX(3px); }
+.text-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--accent); font: 600 1rem var(--f); text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 2px solid var(--border-strong); background: transparent; color: var(--text); font: 600 0.9375rem var(--f); cursor: pointer; transition: background-color var(--fast), border-color var(--fast), color var(--fast); }
+.chip:hover { border-color: var(--magenta); }
+.chip[aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+.seg { display: inline-flex; padding: 0; border-radius: var(--r-pill); background: #fff; border: 2px solid #fff; }
+.seg button { min-height: 44px; padding: 0 26px; border: 0; border-radius: var(--r-pill); background: none; color: var(--magenta-ink); font: 600 0.9375rem var(--f); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--magenta); color: #fff; }
+
+/* ---------- Header: black in both themes, a full-height magenta Tickets block on the right ---------- */
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--black); }
+.hbar { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); height: 68px; padding-left: var(--gutter); }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em; }
+.brand svg { width: 38px; height: 38px; }
+.nav { display: flex; gap: 2px; }
+.nav a { padding: 10px 12px; text-decoration: none; font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.nav a:hover { color: var(--pink); }
+.nav a[aria-current="page"], .locnav a[aria-current="page"] { text-decoration: underline wavy; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.hact { display: flex; align-items: center; gap: 4px; margin-left: auto; height: 100%; }
+.icon-btn { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: inherit; cursor: pointer; transition: background-color var(--fast); }
+.icon-btn:hover { background: oklch(100% 0 0 / 0.1); }
+.tix { display: inline-flex; align-items: center; gap: 10px; height: 100%; margin-left: 8px; padding: 0 clamp(18px, 2.2vw, 32px); background: var(--magenta); color: #fff; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color var(--fast); }
+.tix:hover, .tix[aria-current="page"] { background: var(--magenta-hi); }
+.menu-btn { margin-inline: 4px 8px; color: var(--magenta-hi); }
+.menu-btn .icon { width: 28px; height: 28px; stroke-width: 2.5; }
+@media (max-width: 1023px) { .nav { display: none; } }
+@media (min-width: 1024px) { .menu-btn { display: none; } }
+@media (max-width: 420px) { .brand span { display: none; } .tix { margin-left: auto; } }
+.notice { position: relative; background: var(--teal); }
+.notice-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; min-height: 46px; padding: 6px 48px; text-align: center; }
+.notice p { margin: 0; font-weight: 600; font-size: 0.9375rem; }
+.pill-sm { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 18px; border-radius: var(--r-pill); background: var(--magenta); color: #fff; font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+.pill-sm:hover { background: var(--magenta-hi); }
+.notice-x { position: absolute; right: 6px; top: 50%; translate: 0 -50%; }
+/* Menu: a full-screen black sheet that keeps the header row; big capitals with magenta chevrons */
+.sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 0 32px; border: 0; background: var(--black); }
+.sheet::backdrop { background: var(--black); }
+.sheet[open] { animation: fade-in var(--base) var(--ease); }
+.sheet-top { display: flex; align-items: center; height: 68px; padding-left: var(--gutter); margin-bottom: 16px; }
+.sheet-top .tix { margin-left: auto; }
+.sheet-top .icon-btn { margin-inline: 4px 8px; color: var(--magenta-hi); }
+.sheet-top .icon-btn .icon { width: 30px; height: 30px; stroke-width: 2.5; }
+.sheet nav { display: grid; padding: 0 var(--gutter); }
+.sheet nav > a, .sheet summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-weight: 700; font-size: 1.75rem; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; list-style: none; }
+.sheet summary::-webkit-details-marker { display: none; }
+.sheet .down { width: 26px; height: 26px; color: var(--magenta-hi); stroke-width: 2.5; transition: transform var(--base) var(--ease); }
+.sheet details[open] .down { transform: rotate(180deg); }
+.sheet details a { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; text-decoration: none; }
+.sheet details div { padding-bottom: 12px; }
+.sheet hr { margin: 16px 0; border: 0; border-top: 1px solid oklch(100% 0 0 / 0.25); }
+.sheet nav a[aria-current="page"] { color: var(--pink); }
+@keyframes fade-in { from { opacity: 0; } }
+.dd { position: relative; display: flex; align-items: center; }
+.dd > a::after { content: ""; width: 7px; height: 7px; margin: 0 0 4px 10px; display: inline-block; border: solid var(--magenta-hi); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dd-panel { position: absolute; top: calc(100% + 12px); left: 0; min-width: 250px; padding: 8px 0; background: var(--black); border: 1px solid var(--on-dark-line); display: none; }
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { display: block; }
+.nav .dd-panel a { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-weight: 600; font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.dd-panel .lbadge, .sheet details .lbadge { width: 28px; height: 28px; }
+.dd-panel .lbadge svg, .sheet details .lbadge svg { width: 20px; height: 20px; }
+/* Location sub-navigation: a bright indigo bar under the header with a badge, a name in capitals and links */
+.locnav { position: relative; background: var(--indigo); }
+.locnav .wrap { display: flex; align-items: center; gap: 4px 22px; min-height: 52px; overflow-x: auto; scrollbar-width: none; }
+.locnav b { display: inline-flex; align-items: center; gap: 10px; flex: none; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.lbadge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; flex: none; }
+.lbadge svg { width: 24px; height: 24px; }
+.locnav a { flex: none; padding: 12px 0; font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.locnav a:hover { text-decoration: underline; }
+
+/* ---------- Hero and photo page heads: a photo, a scrim, a centered white title; the next band's wave rises over the bottom ---------- */
+.hero, .phead.photo { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--ink); text-align: center; isolation: isolate; }
+.hero { min-height: clamp(540px, 80svh, 760px); padding: 96px 0 150px; }
+.hero > img, .phead.photo > img, .whero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero > img { animation: breathe 26s var(--ease) infinite alternate; }
+.hero::after, .phead.photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 65% at 50% 48%, oklch(10% 0.03 290 / 0.7), oklch(10% 0.03 290 / 0.3) 75%); }
+.hero .lead { margin: 0 auto 2rem; }
+.hero .row { justify-content: center; }
+@keyframes breathe { to { transform: scale(1.08); } }
+.phead { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 96px) 0 calc(var(--edge-h) + clamp(40px, 5vw, 72px)); }
+.phead.photo { min-height: clamp(340px, 46svh, 460px); }
+.phead .lead { margin-bottom: 0; }
+.phead.photo .lead { margin-inline: auto; }
+
+/* ---------- World cards: saturated rounded photo cards that fade into the world's own color ---------- */
+.wgrid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.wcard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-height: clamp(270px, 28vw, 360px); padding: 24px 20px; border-radius: var(--r-card); overflow: hidden; background: var(--tone); color: #fff; text-align: center; text-decoration: none; isolation: isolate; box-shadow: var(--shadow-card); transition: transform var(--base) var(--ease); }
+.wcard img { position: absolute; inset: 0 0 auto; width: 100%; height: 76%; object-fit: cover; z-index: -2; transition: transform var(--slow) var(--ease); }
+.wcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 22%, color-mix(in oklch, var(--tone) 55%, transparent) 46%, var(--tone) 72%); }
+.wcard:hover { transform: translateY(-4px); }
+.wcard:hover img { transform: scale(1.07); }
+.wcard h3 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem); line-height: 1.05; }
+.wcity { margin: 10px 0 0; font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.wsoon { position: absolute; top: 16px; left: 16px; padding: 4px 12px; border-radius: 4px; background: #fff; color: var(--black); font-weight: 600; font-size: 0.8125rem; }
+
+/* ---------- Promo strip, way cards, splash photo ---------- */
+.promo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 0 28px; max-width: 860px; margin: clamp(40px, 5vw, 60px) auto 0; border: 1px solid var(--magenta); background: var(--black); color: #fff; }
+.promo img { width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
+.promo div { padding: 22px 26px 22px 0; text-align: center; }
+.promo h3 { margin-bottom: 0.3em; }
+.ways { display: grid; gap: 24px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.way { display: flex; flex-direction: column; background: var(--black); color: #fff; text-decoration: none; border: 1px solid #fff; transition: transform var(--base) var(--ease); }
+.way .ph { aspect-ratio: 16 / 8; overflow: hidden; }
+.way img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.way span { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 10px 20px; font-weight: 700; font-size: 1.125rem; text-align: center; }
+.way:hover { transform: translateY(-4px); }
+.way:hover img { transform: scale(1.05); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+/* The splash: a photo masked into a many-lobed paint splash (one clipPath in the sprite) */
+.splash { width: min(100%, 520px); margin-inline: auto; }
+.splash img { width: 100%; aspect-ratio: 1; object-fit: cover; clip-path: url(#splash); -webkit-clip-path: url(#splash); }
+
+/* ---------- Events list ---------- */
+.elist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 0 28px; }
+.erow { display: grid; grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr); gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); text-decoration: none; }
+.erow img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform var(--base) var(--ease); }
+.erow:hover img { transform: scale(1.03); }
+.erow h3 { margin: 2px 0 4px; font-size: 1.125rem; }
+.erow p { margin: 0; font-size: 0.9375rem; }
+.erow .ew { color: var(--accent); font-weight: 600; }
+.erow .ek { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* ---------- Journal on paper: featured story in a white card with a plum frame and an offset gradient slab ---------- */
+.feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; margin-bottom: clamp(32px, 4vw, 56px); }
+.feature > img { grid-column: 1 / 9; grid-row: 1; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.fcard { position: relative; grid-column: 8 / 13; grid-row: 1; padding: clamp(24px, 3vw, 36px); border: 2px solid var(--plum); background: var(--paper); color: var(--paper-text); text-decoration: none; isolation: isolate; }
+.fcard::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: -1; background: linear-gradient(180deg, var(--plum), var(--magenta)); }
+.fcard::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
+.fcard h3 { font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem); }
+.fcard:hover h3, .pcard:hover h3 { text-decoration: underline wavy; text-decoration-color: var(--magenta); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.byline { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 0.8125rem; text-transform: uppercase; }
+.av { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--plum), var(--magenta)); color: #fff; font-weight: 700; font-size: 0.875rem; flex: none; }
+.pgrid { display: grid; gap: clamp(28px, 3vw, 40px) 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.pcard { display: block; text-decoration: none; }
+.pcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px; }
+
+/* ---------- Ticket cards: white in both themes on a gradient band; photo, a full-width label strip, centered price ---------- */
+.tpanel { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); max-width: 1040px; margin: 32px auto 0; }
+.tcard { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-card); background: var(--paper); color: var(--paper-text); text-align: center; box-shadow: var(--shadow-card); }
+.tcard.hot { outline: 3px solid var(--magenta); outline-offset: 0; box-shadow: 0 0 0 6px oklch(63% 0.24 355 / 0.22), 0 0 40px oklch(63% 0.24 355 / 0.55); }
+.tcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.tlabel { padding: 5px 10px; background: var(--lc, var(--indigo)); color: #fff; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.tbody { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 24px; }
+.tbody h3 { margin-bottom: 0.25em; }
+.tbody p { margin: 0 0 0.35em; font-size: 0.9375rem; }
+.tbody .tprice { margin: auto 0 14px; padding-top: 22px; font-weight: 600; font-size: 0.8125rem; }
+.tprice b { display: block; font-size: 2.5rem; line-height: 1.1; font-weight: 700; }
+.tbody .btn { align-self: center; }
+
+/* ---------- Page parts: world head, anchor strip, tiles, values, facts ---------- */
+.whero { position: relative; display: flex; align-items: center; min-height: clamp(440px, 62svh, 600px); padding: 56px 0 72px; overflow: hidden; isolation: isolate; background: var(--ink); }
+.whero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, oklch(10% 0.03 290 / 0.6), transparent 70%); }
+.glass { max-width: 600px; padding: clamp(24px, 3.4vw, 36px); border-radius: var(--r-control); background: oklch(16% 0.05 285 / 0.88); }
+.glass .h1 { font-size: clamp(1.875rem, 1.5rem + 1vw, 2.25rem); margin-bottom: 0.4em; }
+.glass p:not(.kicker) { font-size: 1.125rem; font-weight: 600; }
+.subnav { position: relative; background: var(--teal); color: #fff; overflow-x: auto; scrollbar-width: none; }
+.subnav .wrap { display: flex; justify-content: center; min-width: max-content; }
+.subnav a { padding: 16px clamp(16px, 3vw, 44px); font-weight: 600; text-decoration: none; border-inline: 1px solid oklch(100% 0 0 / 0.22); }
+.subnav a:hover { background: oklch(0% 0 0 / 0.15); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.tile { position: relative; display: flex; align-items: flex-end; min-height: 300px; padding: 16px; overflow: hidden; text-decoration: none; isolation: isolate; color: var(--pink); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform var(--slow) var(--ease); }
+.tile span { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px 10px 20px; background: oklch(8% 0.02 290 / 0.88); border: 1.5px solid var(--magenta); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.tile span i { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--magenta); color: #fff; flex: none; }
+.tile:hover img { transform: scale(1.06); }
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 36px 28px; margin: 36px 0 0; padding: 0; list-style: none; text-align: center; }
+.lineart { width: 84px; height: 84px; margin: 0 auto 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.facts { margin: 0; border-top: 2px solid var(--text); }
+.facts div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+.panel { padding: clamp(24px, 3vw, 36px); border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+.price { display: block; font-weight: 700; font-size: 2.75rem; line-height: 1.1; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+/* ---------- Filters, FAQ bars, prose ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.find { position: relative; flex: 0 1 340px; }
+.find .icon { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.find .input { padding-left: 46px; border-radius: var(--r-pill); }
+.count { margin: 0 0 16px; font-weight: 600; }
+.empty { padding: 32px; border: 2px dashed var(--border-strong); border-radius: var(--r-card); text-align: center; }
+.faq-group + .faq-group { margin-top: 36px; }
+.faq details { margin-bottom: 10px; padding: 0 20px; border-radius: 4px; background: #fff; color: var(--black); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 12px 0; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--black), var(--black)) center / 100% 2px no-repeat, linear-gradient(var(--black), var(--black)) center / 2px 100% no-repeat; transition: transform var(--base) var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: oklch(35% 0.04 292); max-width: 68ch; }
+.prose { font-size: 1.0625rem; }
+.prose h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); margin-top: 1.6em; }
+.prose blockquote { margin: 1.6em 0; padding: 4px 0 4px 24px; border-left: 5px solid var(--magenta); font-weight: 600; font-size: 1.25rem; line-height: 1.4; }
+.art-img { width: 100%; margin-bottom: 32px; }
+
+/* ---------- Forms ---------- */
+.form-card { padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+fieldset { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+legend { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 0; font-weight: 700; font-size: 1.1875rem; }
+legend .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--magenta); color: #fff; font-size: 0.9375rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 16px; }
+.field { display: grid; gap: 6px; }
+.field > label { font-weight: 600; font-size: 0.9375rem; }
+.input { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: var(--r-control); border: 1.5px solid var(--field-line); background: var(--field); color: var(--text); font: 400 1rem var(--f); }
+textarea.input { min-height: 140px; resize: vertical; }
+select.input { appearance: none; padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.input::placeholder { color: var(--muted); opacity: 0.8; }
+.input[aria-invalid="true"] { border-color: var(--err); }
+.err { min-height: 1.5em; margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--err); }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9375rem; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--magenta); flex: none; }
+.wopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.wopt { position: relative; display: block; cursor: pointer; }
+.wopt input { position: absolute; opacity: 0; }
+.wopt span { display: block; padding: 14px 16px; border-radius: var(--r-control); border: 2px solid var(--border-strong); font-weight: 600; line-height: 1.25; transition: border-color var(--fast), background-color var(--fast); }
+.wopt small { display: block; margin-top: 4px; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.wopt input:checked + span { border-color: var(--magenta); background: color-mix(in oklch, var(--magenta) 14%, transparent); }
+.wopt input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.qrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.qrow small { display: block; color: var(--muted); }
+.step { display: flex; align-items: center; gap: 6px; }
+.step .icon-btn { border: 2px solid var(--border-strong); }
+.step .icon-btn:hover { border-color: var(--magenta); background: none; }
+.step output { min-width: 2ch; text-align: center; font-weight: 700; font-size: 1.25rem; }
+.sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin: 8px 0 20px; padding: 18px 20px; border-radius: var(--r-control); background: var(--surface-2); }
+.sum b { font-size: 1.75rem; font-weight: 700; }
+.success { text-align: center; }
+.success .ok-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--plum), var(--magenta)); color: #fff; }
+.success .ok-icon .icon { width: 30px; height: 30px; }
+.book { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.ticks { margin: 0; padding: 0; list-style: none; }
+.ticks li { display: flex; gap: 14px; padding: 8px 0; }
+.ticks li::before { content: ""; flex: none; width: 13px; height: 7px; margin: 8px 3px 0 2px; border: solid var(--accent); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+
+/* ---------- Photo mosaic between two waves; the band above pours over its top edge ---------- */
+.mosaic { display: none; position: relative; background: var(--black); }
+.js .mosaic { display: block; }
+.mosaic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mosaic-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.edge.down { top: -1px; bottom: auto; z-index: 1; transform: scaleY(-1); }
+
+/* ---------- Shop ---------- */
+.prods { display: grid; gap: 32px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.prod img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 12px; }
+.prod h3 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+.prod p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.prod b { display: block; margin-top: 6px; color: var(--accent); }
+
+/* ---------- Footer: pure black; brand, three columns, the worlds list, a newsletter card and icons ---------- */
+.site-footer { position: relative; padding: clamp(56px, 6vw, 80px) 0 28px; }
+.fgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1.1fr); gap: 40px clamp(24px, 4vw, 56px); }
+.ftag { margin: 10px 0 28px; font-weight: 700; font-size: 1.125rem; }
+.fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.site-footer h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 1rem; text-transform: uppercase; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.fcols a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.fcols a:hover { color: var(--pink); }
+.flocs li { padding: 5px 0; }
+.flocs a { color: var(--magenta-hi); font-weight: 700; text-underline-offset: 3px; }
+.soon-tag { white-space: nowrap; margin-left: 6px; padding: 1px 6px; background: #fff; color: var(--black); font-weight: 600; font-size: 0.8125rem; }
+.ncard { padding: 22px; border-radius: 12px; background: oklch(22% 0 0); }
+.ncard h2 { text-transform: none; font-size: 1.25rem; margin-bottom: 4px; }
+.ncard p { font-size: 0.9375rem; }
+.nl-row { display: flex; }
+.nl-row .input { min-width: 0; border-radius: 6px 0 0 6px; border-color: var(--on-dark-muted); background: var(--black); }
+.nl-row .btn { border-radius: 0 var(--r-pill) var(--r-pill) 0; min-height: 50px; padding: 0 1.4rem; flex: none; }
+.social { display: flex; gap: 14px; margin-top: 10px; }
+.social a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--teal); }
+.social .icon { width: 30px; height: 30px; }
+.fconnect { margin: 22px 0 0; font-weight: 700; }
+.fbase { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--on-dark-line); font-size: 0.875rem; }
+.fbase p { margin: 0; }
+
+/* ---------- Views and reveal: content shows without JS; JS shows one view and reveals with keyframes ---------- */
+.js [data-view]:not(.is-active) { display: none; }
+.js .rv:not(.is-in) { opacity: 0; }
+.rv.is-in { animation: rise var(--slow) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.lost { text-align: center; }
+.lost .splash { width: min(100%, 340px); margin-bottom: 28px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .fgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fbrand { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .split, .two, .book { grid-template-columns: minmax(0, 1fr); }
+  .split .splash { order: -1; width: min(100%, 380px); }
+  .feature > img { grid-column: 1 / -1; }
+  .fcard { grid-column: 1 / -1; grid-row: 2; margin: -48px 18px 18px 0; }
+}
+@media (max-width: 640px) {
+  .promo { grid-template-columns: minmax(0, 1fr); }
+  .promo div { padding: 4px 22px 24px; }
+  .erow { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 14px; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hero .row .btn, .glass .row .btn { flex: 1 1 100%; }
+  .notice-in { justify-content: flex-start; text-align: left; padding-left: 16px; }
+  .mosaic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic-grid img:nth-child(n+7) { display: none; }
+  .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .fgrid { grid-template-columns: minmax(0, 1fr); }
+  .seg button { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .js .rv:not(.is-in) { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><circle cx="15" cy="21" r="10" fill="none" stroke="#ff3fae" stroke-width="5"/><circle cx="25" cy="21" r="10" fill="none" stroke="#38dcf5" stroke-width="5"/><path d="M20 12.3a10 10 0 0 1 0 17.4" fill="none" stroke="#ff3fae" stroke-width="5"/><circle cx="33" cy="8" r="4.5" fill="#ffe14a"/></symbol>
+  <symbol id="wave" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 100V78C10 79 20 81 30 82C40 82 50 83 60 83C70 83 80 83 90 82C100 81 110 80 120 78C130 77 140 75 150 73C160 71 170 69 180 65C190 60 200 52 210 48C220 44 230 41 240 43C250 44 260 53 270 57C280 61 290 64 300 65C310 67 320 67 330 68C340 68 350 69 360 68C370 68 380 68 390 67C400 67 410 66 420 65C430 64 440 63 450 62C460 61 470 61 480 60C490 60 500 60 510 60C520 60 530 60 540 61C550 62 560 62 570 63C580 64 590 65 600 65C610 65 620 66 630 65C640 65 650 64 660 63C670 62 680 60 690 58C700 56 710 53 720 51C730 48 740 46 750 43C760 41 770 39 780 37C790 35 800 34 810 32C820 31 830 30 840 30C850 29 860 29 870 29C880 28 890 28 900 28C910 28 920 27 930 26C940 26 950 25 960 24C970 23 980 22 990 21C1000 20 1010 19 1020 18C1030 17 1040 17 1050 17C1060 17 1070 18 1080 19C1090 20 1100 22 1110 24C1120 25 1130 28 1140 28C1150 28 1160 22 1170 24C1180 25 1190 31 1200 36C1210 41 1220 49 1230 53C1240 57 1250 58 1260 59C1270 61 1280 61 1290 62C1300 63 1310 63 1320 64C1330 64 1340 65 1350 66C1360 67 1370 68 1380 69C1390 70 1400 72 1410 73C1420 75 1430 77 1440 78C1450 79 1460 81 1470 82C1480 82 1490 83 1500 83C1510 83 1520 83 1530 82C1540 81 1550 80 1560 78C1570 77 1580 75 1590 73C1600 71 1610 69 1620 65C1630 60 1640 52 1650 48C1660 44 1670 41 1680 43C1690 44 1700 53 1710 57C1720 61 1730 64 1740 65C1750 67 1760 67 1770 68C1780 68 1790 69 1800 68C1810 68 1820 68 1830 67C1840 67 1850 66 1860 65C1870 64 1880 63 1890 62C1900 61 1910 61 1920 60C1930 60 1940 60 1950 60C1960 60 1970 60 1980 61C1990 62 2000 62 2010 63C2020 64 2030 65 2040 65C2050 65 2060 66 2070 65C2080 65 2090 64 2100 63C2110 62 2120 60 2130 58C2140 56 2150 53 2160 51C2170 48 2180 46 2190 43C2200 41 2210 39 2220 37C2230 35 2240 34 2250 32C2260 31 2270 30 2280 30C2290 29 2300 29 2310 29C2320 28 2330 28 2340 28C2350 28 2360 27 2370 26C2380 26 2390 25 2400 24C2410 23 2420 22 2430 21C2440 20 2450 19 2460 18C2470 17 2480 17 2490 17C2500 17 2510 18 2520 19C2530 20 2540 22 2550 24C2560 25 2570 28 2580 28C2590 28 2600 22 2610 24C2620 25 2630 31 2640 36C2650 41 2660 49 2670 53C2680 57 2690 58 2700 59C2710 61 2720 61 2730 62C2740 63 2750 63 2760 64C2770 64 2780 65 2790 66C2800 67 2810 68 2820 69C2830 70 2840 72 2850 73C2860 75 2870 77 2880 78V100Z"/></symbol>
+  <symbol id="wave2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 100V72C10 73 20 73 30 73C40 73 50 72 60 72C70 71 80 70 90 69C100 68 110 66 120 64C130 63 140 61 150 59C160 56 170 54 180 52C190 49 200 47 210 44C220 42 230 40 240 37C250 35 260 33 270 31C280 29 290 28 300 26C310 25 320 24 330 23C340 23 350 22 360 22C370 22 380 22 390 22C400 23 410 23 420 24C430 25 440 26 450 27C460 28 470 29 480 29C490 30 500 31 510 32C520 32 530 33 540 31C550 29 560 23 570 20C580 18 590 14 600 16C610 17 620 25 630 28C640 30 650 30 660 31C670 31 680 30 690 29C700 29 710 28 720 28C730 27 740 27 750 27C760 27 770 28 780 28C790 29 800 30 810 31C820 32 830 34 840 36C850 37 860 39 870 41C880 44 890 46 900 48C910 51 920 53 930 56C940 58 950 60 960 63C970 65 980 68 990 69C1000 70 1010 70 1020 68C1030 67 1040 60 1050 61C1060 61 1070 70 1080 73C1090 76 1100 77 1110 77C1120 78 1130 77 1140 76C1150 75 1160 74 1170 73C1180 72 1190 72 1200 71C1210 70 1220 69 1230 67C1240 66 1250 64 1260 61C1270 59 1280 55 1290 54C1300 53 1310 55 1320 56C1330 58 1340 62 1350 64C1360 66 1370 68 1380 69C1390 70 1400 70 1410 71C1420 72 1430 72 1440 72C1450 73 1460 73 1470 73C1480 73 1490 72 1500 72C1510 71 1520 70 1530 69C1540 68 1550 66 1560 64C1570 63 1580 61 1590 59C1600 56 1610 54 1620 52C1630 49 1640 47 1650 44C1660 42 1670 40 1680 37C1690 35 1700 33 1710 31C1720 29 1730 28 1740 26C1750 25 1760 24 1770 23C1780 23 1790 22 1800 22C1810 22 1820 22 1830 22C1840 23 1850 23 1860 24C1870 25 1880 26 1890 27C1900 28 1910 29 1920 29C1930 30 1940 31 1950 32C1960 32 1970 33 1980 31C1990 29 2000 23 2010 20C2020 18 2030 14 2040 16C2050 17 2060 25 2070 28C2080 30 2090 30 2100 31C2110 31 2120 30 2130 29C2140 29 2150 28 2160 28C2170 27 2180 27 2190 27C2200 27 2210 28 2220 28C2230 29 2240 30 2250 31C2260 32 2270 34 2280 36C2290 37 2300 39 2310 41C2320 44 2330 46 2340 48C2350 51 2360 53 2370 56C2380 58 2390 60 2400 63C2410 65 2420 68 2430 69C2440 70 2450 70 2460 68C2470 67 2480 60 2490 61C2500 61 2510 70 2520 73C2530 76 2540 77 2550 77C2560 78 2570 77 2580 76C2590 75 2600 74 2610 73C2620 72 2630 72 2640 71C2650 70 2660 69 2670 67C2680 66 2690 64 2700 61C2710 59 2720 55 2730 54C2740 53 2750 55 2760 56C2770 58 2780 62 2790 64C2800 66 2810 68 2820 69C2830 70 2840 70 2850 71C2860 72 2870 72 2880 72V100Z"/></symbol>
+  <clipPath id="splash" clipPathUnits="objectBoundingBox"><path d="M0.966 0.5C0.981 0.53 0.961 0.572 0.944 0.601C0.926 0.63 0.876 0.643 0.862 0.674C0.848 0.705 0.886 0.773 0.861 0.788C0.836 0.803 0.747 0.762 0.711 0.765C0.676 0.768 0.667 0.779 0.648 0.807C0.629 0.835 0.623 0.909 0.599 0.933C0.574 0.956 0.531 0.959 0.5 0.949C0.469 0.94 0.443 0.891 0.414 0.875C0.386 0.86 0.362 0.86 0.328 0.858C0.293 0.856 0.231 0.884 0.21 0.864C0.188 0.845 0.217 0.769 0.198 0.741C0.178 0.713 0.114 0.72 0.094 0.696C0.074 0.671 0.065 0.629 0.077 0.597C0.089 0.564 0.152 0.529 0.166 0.5C0.181 0.471 0.168 0.452 0.164 0.423C0.16 0.394 0.147 0.364 0.141 0.327C0.135 0.29 0.114 0.233 0.126 0.202C0.138 0.17 0.183 0.159 0.213 0.14C0.242 0.12 0.266 0.084 0.301 0.086C0.335 0.088 0.388 0.142 0.421 0.153C0.454 0.163 0.471 0.159 0.5 0.149C0.529 0.14 0.563 0.098 0.592 0.096C0.621 0.094 0.641 0.132 0.675 0.137C0.709 0.143 0.771 0.112 0.796 0.129C0.82 0.147 0.82 0.206 0.823 0.242C0.826 0.279 0.809 0.319 0.815 0.348C0.82 0.378 0.832 0.393 0.857 0.419C0.882 0.444 0.952 0.47 0.966 0.5Z"/></clipPath>
+  <symbol id="squiggles" viewBox="0 0 240 200"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M30 30a12 12 0 1 1 18 10"/><path d="M92 18a12 12 0 1 0 20 6"/><path d="M150 40a12 12 0 1 1-4 20"/><path d="M206 22a12 12 0 1 0 6 20"/><path d="M56 86a12 12 0 1 0-6 20"/><path d="M118 80a12 12 0 1 1 20 4"/><path d="M184 96a12 12 0 1 1-18 10"/><path d="M24 150a12 12 0 1 1 20-4"/><path d="M86 140a12 12 0 1 0-2 22"/><path d="M146 160a12 12 0 1 1 18-12"/><path d="M212 150a12 12 0 1 0-20 8"/></g></symbol>
+  <symbol id="cloud" viewBox="0 0 1200 800" preserveAspectRatio="none"><path fill="currentColor" d="M120 70c130-60 300-30 360 80s-30 170 70 240 280-10 330 90-90 190-260 170-210-130-330-90S40 720 10 600-60 150 120 70zM900 40c110-30 260 20 290 130s-60 190-170 180-180-90-190-170 0-120 70-140z"/></symbol>
+  <symbol id="l-ticket" viewBox="0 0 64 64"><rect x="5" y="18" width="38" height="28" rx="4"/><path d="M17 18v28"/><circle cx="45" cy="40" r="12"/><path d="M45 33v7l4 3"/></symbol>
+  <symbol id="l-door" viewBox="0 0 64 64"><path d="M16 58V8h30v50M8 58h48M46 8 34 14v44"/><circle cx="39" cy="35" r="1.5"/><path d="M22 20h6M22 28h6"/></symbol>
+  <symbol id="l-key" viewBox="0 0 64 64"><circle cx="20" cy="32" r="11"/><circle cx="20" cy="32" r="4"/><path d="M31 32h26M49 32v9M56 32v6"/></symbol>
+  <symbol id="l-hourglass" viewBox="0 0 64 64"><path d="M16 6h32M16 58h32M21 6c0 15 22 17 22 26S21 43 21 58M43 6c0 15-22 17-22 26s22 11 22 26"/><path d="M27 52h10"/></symbol>
+  <symbol id="l-hand" viewBox="0 0 64 64"><path d="M24 58V24a4 4 0 0 1 8 0v-8a4 4 0 0 1 8 0v8a4 4 0 0 1 8 0v4a4 4 0 0 1 8 0v14c0 9-7 16-16 16z"/><path d="M24 36l-7-7a4.5 4.5 0 0 0-6.5 6.3L22 50"/></symbol>
+  <symbol id="l-palette" viewBox="0 0 64 64"><path d="M32 6C18 6 6 17 6 31s11 27 25 27c4 0 5-3 3-6s-1-6 3-6h8c10 0 14-6 14-14C59 17 46 6 32 6z"/><circle cx="20" cy="27" r="3"/><circle cx="30" cy="17" r="3"/><circle cx="43" cy="20" r="3"/><circle cx="20" cy="41" r="3"/></symbol>
+  <symbol id="l-people" viewBox="0 0 64 64"><circle cx="18" cy="24" r="6"/><circle cx="46" cy="24" r="6"/><circle cx="32" cy="20" r="7"/><path d="M6 52c0-9 5-15 12-15M58 52c0-9-5-15-12-15M18 56c0-11 6-19 14-19s14 8 14 19"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a3 3 0 0 0 0 6v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a3 3 0 0 0 0-6z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L11 18H6v-5z"/><path d="M12 7l5 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-2h4l2 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header dz">
+  <div class="hbar">
+    <a class="brand" href="#/" aria-label="Oddloom home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Oddloom</span></a>
+    <nav class="nav" aria-label="Main"><div class="dd"><a href="#/worlds">Worlds</a><div class="dd-panel" data-world-links></div></div><a href="#/events">Events</a><a href="#/shop">Shop</a><a href="#/journal">Journal</a><a href="#/about">About</a></nav>
+    <div class="hact">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="tix" href="#/tickets"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a>
+      <button class="icon-btn menu-btn" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="notice dz" data-notice>
+  <div class="wrap notice-in"><p>Night Orchard is growing in Port Amber. Opening spring 2028.</p><a class="pill-sm" href="#/world?id=night-orchard">Find Out More <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <button class="icon-btn notice-x" type="button" aria-label="Dismiss announcement" data-notice-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+<dialog class="sheet dz" id="menu" aria-label="Menu">
+  <div class="sheet-top"><a class="brand" href="#/" aria-label="Oddloom home"><svg aria-hidden="true"><use href="#mark"/></svg></a><a class="tix" href="#/tickets"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a><button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Menu">
+    <details><summary>Worlds<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></summary><div><a href="#/worlds">All Worlds</a><div data-world-links></div></div></details>
+    <details><summary>Events<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></summary><div><a href="#/events">All Events</a><a href="#/events?kind=music">Concerts</a><a href="#/events?kind=late">21+ Nights</a><a href="#/groups">Private Events and Groups</a><a href="#/groups?at=g-trips">Field Trips</a></div></details>
+    <a href="#/shop">Shop</a>
+    <details><summary>About<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></summary><div><a href="#/about">Who We Are</a><a href="#/journal">Journal</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a></div></details>
+    <hr>
+    <a href="#/tickets?at=passes">Passes</a>
+  </nav>
+</dialog>
+
+<main id="main">
+<!-- ===================== HOME ===================== -->
+<div data-view="home">
+  <section class="hero dz">
+    <img src="images/tunnel.webp" width="1280" height="800" alt="A tunnel of glowing neon rings in pink, blue and violet with two visitors walking toward the light">
+    <div class="wrap">
+      <h1 class="display">Worlds You Can Walk Into</h1>
+      <p class="lead">Oddloom is a loom of artists who build rooms you can open, climb through and play. Touch everything, follow the story, or just get lost for a while.</p>
+      <div class="row"><a class="btn btn-pink btn-lg" href="#/tickets">Get Tickets</a><a class="btn btn-ghost btn-lg" href="#/worlds">Explore the Worlds</a></div>
+    </div>
+  </section>
+
+  <section class="section b-ink" id="worlds" aria-labelledby="worlds-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <div class="center rv"><h2 id="worlds-title">Oddloom Worlds</h2><p class="lead">Six worlds in six cities, each one built by hundreds of artists. Pick a portal and get lost.</p></div>
+      <div class="wgrid" style="margin-top:clamp(32px,4vw,52px)">
+        <a class="wcard rv" href="#/world?id=static-garden" style="--tone:oklch(40% 0.16 300)"><img src="images/grove.webp" width="1280" height="800" alt=""><h3>The Static Garden</h3><p class="wcity">Larkspur</p></a>
+        <a class="wcard rv" href="#/world?id=underhum" style="--tone:oklch(38% 0.15 268)"><img src="images/tunnel.webp" width="1280" height="800" alt=""><h3>Underhum</h3><p class="wcity">Dunmore Bay</p></a>
+        <a class="wcard rv" href="#/world?id=small-hours" style="--tone:oklch(42% 0.19 340)"><img src="images/mirror.webp" width="1280" height="800" alt=""><h3>Palace of Small Hours</h3><p class="wcity">Ferrow</p></a>
+        <a class="wcard rv" href="#/world?id=glasswater" style="--tone:oklch(45% 0.085 205)"><img src="images/crystal.webp" width="1280" height="800" alt=""><h3>Glasswater</h3><p class="wcity">Copperline</p></a>
+        <a class="wcard rv" href="#/world?id=paper-moon" style="--tone:oklch(45% 0.16 22)"><img src="images/portal.webp" width="1280" height="800" alt=""><h3>Paper Moon Motel</h3><p class="wcity">Westerly</p></a>
+        <a class="wcard rv" href="#/world?id=night-orchard" style="--tone:oklch(40% 0.12 245)"><img src="images/blooms.webp" width="1280" height="800" alt=""><span class="wsoon">Coming Soon</span><h3>Night Orchard</h3><p class="wcity">Port Amber</p></a>
+      </div>
+      <div class="promo rv"><img src="images/blooms.webp" width="1280" height="800" alt="Giant glowing flowers in pink, cyan and gold in a dark room"><div><h3>Visit Every World, All Year</h3><p>One Multiverse Pass opens all six doors for twelve months, late nights included.</p><a class="btn btn-pink btn-sm" href="#/tickets?at=passes">See Passes</a></div></div>
+    </div>
+  </section>
+
+  <section class="section b-portal dz" aria-labelledby="what-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <svg class="squig tr" viewBox="0 0 240 200" aria-hidden="true"><use href="#squiggles"/></svg>
+    <div class="wrap split">
+      <div class="splash rv"><img src="images/dome.webp" width="1280" height="800" alt="A ceiling of stained-glass light in every color, seen from below"></div>
+      <div class="rv">
+        <h2 id="what-title">What Is Oddloom?</h2>
+        <p class="lead">Born in a borrowed warehouse in 2014, Oddloom is made of hundreds of painters, coders, carpenters, writers and sound artists. Together we build new worlds to explore, and every one of them is meant to be touched.</p>
+        <a class="btn btn-ghost" href="#/about">About <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section b-night" aria-labelledby="ways-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <h2 id="ways-title" class="center rv">Ways to Oddloom</h2>
+      <div class="ways" style="margin-top:clamp(28px,4vw,44px)">
+        <a class="way rv" href="#/groups"><div class="ph"><img src="images/laser.webp" width="1280" height="800" alt=""></div><span>Private Events and Groups <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+        <a class="way rv" href="#/groups?at=g-trips"><div class="ph"><img src="images/portal.webp" width="1280" height="800" alt=""></div><span>Field Trips <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+        <a class="way rv" href="#/events"><div class="ph"><img src="images/jelly.webp" width="1280" height="800" alt=""></div><span>Concerts and Events <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+        <a class="way rv" href="#/shop"><div class="ph"><img src="images/mirror.webp" width="1280" height="800" alt=""></div><span>Shop Prints and Gifts <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section b-paper pz" aria-labelledby="journal-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap">
+      <h2 id="journal-title" class="center rv" style="margin-bottom:clamp(32px,4vw,52px)">Check Out the Journal</h2>
+      <article class="feature rv">
+        <img src="images/grove.webp" width="1280" height="800" alt="Thin glowing stems in pink, cyan and gold rising from a dark floor">
+        <a class="fcard" href="#/post"><p class="kicker">Art</p><h3>Ten Thousand Light-Stems and the Person Who Tunes Them</h3><p>Every stem in the garden hums a little flat until someone climbs a ladder with a tuning fork.</p><p class="byline"><span class="av" aria-hidden="true">RM</span><span>By Rosa Marlow · November 20, 2026</span></p></a>
+      </article>
+      <div class="pgrid" data-home-posts></div>
+      <div class="row" style="justify-content:center;margin-top:40px"><a class="btn btn-pink" href="#/journal">View All <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="section b-night" id="upcoming" aria-labelledby="up-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <h2 id="up-title" class="center rv">Upcoming Shows and Events</h2>
+      <div class="elist" data-home-events style="margin-top:clamp(24px,3vw,40px)"></div>
+      <div class="row" style="justify-content:center;margin-top:40px"><a class="btn btn-pink" href="#/events">See All Events</a></div>
+    </div>
+  </section>
+  <section class="mosaic" aria-hidden="true">
+    <div class="edge down" style="--edge:var(--band-2)"><svg><use href="#wave2"/></svg></div>
+    <div class="mosaic-grid" data-mosaic></div>
+  </section>
+</div>
+
+<!-- ===================== WORLDS (locations) ===================== -->
+<div data-view="worlds">
+  <section class="phead photo dz">
+    <img src="images/crystal.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">Six cities, one loom</p><h1 class="h1">Our Worlds</h1><p class="lead">Every world tells a different story with the same rule: open every door.</p></div>
+  </section>
+  <section class="section b-ink tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Filter worlds"><button class="chip" type="button" data-wf="all" aria-pressed="true">All</button><button class="chip" type="button" data-wf="open" aria-pressed="false">Open Now</button><button class="chip" type="button" data-wf="late" aria-pressed="false">Late Nights</button><button class="chip" type="button" data-wf="kids" aria-pressed="false">Good for Kids</button><button class="chip" type="button" data-wf="soon" aria-pressed="false">Coming Soon</button></div>
+        <div class="find"><label class="sr-only" for="w-find">Search by world or city</label><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="w-find" type="search" placeholder="Search by world or city" autocomplete="off"></div>
+      </div>
+      <p class="count" data-world-count aria-live="polite"></p>
+      <div class="wgrid" data-world-grid></div>
+      <div class="empty" data-world-empty hidden><p>No world matches that yet.</p><button class="text-link" type="button" data-world-reset>Show all worlds</button></div>
+    </div>
+  </section>
+  <section class="section b-night" aria-labelledby="how-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap center">
+      <h2 id="how-title">How a Visit Works</h2>
+      <ul class="values">
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-ticket"/></svg><h3>Pick a Time</h3><p>Tickets are for an entry hour, so the worlds never get too crowded to explore.</p></li>
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-door"/></svg><h3>Open Every Door</h3><p>Closets, fridges, fireplaces: if it opens, it probably leads somewhere.</p></li>
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-key"/></svg><h3>Follow the Story</h3><p>Clues hide in letters, screens and songs. Or skip the story and wander.</p></li>
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-hourglass"/></svg><h3>Stay as Long as You Like</h3><p>Most people spend two to three hours. Nobody will rush you out.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WORLD (one location, drawn from WORLDS) ===================== -->
+<div data-view="world" data-world-view style="--tone:oklch(40% 0.16 300)">
+  <nav class="locnav dz" aria-label="World pages"><div class="wrap"><b><span class="lbadge" aria-hidden="true"><svg><use href="#mark"/></svg></span><span data-w="city">Larkspur</span></b><a data-w-href href="#/tickets?world=static-garden">Tickets</a><a href="#w-explore" aria-current="page">Explore</a><a href="#w-events">Events</a><a href="#/groups">Private Events and Groups</a><a href="#/groups?at=g-trips">Field Trips</a></div></nav>
+  <section class="whero dz">
+    <img data-w-img src="images/grove.webp" width="1280" height="800" alt="Hundreds of thin glowing stems in pink, cyan and gold rising from a dark floor, two visitors walking between them">
+    <div class="wrap">
+      <div class="glass">
+        <p class="kicker" data-w="city">Larkspur</p>
+        <h1 class="h1" data-w="name">The Static Garden</h1>
+        <p data-w="line">Ten thousand humming light-stems that brighten when you sing to them.</p>
+        <div class="row"><a class="btn btn-pink" data-w-tix href="#/tickets?world=static-garden">Buy Tickets</a><a class="btn btn-ghost" href="#w-visit">What to Expect</a></div>
+      </div>
+    </div>
+  </section>
+  <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#w-explore">Explore</a><a href="#w-events">Events</a><a href="#w-visit">Visit</a><a href="#w-faq">FAQ</a></div></nav>
+  <section class="section b-ink tight" id="w-explore" aria-labelledby="w-what">
+    <div class="wrap">
+      <div class="center"><h2 id="w-what">What Is <span data-w="name">The Static Garden</span>?</h2><p class="lead" data-w="about">A greenhouse that forgot to grow plants and grew light instead. Hum near a stem and it answers; hum together and the whole garden changes key. Under the roots is a story about the gardener who never left.</p></div>
+      <div class="tiles" data-w-tiles style="margin-top:36px"></div>
+      <div class="row" style="justify-content:center;margin-top:32px"><a class="btn btn-pink" data-w-tix href="#/tickets?world=static-garden">Buy Tickets</a></div>
+    </div>
+  </section>
+  <section class="section b-night" id="w-events" aria-labelledby="w-ev-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <h2 id="w-ev-title" class="center">Don't Miss What's On Here</h2>
+      <div class="elist" data-w-events></div>
+      <div class="empty" data-w-events-empty hidden><p>Nothing on the calendar here yet.</p><a class="text-link" href="#/events">See every world's events</a></div>
+    </div>
+  </section>
+  <section class="section b-ink" id="w-visit" aria-labelledby="w-visit-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap two">
+      <div>
+        <h2 id="w-visit-title">Plan Your Visit</h2>
+        <dl class="facts">
+          <div><dt>Hours</dt><dd data-w="hours">Daily 10 am to 9 pm · Fridays and Saturdays until 11 pm</dd></div>
+          <div><dt>Address</dt><dd data-w="address">400 Kiln Street, Larkspur</dd></div>
+          <div><dt>Getting here</dt><dd data-w="getting">Ten minutes' walk from Larkspur Central. Free bike racks at the gate; paid parking on Kiln Street.</dd></div>
+          <div><dt>Access</dt><dd>Step-free throughout, with ear defenders, quiet maps and a calm room on request.</dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <p class="kicker">Tickets from</p>
+        <p><span class="price" data-w="from">$39</span>per adult · under 4s free</p>
+        <ul class="ticks"><li>Choose an entry hour, stay as long as you like</li><li>Free changes up to 24 hours before</li><li>Season passes include every late night</li></ul>
+        <a class="btn btn-pink btn-lg" data-w-tix href="#/tickets?world=static-garden" style="width:100%;margin-top:12px">Buy Tickets</a>
+      </div>
+    </div>
+  </section>
+  <section class="section b-night" id="w-faq" aria-labelledby="w-faq-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap narrow faq">
+      <h2 id="w-faq-title" class="center">Have Questions?</h2>
+      <details><summary>How long should we plan to stay?</summary><p>Most people spend two to three hours. Your ticket is for an entry hour; once inside, stay until closing if you like.</p></details>
+      <details><summary>Is it good for small children?</summary><p>Yes. Some rooms are dark and some are loud, and the hosts in bright jackets can point you to the calmer routes.</p></details>
+      <details><summary>Can we bring a stroller or wheelchair?</summary><p>Every main route is step-free. A few hidden passages are crawl-through only, and there is always a way around them.</p></details>
+      <div class="row" style="justify-content:center;margin-top:24px"><a class="btn btn-ghost btn-sm" href="#/faq">See All FAQs</a></div>
+    </div>
+  </section>
+  <section class="section b-ink tight" aria-labelledby="w-more-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap"><h2 id="w-more-title">More Worlds</h2><div class="wgrid" data-w-more style="margin-top:28px"></div></div>
+  </section>
+</div>
+
+<!-- ===================== EVENTS ===================== -->
+<div data-view="events">
+  <section class="phead photo dz">
+    <img src="images/laser.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">Shows, late nights and workshops</p><h1 class="h1">Immersive Concerts and Events</h1><p class="lead">Concerts inside the art, 21+ nights, family mornings and hands-on workshops in every world.</p></div>
+  </section>
+  <section class="section b-ink tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Kind of event"><button class="chip" type="button" data-ek="all" aria-pressed="true">All</button><button class="chip" type="button" data-ek="music" aria-pressed="false">Music</button><button class="chip" type="button" data-ek="late" aria-pressed="false">21+ Nights</button><button class="chip" type="button" data-ek="family" aria-pressed="false">Family</button><button class="chip" type="button" data-ek="workshop" aria-pressed="false">Workshops</button><button class="chip" type="button" data-ek="community" aria-pressed="false">Community</button></div>
+        <div class="field" style="flex:0 1 280px"><label class="sr-only" for="e-world">World</label><select class="input" id="e-world" data-world-options><option value="all">All worlds</option></select></div>
+      </div>
+      <p class="count" data-event-count aria-live="polite"></p>
+      <div class="elist" data-event-list></div>
+      <div class="empty" data-event-empty hidden><p>Nothing like that on the calendar yet.</p><button class="text-link" type="button" data-event-reset>Show every event</button></div>
+    </div>
+  </section>
+  <section class="section b-night" aria-labelledby="host-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap center"><h2 id="host-title">Host Your Own Night</h2><p class="lead">Take over a world after hours for a party, a launch or a very long dinner.</p><div class="row"><a class="btn btn-pink" href="#/groups">Plan a Private Event</a></div></div>
+  </section>
+</div>
+
+<!-- ===================== TICKETS (ticket cards, passes and booking) ===================== -->
+<div data-view="tickets">
+  <section class="phead photo dz">
+    <img src="images/tunnel.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">Tickets and passes</p><h1 class="h1">Get Tickets</h1><p class="lead">Pick a world, a day and an entry hour. Once you're in, stay as long as you like.</p></div>
+  </section>
+  <section class="section b-cool dz" id="passes" aria-labelledby="tk-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap center">
+      <h2 id="tk-title">Oddloom Tickets and Passes</h2>
+      <p class="lead">Plan ahead and save on tickets.</p>
+      <div class="seg" role="tablist" aria-label="Ticket type"><button type="button" role="tab" id="tab-day" aria-controls="tp-day" aria-selected="true">Admission Tickets</button><button type="button" role="tab" id="tab-pass" aria-controls="tp-pass" aria-selected="false">Season Passes</button></div>
+      <div class="tpanel" id="tp-day" role="tabpanel" aria-labelledby="tab-day">
+        <article class="tcard hot"><img src="images/grove.webp" width="1280" height="800" alt=""><p class="tlabel">Most visits start here</p><div class="tbody"><h3>General Admission</h3><p>Choose a date and an entry hour</p><p class="tprice">Starting at<b>$39</b>Kids tickets $29</p><a class="btn btn-pink btn-sm" href="#/tickets?at=t-book">Buy Now</a></div></article>
+        <article class="tcard" style="--lc:var(--green)"><img src="images/mirror.webp" width="1280" height="800" alt=""><p class="tlabel">Flexible</p><div class="tbody"><h3>Anytime Ticket</h3><p>Choose a date, come at any hour</p><p>Free changes up to the day before</p><p class="tprice">Starting at<b>$49</b>Kids tickets $39</p><a class="btn btn-pink btn-sm" href="#/tickets?at=t-book">Buy Now</a></div></article>
+        <article class="tcard" style="--lc:var(--teal)"><img src="images/jelly.webp" width="1280" height="800" alt=""><p class="tlabel">Save $12</p><div class="tbody"><h3>Glow Bundle</h3><p>Anytime ticket</p><p>Collector ticket and lanyard</p><p>Glow-in-the-dark story map</p><p class="tprice">Starting at<b>$59</b>Kids bundles $49</p><a class="btn btn-pink btn-sm" href="#/tickets?at=t-book">Buy Now</a></div></article>
+      </div>
+      <div class="tpanel" id="tp-pass" role="tabpanel" aria-labelledby="tab-pass">
+        <article class="tcard" style="--lc:var(--indigo)"><img src="images/crystal.webp" width="1280" height="800" alt=""><p class="tlabel">One world</p><div class="tbody"><h3>Home World Pass</h3><p>One world, any day for a year</p><p>10% off workshops</p><p class="tprice">Starting at<b>$99</b>Kids passes $69</p><a class="btn btn-pink btn-sm" href="#/contact?topic=passes">Buy Now</a></div></article>
+        <article class="tcard hot" style="--lc:var(--magenta)"><img src="images/dome.webp" width="1280" height="800" alt=""><p class="tlabel">All six worlds</p><div class="tbody"><h3>Multiverse Pass</h3><p>Every world, any day for a year</p><p>Every 21+ night included</p><p>Two guest tickets</p><p class="tprice">Starting at<b>$189</b>Kids passes $129</p><a class="btn btn-pink btn-sm" href="#/contact?topic=passes">Buy Now</a></div></article>
+        <article class="tcard" style="--lc:var(--green)"><img src="images/blooms.webp" width="1280" height="800" alt=""><p class="tlabel">Up to five people</p><div class="tbody"><h3>Family Pass</h3><p>Two adults and up to three kids</p><p>One world, any day for a year</p><p class="tprice">Starting at<b>$349</b>per family</p><a class="btn btn-pink btn-sm" href="#/contact?topic=passes">Buy Now</a></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section b-ink tight" id="t-book" aria-labelledby="book-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap">
+      <h2 id="book-title">Reserve Your Entry</h2>
+      <div class="book">
+        <div>
+          <form class="form-card" data-form="tickets" novalidate>
+            <fieldset><legend><span class="num">1</span>Pick a World</legend>
+              <div class="wopts">
+                <label class="wopt"><input type="radio" name="world" value="static-garden" checked><span>The Static Garden<small>Larkspur</small></span></label>
+                <label class="wopt"><input type="radio" name="world" value="underhum"><span>Underhum<small>Dunmore Bay</small></span></label>
+                <label class="wopt"><input type="radio" name="world" value="small-hours"><span>Palace of Small Hours<small>Ferrow</small></span></label>
+                <label class="wopt"><input type="radio" name="world" value="glasswater"><span>Glasswater<small>Copperline</small></span></label>
+                <label class="wopt"><input type="radio" name="world" value="paper-moon"><span>Paper Moon Motel<small>Westerly</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend><span class="num">2</span>Pick a Day and Time</legend>
+              <div class="grid2">
+                <div class="field"><label for="t-date">Day</label><input class="input" id="t-date" type="date" required aria-describedby="t-date-err"><p class="err" id="t-date-err"></p></div>
+                <div class="field"><label for="t-time">Entry hour</label><select class="input" id="t-time" required aria-describedby="t-time-err"><option value="">Choose an hour</option><option>10:00 am</option><option>11:00 am</option><option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option><option>4:00 pm</option><option>5:00 pm</option><option>6:00 pm</option><option>7:00 pm</option></select><p class="err" id="t-time-err"></p></div>
+              </div>
+            </fieldset>
+            <fieldset><legend><span class="num">3</span>Who's Coming</legend>
+              <div data-group="qty" aria-describedby="t-qty-err">
+                <div class="qrow" data-price="39" data-label="Adult"><div><b>Adult</b><small>Ages 14 and up · $39</small></div><div class="step"><output>2</output></div></div>
+                <div class="qrow" data-price="29" data-label="Youth"><div><b>Youth</b><small>Ages 4 to 13 · $29</small></div><div class="step"><output>0</output></div></div>
+                <div class="qrow" data-price="33" data-label="Senior or student"><div><b>Senior or student</b><small>With ID at the door · $33</small></div><div class="step"><output>0</output></div></div>
+                <div class="qrow" data-price="0" data-label="Under 4"><div><b>Under 4</b><small>Free, but still needs a ticket</small></div><div class="step"><output>0</output></div></div>
+              </div>
+              <p class="err" id="t-qty-err"></p>
+            </fieldset>
+            <fieldset><legend><span class="num">4</span>Your Details</legend>
+              <div class="grid2">
+                <div class="field"><label for="t-name">Full name</label><input class="input" id="t-name" type="text" autocomplete="name" required aria-describedby="t-name-err"><p class="err" id="t-name-err"></p></div>
+                <div class="field"><label for="t-email">Email</label><input class="input" id="t-email" type="email" autocomplete="email" inputmode="email" required aria-describedby="t-email-err"><p class="err" id="t-email-err"></p></div>
+              </div>
+              <label class="check"><input type="checkbox" id="t-terms" required aria-describedby="t-terms-err"><span>I've read the <a href="#/legal">visit rules</a>: no running in the dark rooms, and touch gently.</span></label>
+              <p class="err" id="t-terms-err"></p>
+            </fieldset>
+            <div class="sum" aria-live="polite"><span data-sum-line>2 tickets · The Static Garden</span><b data-sum-total>$78</b></div>
+            <button class="btn btn-pink btn-lg" type="submit" style="width:100%">Reserve Tickets</button>
+          </form>
+          <div class="form-card success" data-success="tickets" hidden><span class="ok-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h2 class="h3">Your Tickets Are Reserved</h2><p data-ticket-note>We have sent the details to your email. Show the code at the door.</p><a class="btn btn-pink" href="#/worlds">Explore the Worlds</a></div>
+        </div>
+        <aside class="panel">
+          <h2 class="h3">Good to Know</h2>
+          <ul class="ticks"><li>Arrive any time in your entry hour.</li><li>Most visits last two to three hours.</li><li>Free changes up to 24 hours before.</li><li>Groups of 15 or more get their own host.</li></ul>
+          <a class="text-link" href="#/faq">Read the FAQ</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== GROUPS (quote request) ===================== -->
+<div data-view="groups">
+  <section class="whero dz">
+    <img src="images/laser.webp" width="1280" height="800" alt="Beams of green, cyan and pink light fanning over a crowd with raised hands">
+    <div class="wrap"><div class="glass"><p class="kicker">Groups of 15 or more</p><h1 class="h1">Unlock Extraordinary Experiences</h1><p>Birthdays, company nights, field trips and after-hours takeovers, with a host who knows every secret door.</p><div class="row"><a class="btn btn-pink" href="#g-form">Plan an Event</a></div></div></div>
+  </section>
+  <section class="section b-ink" aria-labelledby="g-opts">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap">
+      <h2 id="g-opts" class="center">An Event to Remember</h2>
+      <div class="ways" style="margin-top:36px">
+        <div class="way rv"><div class="ph"><img src="images/jelly.webp" width="1280" height="800" alt="Glowing jellyfish lanterns above a crowd"></div><span>Birthdays and Celebrations</span></div>
+        <div class="way rv"><div class="ph"><img src="images/mirror.webp" width="1280" height="800" alt="A mirrored room of tiny colored lights"></div><span>After-Hours Takeovers</span></div>
+        <div class="way rv" id="g-trips"><div class="ph"><img src="images/portal.webp" width="1280" height="800" alt="A glowing doorway at the end of a dark corridor"></div><span>Field Trips</span></div>
+      </div>
+      <ul class="ticks" style="max-width:760px;margin:36px auto 0"><li>Birthdays: a reserved room in the world, a host and cake where nobody else gets to sit. From 15 guests.</li><li>Takeovers: the whole world to yourselves after closing, with music, food and drink. From 80 guests.</li><li>Field trips: guided story walks for schools and clubs, with lesson notes on art, light and sound. From 15 students.</li></ul>
+    </div>
+  </section>
+  <section class="section b-paper pz" id="g-form" aria-labelledby="g-form-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap two">
+      <div>
+        <h2 id="g-form-title">Tell Us About Your Group</h2>
+        <p class="lead">A real person answers within two working days with dates, prices and a few ideas you hadn't thought of.</p>
+        <ul class="ticks"><li>Group rates from 15 people</li><li>One host for the whole visit</li><li>Food and drink from our cafés</li></ul>
+      </div>
+      <div>
+        <form class="form-card" data-form="group" novalidate>
+          <div class="grid2">
+            <div class="field"><label for="g-name">Your name</label><input class="input" id="g-name" type="text" autocomplete="name" required aria-describedby="g-name-err"><p class="err" id="g-name-err"></p></div>
+            <div class="field"><label for="g-email">Email</label><input class="input" id="g-email" type="email" autocomplete="email" required aria-describedby="g-email-err"><p class="err" id="g-email-err"></p></div>
+            <div class="field"><label for="g-kind">Kind of visit</label><select class="input" id="g-kind" required aria-describedby="g-kind-err"><option value="">Choose one</option><option>Birthday or celebration</option><option>After-hours takeover</option><option>Field trip</option><option>Something else</option></select><p class="err" id="g-kind-err"></p></div>
+            <div class="field"><label for="g-world">World</label><select class="input" id="g-world" data-world-options="open" required aria-describedby="g-world-err"><option value="">Choose a world</option></select><p class="err" id="g-world-err"></p></div>
+            <div class="field"><label for="g-size">Group size</label><input class="input" id="g-size" type="number" inputmode="numeric" min="15" max="2000" required aria-describedby="g-size-err"><p class="err" id="g-size-err"></p></div>
+            <div class="field"><label for="g-date">Preferred date</label><input class="input" id="g-date" type="date" aria-describedby="g-date-err"><p class="err" id="g-date-err"></p></div>
+          </div>
+          <div class="field"><label for="g-msg">Anything we should know?</label><textarea class="input" id="g-msg" minlength="10" required aria-describedby="g-msg-err"></textarea><p class="err" id="g-msg-err"></p></div>
+          <button class="btn btn-pink btn-lg" type="submit" style="width:100%">Send Request</button>
+        </form>
+        <div class="form-card success" data-success="group" hidden><span class="ok-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Request Received</h3><p>Thanks. Someone from the groups team will reply within two working days.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SHOP (products) ===================== -->
+<div data-view="shop">
+  <section class="phead photo dz">
+    <img src="images/blooms.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">The gift shop</p><h1 class="h1">Take the Strange Home</h1><p class="lead">Prints, puzzles and glowing things made with the artists behind every world.</p></div>
+  </section>
+  <section class="section b-paper pz tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap">
+      <h2 class="center">Featured Products</h2>
+      <div class="chips" role="group" aria-label="Category" style="justify-content:center;margin:20px 0 32px"><button class="chip" type="button" data-cat="all" aria-pressed="true">All</button><button class="chip" type="button" data-cat="prints" aria-pressed="false">Prints</button><button class="chip" type="button" data-cat="play" aria-pressed="false">Puzzles and Play</button><button class="chip" type="button" data-cat="glow" aria-pressed="false">Glow Things</button><button class="chip" type="button" data-cat="books" aria-pressed="false">Books</button></div>
+      <div class="prods" data-product-grid></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== JOURNAL (blog) ===================== -->
+<div data-view="journal">
+  <nav class="locnav dz" aria-label="Journal topics"><div class="wrap"><b><span class="lbadge" aria-hidden="true"><svg><use href="#mark"/></svg></span>Journal</b><a href="#/journal" data-topic="all">All</a><a href="#/journal?topic=art" data-topic="art">Art</a><a href="#/journal?topic=behind" data-topic="behind">Behind the Scenes</a><a href="#/journal?topic=community" data-topic="community">Community</a><a href="#/journal?topic=worlds" data-topic="worlds">Worlds</a></div></nav>
+  <section class="phead photo dz">
+    <img src="images/grove.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">The Oddloom Journal</p><h1 class="h1">Notes From the Worlds</h1><p class="lead">Artist stories, behind-the-scenes builds and field notes from the people who keep the lights humming.</p></div>
+  </section>
+  <section class="section b-paper pz tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap">
+      <h2 data-topic-title>Latest</h2>
+      <div class="pgrid" data-post-grid style="margin-top:24px"></div>
+      <div class="empty" data-post-empty hidden><p>No notes on that topic yet.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== POST ===================== -->
+<div data-view="post">
+  <article>
+    <section class="phead b-portal dz">
+      <div class="wrap narrow"><p class="kicker">Art</p><h1 class="h1">Ten Thousand Light-Stems and the Person Who Tunes Them</h1><p class="byline"><span class="av" aria-hidden="true">RM</span><span>By Rosa Marlow · November 20, 2026 · 6 min read</span></p></div>
+    </section>
+    <section class="section b-paper pz tight">
+      <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+      <div class="wrap narrow prose">
+        <img class="art-img" src="images/grove.webp" width="1280" height="800" alt="Thin glowing stems in pink, cyan and gold rising from a dark floor, visitors walking between them">
+        <p>Every stem in the Static Garden is a fiber of light on a spring, and every spring drifts. By the end of a busy week, a few hundred of them hum a little flat. That is when Ada Quill climbs the ladder.</p>
+        <p>She carries a tuning fork, a pocket of spare springs and a notebook with a page for each row. The garden has ninety-one rows. She knows which ones visitors lean on.</p>
+        <h2>Why Tune Light at All?</h2>
+        <p>The garden answers when you hum near it. If the stems drift apart, the answer turns into noise, and people stop humming. Keeping it in tune is what keeps people singing.</p>
+        <blockquote>The best compliment is when a family walks out still humming the chord.</blockquote>
+        <p>Most visitors never see this work. It happens on Tuesday mornings before the doors open, in the half-dark, one stem at a time.</p>
+        <p style="margin-top:32px"><a class="btn btn-pink" href="#/world?id=static-garden">Visit The Static Garden</a></p>
+      </div>
+    </section>
+    <section class="section b-night tight" aria-labelledby="related-title">
+      <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+      <div class="wrap"><h2 id="related-title">Other Topics</h2><div class="pgrid" data-related style="margin-top:28px"></div></div>
+    </section>
+  </article>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div data-view="about">
+  <nav class="locnav dz" aria-label="About pages"><div class="wrap"><b><span class="lbadge" aria-hidden="true"><svg><use href="#mark"/></svg></span>About</b><a href="#/about" aria-current="page">Who We Are</a><a href="#/journal">Journal</a><a href="#/contact?topic=artists">Make Art With Us</a><a href="#/groups">Groups</a><a href="#/faq">FAQ</a></div></nav>
+  <section class="phead photo dz">
+    <img src="images/dome.webp" width="1280" height="800" alt="">
+    <div class="wrap"><p class="kicker">About Oddloom</p><h1 class="h1">We Build Worlds Together</h1><p class="lead">A collective of artists, makers and storytellers who believe art should be something you can walk into, open and play.</p></div>
+  </section>
+  <section class="section b-ink" aria-labelledby="story-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap split">
+      <div>
+        <h2 id="story-title">From a Borrowed Warehouse</h2>
+        <p class="lead">In 2014, twelve friends spent a winter turning an empty warehouse into a living room where every drawer led somewhere else. A few hundred people came the first weekend. Some of them asked if they could help build the next one.</p>
+        <p>Today the loom has grown to more than three hundred artists in six cities. Every world is made by local artists first, and every artist is paid for their work.</p>
+      </div>
+      <div class="splash"><img src="images/portal.webp" width="1280" height="800" alt="A glowing doorway at the end of a dark corridor, one person standing before it"></div>
+    </div>
+  </section>
+  <section class="section b-night" aria-labelledby="believe-title">
+    <div class="edge flip" aria-hidden="true"><svg><use href="#wave2"/></svg></div>
+    <div class="wrap center">
+      <h2 id="believe-title">Our Values</h2>
+      <ul class="values">
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-hand"/></svg><h3>Touch Is Allowed</h3><p>If you can't touch it, it doesn't belong in a world. We build everything to be handled.</p></li>
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-palette"/></svg><h3>Artists Come First</h3><p>Every artist is credited on the wall and paid for the work, including the ones who sweep the glitter.</p></li>
+        <li><svg class="lineart" aria-hidden="true"><use href="#l-people"/></svg><h3>Everyone Gets In</h3><p>Quiet mornings, free school visits and access tickets mean nobody is left at the door.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section b-paper pz" aria-labelledby="artists-title">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap center"><h2 id="artists-title">Make Art With Us</h2><p class="lead">We are always looking for painters, coders, carpenters, writers and sound artists who want to build something strange.</p><div class="row"><a class="btn btn-pink" href="#/contact?topic=artists">Send Us Your Work</a></div></div>
+  </section>
+</div>
+
+<!-- ===================== FAQ ===================== -->
+<div data-view="faq">
+  <section class="phead b-portal dz">
+    <svg class="squig tr" viewBox="0 0 240 200" aria-hidden="true"><use href="#squiggles"/></svg>
+    <div class="wrap center"><h1 class="h1">Ask a Question</h1><p class="lead">Tickets, visiting and access. If your question isn't here, ask us directly.</p></div>
+  </section>
+  <section class="section b-night tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap narrow faq">
+      <div class="find" style="max-width:none;margin-bottom:32px"><label class="sr-only" for="faq-find">Search the questions</label><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="faq-find" type="search" placeholder="Search for answers" autocomplete="off"></div>
+      <div class="faq-group" id="f-tickets"><h2 class="h3">Tickets</h2>
+        <details><summary>Do I need to book ahead?</summary><p>Booking ahead is best, especially on weekends. Any tickets left for the day are sold at the door.</p></details>
+        <details><summary>Can I change my ticket?</summary><p>Yes, free of charge up to 24 hours before your entry hour. Reply to your confirmation email or use the contact form.</p></details>
+        <details><summary>Do under 4s need a ticket?</summary><p>They are free, but please add them so we know how many people are inside.</p></details>
+      </div>
+      <div class="faq-group" id="f-visiting"><h2 class="h3">Visiting</h2>
+        <details><summary>How long does a visit take?</summary><p>Most people stay two to three hours. You can stay until closing.</p></details>
+        <details><summary>Can I take photos?</summary><p>Yes, for personal use and without flash. Tripods and professional shoots need a booking.</p></details>
+        <details><summary>Is there food?</summary><p>Every world has a café, and most have a bar for the late nights.</p></details>
+      </div>
+      <div class="faq-group" id="f-access"><h2 class="h3">Access</h2>
+        <details><summary>Are the worlds step-free?</summary><p>Every main route is step-free. A few hidden passages are crawl-through only, and there is always a way around them.</p></details>
+        <details><summary>What are quiet hours?</summary><p>On the first Sunday morning of each month the sound is lowered, the lights are softer and numbers are capped. Ear defenders and quiet maps are free every day.</p></details>
+        <details><summary>Do carers need a ticket?</summary><p>One carer per visitor goes free. Choose the access option when you book or tell us at the door.</p></details>
+      </div>
+      <div class="empty" data-faq-empty hidden><p>No question matches that.</p><a class="text-link" href="#/contact">Ask us instead</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div data-view="contact">
+  <section class="phead b-portal dz">
+    <svg class="squig tr" viewBox="0 0 240 200" aria-hidden="true"><use href="#squiggles"/></svg>
+    <div class="wrap"><p class="kicker">Contact</p><h1 class="h1">Say Hello</h1><p class="lead">Questions about a visit, a lost scarf or a world you want to build: a person reads every message.</p></div>
+  </section>
+  <section class="section b-paper pz tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <svg class="goo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="wrap two">
+      <div>
+        <form class="form-card" data-form="contact" novalidate>
+          <div class="field"><label for="c-topic">Topic</label><select class="input" id="c-topic" required aria-describedby="c-topic-err"><option value="">Choose a topic</option><option value="visit">Planning a visit</option><option value="tickets">Tickets and orders</option><option value="passes">Season passes</option><option value="access">Access</option><option value="artists">Making art with us</option><option value="press">Press</option></select><p class="err" id="c-topic-err"></p></div>
+          <div class="grid2">
+            <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" type="text" autocomplete="name" required aria-describedby="c-name-err"><p class="err" id="c-name-err"></p></div>
+            <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" type="email" autocomplete="email" required aria-describedby="c-email-err"><p class="err" id="c-email-err"></p></div>
+          </div>
+          <div class="field"><label for="c-msg">Message</label><textarea class="input" id="c-msg" minlength="10" required aria-describedby="c-msg-err"></textarea><p class="err" id="c-msg-err"></p></div>
+          <button class="btn btn-pink btn-lg" type="submit" style="width:100%">Send Message</button>
+        </form>
+        <div class="form-card success" data-success="contact" hidden><span class="ok-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h2 class="h3">Message Sent</h2><p>Thanks for writing. We reply within two working days.</p></div>
+      </div>
+      <dl class="facts">
+        <div><dt>General</dt><dd><a href="mailto:hello@oddloom.example">hello@oddloom.example</a></dd></div>
+        <div><dt>Groups</dt><dd><a href="mailto:groups@oddloom.example">groups@oddloom.example</a></dd></div>
+        <div><dt>Access</dt><dd><a href="mailto:access@oddloom.example">access@oddloom.example</a></dd></div>
+        <div><dt>Press</dt><dd><a href="mailto:press@oddloom.example">press@oddloom.example</a></dd></div>
+        <div><dt>Studio</dt><dd>Oddloom Collective, 18 Loom Yard, Larkspur</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== LEGAL ===================== -->
+<div data-view="legal">
+  <section class="phead b-portal dz"><div class="wrap narrow"><p class="kicker">Last updated November 1, 2026</p><h1 class="h1">Privacy and Visit Rules</h1></div></section>
+  <section class="section b-paper pz tight">
+    <div class="edge" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+    <div class="wrap narrow prose">
+      <h2 id="privacy">Privacy</h2>
+      <p>We collect the details you give us when you book, sign up or write to us: your name, email and the visit you chose. We use them to run your visit and, if you asked, to send news. We never sell them.</p>
+      <p>Ask us at any time to see, correct or delete what we hold about you, and unsubscribe from any email with one click.</p>
+      <h2 id="rules">Visit Rules</h2>
+      <p>Touch gently, walk in the dark rooms, and follow the hosts in bright jackets. Children under 14 stay with an adult. We may ask anyone who puts the art or other visitors at risk to leave.</p>
+      <h2 id="refunds">Changes and Refunds</h2>
+      <p>Change your ticket free of charge up to 24 hours before your entry hour. If we close a world for any reason, we refund you in full.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== 404 ===================== -->
+<div data-view="404">
+  <section class="section b-ink lost">
+    <div class="wrap narrow">
+      <div class="splash"><img src="images/portal.webp" width="1280" height="800" alt=""></div>
+      <p class="kicker">Error 404</p>
+      <h1 class="h1">This Door Leads Nowhere (Yet)</h1>
+      <p class="lead" style="margin-inline:auto">The page you opened isn't here. Try another door.</p>
+      <div class="row" style="justify-content:center"><a class="btn btn-pink" href="#/">Back to the Start</a><a class="btn btn-ghost" href="#/worlds">See the Worlds</a></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer b-black dz">
+  <div class="edge flip" aria-hidden="true"><svg><use href="#wave"/></svg></div>
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="brand" href="#/"><svg aria-hidden="true"><use href="#mark"/></svg><span>Oddloom</span></a>
+      <p class="ftag">Six worlds. One loom.</p>
+      <div class="fcols">
+        <nav aria-labelledby="f1"><h2 id="f1">Visit</h2><ul><li><a href="#/worlds">Worlds</a></li><li><a href="#/tickets">Tickets</a></li><li><a href="#/tickets?at=passes">Passes</a></li><li><a href="#/events">Events</a></li></ul></nav>
+        <nav aria-labelledby="f2"><h2 id="f2">Explore</h2><ul><li><a href="#/journal">Journal</a></li><li><a href="#/shop">Shop</a></li><li><a href="#/groups">Groups</a></li><li><a href="#/groups?at=g-trips">Field Trips</a></li></ul></nav>
+        <nav aria-labelledby="f3"><h2 id="f3">Other</h2><ul><li><a href="#/about">About</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/legal">Privacy</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="flocs">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Our Worlds</h2>
+      <ul><li><a href="#/world?id=static-garden">The Static Garden</a> - Larkspur</li><li><a href="#/world?id=underhum">Underhum</a> - Dunmore Bay</li><li><a href="#/world?id=small-hours">Palace of Small Hours</a> - Ferrow</li><li><a href="#/world?id=glasswater">Glasswater</a> - Copperline</li><li><a href="#/world?id=paper-moon">Paper Moon Motel</a> - Westerly</li><li><a href="#/world?id=night-orchard">Night Orchard</a> - Port Amber <span class="soon-tag">Coming Soon</span></li></ul>
+    </div>
+    <div>
+      <div class="ncard" id="newsletter">
+        <h2>Be the First to Know</h2>
+        <p>New worlds, late nights and the occasional secret door, about twice a month.</p>
+        <form data-form="newsletter" novalidate>
+          <label class="sr-only" for="nl-email">Email address</label>
+          <div class="nl-row"><input class="input" id="nl-email" type="email" autocomplete="email" placeholder="Email" required aria-describedby="nl-email-err"><button class="btn btn-pink" type="submit">Subscribe</button></div>
+          <p class="err" id="nl-email-err"></p>
+        </form>
+        <div class="success" data-success="newsletter" hidden><p class="h3">You're on the list.</p><p>The first note arrives with the next new door.</p></div>
+      </div>
+      <p class="fconnect">Connect with us</p>
+      <ul class="social"><li><a href="#/journal" aria-label="Photo diary"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></a></li><li><a href="#/events" aria-label="Videos of past shows"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></li><li><a href="#/contact" aria-label="Talk to us"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a></li><li><a href="mailto:hello@oddloom.example" aria-label="Email us"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap fbase"><p>© 2026 Oddloom Collective. All rights reserved.</p><a href="#/legal">Privacy and Visit Rules</a></div>
+</footer>
+
+<script>
+  // Every image path is written out in full: scripts/inline.mjs can only embed paths it can read,
+  // not ones assembled at runtime. Add new images here.
+  const IMAGES = {
+    grove: "images/grove.webp",
+    tunnel: "images/tunnel.webp",
+    mirror: "images/mirror.webp",
+    crystal: "images/crystal.webp",
+    jelly: "images/jelly.webp",
+    dome: "images/dome.webp",
+    laser: "images/laser.webp",
+    portal: "images/portal.webp",
+    blooms: "images/blooms.webp",
+  };
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* Fail open: if anything below throws before the first view is shown, drop the js class so every view stays readable */
+  let started = false;
+  addEventListener("error", () => { if (!started) root.classList.remove("js"); });
+  const one = (sel, el = document) => el.querySelector(sel); /* one element, or null */
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)]; /* always an array: loop over this one */
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Storage (sandbox-safe) ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: dark by default regardless of the system; light behind the toggle ---------- */
+  const themeButton = one("#theme-toggle");
+  function syncTheme() {
+    const dark = root.dataset.theme !== "light";
+    themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
+    one("use", themeButton).setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  }
+  root.dataset.theme = store.get("oddloom-theme") === "light" ? "light" : "dark";
+  syncTheme();
+  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    store.set("oddloom-theme", next);
+  });
+
+  /* ---------- Announcement bar ---------- */
+  const notice = one("[data-notice]");
+  if (store.get("oddloom-notice") === "closed") notice.hidden = true;
+  one("[data-notice-close]").addEventListener("click", () => { notice.hidden = true; store.set("oddloom-notice", "closed"); });
+
+  /* ---------- Data: worlds, events, products and journal notes (cards and the world page are drawn from here) ---------- */
+  const WORLDS = [
+    { id: "static-garden", name: "The Static Garden", city: "Larkspur", tone: "oklch(40% 0.16 300)", img: "grove", tags: ["open", "kids", "late"], from: 39,
+      alt: "Hundreds of thin glowing stems in pink, cyan and gold rising from a dark floor, two visitors walking between them",
+      line: "Ten thousand humming light-stems that brighten when you sing to them.",
+      about: "A greenhouse that forgot to grow plants and grew light instead. Hum near a stem and it answers; hum together and the whole garden changes key. Under the roots is a story about the gardener who never left.",
+      hours: "Daily 10 am to 9 pm · Fridays and Saturdays until 11 pm", address: "400 Kiln Street, Larkspur",
+      getting: "Ten minutes' walk from Larkspur Central. Free bike racks at the gate; paid parking on Kiln Street." },
+    { id: "underhum", name: "Underhum", city: "Dunmore Bay", tone: "oklch(38% 0.15 268)", img: "tunnel", tags: ["open", "late"], from: 39,
+      alt: "A tunnel of glowing neon rings in pink, blue and violet with two visitors walking toward the light",
+      line: "A subway line where no train ever came, so the tunnels learned to sing.",
+      about: "Take the stairs down from an ordinary street corner and the station keeps going: twelve platforms, a lost-property office full of impossible things, and rings of light that play a chord as you pass.",
+      hours: "Wednesday to Sunday, 11 am to 10 pm", address: "2 Ferry Steps, Dunmore Bay",
+      getting: "Above the Dunmore Bay ferry terminal. Step-free entrance on Harbour Row." },
+    { id: "small-hours", name: "Palace of Small Hours", city: "Ferrow", tone: "oklch(42% 0.19 340)", img: "mirror", tags: ["open", "kids"], from: 35,
+      alt: "A mirrored room filled with endless rows of tiny colored lights, two visitors standing in silhouette",
+      line: "A palace that only exists between two and four in the morning, open all day.",
+      about: "Mirrored halls, a ballroom where the chandeliers dance instead of the guests, and a clock tower you can climb inside. Somewhere in the palace, someone has stopped time on purpose.",
+      hours: "Daily 9 am to 8 pm", address: "71 Lantern Row, Ferrow",
+      getting: "Two stops from Ferrow Old Town on the river tram. Parking at the Lantern Row garage." },
+    { id: "glasswater", name: "Glasswater", city: "Copperline", tone: "oklch(45% 0.085 205)", img: "crystal", tags: ["open", "kids", "late"], from: 42,
+      alt: "A cave of glowing glass crystals in cyan and violet with beams of light falling between them",
+      line: "A flooded crystal cave you cross on floating stepping stones.",
+      about: "Under an old copper works lies a cave of glass that rings like a bell. Cross the lake on stones that light up under your feet, and find the room where the crystals grow by sound.",
+      hours: "Tuesday to Sunday, 10 am to 9 pm", address: "9 Smelter Lane, Copperline",
+      getting: "Shuttle bus from Copperline station every 20 minutes. Free parking on site." },
+    { id: "paper-moon", name: "Paper Moon Motel", city: "Westerly", tone: "oklch(45% 0.16 22)", img: "portal", tags: ["open", "late"], from: 35,
+      alt: "A dark corridor ending in an arched doorway that glows with swirling color, one person standing before it",
+      line: "Every door in this roadside motel opens onto somebody else's dream.",
+      about: "Check in at the front desk and pick up a key. Twenty-four rooms, twenty-four dreamers, and a vending machine that dispenses something different every hour.",
+      hours: "Thursday to Monday, 12 pm to 11 pm", address: "1 Old Coast Road, Westerly",
+      getting: "On the coast road, five minutes from Westerly beach. Free parking in the motel lot, naturally." },
+    { id: "night-orchard", name: "Night Orchard", city: "Port Amber", tone: "oklch(40% 0.12 245)", img: "blooms", tags: ["soon"], soon: "Coming Soon",
+      alt: "Giant glowing flowers in pink, cyan and gold hanging in the dark above two visitors",
+      line: "A forest of giant glowing blossoms, growing now in an old cannery.",
+      about: "Our next world is still being built by more than eighty local artists. Sign up for news to hear first when the gates open.",
+      hours: "Opening spring 2028", address: "Cannery Wharf, Port Amber", getting: "Directions will follow before opening." },
+  ];
+  const KINDS = { music: ["Music", "i-music"], late: ["21+ Night", "i-moon"], family: ["Family", "i-users"], workshop: ["Workshop", "i-brush"], community: ["Community", "i-heart"] };
+  const EVENTS = [
+    { t: "Lantern Static: An Ambient Night", d: "2026-12-04", h: "9:00 PM", w: "static-garden", k: "music", img: "jelly" },
+    { t: "Make a Glow Creature", d: "2026-12-05", h: "11:00 AM", w: "small-hours", k: "family", img: "blooms" },
+    { t: "Deep Hum Sessions", d: "2026-12-05", h: "10:00 PM", w: "underhum", k: "late", img: "laser" },
+    { t: "Quiet Morning", d: "2026-12-06", h: "9:00 AM", w: "glasswater", k: "community", img: "crystal" },
+    { t: "Paper Lantern Workshop", d: "2026-12-09", h: "6:30 PM", w: "paper-moon", k: "workshop", img: "portal" },
+    { t: "Mirror Ball Mondays", d: "2026-12-14", h: "8:00 PM", w: "small-hours", k: "late", img: "mirror" },
+    { t: "Story Hour in the Tunnels", d: "2026-12-16", h: "4:00 PM", w: "underhum", k: "family", img: "tunnel" },
+    { t: "Longest Night Concert", d: "2026-12-21", h: "7:00 PM", w: "static-garden", k: "music", img: "dome" },
+    { t: "Build a Sound Sculpture", d: "2027-01-09", h: "1:00 PM", w: "glasswater", k: "workshop", img: "grove" },
+  ];
+  const PRODUCTS = [
+    { t: "Light-Stem Print", by: "Ada Quill", cat: "prints", price: 45, img: "grove" },
+    { t: "Underhum Tunnel Poster", by: "Theo Vance", cat: "prints", price: 28, img: "tunnel" },
+    { t: "Glasswater 500-Piece Puzzle", by: "Mina Sorel", cat: "play", price: 32, img: "crystal" },
+    { t: "Jellyfish Night-Light", by: "June Abara", cat: "glow", price: 54, img: "jelly" },
+    { t: "Kaleidoscope Postcard Set", by: "Rosa Marlow", cat: "prints", price: 16, img: "dome" },
+    { t: "Glowing Doorway Lamp", by: "Theo Vance", cat: "glow", price: 68, img: "portal" },
+    { t: "Glow Blossom Sticker Sheet", by: "Mina Sorel", cat: "play", price: 9, img: "blooms" },
+    { t: "Rooms You Can Open: The Book", by: "the loom", cat: "books", price: 40, img: "mirror" },
+  ];
+  const TOPICS = { art: "Art", behind: "Behind the Scenes", community: "Community", worlds: "Worlds" };
+  const POSTS = [
+    { t: "Ten Thousand Light-Stems and the Person Who Tunes Them", topic: "art", d: "November 20, 2026", img: "grove", by: "Rosa Marlow" },
+    { t: "How a Tunnel Learns a Song", topic: "behind", d: "November 12, 2026", img: "tunnel", by: "Theo Vance" },
+    { t: "Quiet Mornings, Explained", topic: "community", d: "November 4, 2026", img: "crystal", by: "June Abara" },
+    { t: "A First Look Inside the Night Orchard", topic: "worlds", d: "October 28, 2026", img: "blooms", by: "Rosa Marlow" },
+    { t: "What We Keep in the Lost and Found", topic: "behind", d: "October 19, 2026", img: "portal", by: "Theo Vance" },
+    { t: "Crossing Glasswater, Stone by Stone", topic: "worlds", d: "October 7, 2026", img: "dome", by: "Mina Sorel" },
+  ];
+  const TILES = [["Follow the Story", "journal?topic=worlds", "portal"], ["Make Something", "events?kind=workshop", "blooms"], ["Late Nights, 21+", "events?kind=late", "laser"], ["Quiet Hours", "faq?at=f-access", "crystal"], ["Bring a Group", "groups", "jelly"], ["Gift Shop", "shop", "dome"]];
+
+  /* ---------- Card templates ---------- */
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const worldOf = (id) => WORLDS.find((w) => w.id === id) || WORLDS[0];
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function when(iso) { const [y, m, d] = iso.split("-").map(Number); return `${DAYS[new Date(y, m - 1, d).getDay()]}, ${MONTHS[m - 1]} ${d}, ${y}`; }
+  const initials = (name) => name.split(" ").map((p) => p[0]).join("");
+  const worldCard = (w) => `<a class="wcard rv" href="#/world?id=${w.id}" style="--tone:${w.tone}"><img src="${IMAGES[w.img]}" width="1280" height="800" alt="">${w.soon ? `<span class="wsoon">${esc(w.soon)}</span>` : ""}<h3>${esc(w.name)}</h3><p class="wcity">${esc(w.city)}</p></a>`;
+  const eventRow = (e) => `<a class="erow rv" href="#/world?id=${e.w}&amp;at=w-events" data-k="${e.k}" data-w="${e.w}"><img src="${IMAGES[e.img]}" width="1280" height="800" alt=""><div><p class="edate">${when(e.d)} · ${e.h}</p><h3>${esc(e.t)}</h3><p class="ew">${esc(worldOf(e.w).name)}</p><p class="ek"><svg class="icon" aria-hidden="true"><use href="#${KINDS[e.k][1]}"/></svg>${KINDS[e.k][0]}</p></div></a>`;
+  const postCard = (p) => `<a class="pcard rv" href="#/post" data-topic="${p.topic}"><img src="${IMAGES[p.img]}" width="1280" height="800" alt=""><p class="kicker">${TOPICS[p.topic]}</p><h3>${esc(p.t)}</h3><p class="byline"><span class="av" aria-hidden="true">${initials(p.by)}</span><span>By ${esc(p.by)} · ${p.d}</span></p></a>`;
+  one("[data-world-grid]").innerHTML = WORLDS.map(worldCard).join("");
+  one("[data-event-list]").innerHTML = EVENTS.map(eventRow).join("");
+  one("[data-home-events]").innerHTML = EVENTS.slice(0, 4).map(eventRow).join("");
+  one("[data-post-grid]").innerHTML = POSTS.map(postCard).join("");
+  one("[data-home-posts]").innerHTML = POSTS.slice(1, 4).map(postCard).join("");
+  one("[data-related]").innerHTML = POSTS.slice(1, 4).map(postCard).join("");
+  one("[data-w-tiles]").innerHTML = TILES.map(([label, route, img]) => `<a class="tile" href="#/${route}"><img src="${IMAGES[img]}" width="1280" height="800" alt=""><span>${label} <i><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></i></span></a>`).join("");
+  one("[data-mosaic]").innerHTML = ["dome", "grove", "laser", "crystal", "blooms", "tunnel", "jelly", "mirror"].map((k) => `<img src="${IMAGES[k]}" width="1280" height="800" alt="">`).join("");
+  one("[data-product-grid]").innerHTML = PRODUCTS.map((x) => `<article class="prod rv" data-cat="${x.cat}"><img src="${IMAGES[x.img]}" width="1280" height="800" alt=""><h3>${esc(x.t)}</h3><p>By ${esc(x.by)}</p><b>$${x.price}</b></article>`).join("");
+  all("[data-world-links]").forEach((box) => { box.innerHTML = WORLDS.map((w) => `<a href="#/world?id=${w.id}"><span class="lbadge" aria-hidden="true"><svg><use href="#mark"/></svg></span>${esc(w.city)}${w.soon ? " (soon)" : ""}</a>`).join(""); });
+  all("[data-world-options]").forEach((select) => {
+    const list = select.dataset.worldOptions === "open" ? WORLDS.filter((w) => !w.soon) : WORLDS;
+    select.insertAdjacentHTML("beforeend", list.map((w) => `<option value="${w.id}">${esc(w.name)}, ${esc(w.city)}</option>`).join(""));
+  });
+
+  /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = {
+    home: "Oddloom: immersive art worlds you can walk into",
+    worlds: "Our Worlds · Oddloom",
+    events: "Events · Oddloom",
+    tickets: "Tickets and Passes · Oddloom",
+    groups: "Private Events and Groups · Oddloom",
+    shop: "Gift Shop · Oddloom",
+    journal: "Journal · Oddloom",
+    post: "Ten Thousand Light-Stems · Oddloom",
+    about: "About · Oddloom",
+    faq: "FAQ · Oddloom",
+    contact: "Contact · Oddloom",
+    legal: "Privacy and Visit Rules · Oddloom",
+    404: "Page not found · Oddloom",
+  };
+  let current = null;
+  function parse(hash) {
+    if (!hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
+    const [path, query = ""] = hash.slice(2).split("?");
+    return { view: path || "home", params: new URLSearchParams(query) };
+  }
+  function show(route, { scroll = true } = {}) {
+    const name = views.has(route.view) ? route.view : "404";
+    const p = route.params;
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    document.title = titles[name] || titles.home;
+    if (name === "world") renderWorld(p.get("id"));
+    if (name === "worlds") filterWorlds(p.get("filter") || "all");
+    if (name === "events") filterEvents(p.get("kind") || "all", p.get("world") || "all");
+    if (name === "journal") filterPosts(p.get("topic") || "all");
+    if (name === "shop") filterShop(p.get("cat") || "all");
+    if (name === "tickets") { pickWorld(p.get("world")); selectTab(p.get("at") === "passes" ? "tab-pass" : "tab-day"); }
+    if (name === "contact") { const t = p.get("topic"); const sel = one("#c-topic"); if (t && sel.querySelector(`option[value="${CSS.escape(t)}"]`)) sel.value = t; }
+    all(".nav > a, .nav .dd > a, .sheet nav > a, .hact .tix").forEach((a) => {
+      const target = parse(a.getAttribute("href")).view;
+      const on = target === name || (name === "world" && target === "worlds") || (name === "post" && target === "journal");
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    const at = p.get("at");
+    const target = at ? current.querySelector(`#${CSS.escape(at)}`) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    observe(current);
+  }
+  let shownHash = null;
+  function route() { if (location.hash === shownHash) return; shownHash = location.hash; show(parse(location.hash)); }
+  function go(hash) {
+    shownHash = hash;
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) {
+      event.preventDefault();
+      if (menu.open) menu.close();
+      go(href);
+    } else if (href.length > 1) {
+      // In-page anchors: look in the current view first, then the rest of the page (the footer newsletter)
+      const target = (current && current.querySelector(href)) || document.querySelector(href);
+      if (target) { event.preventDefault(); target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" }); }
+    }
+  });
+  addEventListener("popstate", route);
+  addEventListener("hashchange", route);
+
+  /* ---------- Menu sheet ---------- */
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+  menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
+
+  /* ---------- Reveal: keyframes on entry; visible without JS; timed fallback ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+  }, { rootMargin: "0px 0px -6% 0px" }) : null;
+  function observe(scope) {
+    all(".rv:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    setTimeout(() => all(".rv:not(.is-in)", scope).forEach((el) => el.classList.add("is-in")), 2500);
+  }
+
+  /* ---------- Worlds: chips and a name or city search ---------- */
+  let worldFilter = "all";
+  const worldFind = one("#w-find");
+  function filterWorlds(filter) {
+    worldFilter = one(`[data-wf="${CSS.escape(filter)}"]`) ? filter : "all";
+    all("[data-wf]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.wf === worldFilter)));
+    const q = worldFind.value.trim().toLowerCase();
+    const cards = all("[data-world-grid] .wcard");
+    let shown = 0;
+    WORLDS.forEach((w, i) => {
+      const ok = (worldFilter === "all" || w.tags.includes(worldFilter)) && `${w.name} ${w.city}`.toLowerCase().includes(q);
+      cards[i].hidden = !ok;
+      if (ok) shown += 1;
+    });
+    one("[data-world-count]").textContent = `${shown} ${shown === 1 ? "world" : "worlds"}`;
+    one("[data-world-empty]").hidden = shown > 0;
+  }
+  all("[data-wf]").forEach((c) => c.addEventListener("click", () => filterWorlds(c.dataset.wf)));
+  worldFind.addEventListener("input", () => filterWorlds(worldFilter));
+  one("[data-world-reset]").addEventListener("click", () => { worldFind.value = ""; filterWorlds("all"); });
+
+  /* ---------- One world, drawn from WORLDS ---------- */
+  const worldView = one("[data-world-view]");
+  function renderWorld(id) {
+    const w = worldOf(id);
+    worldView.style.setProperty("--tone", w.tone);
+    all("[data-w]", worldView).forEach((el) => { const key = el.dataset.w; el.textContent = key === "from" ? (w.from ? `$${w.from}` : "Soon") : w[key]; });
+    const img = one("[data-w-img]", worldView);
+    img.src = IMAGES[w.img]; img.alt = w.alt;
+    const tix = w.soon ? "#newsletter" : `#/tickets?world=${w.id}`;
+    all("[data-w-tix]", worldView).forEach((a) => { a.setAttribute("href", tix); a.textContent = w.soon ? "Get Opening News" : "Buy Tickets"; });
+    all("[data-w-href]", worldView).forEach((a) => a.setAttribute("href", tix));
+    const list = EVENTS.filter((e) => e.w === w.id);
+    one("[data-w-events]", worldView).innerHTML = list.map(eventRow).join("");
+    one("[data-w-events-empty]", worldView).hidden = list.length > 0;
+    one("[data-w-more]", worldView).innerHTML = WORLDS.filter((x) => x.id !== w.id).slice(0, 3).map(worldCard).join("");
+    document.title = `${w.name}, ${w.city} · Oddloom`;
+  }
+
+  /* ---------- Events: kind chips and a world select ---------- */
+  let eventKind = "all";
+  const eventWorld = one("#e-world");
+  function filterEvents(kind, world) {
+    eventKind = KINDS[kind] ? kind : "all";
+    if (world && eventWorld.querySelector(`option[value="${CSS.escape(world)}"]`)) eventWorld.value = world;
+    all("[data-ek]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.ek === eventKind)));
+    let shown = 0;
+    all("[data-event-list] .erow").forEach((row) => {
+      const ok = (eventKind === "all" || row.dataset.k === eventKind) && (eventWorld.value === "all" || row.dataset.w === eventWorld.value);
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    one("[data-event-count]").textContent = `${shown} ${shown === 1 ? "event" : "events"}`;
+    one("[data-event-empty]").hidden = shown > 0;
+  }
+  all("[data-ek]").forEach((c) => c.addEventListener("click", () => filterEvents(c.dataset.ek)));
+  eventWorld.addEventListener("change", () => filterEvents(eventKind));
+  one("[data-event-reset]").addEventListener("click", () => { eventWorld.value = "all"; filterEvents("all"); });
+
+  /* ---------- Journal: topic links in the sub-navigation ---------- */
+  function filterPosts(topic) {
+    const t = TOPICS[topic] ? topic : "all";
+    all(".locnav [data-topic]").forEach((a) => { if (a.dataset.topic === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    one("[data-topic-title]").textContent = t === "all" ? "Latest" : TOPICS[t];
+    let shown = 0;
+    all("[data-post-grid] .pcard").forEach((card) => { const ok = t === "all" || card.dataset.topic === t; card.hidden = !ok; if (ok) shown += 1; });
+    one("[data-post-empty]").hidden = shown > 0;
+  }
+
+  /* ---------- Shop: category chips ---------- */
+  function filterShop(cat) {
+    const c = one(`[data-cat="${CSS.escape(cat)}"].chip`) ? cat : "all";
+    all("[data-cat].chip").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.cat === c)));
+    all("[data-product-grid] .prod").forEach((card) => { card.hidden = c !== "all" && card.dataset.cat !== c; });
+  }
+  all("[data-cat].chip").forEach((chip) => chip.addEventListener("click", () => filterShop(chip.dataset.cat)));
+
+  /* ---------- Tickets: the segmented switch, world, steppers and a running total ---------- */
+  const tabs = all("[role=tab]");
+  function selectTab(id, focus = false) {
+    tabs.forEach((tab) => {
+      const on = tab.id === id;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) tab.focus();
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab.id));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (step) { event.preventDefault(); selectTab(tabs[(i + step + tabs.length) % tabs.length].id, true); }
+    });
+  });
+  const ticketForm = one('[data-form="tickets"]');
+  const dateField = one("#t-date");
+  const today = new Date();
+  dateField.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  function pickWorld(id) {
+    const radio = id && ticketForm.querySelector(`input[name="world"][value="${CSS.escape(id)}"]`);
+    if (radio) radio.checked = true;
+    updateTotal();
+  }
+  function updateTotal() {
+    let count = 0, total = 0;
+    all(".qrow", ticketForm).forEach((row) => { const n = Number(one("output", row).value); count += n; total += n * Number(row.dataset.price); });
+    const world = worldOf(one('input[name="world"]:checked', ticketForm).value);
+    one("[data-sum-line]").textContent = `${count} ${count === 1 ? "ticket" : "tickets"} · ${world.name}`;
+    one("[data-sum-total]").textContent = `$${total}`;
+    return count;
+  }
+  all(".qrow", ticketForm).forEach((row) => {
+    const out = one("output", row);
+    const label = row.dataset.label.toLowerCase();
+    const button = (step, icon, text) => `<button class="icon-btn" type="button" data-step="${step}" aria-label="${text} ${label}"><svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg></button>`;
+    out.insertAdjacentHTML("beforebegin", button(-1, "i-minus", "One fewer"));
+    out.insertAdjacentHTML("afterend", button(1, "i-plus", "One more"));
+    all("[data-step]", row).forEach((b) => b.addEventListener("click", () => {
+      out.value = String(Math.min(20, Math.max(0, Number(out.value) + Number(b.dataset.step))));
+      if (updateTotal() > 0) one("#t-qty-err").textContent = "";
+    }));
+  });
+  all('input[name="world"]', ticketForm).forEach((r) => r.addEventListener("change", updateTotal));
+
+  /* ---------- FAQ filter ---------- */
+  one("#faq-find").addEventListener("input", (event) => {
+    const q = event.target.value.trim().toLowerCase();
+    let shown = 0;
+    all("[data-view='faq'] details").forEach((d) => { const ok = !q || d.textContent.toLowerCase().includes(q); d.hidden = !ok; d.open = Boolean(q) && ok; if (ok) shown += 1; });
+    all("[data-view='faq'] .faq-group").forEach((g) => { g.hidden = !all("details", g).some((d) => !d.hidden); });
+    one("[data-faq-empty]").hidden = shown > 0;
+  });
+
+  /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver. ---------- */
+  const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please enter a valid email address.", tooShort: "Please write a little more.", rangeUnderflow: "That's below the minimum.", rangeOverflow: "That's above the maximum.", badInput: "Please enter a number." };
+  function checkField(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (!error) return true;
+    const problem = Object.keys(messages).find((key) => field.validity[key]);
+    let text = problem ? messages[problem] : "";
+    if (problem && field.type === "checkbox") text = "Please tick this to continue.";
+    if (problem === "rangeUnderflow" && field.type === "date") text = "Please pick today or a later day.";
+    if (problem === "rangeUnderflow" && field.id === "g-size") text = "Groups start at 15 people.";
+    error.textContent = text;
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  function checkGroup(group) {
+    const ok = group.dataset.group !== "qty" || updateTotal() > 0;
+    document.getElementById(group.getAttribute("aria-describedby")).textContent = ok ? "" : "Add at least one ticket.";
+    return ok;
+  }
+  function submitForm(form) {
+    const fields = all("input:not([type=checkbox]):not([type=radio]), select, textarea, input[type=checkbox][required]", form);
+    const groups = all("[data-group]", form);
+    const valid = [...fields.map(checkField), ...groups.map(checkGroup)].every(Boolean);
+    if (!valid) { (fields.find((f) => f.getAttribute("aria-invalid") === "true") || one("[data-step]", form))?.focus(); return; }
+    const button = one("[type=submit]", form);
+    button.disabled = true;
+    button.textContent = "Sending…";
+    setTimeout(() => {
+      form.hidden = true;
+      const success = form.parentElement.querySelector(`[data-success="${form.dataset.form}"]`);
+      if (form.dataset.form === "tickets") one("[data-ticket-note]").textContent = `${one("[data-sum-line]").textContent} on ${when(one("#t-date").value)} at ${one("#t-time").value}. The details are on their way to ${one("#t-email").value}.`;
+      if (success) { success.hidden = false; success.setAttribute("tabindex", "-1"); success.focus(); }
+    }, 600);
+  }
+  all("form[data-form]").forEach((form) => {
+    all("input, select, textarea", form).forEach((field) => field.addEventListener(field.type === "checkbox" ? "change" : "blur", () => checkField(field)));
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    // A frame sandboxed without allow-forms blocks the submit event, so the button click (also fired by Enter) submits directly
+    one("[type=submit]", form).addEventListener("click", (event) => { event.preventDefault(); submitForm(form); });
+    form.addEventListener("submit", (event) => { event.preventDefault(); submitForm(form); });
+  });
+
+  /* ---------- Start ---------- */
+  shownHash = location.hash;
+  show(parse(location.hash), { scroll: false });
+  started = true;
+})();
+</script>
+</body>
+</html>

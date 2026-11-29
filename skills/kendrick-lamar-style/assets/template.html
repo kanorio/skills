@@ -11,47 +11,47 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="illustrations/og.svg">
 <link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ---------- Font: one monospace for everything, at two weights ---------- */
-@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+/* ---------- Font: one monospace for everything, at one weight ---------- */
+@font-face { font-family: "Red Hat Mono"; src: url("fonts/red-hat-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens: a white desk, black files (light, default) ---------- */
 :root {
   color-scheme: light;
   --desk: oklch(100% 0 0);          /* the desk (home) and every folder page */
   --desk-ink: oklch(15% 0 0);
-  --desk-muted: oklch(47% 0 0);
+  --desk-muted: oklch(47% 0 0);     /* header and footer words, counts, second lines */
   --desk-line: oklch(88% 0 0);
-  --desk-fill: oklch(95.5% 0 0);    /* fields and hovered chips on the desk */
-  --file: oklch(7% 0 0);            /* every page opened from a folder */
+  --desk-fill: oklch(95.5% 0 0);    /* fields on the desk */
+  --desk-hard: oklch(0% 0 0 / 0.25); /* the hard offset shadow of the menu panel and buttons */
+  --file: oklch(7% 0 0);            /* every page opened from the desk or a folder */
   --file-ink: oklch(96% 0 0);
   --file-muted: oklch(71% 0 0);
   --file-line: oklch(31% 0 0);
   --file-fill: oklch(14% 0 0);
-  --accent: oklch(71% 0.17 48);     /* one folder, the "new" tag, the text selection */
-  --accent-edge: oklch(45% 0.12 45);
-  --accent-ink: oklch(15% 0 0);
-  --f-grey: oklch(78% 0 0);         /* the grey folder */
-  --f-shadow: oklch(15% 0 0);       /* the one-pixel drop under every icon */
+  --file-hard: oklch(100% 0 0 / 0.22);
+  --accent: oklch(56% 0.18 34);     /* hover, an open menu word, selected text: never a fill */
+  --accent-ink: oklch(100% 0 0);
+  --f-grey: oklch(76% 0 0);         /* the grey folder */
+  --f-yellow: oklch(95% 0.2 108);   /* the yellow folder, checkered with silver */
+  --f-edge: oklch(58% 0 0);         /* the outer line along the top and left of a folder */
+  --f-light: oklch(100% 0 0);       /* the lit inner edge along the top and left */
+  --f-shadow: oklch(10% 0 0);       /* the hard edge and drop along the bottom and right */
   --dither: oklch(0% 0 0 / 0.3);    /* the checkerboard on folder fronts */
   --error: oklch(52% 0.2 28);
   --file-error: oklch(76% 0.14 32);
-  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --fs-display: 1.25rem;
-  --fs-h1: 0.9375rem;
-  --fs-h2: 0.8125rem;
-  --fs-body: 0.875rem;
-  --fs-small: 0.75rem;
-  --gutter: clamp(16px, 2.2vw, 32px);
-  --bar-h: 72px;
+  --mono: "Red Hat Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-body: 0.8125rem;             /* 13px: every word on the site */
+  --fs-small: 0.625rem;             /* 10px: dates and counts beside the back arrow */
+  --col: 27.5rem;                   /* 440px reading column */
+  --gutter: 24px;
   --dur-fast: 120ms;
   --dur-base: 240ms;
   --dur-slow: 480ms;
   --ease: steps(6, end);
   /* What the current page draws with: the desk, or a file (a file view sets these, and so does the root while a file is open) */
-  --pg: var(--desk); --ink: var(--desk-ink); --muted: var(--desk-muted); --line: var(--desk-line); --fill: var(--desk-fill); --err: var(--error);
+  --pg: var(--desk); --ink: var(--desk-ink); --muted: var(--desk-muted); --line: var(--desk-line); --fill: var(--desk-fill); --hard: var(--desk-hard); --err: var(--error);
 }
 /* ---------- Tokens: dark. The desk turns charcoal; files stay black, one step darker ---------- */
 :root[data-theme="dark"] {
@@ -61,31 +61,36 @@
   --desk-muted: oklch(71% 0 0);
   --desk-line: oklch(32% 0 0);
   --desk-fill: oklch(22.5% 0 0);
+  --desk-hard: oklch(0% 0 0 / 0.6);
   --file: oklch(5% 0 0);
   --file-ink: oklch(91% 0 0);
   --file-muted: oklch(68% 0 0);
   --file-line: oklch(29% 0 0);
   --file-fill: oklch(12.5% 0 0);
-  --accent: oklch(75% 0.15 52);
-  --accent-edge: oklch(52% 0.12 48);
-  --accent-ink: oklch(14% 0 0);
-  --f-grey: oklch(50% 0 0);
+  --file-hard: oklch(100% 0 0 / 0.2);
+  --accent: oklch(68% 0.16 38);
+  --accent-ink: oklch(12% 0 0);
+  --f-grey: oklch(52% 0 0);
+  --f-yellow: oklch(86% 0.17 106);
+  --f-edge: oklch(60% 0 0);
+  --f-light: oklch(88% 0 0);
   --f-shadow: oklch(4% 0 0);
   --dither: oklch(0% 0 0 / 0.36);
   --error: oklch(75% 0.15 30);
   --file-error: oklch(75% 0.15 30);
 }
-:root.on-file, .file { --pg: var(--file); --ink: var(--file-ink); --muted: var(--file-muted); --line: var(--file-line); --fill: var(--file-fill); --err: var(--file-error); }
+:root.on-file, .file { --pg: var(--file); --ink: var(--file-ink); --muted: var(--file-muted); --line: var(--file-line); --fill: var(--file-fill); --hard: var(--file-hard); --err: var(--file-error); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--pg); color: var(--ink); -webkit-text-size-adjust: 100%; }
-body { position: relative; margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--pg); color: var(--ink); font: 400 var(--fs-body)/1.6 var(--mono); }
+body { position: relative; margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--pg); color: var(--ink); font: 400 var(--fs-body)/1.4 var(--mono); }
 main { flex: 1; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset { margin: 0; }
+h1, h2, h3 { font-size: inherit; font-weight: 400; }
 ul, ol { padding: 0; list-style: none; }
 fieldset { border: 0; padding: 0; min-width: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -97,116 +102,105 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .skip { position: absolute; left: 8px; top: -64px; z-index: 5; padding: 8px 12px; background: var(--ink); color: var(--pg); }
 .skip:focus { top: 8px; }
 .ic { width: 16px; height: 14px; fill: currentColor; shape-rendering: crispEdges; flex: none; }
-.px { shape-rendering: crispEdges; --fs: var(--f-shadow); flex: none; }
-/* The four folder colours and the document, drawn from one symbol each */
-.fd-ink { --fb: var(--ink); --fe: var(--ink); --fd: 0.45; }
-.fd-grey { --fb: var(--f-grey); --fe: var(--muted); --fd: 1; }
-.fd-paper { --fb: var(--pg); --fe: var(--muted); --fd: 0.3; }
-.fd-accent { --fb: var(--accent); --fe: var(--accent-edge); --fd: 1; }
+.px { shape-rendering: crispEdges; --fs: var(--f-shadow); --fo: var(--f-edge); --fh: var(--f-light); --fpat: url(#dither); flex: none; }
+/* Folder fills, drawn from one symbol that is lit from the top left: ink, grey, yellow (checkered with silver) and paper; and the document */
+.fd-ink { --fb: var(--ink); --fo: var(--ink); --fh: var(--muted); --fd: 0.45; }
+.fd-grey { --fb: var(--f-grey); --fd: 1; }
+.fd-yellow { --fb: var(--f-yellow); --fpat: url(#dither-silver); --fd: 1; }
+.fd-paper { --fb: var(--pg); --fo: var(--muted); --fh: var(--pg); --fd: 0.3; }
 .doc { --fb: var(--pg); --fe: var(--ink); }
-/* Selection: a label turns into a block of ink, the way a picked file does */
-.sel { padding: 1px 5px; }
-a:hover .sel, a:focus-visible .sel, a.sel:hover, .lk:hover, .lk[aria-current="page"] { background: var(--ink); color: var(--pg); }
-.col p a.sel { text-decoration: underline; text-underline-offset: 3px; }
+/* The one hover: words turn the accent colour. Nothing lifts, inverts or underlines */
+.w, .foot a, .back, .next a, .tog, .u { transition: none; }
+.w:hover, .foot a:hover, .back:hover, .next a:hover, .tog:hover, a.u:hover, .w[aria-expanded="true"] { color: var(--accent); }
+.u { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Header: three small words at the edges ---------- */
-.bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; min-height: var(--bar-h); padding: 0 var(--gutter); font-size: var(--fs-h2); }
-.lk { padding: 3px 6px; }
-.mark { justify-self: start; margin-left: -6px; font-weight: 500; }
-.nav { display: flex; gap: clamp(12px, 2.2vw, 36px); white-space: nowrap; }
-.bar-end { justify-self: end; display: flex; align-items: center; gap: 10px; margin-right: -6px; }
-.tog, .txt-btn { display: inline-grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0 6px; border: 0; background: none; }
+/* ---------- Header: three small grey words, left, centre and right. Only on the desk ---------- */
+.bar { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 24px 24px 0; color: var(--muted); }
+.w { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; background: none; white-space: nowrap; }
+.w .ic { width: 12px; height: 10.5px; }
+.bar > .w { justify-self: start; }
+.bar-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.tog { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--muted); }
 .tog .ic { width: 18px; height: 18px; }
-.tog:hover, .txt-btn:hover { background: var(--ink); color: var(--pg); }
-#menu-open { display: none; }
-.bar.compact .nav, .bar.compact .bar-end > a { display: none; }
-.bar.compact #menu-open { display: inline-grid; }
-@media (max-width: 640px) {
-  .bar { grid-template-columns: 1fr auto; }
-  .nav, .bar-end > a { display: none; }
-  #menu-open { display: inline-grid; }
-}
-.sheet { margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; border: 0; padding: 0 var(--gutter); background: var(--pg); color: var(--ink); }
-.sheet::backdrop { background: var(--pg); }
-.sheet[open] { animation: blink var(--dur-base) steps(3, end) both; }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; min-height: var(--bar-h); font-size: var(--fs-h2); }
-.sheet-links { display: grid; gap: 6px; margin-top: 24px; }
-.sheet-links a { display: flex; align-items: center; gap: 16px; padding: 8px 0; font-size: 1rem; }
-.sheet-links .px { width: 34px; height: 28px; }
-.sheet-links .doc { width: 34px; height: 32px; }
+.dd { position: relative; }
+.w[aria-expanded="true"] .ic { rotate: 90deg; }
+/* The menu panel: a 2px ink frame, square, with a hard shadow, the way an old menu drops */
+.drop { position: absolute; top: 100%; left: -6px; z-index: 4; display: none; padding: 4px 0; border: 2px solid var(--ink); background: var(--pg); color: var(--ink); box-shadow: 4px 4px 0 var(--hard); }
+.dd.open .drop, html:not(.js) .dd:focus-within .drop, html:not(.js) .dd:hover .drop { display: grid; }
+.drop a { display: block; padding: 4px 8px; white-space: nowrap; color: var(--muted); }
+.drop a:hover, .drop a:focus-visible { color: var(--accent); outline-offset: -2px; }
+/* Away from the desk the words and the footer go: a page is only its back arrow, a date and what it holds */
+:root.sub .bar { position: absolute; top: 0; right: 0; left: 0; display: flex; justify-content: flex-end; padding: 16px var(--gutter) 0; pointer-events: none; }
+:root.sub .bar-end { pointer-events: auto; }
+:root.sub .bar > :not(.bar-end), :root.sub .bar-end > .w { display: none; }
+:root.sub .foot { display: none; }
 
-/* ---------- Footer: slash-separated words, centred ---------- */
-.foot { padding: 32px var(--gutter) 36px; text-align: center; font-size: var(--fs-small); color: var(--muted); }
+/* ---------- Footer: one line of slash-separated grey words, centred under the desk ---------- */
+.foot { padding: 20px var(--gutter) 28px; text-align: center; color: var(--muted); }
 .foot nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 4px; }
-.foot nav a { padding: 3px 6px; }
-.foot nav a:hover { background: var(--ink); color: var(--pg); }
-.foot nav span { padding: 0 4px; }
-.foot p { margin-top: 10px; }
+.foot nav a { padding: 2px 0; }
+.foot nav span { padding: 0 8px; }
 
 /* ---------- The desk: a few things left on an empty table ---------- */
-.desk { position: relative; min-height: max(560px, calc(100svh - var(--bar-h) - 110px)); margin: 0 var(--gutter); }
-.it { position: absolute; left: var(--x); top: var(--y); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: 160px; text-align: center; font-size: var(--fs-small); line-height: 1.4; animation: drop var(--dur-slow) steps(4, end) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.desk { position: relative; min-height: max(540px, calc(100svh - 128px)); margin: 0 var(--gutter); user-select: none; -webkit-user-select: none; }
+.it { position: absolute; left: var(--x); top: var(--y); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 90px; min-height: 84px; padding: 4px 0 14px; text-align: center; color: var(--ink); touch-action: none; -webkit-touch-callout: none; }
+.it svg, .it img { -webkit-user-drag: none; }
+.it.dragging { z-index: 2; cursor: grabbing; }
+/* A dragged icon keeps a dotted box around it, the way a picked file does, until the empty desk is clicked */
+.it.picked { outline: 1px dotted var(--ink); outline-offset: 0; }
 .it:focus-visible { outline: none; }
-.it:focus-visible .sel { outline: 2px solid var(--ink); outline-offset: 2px; }
+.it:focus-visible > svg, .it:focus-visible > img { outline: 2px solid var(--ink); outline-offset: 3px; }
 .it .fd { width: 68px; height: 56px; }
 .it .doc { width: 52px; height: 64px; }
-.it img { width: 88px; height: 88px; object-fit: cover; }
-.it:hover > svg, .it:hover > img { transform: translateY(-2px); }
-.new { display: inline-block; margin-right: 6px; padding: 0 4px; background: var(--accent); color: var(--accent-ink); }
-.desk-note { position: absolute; left: var(--gutter); bottom: 8px; max-width: 22ch; font-size: var(--fs-small); color: var(--muted); }
-@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1023px) { .desk-note { display: none; } }
+.it img { width: 84px; height: 84px; object-fit: cover; }
+.lab { padding: 0 2px; background: var(--pg); white-space: nowrap; }
 @media (max-width: 640px) {
-  .desk { min-height: 760px; }
+  .desk { min-height: max(600px, calc(100svh - 130px)); }
   .it { left: var(--mx); top: var(--my); }
 }
+/* The picture on the desk opens large over a half-black veil */
+.lb { width: min(768px, 88vw); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; cursor: pointer; }
+.lb::backdrop { background: oklch(60% 0 0); }
+.lb img { width: 100%; height: auto; max-height: 86svh; object-fit: contain; }
 
 /* ---------- Folder pages: what is inside, as icons or a list ---------- */
-.folder { padding: 4px var(--gutter) 88px; }
-.crumb { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: var(--fs-small); color: var(--muted); }
-.back { display: inline-grid; place-items: center; min-width: 36px; min-height: 36px; margin-left: -10px; color: var(--ink); }
-.back:hover { background: var(--ink); color: var(--pg); }
-.back .ic { width: 16px; height: 14px; }
-.fhead { display: flex; align-items: flex-end; gap: 14px; margin-top: 36px; }
+.folder { padding: 16px var(--gutter) 88px; }
+.fbar { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: var(--fs-small); }
+.back { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; margin-left: -8px; }
+.back .ic { width: 14px; height: 12px; }
+.fhead { display: flex; align-items: flex-end; gap: 12px; margin-top: 28px; }
 .fhead .px { width: 34px; height: 28px; }
-.fhead h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1; }
-.count { font-size: var(--fs-small); line-height: 1; color: var(--muted); }
-.lede { max-width: 34rem; margin-top: 14px; color: var(--muted); }
-.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin: 28px 0 40px; }
-.chips, .seg { display: flex; flex-wrap: wrap; gap: 2px; }
-.chips button, .seg button, .reset { min-height: 32px; padding: 3px 8px; border: 0; background: none; font-size: var(--fs-small); }
-.chips button:hover, .seg button:hover, .reset:hover { background: var(--fill); }
-.chips button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: var(--pg); }
-.chips .n { margin-left: 6px; opacity: 0.6; }
-.reset { text-decoration: underline; text-underline-offset: 3px; }
+.fhead h1 { line-height: 1; }
+.lede { max-width: var(--col); margin-top: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin: 24px 0 36px; }
+.chips, .seg { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chips button, .seg button, .reset { min-height: 28px; padding: 2px 0; border: 0; background: none; color: var(--muted); }
+.chips button:hover, .seg button:hover, .reset:hover { color: var(--accent); }
+.chips button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.chips .n { margin-left: 6px; font-size: var(--fs-small); }
+.reset { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .empty { padding: 40px 0; color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 52px 24px; }
-.grid a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: var(--fs-small); line-height: 1.4; }
-.grid img { width: 132px; height: 132px; object-fit: cover; }
-.grid a:hover img { transform: translateY(-2px); }
-.grid .m { margin-top: -6px; color: var(--muted); }
+/* Icon view: small squares on a fixed pitch, label underneath, left to right */
+.grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 122px)); gap: 32px 0; margin-left: -16px; }
+.grid a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; text-align: center; }
+.grid img { width: 84px; height: 84px; object-fit: cover; }
+.grid a:hover .t { color: var(--accent); }
+.grid .m { color: var(--muted); font-size: var(--fs-small); }
 .grid .out { text-decoration: line-through; }
-.enter { animation: blink var(--dur-base) steps(2, end) both; animation-delay: calc(var(--i, 0) * 40ms); }
-@keyframes blink { from { opacity: 0; } to { opacity: 1; } }
-.grid.as-list { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
-.grid.as-list a { flex-direction: row; gap: 16px; padding: 8px; margin: 0 -8px; text-align: left; border-bottom: 1px solid var(--line); }
+.grid.as-list { grid-template-columns: 1fr; gap: 0; margin-left: 0; border-top: 1px solid var(--line); }
+.grid.as-list a { flex-direction: row; gap: 16px; padding: 8px 0; text-align: left; border-bottom: 1px solid var(--line); }
 .grid.as-list img { width: 40px; height: 40px; }
-.grid.as-list .t { flex: 1; padding: 0; }
-.grid.as-list .m { margin: 0; }
-.grid.as-list a:hover { background: var(--ink); color: var(--pg); }
-.grid.as-list a:hover .sel { background: none; }
-.grid.as-list a:hover .m { color: inherit; }
+.grid.as-list .t { flex: 1; }
 .rows { border-top: 1px solid var(--line); }
 .rows > li { border-bottom: 1px solid var(--line); }
-.row { display: grid; grid-template-columns: 18ch 1fr auto; gap: 4px 24px; align-items: baseline; padding: 11px 8px; margin: 0 -8px; }
-.row:hover, details[open] > .row { background: var(--ink); color: var(--pg); }
-.row .k { font-size: var(--fs-small); color: var(--muted); }
+.row { display: grid; grid-template-columns: 18ch 1fr auto; gap: 4px 24px; align-items: baseline; padding: 9px 0; }
+.row:hover, details[open] > .row { color: var(--accent); }
+.row .k { color: var(--muted); }
 .row:hover .k, details[open] > .row .k { color: inherit; }
 .shows .row { grid-template-columns: 12ch 13ch 1fr auto; cursor: pointer; list-style: none; }
 .shows summary::-webkit-details-marker { display: none; }
 .shows .k.out { text-decoration: line-through; }
-.more { padding: 14px 0 22px calc(25ch + 48px); color: var(--muted); }
-.more p + p { margin-top: 4px; }
+.more { padding: 4px 0 18px calc(25ch + 48px); color: var(--muted); }
 @media (max-width: 640px) {
   .row, .shows .row { grid-template-columns: 1fr auto; }
   .row .d { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--muted); }
@@ -215,55 +209,56 @@ a:hover .sel, a:focus-visible .sel, a.sel:hover, .lk:hover, .lk[aria-current="pa
   .shows .row .t { grid-column: 1; grid-row: 3; }
   .shows .row .k { grid-row: 2 / 4; grid-column: 2; align-self: center; }
   .more { padding-left: 0; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
-  .grid img { width: 120px; height: 120px; }
+  .grid:not(.as-list) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.notify { margin-top: 64px; max-width: 46rem; }
-.notify h2 { font-size: var(--fs-h2); font-weight: 500; margin-bottom: 4px; }
-.notify > p { color: var(--muted); margin-bottom: 18px; }
-.inline { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 0 12px; align-items: start; }
-.inline .btn { margin-top: calc(1.4em + 6px); }
-@media (max-width: 640px) { .inline { grid-template-columns: 1fr; } .inline .btn { margin-top: 0; justify-self: start; } }
+.notify { margin-top: 56px; max-width: var(--col); }
+.notify > p { color: var(--muted); margin: 4px 0 16px; }
+.inline { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0 12px; align-items: start; }
+.inline .btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 640px) { .inline { grid-template-columns: 1fr; } }
 
 /* ---------- File pages: black, a back arrow and a date, then a narrow column ---------- */
-.file { padding: 4px var(--gutter) 88px; background: var(--pg); color: var(--ink); }
-.js .file.is-active .col { animation: blink var(--dur-base) steps(3, end) both; }
-.fbar { display: flex; align-items: center; gap: 6px; min-height: 36px; font-size: var(--fs-small); font-weight: 500; }
-.col { max-width: 31rem; margin-top: 28px; }
-.col h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.45; margin-bottom: 22px; }
-.col h2 { font-size: var(--fs-h2); font-weight: 500; margin: 2.2em 0 0.6em; }
-.col p + p, .prose p + p { margin-top: 1.4em; }
-.meta { margin: -14px 0 26px; font-size: var(--fs-small); color: var(--muted); }
-.cover { width: 200px; height: 200px; margin-bottom: 28px; }
-.pic { width: min(240px, 100%); margin: 36px 0 0 clamp(0px, 18%, 116px); }
+.file { padding: 16px var(--gutter) 88px; background: var(--pg); color: var(--ink); }
+.col { max-width: var(--col); margin-top: 18px; }
+.col.wide { max-width: 46rem; }
+.col.doc-col { max-width: 900px; }
+.col h1 { margin-bottom: 1.4em; }
+.col h2 { margin: 2.4em 0 0.4em; }
+.col p + p, .prose p + p { margin-top: 1.35em; }
+.meta { margin: -1.1em 0 1.4em; color: var(--muted); }
+.cover { width: 200px; height: 200px; margin-bottom: 24px; }
+.pic { width: min(210px, 100%); margin: 28px auto 0; }
 .pic img { width: 100%; height: auto; }
-.pic figcaption { margin-top: 8px; font-size: var(--fs-small); color: var(--muted); }
-.sig { margin-top: 1.4em; }
-.tracks { margin: 24px 0 28px; border-top: 1px solid var(--line); counter-reset: t; }
-.tracks li { display: grid; grid-template-columns: 3ch 1fr auto; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); counter-increment: t; font-variant-numeric: tabular-nums; }
+.pic figcaption { margin-top: 6px; font-size: var(--fs-small); color: var(--muted); }
+.pic.solo { width: min(300px, 100%); margin: 8px 0 0; }
+/* A paper document: one sheet, photographed flat, inside a thin frame up to 900px wide */
+.paper { max-width: 900px; margin-top: 20px; padding: clamp(16px, 5vw, 56px) clamp(16px, 9vw, 96px); border: 1px solid var(--line); }
+.paper img { width: 100%; height: auto; }
+.sig { margin-top: 1.35em; }
+.tracks { margin: 22px 0 24px; border-top: 1px solid var(--line); counter-reset: t; }
+.tracks li { display: grid; grid-template-columns: 3ch 1fr auto; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); counter-increment: t; font-variant-numeric: tabular-nums; }
 .tracks li::before { content: counter(t, decimal-leading-zero); color: var(--muted); }
 .tracks .len { color: var(--muted); }
-.small { font-size: var(--fs-small); color: var(--muted); }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.next { margin-top: 56px; font-size: var(--fs-small); }
-.next a { display: inline-flex; align-items: center; gap: 8px; padding: 3px 6px; margin-left: -6px; }
-.next a:hover { background: var(--ink); color: var(--pg); }
-.facts { display: grid; grid-template-columns: 12ch 1fr; gap: 6px 16px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.small { color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.next { margin-top: 48px; }
+.next a { display: inline-flex; align-items: center; gap: 8px; padding: 3px 0; }
+.facts { display: grid; grid-template-columns: 12ch 1fr; gap: 4px 16px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
-.price { font-size: var(--fs-display); margin: -10px 0 18px; }
-.col .notfound { font-size: var(--fs-display); }
+.price { margin: -1.1em 0 1.4em; font-variant-numeric: tabular-nums; }
 
-/* ---------- Buttons and forms ---------- */
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--pg); font-size: var(--fs-small); font-weight: 500; }
-.btn:hover { background: transparent; color: var(--ink); }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: var(--pg); }
+/* ---------- Buttons and forms: the menu panel's frame and hard shadow, nothing filled ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border: 2px solid var(--ink); background: var(--pg); color: var(--ink); box-shadow: 4px 4px 0 var(--hard); }
+.btn:hover { color: var(--accent); }
+.btn:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--hard); }
+.btn.ghost { padding: 0; border-color: transparent; box-shadow: none; }
+.btn.ghost:active { translate: none; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.form { display: grid; gap: 2px; margin-top: 30px; }
+.form { display: grid; gap: 2px; margin-top: 28px; }
 .field { display: grid; gap: 6px; }
-.field > label, legend { font-size: var(--fs-small); color: var(--muted); }
+.field > label, legend { color: var(--muted); }
 legend { margin-bottom: 8px; }
-.input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--fill); }
+.input { width: 100%; min-height: 36px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--fill); }
 .input:hover { border-color: var(--muted); }
 .input:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
 .input[aria-invalid="true"] { border-color: var(--err); }
@@ -271,44 +266,41 @@ textarea.input { min-height: 132px; resize: vertical; }
 .select { position: relative; }
 .select select { appearance: none; padding-right: 36px; }
 .select .ic { position: absolute; right: 12px; top: 50%; translate: 0 -50%; pointer-events: none; }
-.error { min-height: 1.75em; font-size: var(--fs-small); line-height: 1.75; color: var(--err); }
-.check { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 20px; font-size: var(--fs-small); }
-input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
+.error { min-height: 1.75em; line-height: 1.75; color: var(--err); }
+.check { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 20px; }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
 .radios { display: grid; gap: 8px; margin-bottom: 20px; }
 .radios label { display: flex; gap: 10px; align-items: flex-start; }
-.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .opt { position: relative; }
 .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); font-size: var(--fs-small); }
-.opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--pg); }
-.opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.opt span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); }
+.opt input:checked + span { padding: 0 11px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--hard); }
+.opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 .opt input:disabled { cursor: not-allowed; }
 .opt input:disabled + span { color: var(--muted); text-decoration: line-through; }
-.buy { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.buy { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 4px; }
 .qty { display: inline-flex; border: 1px solid var(--line); }
-.qty button { width: 40px; min-height: 40px; border: 0; background: none; }
-.qty button:hover { background: var(--fill); }
-.qty input { width: 44px; border: 0; background: none; text-align: center; -moz-appearance: textfield; }
+.qty button { width: 36px; min-height: 34px; border: 0; background: none; }
+.qty button:hover { color: var(--accent); }
+.qty input { width: 40px; border: 0; background: none; text-align: center; -moz-appearance: textfield; }
 .qty input::-webkit-inner-spin-button { display: none; }
-.status { margin-top: 14px; font-size: var(--fs-small); }
-.done { margin-top: 30px; padding: 20px; border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.status { margin-top: 14px; }
+.done { margin-top: 28px; padding: 16px 18px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--hard); }
 .done:focus { outline: none; }
 .done p + p { margin-top: 1em; }
-.done .btn { margin-top: 18px; }
+.done .btn { margin-top: 16px; }
 
 /* ---------- Touch screens: every control at least 44px; with a mouse the words stay compact ---------- */
 @media (pointer: coarse) {
-  .lk, .foot nav a, .next a, .sheet-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .tog, .txt-btn, .back { min-width: 44px; min-height: 44px; }
-  .chips button, .seg button, .reset { min-height: 44px; padding: 3px 10px; }
+  .w, .foot nav a, .next a, .drop a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tog, .back { min-width: 44px; min-height: 44px; }
+  .chips button, .seg button, .reset { min-height: 44px; }
   .btn, .opt span, .qty button, .input, .skip { min-height: 44px; }
   .opt span, .qty button { min-width: 44px; }
   .check, .radios label { min-height: 44px; align-items: center; margin: 0; }
   .check input, .radios input { margin: 0; }
 }
-
-/* ---------- The folder opening into a file (added by the script, never in a screenshot) ---------- */
-.zoom { position: fixed; inset: 0; z-index: 20; background: var(--file); pointer-events: none; }
 
 /* ---------- Routing: one view at a time once the script runs; every view in order without it ---------- */
 .js [data-view]:not(.is-active) { display: none; }
@@ -319,8 +311,8 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs><pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse"><path style="fill:var(--dither)" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern></defs>
-  <symbol id="i-folder" viewBox="0 0 34 28"><path style="fill:var(--fs)" d="M2 5h31v21H2z"/><path style="fill:var(--fe)" d="M3 2h9v1h1v1h18v1h1v20H1V4h1V3h1z"/><path style="fill:var(--fb)" d="M4 3h7v1h1v1h19v19H2V5h1V4h1z"/><path fill="url(#dither)" style="opacity:var(--fd)" d="M4 3h7v1h1v1h19v19H2V5h1V4h1z"/><path style="fill:var(--fe)" d="M2 8h29v1H2z"/></symbol>
+  <defs><pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse"><path style="fill:var(--dither)" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern><pattern id="dither-silver" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="#c4c4c4" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern></defs>
+  <symbol id="i-folder" viewBox="0 0 34 28"><path style="fill:var(--fo)" d="M4 2h7v1h1v1h1v1h19v21H1V5h1V4h1V3h1z"/><path style="fill:var(--fh)" d="M5 3h7v1h1v1h1v1h17v19H2V6h1V5h1V4h1z"/><path style="fill:var(--fb)" d="M6 4h7v1h1v1h1v1h16v18H3V7h1V6h1V5h1z"/><path style="fill:var(--fpat);opacity:var(--fd)" d="M6 4h7v1h1v1h1v1h16v18H3V7h1V6h1V5h1z"/><path style="fill:var(--fs)" d="M31 5h1v1h1v21H2v-1H1v-1h30z"/></symbol>
   <symbol id="i-doc" viewBox="0 0 26 32"><path style="fill:var(--fs)" d="M5 8h19v23H5z"/><path style="fill:var(--fe)" d="M3 1h15v1h1v1h1v1h1v1h1v1h1v1h1v23H3z"/><path style="fill:var(--fb)" d="M4 2h13v7h6v20H4z"/><path style="fill:var(--fe)" d="M17 2h1v6h5v1h-6zM7 13h12v1H7zM7 16h12v1H7zM7 19h12v1H7zM7 22h8v1H7z"/></symbol>
   <symbol id="i-back" viewBox="0 0 8 7"><path d="M0 3h8v1H0zM1 2h1v3H1zM2 1h1v1H2zM2 5h1v1H2zM3 0h1v1H3zM3 6h1v1H3z"/></symbol>
   <symbol id="i-go" viewBox="0 0 8 7"><path d="M0 3h8v1H0zM6 2h1v3H6zM5 1h1v1H5zM5 5h1v1H5zM4 0h1v1H4zM4 6h1v1H4z"/></symbol>
@@ -330,35 +322,21 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="lk mark" href="#/">mara quill</a>
-  <nav class="nav" aria-label="Main">
-    <a class="lk" href="#/records">records</a>
-    <a class="lk" href="#/shows">shows</a>
-    <a class="lk" href="#/store">store</a>
-    <a class="lk" href="#/notes">notes</a>
-  </nav>
+  <a class="w" href="#/records">records</a>
+  <div class="dd">
+    <a class="w" id="store-open" href="#/store" aria-haspopup="true" aria-expanded="false" aria-controls="store-menu">store <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+    <ul class="drop" id="store-menu" aria-label="Store">
+      <li><a href="#/store">everything</a></li>
+      <li><a href="#/store?kind=records">records and tapes</a></li>
+      <li><a href="#/store?kind=paper">scores and prints</a></li>
+      <li><a href="#/store?kind=cloth">things to wear</a></li>
+    </ul>
+  </div>
   <div class="bar-end">
-    <a class="lk" href="#/contact">contact</a>
+    <a class="w" href="#/shows">shows</a>
     <button class="tog" id="theme-toggle" type="button" aria-label="Switch to dark colours"><svg class="ic" aria-hidden="true"><use href="#i-theme"/></svg></button>
-    <button class="txt-btn" id="menu-open" type="button" aria-controls="menu">menu</button>
   </div>
 </header>
-
-<dialog class="sheet" id="menu" aria-label="Menu">
-  <div class="sheet-top">
-    <a class="lk mark" href="#/">mara quill</a>
-    <button class="txt-btn" id="menu-close" type="button">close</button>
-  </div>
-  <nav class="sheet-links" aria-label="Menu">
-    <a href="#/records"><svg class="px fd-ink" aria-hidden="true"><use href="#i-folder"/></svg>records</a>
-    <a href="#/shows"><svg class="px fd-grey" aria-hidden="true"><use href="#i-folder"/></svg>shows</a>
-    <a href="#/store"><svg class="px fd-paper" aria-hidden="true"><use href="#i-folder"/></svg>store</a>
-    <a href="#/notes"><svg class="px fd-accent" aria-hidden="true"><use href="#i-folder"/></svg>notes</a>
-    <a href="#/about"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg>about</a>
-    <a href="#/letter"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg>the letter</a>
-    <a href="#/contact"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg>contact</a>
-  </nav>
-</dialog>
 
 <main id="main">
 
@@ -366,21 +344,21 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 <div data-view="home">
   <h1 class="sr-only">Mara Quill: songs, scores and small rooms</h1>
   <div class="desk">
-    <a class="it" href="#/records" style="--x:56%;--y:7%;--mx:64%;--my:2%;--i:0"><svg class="px fd fd-ink" aria-hidden="true"><use href="#i-folder"/></svg><span class="sel">records</span></a>
-    <a class="it" href="#/store" style="--x:85%;--y:21%;--mx:26%;--my:15%;--i:1"><svg class="px fd fd-paper" aria-hidden="true"><use href="#i-folder"/></svg><span class="sel">store</span></a>
-    <a class="it" href="#/shows" style="--x:19%;--y:41%;--mx:70%;--my:29%;--i:2"><svg class="px fd fd-grey" aria-hidden="true"><use href="#i-folder"/></svg><span class="sel">shows</span></a>
-    <a class="it" href="#/records/low-tide-almanac" style="--x:49%;--y:44%;--mx:30%;--my:43%;--i:3"><img src="images/cover-low-tide-almanac.svg" alt="" width="300" height="300"><span class="sel"><span class="new">new</span>low tide almanac</span></a>
-    <a class="it" href="#/notes" style="--x:66%;--y:71%;--mx:72%;--my:60%;--i:4"><svg class="px fd fd-accent" aria-hidden="true"><use href="#i-folder"/></svg><span class="sel">notes</span></a>
-    <a class="it" href="#/about" style="--x:31%;--y:76%;--mx:26%;--my:73%;--i:5"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg><span class="sel">about</span></a>
-    <a class="it" href="#/letter" style="--x:90%;--y:63%;--mx:66%;--my:86%;--i:6"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg><span class="sel">the letter</span></a>
-    <p class="desk-note">low tide almanac is out march 06. nine songs, one hall.</p>
+    <a class="it" href="#/records" aria-label="records" draggable="false" style="--x:55%;--y:7%;--mx:60%;--my:3%"><svg class="px fd fd-ink" aria-hidden="true"><use href="#i-folder"/></svg></a>
+    <a class="it" href="#/letter" draggable="false" style="--x:85%;--y:26%;--mx:80%;--my:20%"><svg class="px doc" aria-hidden="true"><use href="#i-doc"/></svg><span class="lab">the letter</span></a>
+    <a class="it" href="#/shows" aria-label="shows" draggable="false" style="--x:19%;--y:41%;--mx:22%;--my:40%"><svg class="px fd fd-grey" aria-hidden="true"><use href="#i-folder"/></svg></a>
+    <a class="it" href="#/records/low-tide-almanac" data-lightbox draggable="false" style="--x:49%;--y:44%;--mx:56%;--my:39%"><img src="images/cover-low-tide-almanac.svg" alt="low tide almanac, the new record" width="300" height="300" draggable="false"></a>
+    <a class="it" href="#/notes" draggable="false" style="--x:64%;--y:70%;--mx:64%;--my:68%"><svg class="px fd fd-yellow" aria-hidden="true"><use href="#i-folder"/></svg><span class="lab">notes</span></a>
   </div>
+  <dialog class="lb" id="lightbox" aria-label="Picture, click to close">
+    <img id="lb-img" src="images/cover-low-tide-almanac.svg" alt="Cover of low tide almanac: an orange sun half under a dark blue sea, on sand-coloured paper" width="300" height="300">
+  </dialog>
 </div>
 
 <!-- ================= RECORDS: a folder of covers ================= -->
 <div data-view="records" class="folder">
-  <p class="crumb"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>desk / records</p>
-  <div class="fhead"><svg class="px fd-ink" aria-hidden="true"><use href="#i-folder"/></svg><h1>records</h1><p class="count" data-count="records" aria-live="polite">8 items</p></div>
+  <p class="fbar"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><span data-count="records" aria-live="polite">8 items</span></p>
+  <div class="fhead"><svg class="px fd-ink" aria-hidden="true"><use href="#i-folder"/></svg><h1>records</h1></div>
   <p class="lede">Albums, eps, singles and scores for dance and film, newest first.</p>
   <div class="tools">
     <div class="chips" data-filter="records" data-param="kind" role="group" aria-label="Show">
@@ -396,14 +374,14 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     </div>
   </div>
   <ul class="grid" id="records-list" data-group="records">
-    <li data-k="album" data-slug="low-tide-almanac"><a href="#/records/low-tide-almanac"><img src="images/cover-low-tide-almanac.svg" alt="Cover of low tide almanac: an orange sun half under a dark blue sea, on sand-coloured paper" width="300" height="300"><span class="t sel">low tide almanac</span><span class="m">album · 2026</span></a></li>
-    <li data-k="ep" data-slug="glass-hours"><a href="#/records/glass-hours"><img src="images/cover-glass-hours.svg" alt="Cover of glass hours: three pale green panes of glass overlapping on dark green" width="300" height="300"><span class="t sel">glass hours</span><span class="m">ep · 2025</span></a></li>
-    <li data-k="score" data-slug="the-quiet-floor"><a href="#/records/the-quiet-floor"><img src="images/cover-the-quiet-floor.svg" alt="Cover of the quiet floor: a black line across grey paper with a small black square resting on it" width="300" height="300"><span class="t sel">the quiet floor</span><span class="m">score · 2025</span></a></li>
-    <li data-k="single" data-slug="small-weather"><a href="#/records/small-weather"><img src="images/cover-small-weather.svg" alt="Cover of small weather: two white pixel clouds and three drops of rain on pale blue" width="300" height="300"><span class="t sel">small weather</span><span class="m">single · 2025</span></a></li>
-    <li data-k="album" data-slug="orchard-at-night"><a href="#/records/orchard-at-night"><img src="images/cover-orchard-at-night.svg" alt="Cover of orchard at night: rows of grey dots on black, three of them orange" width="300" height="300"><span class="t sel">orchard at night</span><span class="m">album · 2024</span></a></li>
-    <li data-k="ep" data-slug="hand-me-down-radio"><a href="#/records/hand-me-down-radio"><img src="images/cover-hand-me-down-radio.svg" alt="Cover of hand-me-down radio: three brown arcs rising from a small square, on ochre" width="300" height="300"><span class="t sel">hand-me-down radio</span><span class="m">ep · 2023</span></a></li>
-    <li data-k="single" data-slug="salt-and-signal"><a href="#/records/salt-and-signal"><img src="images/cover-salt-and-signal.svg" alt="Cover of salt and signal: a red diagonal stripe over white above a dotted black line" width="300" height="300"><span class="t sel">salt and signal</span><span class="m">single · 2023</span></a></li>
-    <li data-k="score" data-slug="room-tone"><a href="#/records/room-tone"><img src="images/cover-room-tone.svg" alt="Cover of room tone: a dark doorway with a thin line of light, on grey" width="300" height="300"><span class="t sel">room tone</span><span class="m">score · 2022</span></a></li>
+    <li data-k="album" data-slug="low-tide-almanac"><a href="#/records/low-tide-almanac"><img src="images/cover-low-tide-almanac.svg" alt="Cover of low tide almanac: an orange sun half under a dark blue sea, on sand-coloured paper" width="300" height="300"><span class="t">low tide almanac</span><span class="m">album · 2026</span></a></li>
+    <li data-k="ep" data-slug="glass-hours"><a href="#/records/glass-hours"><img src="images/cover-glass-hours.svg" alt="Cover of glass hours: three pale green panes of glass overlapping on dark green" width="300" height="300"><span class="t">glass hours</span><span class="m">ep · 2025</span></a></li>
+    <li data-k="score" data-slug="the-quiet-floor"><a href="#/records/the-quiet-floor"><img src="images/cover-the-quiet-floor.svg" alt="Cover of the quiet floor: a black line across grey paper with a small black square resting on it" width="300" height="300"><span class="t">the quiet floor</span><span class="m">score · 2025</span></a></li>
+    <li data-k="single" data-slug="small-weather"><a href="#/records/small-weather"><img src="images/cover-small-weather.svg" alt="Cover of small weather: two white pixel clouds and three drops of rain on pale blue" width="300" height="300"><span class="t">small weather</span><span class="m">single · 2025</span></a></li>
+    <li data-k="album" data-slug="orchard-at-night"><a href="#/records/orchard-at-night"><img src="images/cover-orchard-at-night.svg" alt="Cover of orchard at night: rows of grey dots on black, three of them orange" width="300" height="300"><span class="t">orchard at night</span><span class="m">album · 2024</span></a></li>
+    <li data-k="ep" data-slug="hand-me-down-radio"><a href="#/records/hand-me-down-radio"><img src="images/cover-hand-me-down-radio.svg" alt="Cover of hand-me-down radio: three brown arcs rising from a small square, on ochre" width="300" height="300"><span class="t">hand-me-down radio</span><span class="m">ep · 2023</span></a></li>
+    <li data-k="single" data-slug="salt-and-signal"><a href="#/records/salt-and-signal"><img src="images/cover-salt-and-signal.svg" alt="Cover of salt and signal: a red diagonal stripe over white above a dotted black line" width="300" height="300"><span class="t">salt and signal</span><span class="m">single · 2023</span></a></li>
+    <li data-k="score" data-slug="room-tone"><a href="#/records/room-tone"><img src="images/cover-room-tone.svg" alt="Cover of room tone: a dark doorway with a thin line of light, on grey" width="300" height="300"><span class="t">room tone</span><span class="m">score · 2022</span></a></li>
   </ul>
   <p class="empty" data-empty="records" hidden>Nothing in this folder yet. <button class="reset" type="button" data-reset="records">show everything</button></p>
 </div>
@@ -420,15 +398,16 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
       <li><span>harbour light</span><span class="len">3:48</span></li><li><span>the long way down to the water</span><span class="len">5:12</span></li><li><span>salt</span><span class="len">2:57</span></li><li><span>almanac</span><span class="len">4:31</span></li><li><span>low tide</span><span class="len">6:05</span></li><li><span>paper boats</span><span class="len">3:20</span></li><li><span>what the gulls know</span><span class="len">4:46</span></li><li><span>ebb</span><span class="len">4:02</span></li><li><span>a light left on</span><span class="len">6:31</span></li>
     </ol>
     <p class="small" data-r="credits">Written, played and produced by Mara Quill. Strings by the Tidewater Quartet. Recorded at St Brennan's Hall, mixed by June Okafor.</p>
-    <div class="acts" data-r="buy"><a class="btn" href="#/store/almanac-lp">2 × lp, $34 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="btn ghost" href="#/store/almanac-tape">cassette, $12 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
+    <div class="acts" data-r="buy"><a class="btn ghost" href="#/store/almanac-lp">2 × lp, $34 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="btn ghost" href="#/store/almanac-tape">cassette, $12 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
     <p class="next"><a data-r="next" href="#/records/glass-hours">next: <span data-r="next-t">glass hours</span> <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></p>
   </div>
 </div>
 
 <!-- ================= SHOWS: a folder of dates ================= -->
-<div data-view="shows" class="folder">
-  <p class="crumb"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>desk / shows</p>
-  <div class="fhead"><svg class="px fd-grey" aria-hidden="true"><use href="#i-folder"/></svg><h1>shows</h1><p class="count" data-count="shows" aria-live="polite">8 dates</p></div>
+<div data-view="shows" class="file">
+  <p class="fbar"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><time>november 20 2026</time></p>
+  <div class="col wide">
+  <h1 class="fhead">shows <span class="small" data-count="shows" aria-live="polite">8 dates</span></h1>
   <p class="lede">Solo, with piano and pump organ, in rooms of a few hundred people. Open a date for doors, prices and how to get tickets.</p>
   <div class="tools">
     <div class="chips" data-filter="shows" data-param="region" role="group" aria-label="Show">
@@ -462,12 +441,13 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     </form>
     <div class="done" data-success="notify" hidden tabindex="-1"><p>Noted. When there is a date near <span data-echo="city"></span>, one email goes to <span data-echo="email"></span>.</p><button class="btn ghost" type="button" data-again>add another city</button></div>
   </div>
+  </div>
 </div>
 
 <!-- ================= STORE: a folder of things ================= -->
 <div data-view="store" class="folder">
-  <p class="crumb"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>desk / store</p>
-  <div class="fhead"><svg class="px fd-paper" aria-hidden="true"><use href="#i-folder"/></svg><h1>store</h1><p class="count" data-count="store" aria-live="polite">6 items</p></div>
+  <p class="fbar"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><span data-count="store" aria-live="polite">6 items</span></p>
+  <div class="fhead"><svg class="px fd-paper" aria-hidden="true"><use href="#i-folder"/></svg><h1>store</h1></div>
   <p class="lede">Records, printed scores and a few things to wear, packed by hand and posted twice a week.</p>
   <div class="tools">
     <div class="chips" data-filter="store" data-param="kind" role="group" aria-label="Show">
@@ -478,12 +458,12 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     </div>
   </div>
   <ul class="grid" id="store-list" data-group="store">
-    <li data-k="records" data-slug="almanac-lp" data-price="34"><a href="#/store/almanac-lp"><img src="images/shop-almanac-lp.svg" alt="The low tide almanac sleeve with a black record sliding out of it" width="300" height="300"><span class="t sel">low tide almanac, 2 × lp</span><span class="m">$34</span></a></li>
-    <li data-k="records" data-slug="almanac-tape" data-price="12"><a href="#/store/almanac-tape"><img src="images/shop-almanac-tape.svg" alt="A dark blue cassette with a sand-coloured label" width="300" height="300"><span class="t sel">low tide almanac, cassette</span><span class="m">$12</span></a></li>
-    <li data-k="paper" data-slug="floor-score" data-price="28"><a href="#/store/floor-score"><img src="images/shop-floor-score.svg" alt="A grey printed score with five staff lines on the cover" width="300" height="300"><span class="t sel">the quiet floor, printed score</span><span class="m">$28</span></a></li>
-    <li data-k="paper" data-slug="tide-print" data-price="40"><a href="#/store/tide-print"><img src="images/shop-tide-print.svg" alt="A risograph print of an orange circle above a blue band" width="300" height="300"><span class="t sel">tide table, risograph print</span><span class="m">$40</span></a></li>
-    <li data-k="cloth" data-slug="tide-tee" data-price="30"><a href="#/store/tide-tee"><img src="images/shop-tee.svg" alt="A white t-shirt with a small square sea-and-sun print on the chest" width="300" height="300"><span class="t sel">tide tee</span><span class="m">$30</span></a></li>
-    <li data-k="cloth" data-slug="canvas-tote" data-price="18" data-out><a href="#/store/canvas-tote"><img src="images/shop-tote.svg" alt="A natural canvas tote bag with two short lines printed near the bottom" width="300" height="300"><span class="t sel">canvas tote</span><span class="m"><span class="out">$18</span> sold out</span></a></li>
+    <li data-k="records" data-slug="almanac-lp" data-price="34"><a href="#/store/almanac-lp"><img src="images/shop-almanac-lp.svg" alt="The low tide almanac sleeve with a black record sliding out of it" width="300" height="300"><span class="t">low tide almanac, 2 × lp</span><span class="m">$34</span></a></li>
+    <li data-k="records" data-slug="almanac-tape" data-price="12"><a href="#/store/almanac-tape"><img src="images/shop-almanac-tape.svg" alt="A dark blue cassette with a sand-coloured label" width="300" height="300"><span class="t">low tide almanac, cassette</span><span class="m">$12</span></a></li>
+    <li data-k="paper" data-slug="floor-score" data-price="28"><a href="#/store/floor-score"><img src="images/shop-floor-score.svg" alt="A grey printed score with five staff lines on the cover" width="300" height="300"><span class="t">the quiet floor, printed score</span><span class="m">$28</span></a></li>
+    <li data-k="paper" data-slug="tide-print" data-price="40"><a href="#/store/tide-print"><img src="images/shop-tide-print.svg" alt="A risograph print of an orange circle above a blue band" width="300" height="300"><span class="t">tide table, risograph print</span><span class="m">$40</span></a></li>
+    <li data-k="cloth" data-slug="tide-tee" data-price="30"><a href="#/store/tide-tee"><img src="images/shop-tee.svg" alt="A white t-shirt with a small square sea-and-sun print on the chest" width="300" height="300"><span class="t">tide tee</span><span class="m">$30</span></a></li>
+    <li data-k="cloth" data-slug="canvas-tote" data-price="18" data-out><a href="#/store/canvas-tote"><img src="images/shop-tote.svg" alt="A natural canvas tote bag with two short lines printed near the bottom" width="300" height="300"><span class="t">canvas tote</span><span class="m"><span class="out">$18</span> sold out</span></a></li>
   </ul>
   <p class="empty" data-empty="store" hidden>Nothing here right now. <button class="reset" type="button" data-reset="store">show everything</button></p>
 </div>
@@ -514,8 +494,8 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 
 <!-- ================= NOTES: a folder of dated writing ================= -->
 <div data-view="notes" class="folder">
-  <p class="crumb"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>desk / notes</p>
-  <div class="fhead"><svg class="px fd-accent" aria-hidden="true"><use href="#i-folder"/></svg><h1>notes</h1><p class="count" data-count="notes" aria-live="polite">8 notes</p></div>
+  <p class="fbar"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><span data-count="notes" aria-live="polite">8 notes</span></p>
+  <div class="fhead"><svg class="px fd-yellow" aria-hidden="true"><use href="#i-folder"/></svg><h1>notes</h1></div>
   <p class="lede">Letters, studio notes and things written on trains. Newest first.</p>
   <div class="tools">
     <div class="chips" data-filter="notes" data-param="kind" role="group" aria-label="Show">
@@ -548,8 +528,9 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
       <p>Nothing in the hall was bought for us. The piano is the one the Sunday school uses. The pump organ needs a second person to keep the bellows going, so most of the organ parts are played by two people, and you can hear both of them breathing.</p>
       <p>We put two microphones at the back of the room and one by the piano, and left them there for nine days. The record sounds like that room because it is mostly that room.</p>
     </div>
+    <figure class="paper" data-n="paper" hidden><img data-n="paper-img" src="images/sheet-before-the-record.svg" alt="A typed letter on one sheet of paper, signed at the bottom" width="600" height="780"></figure>
     <figure class="pic" data-n="fig"><img data-n="img" src="images/photo-hall.svg" alt="An upright piano in a dark hall, lit by one tall window" width="400" height="300"><figcaption data-n="cap">the hall, day three</figcaption></figure>
-    <p class="sig">-mq</p>
+    <p class="sig" data-n="sig">-mq</p>
     <p class="next"><a data-n="next" href="#/notes/before-the-record">older: <span data-n="next-t">a letter before the record</span> <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></p>
   </div>
 </div>
@@ -561,7 +542,7 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     <h1>about</h1>
     <p>I write songs, and music for rooms: theatres, rehearsal floors made of plywood, a church hall with a pump organ. I live by the sea in the north and record most things within walking distance of the house.</p>
     <p>Since 2019 I have made two albums, two eps, two singles and two scores, one for a dance piece and one for a short film. I play alone, sometimes with a string quartet, and only in rooms where people can hear each other breathe.</p>
-    <p>To put on a show, use a song or write about the music, the <a class="sel" href="#/contact">contact</a> page is the quickest way to reach me. For everything else there is <a class="sel" href="#/letter">the letter</a>.</p>
+    <p>To put on a show, use a song or write about the music, the <a class="u" href="#/contact">contact</a> page is the quickest way to reach me. For everything else there is <a class="u" href="#/letter">the letter</a>.</p>
     <figure class="pic"><img src="images/photo-studio.svg" alt="Two speakers and a tape machine on a low table in a grey room" width="400" height="300"><figcaption>the room where most of it starts</figcaption></figure>
     <dl class="facts"><dt>based</dt><dd>a town by the sea, in the north</dd><dt>plays</dt><dd>piano, pump organ, tape</dd><dt>works with</dt><dd>dancers, film makers, small theatres</dd><dt>bookings</dt><dd>through the contact page</dd></dl>
     <p class="sig">-mq</p>
@@ -622,17 +603,16 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
 <div data-view="404" class="file">
   <p class="fbar"><a class="back" href="#/" aria-label="Back to the desk"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a><span>404</span></p>
   <div class="col">
-    <h1 class="notfound">file not found</h1>
+    <h1>file not found</h1>
     <p>This address may be old, or the file has moved. Everything that exists is on the desk.</p>
-    <div class="acts"><a class="btn" href="#/">back to the desk</a><a class="btn ghost" href="#/notes">read the notes</a></div>
+    <div class="acts"><a class="btn ghost" href="#/">back to the desk <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="btn ghost" href="#/notes">read the notes <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
   </div>
 </div>
 
 </main>
 
 <footer class="foot">
-  <nav aria-label="Footer"><a href="#/letter">the letter</a><span aria-hidden="true">/</span><a href="#/about">about</a><span aria-hidden="true">/</span><a href="#/contact">contact</a><span aria-hidden="true">/</span><a href="#/legal">legal</a></nav>
-  <p>© 2026 mara quill · hello@maraquill.example</p>
+  <nav aria-label="Footer"><a href="#/about">about</a><span aria-hidden="true">/</span><a href="#/contact">contact</a><span aria-hidden="true">/</span><a href="#/letter">the letter</a><span aria-hidden="true">/</span><a href="#/legal">legal</a></nav>
 </footer>
 
 <script>
@@ -640,10 +620,13 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (sel, el = document) => el.querySelector(sel);
-  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* If anything below fails, drop back to the no-script page: every view, in order */
+  const fallBack = () => { root.classList.remove("js", "sub", "on-file"); };
+  window.addEventListener("error", fallBack);
+  try {
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
   const make = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- Records: what the folder's own markup does not say. d: release date, s: tracks [title, length], n: note, c: credits, buy: store slugs ---------- */
   const RECORDS = {
@@ -667,11 +650,12 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     "canvas-tote": { l: "size", o: [["one size", false]], x: "A natural canvas bag big enough for two records, with a short line from a song printed near the bottom.", f: [["ships", "back in the spring"], ["fabric", "cotton canvas"]] },
   };
 
-  /* ---------- Notes: bodies (the first note is written in the page), and a picture where there is one ---------- */
+  /* ---------- Notes: bodies (the first note is written in the page), and a picture where there is one.
+     paper: one typed sheet shown large in a thin frame; solo: a picture and nothing else ---------- */
   const NOTES = {
-    "before-the-record": { p: ["The record is finished, the sleeves are printed, and for the first time in a year I have nothing to do in the mornings.", "It comes out on march 06. If you are on this list, you will hear the first song a week before anyone else, in the next letter.", "Thank you for waiting. It took longer than I said it would, and it is better for it."], img: "images/photo-window.svg", alt: "Light from a window falling across a bare floor", cap: "the house, the last morning" },
+    "before-the-record": { p: ["Typed on the kitchen table, the week the sleeves came back."], paper: "images/sheet-before-the-record.svg", alt: "A typed letter on one sheet of paper: the record is finished, it comes out on march 06, thank you for waiting. Signed m." },
     "missing-key": { p: ["The piano in the hall has one key that does not play: the D above middle C. You can press it, and nothing happens.", "Half the songs on the record are in keys that avoid it. The other half are not, and you can hear the gap if you listen for it. I have decided to keep it."] },
-    "six-rooms": { p: ["Six nights in six rooms, none bigger than a school hall. Each one sounded different, so each night the songs were a little different too.", "The best room was a library with carpet on the walls. The worst was the one with the best sound system. That happens more than you would think."], img: "images/photo-road.svg", alt: "An empty road running to the horizon between telegraph poles", cap: "between the fourth and fifth rooms" },
+    "six-rooms": { p: [], solo: true, img: "images/photo-road.svg", alt: "An empty road running to the horizon between telegraph poles, between the fourth and fifth rooms" },
     "no-single": { p: ["People have asked which song is the single. There is not one. The record is meant to be heard in order, in one sitting, ideally with the lights low.", "If you only have four minutes, start with the fifth song. If you have forty, start at the beginning."] },
     "for-dancers": { p: ["Writing for dancers is mostly counting. A phrase that feels like four bars to me is five and a half to a body moving across a floor.", "By the second week I stopped writing at the piano and started writing in the rehearsal room, with the dancers counting out loud."] },
     "trains": { p: ["Between shows I take trains, because you can write on a train and you cannot write while driving.", "Most of orchard at night was written between two cities four hours apart, in the same seat, going back and forth."] },
@@ -686,7 +670,7 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
   };
 
   /* ---------- Theme: follows the system until the toggle is used ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   function applyTheme(theme) {
     root.dataset.theme = theme;
@@ -701,22 +685,19 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
   });
   systemDark.addEventListener("change", (event) => { if (!store.get("mq-theme")) applyTheme(event.matches ? "dark" : "light"); });
 
-  /* ---------- Header: the menu sheet whenever the words do not fit on one line ---------- */
-  const bar = $(".bar");
-  const nav = $(".nav", bar);
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
-  function fitNav() {
-    bar.classList.remove("compact");
-    if (getComputedStyle(nav).display !== "none" && (bar.scrollWidth > bar.clientWidth + 1 || nav.getBoundingClientRect().right > $(".bar-end", bar).getBoundingClientRect().left)) bar.classList.add("compact");
+  /* ---------- Header: the store word drops a small framed menu ---------- */
+  const dd = one(".dd");
+  const ddOpen = one("#store-open");
+  ddOpen.setAttribute("role", "button");
+  function setMenu(open) {
+    dd.classList.toggle("open", open);
+    ddOpen.setAttribute("aria-expanded", String(open));
   }
-  window.addEventListener("resize", fitNav);
-  document.fonts.ready.then(fitNav);
-  fitNav();
+  document.addEventListener("click", (event) => { if (dd.classList.contains("open") && !dd.contains(event.target)) setMenu(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && dd.classList.contains("open")) { setMenu(false); ddOpen.focus(); } });
 
   /* ---------- Router: #/view and #/folder/<slug>; state first, so it works when the frame refuses URL changes ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const CHILD = { records: "record", store: "item", notes: "note" };
   const PARENT = { record: "records", item: "store", note: "notes" };
   const titles = {
@@ -743,104 +724,131 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     current = views.get(name);
     current.classList.add("is-active");
     root.classList.toggle("on-file", isFile(name));
+    root.classList.toggle("sub", name !== "home");
+    setMenu(false);
     document.title = titles[name] || titles.home;
     const active = PARENT[name] || name;
-    $$(".nav a, .bar-end a, .sheet-links a").forEach((a) => {
+    all(".bar a.w").forEach((a) => {
       if (parse(a.getAttribute("href")).view === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const p = route.params;
-    const chips = $(`[data-filter="${name}"]`, current);
+    const chips = one(`[data-filter="${name}"]`, current);
     if (chips) applyFilter(name, p.get(chips.dataset.param) || "all");
     if (name === "records") setLayout(p.get("view") || store.get("mq-layout") || "icons");
-    if (name === "contact" && p.get("topic")) $("#c-topic").value = p.get("topic");
+    if (name === "contact" && p.get("topic")) one("#c-topic").value = p.get("topic");
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
   }
   function go(hash) {
     show(parse(hash));
     try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
   }
-  /* The signature move: opening a folder or a file grows a black rectangle from the icon you clicked */
-  function zoom(from, done) {
-    if (reduced.matches || !from || !document.body.animate) return done();
-    const r = from.getBoundingClientRect();
-    const w = innerWidth, h = innerHeight, c = (n) => `${Math.max(0, Math.round(n))}px`;
-    const cover = make("div", "zoom");
-    document.body.append(cover);
-    cover.animate([{ clipPath: `inset(${c(r.top)} ${c(w - r.right)} ${c(h - r.bottom)} ${c(r.left)})` }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 280, easing: "steps(7, end)" }).onfinish = () => {
-      done();
-      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "steps(3, end)" }).onfinish = () => cover.remove();
-    };
-  }
+  const lightbox = one("#lightbox");
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href^='#']");
     if (!link) return;
     const href = link.getAttribute("href");
+    if (link === ddOpen) { event.preventDefault(); setMenu(!dd.classList.contains("open")); return; }
+    if (link.hasAttribute("data-lightbox") && lightbox.showModal) {
+      event.preventDefault();
+      const img = one("img", link);
+      one("#lb-img").src = img.currentSrc || img.src;
+      lightbox.showModal();
+      return;
+    }
     if (href.startsWith("#/")) {
       event.preventDefault();
-      if (menu.open) menu.close();
-      const opening = current && !current.classList.contains("file") && isFile(parse(href).view);
-      if (opening) zoom($("svg, img", link) || link, () => go(href)); else go(href);
+      if (lightbox.open) lightbox.close();
+      go(href);
     } else if (href.length > 1) {
       const target = (current && current.querySelector(href)) || document.querySelector(href);
       if (target) { event.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
     }
   });
+  /* The grey closes on any click */
+  lightbox.addEventListener("click", () => lightbox.close());
+
+  /* ---------- The desk: icons can be dragged around; a press that does not move opens them ---------- */
+  const desk = one(".desk");
+  let drag = null;
+  let dragged = false;
+  desk.addEventListener("pointerdown", (event) => {
+    const it = event.target.closest(".it");
+    if (!it) { all(".it.picked", desk).forEach((item) => item.classList.remove("picked")); return; }
+    if (event.button !== 0) return;
+    const r = it.getBoundingClientRect();
+    const d = desk.getBoundingClientRect();
+    drag = { it, id: event.pointerId, sx: event.clientX, sy: event.clientY, x: r.left - d.left + r.width / 2, y: r.top - d.top };
+    dragged = false;
+  });
+  desk.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.sx;
+    const dy = event.clientY - drag.sy;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) {
+      dragged = true;
+      all(".it.picked", desk).forEach((item) => item.classList.remove("picked"));
+      drag.it.classList.add("dragging", "picked");
+      drag.it.setPointerCapture?.(event.pointerId);
+    }
+    const d = desk.getBoundingClientRect();
+    drag.it.style.left = `${Math.min(d.width, Math.max(0, drag.x + dx))}px`;
+    drag.it.style.top = `${Math.min(d.height - 40, Math.max(0, drag.y + dy))}px`;
+  });
+  const drop = () => { if (drag) drag.it.classList.remove("dragging"); drag = null; };
+  desk.addEventListener("pointerup", drop);
+  desk.addEventListener("pointercancel", drop);
+  desk.addEventListener("click", (event) => { if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; } }, true);
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Folders: chips filter the contents and count them; the reset shows everything ---------- */
   function applyFilter(group, value) {
-    const bar = $(`[data-filter="${group}"]`);
-    const chips = $$("button", bar);
+    const bar = one(`[data-filter="${group}"]`);
+    const chips = all("button", bar);
     const chosen = chips.some((chip) => chip.dataset.value === value) ? value : "all";
     chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.value === chosen)));
     let shown = 0;
-    $$(`[data-group="${group}"] > li`).forEach((item) => {
+    all(`[data-group="${group}"] > li`).forEach((item) => {
       const match = chosen === "all" || item.dataset.k === chosen;
       item.hidden = !match;
-      item.classList.remove("enter");
-      if (match) {
-        item.style.setProperty("--i", String(shown % 8));
-        void item.offsetWidth;
-        item.classList.add("enter");
-        shown += 1;
-      }
+      if (match) shown += 1;
     });
-    const count = $(`[data-count="${group}"]`);
+    const count = one(`[data-count="${group}"]`);
     count.textContent = `${shown} ${count.dataset.unit}${shown === 1 ? "" : "s"}`;
-    $(`[data-empty="${group}"]`).hidden = shown > 0;
+    one(`[data-empty="${group}"]`).hidden = shown > 0;
   }
-  $$("[data-filter]").forEach((bar) => {
+  all("[data-filter]").forEach((bar) => {
     const group = bar.dataset.filter;
-    const items = $$(`[data-group="${group}"] > li`);
-    $(`[data-count="${group}"]`).dataset.unit = $(`[data-count="${group}"]`).textContent.replace(/^\d+\s*|s$/g, "");
-    $$("button", bar).forEach((chip) => {
+    const items = all(`[data-group="${group}"] > li`);
+    one(`[data-count="${group}"]`).dataset.unit = one(`[data-count="${group}"]`).textContent.replace(/^\d+\s*|s$/g, "");
+    all("button", bar).forEach((chip) => {
       const n = chip.dataset.value === "all" ? items.length : items.filter((item) => item.dataset.k === chip.dataset.value).length;
       chip.append(make("span", "n", String(n)));
       chip.addEventListener("click", () => applyFilter(group, chip.dataset.value));
     });
   });
-  $$("[data-reset]").forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.reset, "all")));
+  all("[data-reset]").forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.reset, "all")));
 
   /* Records as icons or as a list (remembered) */
   function setLayout(mode) {
     const list = mode === "list";
-    $("#records-list").classList.toggle("as-list", list);
-    $$("[data-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === (list ? "list" : "icons"))));
+    one("#records-list").classList.toggle("as-list", list);
+    all("[data-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === (list ? "list" : "icons"))));
   }
-  $$("[data-mode]").forEach((button) => button.addEventListener("click", () => { setLayout(button.dataset.mode); store.set("mq-layout", button.dataset.mode); }));
+  all("[data-mode]").forEach((button) => button.addEventListener("click", () => { setLayout(button.dataset.mode); store.set("mq-layout", button.dataset.mode); }));
 
   /* ---------- Record: built from its cover in the folder and the RECORDS entry ---------- */
-  const R = (key) => $(`[data-r="${key}"]`);
+  const R = (key) => one(`[data-r="${key}"]`);
   const seconds = (len) => { const [m, s] = len.split(":").map(Number); return m * 60 + s; };
   const goIcon = () => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "ic"); svg.setAttribute("aria-hidden", "true"); svg.innerHTML = '<use href="#i-go"/>'; return svg; };
   function renderRecord(slug) {
-    const list = $$("#records-list > li");
+    const list = all("#records-list > li");
     const i = list.findIndex((li) => li.dataset.slug === slug);
     const data = RECORDS[slug];
     if (i < 0 || !data) return false;
     const li = list[i];
-    const img = $("img", li);
-    const title = $(".t", li).textContent;
+    const img = one("img", li);
+    const title = one(".t", li).textContent;
     const minutes = Math.round(data.s.reduce((sum, [, len]) => sum + seconds(len), 0) / 60);
     R("cover").src = img.currentSrc || img.src;
     R("cover").alt = img.alt;
@@ -850,9 +858,9 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     R("note").textContent = data.n;
     R("tracks").replaceChildren(...data.s.map(([name, len]) => { const row = make("li"); row.append(make("span", "", name), make("span", "len", len)); return row; }));
     R("credits").textContent = data.c;
-    R("buy").replaceChildren(...(data.buy || []).map((key, n) => {
-      const tile = $(`#store-list > li[data-slug="${key}"]`);
-      const a = make("a", n ? "btn ghost" : "btn", `${$(".t", tile).textContent.split(", ").pop()}, $${tile.dataset.price} `);
+    R("buy").replaceChildren(...(data.buy || []).map((key) => {
+      const tile = one(`#store-list > li[data-slug="${key}"]`);
+      const a = make("a", "btn ghost", `${one(".t", tile).textContent.split(", ").pop()}, $${tile.dataset.price} `);
       a.href = `#/store/${key}`;
       a.append(goIcon());
       return a;
@@ -860,21 +868,21 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     R("buy").hidden = !data.buy;
     const next = list[(i + 1) % list.length];
     R("next").setAttribute("href", `#/records/${next.dataset.slug}`);
-    R("next-t").textContent = $(".t", next).textContent;
+    R("next-t").textContent = one(".t", next).textContent;
     titles.record = `${title} · mara quill`;
     return true;
   }
 
   /* ---------- Item: built from its tile in the store and the ITEMS entry ---------- */
-  const I = (key) => $(`[data-i="${key}"]`);
-  const bagForm = $('[data-form="bag"]');
+  const I = (key) => one(`[data-i="${key}"]`);
+  const bagForm = one('[data-form="bag"]');
   let item = null;
   function renderItem(slug) {
-    const tile = $(`#store-list > li[data-slug="${CSS.escape(slug)}"]`);
+    const tile = one(`#store-list > li[data-slug="${CSS.escape(slug)}"]`);
     const data = ITEMS[slug];
     if (!tile || !data) return false;
-    const img = $("img", tile);
-    const name = $(".t", tile).textContent;
+    const img = one("img", tile);
+    const name = one(".t", tile).textContent;
     const soldOut = data.o.every(([, ok]) => !ok);
     item = { slug, name };
     I("img").src = img.currentSrc || img.src;
@@ -892,41 +900,46 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
       return wrap;
     }));
     I("facts").replaceChildren(...data.f.flatMap(([term, detail]) => [make("dt", "", term), make("dd", "", detail)]));
-    const open = $$("input:not(:disabled)", I("opts"));
+    const open = all("input:not(:disabled)", I("opts"));
     if (open.length === 1) open[0].checked = true;
     I("add").disabled = soldOut;
     I("add").textContent = soldOut ? "sold out" : "add to bag";
-    $("#opt-e").textContent = "";
-    $("#qty").value = "1";
-    $("[data-added]", bagForm).hidden = true;
+    one("#opt-e").textContent = "";
+    one("#qty").value = "1";
+    one("[data-added]", bagForm).hidden = true;
     titles.item = `${name} · mara quill`;
     return true;
   }
-  $$("[data-step]", bagForm).forEach((button) => button.addEventListener("click", () => {
-    const qty = $("#qty");
+  all("[data-step]", bagForm).forEach((button) => button.addEventListener("click", () => {
+    const qty = one("#qty");
     qty.value = String(Math.min(9, Math.max(1, (Number(qty.value) || 1) + Number(button.dataset.step))));
   }));
 
   /* ---------- Note: built from its row in the folder and the NOTES entry ---------- */
-  const N = (key) => $(`[data-n="${key}"]`);
+  const N = (key) => one(`[data-n="${key}"]`);
   const firstNote = { body: N("body").innerHTML, img: N("img").getAttribute("src"), alt: N("img").alt, cap: N("cap").textContent };
   function renderNote(slug) {
-    const rows = $$("#notes-list > li");
+    const rows = all("#notes-list > li");
     const i = rows.findIndex((li) => li.dataset.slug === slug);
     if (i < 0 || (i > 0 && !NOTES[slug])) return false;
     const row = rows[i];
     const data = i === 0 ? null : NOTES[slug];
-    N("title").textContent = $(".t", row).textContent;
-    N("date").textContent = $(".d", row).textContent;
+    N("title").textContent = one(".t", row).textContent;
+    N("date").textContent = one(".d", row).textContent;
     if (data) N("body").replaceChildren(...data.p.map((text) => make("p", "", text))); else N("body").innerHTML = firstNote.body;
     const pic = data ? data : firstNote;
     N("fig").hidden = !pic.img;
-    if (pic.img) { N("img").src = pic.img; N("img").alt = pic.alt; N("cap").textContent = pic.cap; }
+    N("fig").classList.toggle("solo", Boolean(pic.solo));
+    if (pic.img) { N("img").src = pic.img; N("img").alt = pic.alt; N("cap").textContent = pic.cap || ""; N("cap").hidden = !pic.cap; }
+    N("paper").hidden = !pic.paper;
+    N("paper").parentElement.classList.toggle("doc-col", Boolean(pic.paper));
+    if (pic.paper) { N("paper-img").src = pic.paper; N("paper-img").alt = pic.alt; }
+    N("sig").hidden = Boolean(pic.paper || pic.solo);
     const next = rows[(i + 1) % rows.length];
     N("next").setAttribute("href", `#/notes/${next.dataset.slug}`);
     N("next").firstChild.textContent = i + 1 < rows.length ? "older: " : "back to the newest: ";
-    N("next-t").textContent = $(".t", next).textContent;
-    titles.note = `${$(".t", row).textContent} · mara quill`;
+    N("next-t").textContent = one(".t", next).textContent;
+    titles.note = `${one(".t", row).textContent} · mara quill`;
     return true;
   }
 
@@ -949,40 +962,40 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
     if (field.tagName === "SELECT") return field.selectedOptions[0]?.textContent ?? "";
     return (field.value || "").trim();
   }
-  $$("form[data-form]").forEach((form) => {
+  all("form[data-form]").forEach((form) => {
     form.addEventListener("submit", (event) => event.preventDefault());
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     if (form.dataset.form === "bag") {
       button.addEventListener("click", (event) => {
         event.preventDefault();
-        const chosen = $("input[name=opt]:checked", form);
-        const error = $("#opt-e");
-        if (!chosen) { error.textContent = "Choose one first."; $("input[name=opt]:not(:disabled)", form)?.focus(); return; }
+        const chosen = one("input[name=opt]:checked", form);
+        const error = one("#opt-e");
+        if (!chosen) { error.textContent = "Choose one first."; one("input[name=opt]:not(:disabled)", form)?.focus(); return; }
         error.textContent = "";
-        const qty = Math.min(9, Math.max(1, Number($("#qty").value) || 1));
+        const qty = Math.min(9, Math.max(1, Number(one("#qty").value) || 1));
         const total = (Number(store.get("mq-bag")) || 0) + qty;
         store.set("mq-bag", String(total));
-        const status = $("[data-added]", form);
+        const status = one("[data-added]", form);
         status.textContent = `Added ${qty} × ${item.name} (${chosen.value}). ${total} ${total === 1 ? "thing" : "things"} in your bag; checkout opens when the shop is connected.`;
         status.hidden = false;
       });
       return;
     }
-    const fields = $$("[aria-describedby]", form);
+    const fields = all("[aria-describedby]", form);
     fields.forEach((field) => {
       field.addEventListener(field.tagName === "SELECT" ? "change" : "blur", () => checkField(field));
       field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
     });
     const label = button.innerHTML;
-    const success = $(`[data-success="${form.dataset.form}"]`, form.parentElement.closest("div"));
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement.closest("div"));
     button.addEventListener("click", (event) => {
       event.preventDefault();
       if (!fields.map(checkField).every(Boolean)) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
       button.disabled = true;
       button.textContent = "sending…";
       setTimeout(() => {
-        $$("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
+        all("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
         form.hidden = true;
         success.hidden = false;
         success.focus();
@@ -990,17 +1003,21 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin:
         button.innerHTML = label;
       }, 600);
     });
-    $("[data-again]", success)?.addEventListener("click", () => {
+    one("[data-again]", success)?.addEventListener("click", () => {
       form.reset();
       fields.forEach((field) => { field.removeAttribute("aria-invalid"); document.getElementById(field.getAttribute("aria-describedby")).textContent = ""; });
       success.hidden = true;
       form.hidden = false;
-      $("input", form).focus();
+      one("input", form).focus();
     });
   });
 
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  } catch (error) {
+    fallBack();
+    throw error;
+  }
 })();
 </script>
 </body>

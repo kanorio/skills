@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tidemark: documentary photographs from a cooperative of twelve photographers</title>
+<meta name="description" content="Tidemark is a cooperative of twelve documentary photographers. Stories, the photographers and their work, signed prints, workshops and picture licensing.">
+<meta property="og:title" content="Tidemark: documentary photographs from a cooperative">
+<meta property="og:description" content="Stories, photographers, signed prints and workshops from twelve documentary photographers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Fonts: a neutral grotesque at light weight for the interface, a book serif for capitals, quotes and reading ---------- */
+@font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("fonts/spectral-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* ---------- Tokens: white page, black ink, one petrol teal for small capitals and outline buttons (light, default) ---------- */
+:root {
+  color-scheme: light;
+  --bg: oklch(100% 0 0);
+  --surface: oklch(96.5% 0 0);        /* behind pictures while they load */
+  --text: oklch(15% 0 0);
+  --text-muted: oklch(45% 0 0);
+  --head: oklch(47% 0.003 20);        /* section titles between hairlines */
+  --faint: oklch(70% 0 0);            /* the photographer's name under a card, credits */
+  --border: oklch(90% 0 0);
+  --accent: oklch(50% 0.07 197);      /* petrol teal: kickers, outline buttons, links in text */
+  --accent-line: oklch(50% 0.07 197 / 0.5);
+  --solid: oklch(15% 0 0);            /* the black button: buying and applying only */
+  --solid-text: oklch(100% 0 0);
+  --mark: oklch(0% 0 0);              /* the square wordmark */
+  --mark-text: oklch(100% 0 0);
+  --bar: oklch(0% 0 0);               /* the letter bar and the footer */
+  --bar-text: oklch(98% 0 0);
+  --bar-muted: oklch(70% 0 0);
+  --bar-line: oklch(30% 0 0);
+  --wall: oklch(96% 0.003 250);       /* the cool grey behind prints */
+  --tint-1: oklch(94.5% 0.004 250);   /* pale card grounds on the learn pages only */
+  --tint-2: oklch(96.5% 0.014 85);
+  --tint-3: oklch(94% 0.02 165);
+  --tint-4: oklch(95% 0.014 40);
+  --tint-5: oklch(94.5% 0.014 285);
+  --error: oklch(50% 0.2 27);
+  --focus: oklch(15% 0 0);
+  --sans: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --fs-title: 1.875rem;               /* the caption title under a large picture, 30px */
+  --fs-h1: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);     /* story and page titles in the sans, 40px */
+  --fs-caps: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);  /* serif page titles in capitals, 34px */
+  --fs-quote: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);     /* centred quotes, 34px */
+  --fs-name: clamp(2.125rem, 1.6rem + 1.7vw, 3.125rem);  /* a photographer's name, 50px */
+  --fs-big: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);      /* learn titles, 56px */
+  --fs-small: 0.8125rem;
+  --fs-tiny: 0.6875rem;
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(16px, 2vw, 28px);
+  --sec: clamp(64px, 8vw, 120px);
+  --header: 84px;
+  --bar-h: 48px;
+  --dur-fast: 160ms;
+  --dur-base: 360ms;
+  --dur-slow: 1200ms;
+  --ease: cubic-bezier(0.25, 0.6, 0.2, 1);
+}
+/* ---------- Tokens: dark. The page goes black, the square turns to paper, prints keep their white borders ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(14% 0 0); --surface: oklch(20% 0 0); --text: oklch(94% 0 0); --text-muted: oklch(73% 0 0); --head: oklch(72% 0 0); --faint: oklch(56% 0 0);
+  --border: oklch(28% 0 0); --accent: oklch(75% 0.07 197); --accent-line: oklch(75% 0.07 197 / 0.5); --solid: oklch(94% 0 0); --solid-text: oklch(12% 0 0);
+  --mark: oklch(96% 0 0); --mark-text: oklch(8% 0 0); --bar: oklch(6% 0 0); --bar-text: oklch(96% 0 0); --bar-muted: oklch(68% 0 0); --bar-line: oklch(26% 0 0);
+  --wall: oklch(21% 0.004 250); --tint-1: oklch(23% 0.006 250); --tint-2: oklch(24% 0.012 85); --tint-3: oklch(23% 0.016 165); --tint-4: oklch(24% 0.012 40); --tint-5: oklch(23% 0.014 285);
+  --error: oklch(72% 0.16 28); --focus: oklch(94% 0 0);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: oklch(14% 0 0); --surface: oklch(20% 0 0); --text: oklch(94% 0 0); --text-muted: oklch(73% 0 0); --head: oklch(72% 0 0); --faint: oklch(56% 0 0);
+    --border: oklch(28% 0 0); --accent: oklch(75% 0.07 197); --accent-line: oklch(75% 0.07 197 / 0.5); --solid: oklch(94% 0 0); --solid-text: oklch(12% 0 0);
+    --mark: oklch(96% 0 0); --mark-text: oklch(8% 0 0); --bar: oklch(6% 0 0); --bar-text: oklch(96% 0 0); --bar-muted: oklch(68% 0 0); --bar-line: oklch(26% 0 0);
+    --wall: oklch(21% 0.004 250); --tint-1: oklch(23% 0.006 250); --tint-2: oklch(24% 0.012 85); --tint-3: oklch(23% 0.016 165); --tint-4: oklch(24% 0.012 40); --tint-5: oklch(23% 0.014 285);
+    --error: oklch(72% 0.16 28); --focus: oklch(94% 0 0);
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 300 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+svg { display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+h1, h2, h3 { margin: 0; font-weight: 300; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+ul, ol, figure, dl, dd, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+main { position: relative; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 10px 14px; background: var(--text); color: var(--bg); }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js [data-view]:not(.is-active) { display: none; }
+.wrap { max-width: 1260px; margin-inline: auto; padding-inline: var(--gutter); }
+.narrow { max-width: 760px; margin-inline: auto; padding-inline: var(--gutter); }
+.sec { padding-top: var(--sec); }
+.center { text-align: center; }
+
+/* ---------- Type: small teal capitals over a light title, a faint name far below ---------- */
+.kicker { display: inline-block; margin: 0; color: var(--accent); font-size: var(--fs-tiny); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+a.kicker:hover { text-decoration: underline; }
+.title { font-size: var(--fs-title); font-weight: 300; line-height: 1.3; letter-spacing: 0.025em; }
+.h1 { font-size: var(--fs-h1); font-weight: 300; line-height: 1.2; }
+.title a, .h1 a { text-decoration: none; }
+.title a:hover { text-decoration: underline; }
+.caps { font-family: var(--serif); font-size: var(--fs-caps); font-weight: 300; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; }
+.by { margin: 0; color: var(--faint); font-size: var(--fs-small); letter-spacing: 0.02em; }
+.by a { text-decoration: none; }
+.by a:hover { color: var(--text); text-decoration: underline; }
+.muted { color: var(--text-muted); }
+.label { display: block; color: var(--text-muted); font-size: var(--fs-tiny); font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; }
+.credit { margin-top: 10px; color: var(--faint); font-size: 0.75rem; letter-spacing: 0.02em; }
+/* Section titles: serif capitals in grey, centred between two hairlines */
+.sec-title { display: flex; align-items: center; gap: 28px; margin-bottom: 40px; color: var(--head); font-family: var(--serif); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 300; letter-spacing: 0.05em; text-transform: uppercase; }
+.sec-title::before, .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+/* The big quote: centred serif with a faint name under it */
+.quote { max-width: 26em; margin: var(--sec) auto 0; padding-inline: var(--gutter); font-family: var(--serif); font-size: var(--fs-quote); font-weight: 300; line-height: 1.38; letter-spacing: 0.05em; text-align: center; }
+.quote cite { display: block; margin-top: 14px; color: var(--faint); font: 300 var(--fs-small)/1.4 var(--sans); font-style: normal; letter-spacing: 0.04em; }
+
+/* ---------- Buttons: teal hairline outlines in small spaced capitals; solid black only for buying and applying ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 22px; border: 1px solid var(--accent-line); border-radius: 0; background: transparent; color: var(--accent); font-size: var(--fs-tiny); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.btn:hover { border-color: var(--accent); background: oklch(from var(--accent) l c h / 0.07); }
+.btn.solid { border-color: var(--solid); background: var(--solid); color: var(--solid-text); font-weight: 400; }
+.btn.solid:hover { background: oklch(from var(--solid) l c h / 0.85); }
+.btn.on-photo { border-color: oklch(100% 0 0); background: oklch(100% 0 0); color: oklch(12% 0 0); font-weight: 400; }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; }
+.icon-btn svg { width: 20px; height: 20px; }
+.more-btn { display: flex; justify-content: center; margin-top: 48px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.tab { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-tiny); letter-spacing: 0.18em; text-transform: uppercase; text-underline-offset: 7px; }
+.tab:hover { color: var(--text); }
+.tab[aria-pressed="true"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); }
+.count { margin: 0; color: var(--faint); font-size: var(--fs-small); text-align: center; }
+/* Filters: borderless selects between thin vertical rules */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; margin: -8px 0 12px; }
+.filters .select { padding-inline: 28px; border-left: 1px solid var(--border); }
+.filters .select:last-child { border-right: 1px solid var(--border); }
+.filters select { min-height: 44px; border: 0; background: transparent; color: var(--text-muted); font-size: var(--fs-small); }
+.select { position: relative; display: inline-block; }
+.select select { appearance: none; padding-right: 28px; }
+.select svg { position: absolute; right: 2px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); pointer-events: none; }
+.filters .select svg { right: 28px; }
+.share { display: flex; justify-content: center; gap: 4px; margin-top: 10px; color: var(--faint); }
+.share a, .share button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: inherit; }
+.share svg { width: 15px; height: 15px; }
+.share :hover { color: var(--text); }
+
+/* ---------- Header: the black square, thin text links, a hairline under it ---------- */
+.site-header { position: relative; z-index: 20; display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); height: var(--header); padding-inline: var(--gutter); border-bottom: 1px solid var(--border); background: var(--bg); }
+.mark { display: flex; flex: none; flex-direction: column; justify-content: flex-end; width: 64px; height: 64px; padding: 0 7px 7px; background: var(--mark); color: var(--mark-text); font-size: 0.8125rem; font-weight: 800; line-height: 0.98; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
+.mark-name { display: none; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; flex: 1; align-items: center; gap: clamp(16px, 1.9vw, 28px); min-width: 0; overflow: hidden; }
+.nav a { position: relative; padding-block: 12px; text-decoration: none; white-space: nowrap; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: none; }
+.nav-rule { flex: none; width: 1px; height: 40px; background: var(--border); }
+.header-end { display: flex; flex: none; align-items: center; gap: 4px; margin-left: auto; }
+.cart-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 8px; text-decoration: none; white-space: nowrap; }
+#menu-open { display: none; margin-left: -10px; }
+.compact .nav { display: none; }
+.compact #menu-open { display: grid; }
+@media (max-width: 900px) { .nav { display: none; } #menu-open { display: grid; } }
+/* On phones the square gives way to the menu button and the name in bold */
+@media (max-width: 600px) { :root { --header: 56px; } .site-header { gap: 8px; } .mark { display: none; } .mark-name { display: block; } }
+.sheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+.sheet::backdrop { background: transparent; }
+.sheet[open] { animation: fade var(--dur-base) var(--ease); }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--gutter); border-bottom: 1px solid var(--border); }
+.sheet-top .mark { display: flex; }
+.sheet-links { padding: 24px var(--gutter); }
+.sheet-links a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 1.5rem; text-decoration: none; }
+
+/* ---------- The opening photograph: one wide picture in the page column, the caption centred under it (signature) ---------- */
+.hero { max-width: 1260px; margin: 30px auto 0; padding-inline: var(--gutter); }
+.hero-img { width: 100%; height: clamp(300px, calc(100svh - var(--header) - 190px), 720px); object-fit: cover; object-position: var(--pos, 50% 50%); background: var(--surface); animation: develop var(--dur-slow) var(--ease) both; }
+.cap { padding: 22px var(--gutter) 0; text-align: center; }
+.cap .title { max-width: 26em; margin: 10px auto 10px; }
+.hero .title a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+@media (max-width: 700px) { .hero { margin-top: 0; padding-inline: 0; } .hero-img { height: auto; aspect-ratio: 3 / 2; } .cap .title { font-size: 1.5rem; } }
+
+/* ---------- Cards: every picture keeps its own shape at one height, centred over its caption (signature) ---------- */
+.card { --thumb: 200px; display: grid; grid-template-rows: var(--thumb) auto auto 1fr; justify-items: center; text-align: center; }
+.thumb { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--thumb); overflow: hidden; }
+.thumb img { width: auto; height: 100%; max-width: 100%; object-fit: cover; background: var(--surface); transition: opacity var(--dur-base) var(--ease); }
+.thumb:hover img { opacity: 0.86; }
+.card .kicker { margin-top: 18px; }
+.card-title { max-width: 21em; margin: 10px 0 0; font-size: 0.9375rem; font-weight: 300; line-height: 1.45; letter-spacing: 0.025em; }
+.card-title a { text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+.card .by { align-self: end; margin-top: 26px; }
+.strip-wrap { position: relative; padding-inline: clamp(16px, 4.5vw, 72px); }
+.strip { position: relative; display: grid; grid-auto-columns: calc((100% - 3 * var(--gap)) / 4); grid-auto-flow: column; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip > * { scroll-snap-align: start; }
+.arrow { position: absolute; top: 78px; z-index: 2; }
+.arrow[data-dir="-1"] { left: max(0px, calc(4.5vw - 44px)); }
+.arrow[data-dir="1"] { right: max(0px, calc(4.5vw - 44px)); }
+.arrow svg { width: 26px; height: 26px; }
+.arrow:disabled { opacity: 0.2; cursor: default; }
+@media (max-width: 1000px) { .strip { grid-auto-columns: calc((100% - 2 * var(--gap)) / 2.4); } }
+@media (max-width: 600px) { .strip { grid-auto-columns: 74%; } .card { --thumb: 170px; } .arrow { display: none; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 64px var(--gap); }
+.grid .card { --thumb: 220px; }
+/* The archive: left-aligned cards, pictures at the column's width and their own height, so rows end raggedly */
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px clamp(28px, 5vw, 72px); align-items: start; max-width: 1140px; margin-inline: auto; }
+.list .card { grid-template-rows: auto auto auto 1fr; justify-items: start; text-align: left; }
+.list .thumb { height: auto; }
+.list .thumb img { width: 100%; height: auto; }
+@media (max-width: 900px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .list { grid-template-columns: 1fr; gap: 28px; } .list .card { grid-template-columns: 46% minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 16px; } .list .thumb { grid-row: 1 / 4; } .list .card .kicker { margin-top: 0; } .list .card .by { margin-top: 10px; } }
+/* Explore more: the same cards without pictures, five across */
+.explore { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 28px; }
+.explore .card { grid-template-rows: auto auto 1fr; }
+.explore .thumb { display: none; }
+.explore .card .kicker { margin-top: 0; }
+@media (max-width: 900px) { .explore { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Feature: a second large picture with the same caption block ---------- */
+.feature { margin: var(--sec) auto 0; max-width: 1260px; padding-inline: var(--gutter); }
+.feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+
+/* ---------- Page head: serif capitals, one centred paragraph ---------- */
+.page-head { padding: clamp(44px, 6vw, 80px) var(--gutter) clamp(32px, 4vw, 48px); text-align: center; }
+.page-head .intro { max-width: 40em; margin: 20px auto 0; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.75; }
+.page-tools { display: grid; justify-items: center; gap: 14px; margin-top: 26px; }
+.empty { padding: 48px 0; text-align: center; }
+.empty p { color: var(--text-muted); }
+
+/* ---------- Story ---------- */
+.art-head { max-width: 980px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--gutter) 32px; text-align: center; }
+.art-head .h1 { margin: 14px 0 14px; }
+.dek { max-width: 40em; margin: 0 auto 14px; color: var(--text-muted); font-size: 0.9375rem; }
+.art-photo { max-width: 1260px; margin: 0 auto; padding-inline: var(--gutter); }
+.art-photo img { width: 100%; max-height: 82svh; object-fit: contain; background: var(--bg); }
+.prose { max-width: 720px; margin: clamp(40px, 5vw, 56px) auto 0; padding-inline: var(--gutter); font-family: var(--serif); font-size: 1.125rem; line-height: 1.75; }
+.prose p { margin-bottom: 1.15em; }
+.prose h3 { position: relative; margin: 2em 0 0.7em; padding-top: 16px; font: 300 1.25rem/1.3 var(--sans); letter-spacing: 0.02em; }
+.prose h3::before { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 1px; background: var(--text); }
+.prose .quote { margin: 1.6em auto; padding: 0; }
+/* The essay: one picture at a time, in the text column, each with its credit */
+.plate { max-width: 784px; margin: clamp(36px, 4vw, 52px) auto; padding-inline: var(--gutter); }
+.plate img { width: 100%; max-height: 86svh; object-fit: contain; }
+.end-note { margin-top: 2em; color: var(--text-muted); font-family: var(--sans); font-size: var(--fs-small); }
+.next { max-width: 720px; margin: 56px auto 0; padding-inline: var(--gutter); }
+.next a { display: block; padding: 4px 0 4px 20px; border-left: 1px solid var(--text-muted); text-decoration: none; }
+.next a > span { display: block; }
+.next .card-title { margin-top: 6px; }
+@media (max-width: 600px) { .art-photo, .plate { padding-inline: 0; } .art-photo .credit, .plate .credit { padding-inline: var(--gutter); } }
+
+/* ---------- Photographers: an A to Z of round portraits, the initials set large in the serif (signature) ---------- */
+.az { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; margin-top: 26px; font-family: var(--serif); }
+.az a, .az span { display: grid; place-items: center; min-width: 26px; height: 44px; color: var(--faint); font-size: 1rem; text-decoration: none; opacity: 0.55; }
+.az a { color: var(--text); opacity: 1; }
+.az a:hover { color: var(--accent); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 40px 12px; max-width: 1180px; margin: 0 auto; padding-inline: var(--gutter); }
+.person a { display: grid; justify-items: center; gap: 12px; font-size: var(--fs-small); line-height: 1.3; text-align: center; text-decoration: none; }
+.face { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: var(--surface); transition: transform var(--dur-base) var(--ease); }
+.person a:hover .face { transform: scale(1.05); }
+.person a:hover span { text-decoration: underline; }
+.letter { display: grid; justify-items: center; align-content: start; }
+.letter span { font-family: var(--serif); font-size: 4.25rem; font-weight: 300; line-height: 92px; }
+@media (max-width: 600px) { .people { grid-template-columns: 1fr 1fr; gap: 12px; } .person a { grid-template-columns: 44px minmax(0, 1fr); justify-items: start; align-items: center; gap: 10px; text-align: left; } .person .face { width: 44px; height: 44px; } .letter { grid-column: 1 / -1; justify-items: start; margin-top: 12px; border-bottom: 1px solid var(--border); } .letter span { font-size: 2.25rem; line-height: 1.3; } }
+.person.enter, .letter.enter { animation: rise var(--dur-base) var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
+
+/* ---------- Photographer: name row, two outline buttons, the film reel, a quote, facts beside the biography ---------- */
+.ph-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; max-width: 1180px; margin: 0 auto; padding: 36px var(--gutter) 0; }
+.ph-id { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.ph-id .face { width: 58px; height: 58px; }
+.ph-name { font-family: var(--serif); font-size: var(--fs-name); font-weight: 300; line-height: 1.1; }
+.ph-nav { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-muted); }
+.ph-nav svg { width: 22px; height: 22px; flex: none; }
+.ph-nav img { display: none; width: 30px; height: 30px; }
+.ph-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.ph-tabs { display: flex; justify-content: center; gap: 28px; margin-top: 8px; }
+.ph-tabs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.ph-tabs a:hover { text-decoration: underline; }
+.reel { display: flex; gap: 18px; height: clamp(240px, 28vw, 400px); margin-top: 20px; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel button { flex: none; height: 100%; aspect-ratio: var(--r); padding: 0; border: 0; background: var(--surface); cursor: zoom-in; }
+.reel img { width: 100%; height: 100%; object-fit: cover; }
+.reel button:hover img { opacity: 0.9; }
+.ph-bio { display: grid; grid-template-columns: 190px minmax(0, 560px); justify-content: center; gap: 32px 64px; margin: 56px auto 0; padding-inline: var(--gutter); }
+.pfacts { align-self: start; padding: 2px 0 2px 16px; border-left: 1px solid var(--text-muted); font-size: var(--fs-small); line-height: 1.6; }
+.pfacts dd { margin: 0 0 8px; }
+.pfacts a { color: var(--accent); text-decoration: none; }
+.bio { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.8; }
+.featured { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 28px clamp(28px, 4vw, 56px); align-items: start; }
+.featured .card-title { font-size: 1.0625rem; margin-bottom: 4px; }
+.featured p { margin: 14px 0 22px; color: var(--text-muted); font-family: var(--serif); font-size: 0.9375rem; }
+@media (max-width: 760px) {
+  .ph-head { grid-template-columns: 1fr auto 1fr; padding-top: 24px; }
+  .ph-id { flex-direction: column; gap: 14px; }
+  .ph-id .face { width: 96px; height: 96px; }
+  .ph-nav img { display: block; }
+  .ph-nav[data-p="next"] { justify-self: end; }
+  .reel { height: 320px; }
+  .ph-bio, .featured { grid-template-columns: 1fr; }
+}
+.viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: oklch(9% 0 0); color: oklch(96% 0 0); }
+.viewer::backdrop { background: oklch(9% 0 0); }
+.viewer[open] { display: grid; grid-template-rows: auto 1fr auto; animation: fade var(--dur-base) var(--ease); }
+.viewer-top, .viewer-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px var(--gutter); }
+.viewer-foot { padding-bottom: 20px; color: oklch(72% 0 0); font-size: var(--fs-small); }
+.viewer figure { display: grid; place-items: center; min-height: 0; padding-inline: var(--gutter); }
+.viewer img { max-width: 100%; max-height: calc(100svh - 150px); width: auto; height: auto; object-fit: contain; }
+
+/* ---------- Prints: white-bordered prints with a soft shadow on a cool grey ground ---------- */
+.prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--gap); }
+.print a { display: block; text-decoration: none; text-align: center; }
+.wall { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 13%; background: var(--wall); }
+.wall .who { position: absolute; left: 14px; top: 12px; color: var(--text-muted); font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.framed { display: block; width: min(100%, calc(var(--r, 1.5) * 64%)); padding: 6%; background: oklch(99% 0 0); box-shadow: 0 14px 26px -14px oklch(0% 0 0 / 0.45); transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.framed.black { box-shadow: 0 0 0 5px oklch(16% 0 0), 0 18px 28px -14px oklch(0% 0 0 / 0.5); }
+.framed.oak { box-shadow: 0 0 0 6px oklch(76% 0.06 75), 0 18px 28px -14px oklch(0% 0 0 / 0.45); }
+.print a:hover .framed { transform: translateY(-4px); }
+.print .card-title { margin: 18px auto 4px; }
+.price { margin: 6px 0 0; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 40px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.tools-end { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.tools-end select { min-height: 44px; border: 0; background: transparent; font-size: var(--fs-small); }
+@media (max-width: 900px) { .prints { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .prints { gap: 40px 12px; } .wall { padding: 11%; } }
+.pd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: start; padding-top: clamp(28px, 4vw, 48px); }
+.pd .wall { aspect-ratio: 4 / 3.4; padding: 10% 12%; }
+.pd .framed { width: min(100%, calc(var(--r, 1.5) * 62%)); }
+.pd-info .title { margin: 12px 0 8px; }
+.opts { margin: 28px 0 0; padding: 0; border: 0; }
+.opts legend { margin-bottom: 10px; padding: 0; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-top: -1px; padding: 12px 14px; border: 1px solid var(--border); cursor: pointer; }
+.opt:has(input:checked) { position: relative; border-color: var(--text); }
+.opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--text); }
+.opt span { flex: 1; }
+.opt small { color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.total { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 16px; font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.note { min-height: 1.5em; margin: 12px 0 0; color: var(--text-muted); font-size: var(--fs-small); }
+.more { margin-top: 28px; border-top: 1px solid var(--border); }
+.more details { border-bottom: 1px solid var(--border); }
+.more summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-size: var(--fs-small); letter-spacing: 0.1em; text-transform: uppercase; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary svg { width: 14px; height: 14px; transition: transform var(--dur-base) var(--ease); }
+.more details[open] summary svg { transform: rotate(45deg); }
+.more details p { color: var(--text-muted); font-size: 0.9375rem; }
+@media (max-width: 860px) { .pd { grid-template-columns: 1fr; } }
+
+/* ---------- Cart ---------- */
+.lines { border-top: 1px solid var(--border); }
+.line { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.line img { width: 96px; height: 72px; object-fit: cover; }
+.line .card-title { margin: 0; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--border); }
+.qty button { width: 40px; height: 40px; border: 0; background: none; }
+.qty output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.line-end { display: grid; justify-items: end; gap: 8px; }
+.linkish { min-height: 32px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; }
+.sum { display: grid; justify-items: end; gap: 12px; margin-top: 28px; }
+@media (max-width: 560px) { .line { grid-template-columns: 72px 1fr; } .line img { width: 72px; height: 54px; } .line-end { grid-column: 2; justify-items: start; } }
+
+/* ---------- Learn: a photograph with its title on it, big light headings, pale cards, alternating picture and text ---------- */
+.cover { position: relative; margin: 0; }
+.cover img { width: 100%; height: clamp(320px, 46vw, 600px); object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, oklch(0% 0 0 / 0.55), oklch(0% 0 0 / 0) 60%); }
+.cover-cap { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(24px, 4vw, 52px); max-width: 32em; color: oklch(100% 0 0); }
+.cover-cap p { margin: 14px 0 18px; max-width: 26em; font-size: 0.9375rem; }
+.big { font-size: var(--fs-big); font-weight: 300; line-height: 1.08; }
+.big2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 300; line-height: 1.12; }
+.big-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
+.wcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wcard { display: flex; flex-direction: column; gap: 8px; min-height: 340px; height: 100%; padding: 14px 14px 16px; background: var(--tint-1); text-decoration: none; transition: filter var(--dur-fast) var(--ease); }
+.wcards li:nth-child(5n + 2) .wcard { background: var(--tint-2); }
+.wcards li:nth-child(5n + 3) .wcard { background: var(--tint-3); }
+.wcards li:nth-child(5n + 4) .wcard { background: var(--tint-4); }
+.wcards li:nth-child(5n + 5) .wcard { background: var(--tint-5); }
+.wcard:hover { filter: brightness(0.97); }
+.wmeta { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.wcard .what { font-size: 1.0625rem; line-height: 1.3; }
+.wcard .who { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.3; }
+.wcard .seats { margin-top: auto; color: var(--text-muted); font-size: 0.75rem; }
+.wcard .seats.low { color: var(--accent); }
+@media (max-width: 1000px) { .wcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .wcards { grid-template-columns: 1fr; } .wcard { min-height: 200px; } }
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 4vw, 64px); align-items: center; }
+.split.rev > :first-child { order: 2; }
+.split .big2 { margin: 10px 0 14px; }
+.split p { color: var(--text-muted); }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } .split.rev > :first-child { order: 0; } }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px var(--gutter); border-bottom: 1px solid var(--border); color: var(--faint); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.ws-title { font-size: var(--fs-title); line-height: 1.25; }
+.ws-title span { display: block; color: var(--faint); }
+.kv { margin: 22px 0 24px; border-top: 1px solid var(--border); }
+.kv div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; }
+.kv dd { text-align: right; }
+.days { counter-reset: day; }
+.days li { position: relative; padding: 0 0 18px 64px; }
+.days li::before { counter-increment: day; content: "Day " counter(day); position: absolute; left: 0; top: 0.3em; color: var(--accent); font-family: var(--sans); font-size: var(--fs-tiny); letter-spacing: 0.14em; text-transform: uppercase; }
+.days.weekly li::before { content: "Week " counter(day); }
+
+/* ---------- Forms: hairline fields, small capitals for labels, errors floating under the line ---------- */
+.form-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px clamp(28px, 5vw, 80px); align-items: start; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.field { position: relative; display: grid; gap: 4px; padding-bottom: 28px; }
+.field.full { grid-column: 1 / -1; }
+.input { width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--text-muted); border-radius: 0; background: transparent; color: var(--text); transition: border-color var(--dur-fast) var(--ease); }
+.input::placeholder { color: var(--faint); }
+.input:hover { border-bottom-color: var(--text); }
+.input:focus-visible { outline: none; border-bottom: 2px solid var(--text); margin-bottom: -1px; }
+textarea.input { min-height: 150px; padding: 10px 12px; border: 1px solid var(--text-muted); resize: vertical; }
+textarea.input:focus-visible { border: 2px solid var(--text); margin-bottom: 0; }
+.input[aria-invalid="true"] { border-color: var(--error); }
+.error { position: absolute; left: 0; bottom: 6px; margin: 0; color: var(--error); font-size: 0.75rem; line-height: 1.3; }
+.check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 0.9375rem; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--text); }
+.success { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--accent-line); animation: rise var(--dur-base) var(--ease); }
+.success:focus { outline: none; }
+.success .title { margin: 10px 0 12px; font-size: 1.75rem; }
+.aside { display: grid; gap: 28px; font-size: 0.9375rem; }
+.aside p { margin: 6px 0 0; }
+@media (max-width: 860px) { .form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+
+/* ---------- About ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.steps li { padding: 4px 0 4px 18px; border-left: 1px solid var(--text-muted); }
+.steps .title { margin: 8px 0; font-size: 1.5rem; }
+.steps p { color: var(--text-muted); font-size: 0.9375rem; }
+.offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); text-align: center; }
+.offices p { margin: 8px 0 0; color: var(--text-muted); font-size: 0.9375rem; }
+@media (max-width: 760px) { .steps, .offices { grid-template-columns: 1fr; } }
+.legal { max-width: 680px; }
+.legal h2 { margin: 2em 0 0.5em; font-size: 1.125rem; font-weight: 400; }
+.legal p { color: var(--text-muted); }
+
+/* ---------- The black letter bar, fixed to the bottom of the window with a close button (signature) ---------- */
+.letterbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; min-height: var(--bar-h); background: var(--bar); color: var(--bar-text); font-size: var(--fs-small); }
+.lb { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 2px 0 2px var(--gutter); }
+.lb-title { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: default; }
+.lb-row { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.lb-label { color: var(--bar-muted); }
+.lb-field { position: relative; width: min(300px, 40vw); }
+.lb input { width: 100%; height: 36px; padding: 0; border: 0; border-bottom: 1px solid var(--bar-text); border-radius: 0; background: transparent; color: var(--bar-text); }
+.lb input:focus-visible { outline: none; border-bottom-width: 2px; }
+.lb .error { top: auto; bottom: 100%; color: oklch(80% 0.12 30); font-size: 0.6875rem; }
+.letterbar :focus-visible { outline-color: var(--bar-text); }
+.lb-done { flex: 1; margin: 0; padding: 0 var(--gutter); }
+.lb-done:focus { outline: none; }
+.lb-close { flex: none; margin-right: calc(var(--gutter) - 12px); }
+:root.bar-closed { --bar-h: 0px; }
+@media (max-width: 700px) {
+  .lb { justify-content: center; padding-left: 44px; }
+  .lb-title { cursor: pointer; }
+  .lb-row { display: none; width: 100%; margin: 0 0 10px; }
+  .letterbar.open .lb-row { display: flex; }
+  .lb-label { display: none; }
+  .lb-field { flex: 1; width: auto; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { padding-bottom: var(--bar-h); background: var(--bar); color: var(--bar-text); border-top: 1px solid var(--bar-line); }
+.site-footer :focus-visible { outline-color: var(--bar-text); }
+.foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gap); padding: 40px var(--gutter) 36px; }
+.foot h2 { margin-bottom: 16px; color: var(--bar-muted); font-size: 0.625rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+.foot a { display: inline-block; padding-block: 2px; font-size: 0.9375rem; text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-inline: var(--gutter); padding: 16px 0 24px; border-top: 1px solid var(--bar-line); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot-bottom p { margin: 0; font-weight: 500; }
+.foot-bottom > a { text-decoration: none; }
+.foot-icons { display: flex; gap: 6px; margin-left: auto; color: var(--bar-muted); }
+.foot-icons a { display: grid; place-items: center; width: 40px; height: 40px; }
+.foot-icons svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- 404 ---------- */
+.notfound { padding: var(--sec) var(--gutter) 0; text-align: center; }
+.notfound .h1 { max-width: 16em; margin: 16px auto 24px; }
+
+/* ---------- Motion: pictures develop like a print in the tray; everything else simply arrives ---------- */
+@keyframes develop { from { opacity: 0; filter: brightness(1.7) contrast(0.55); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }
+.js .reveal:not(.in) { opacity: 0; }
+.js .reveal.in { animation: rise var(--dur-base) var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.js .reveal.in img { animation: develop var(--dur-slow) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal:not(.in) { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 3L6 12l9 9" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13"/><path d="M3.5 6l8.5 7 8.5-7"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <button id="menu-open" class="icon-btn" type="button" aria-label="Open menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a class="mark" href="#/" aria-label="Tidemark, home"><span>Tide</span><span>mark</span></a>
+  <a class="mark-name" href="#/" aria-hidden="true" tabindex="-1">Tidemark Photos</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/stories">Stories</a>
+    <a href="#/photographers">Photographers</a>
+    <a href="#/prints">Prints</a>
+    <a href="#/learn">Learn</a>
+    <a href="#/about">About</a>
+    <span class="nav-rule" aria-hidden="true"></span>
+    <a href="#/licensing">Licensing</a>
+  </nav>
+  <div class="header-end">
+    <a class="cart-link" href="#/cart">Cart <span id="cart-count">(0)</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark colours"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<dialog id="menu" class="sheet" aria-label="Menu">
+  <div class="sheet-top">
+    <a class="mark" href="#/" aria-label="Tidemark, home"><span>Tide</span><span>mark</span></a>
+    <button id="menu-close" class="icon-btn" type="button" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="sheet-links" aria-label="Menu">
+    <a href="#/stories">Stories</a><a href="#/photographers">Photographers</a><a href="#/prints">Prints</a><a href="#/learn">Learn</a><a href="#/about">About</a><a href="#/licensing">Licensing</a><a href="#/cart">Cart</a>
+  </nav>
+</dialog>
+
+<main id="main" tabindex="-1">
+<!-- ==================== Home ==================== -->
+<section data-view="home" class="is-active" aria-labelledby="home-h">
+  <h1 id="home-h" class="sr">Tidemark, a cooperative of documentary photographers</h1>
+  <figure class="hero">
+    <a href="#/story?id=fog-season" tabindex="-1" aria-hidden="true"><img class="hero-img" style="--pos: 42% 50%" src="images/harbour.webp" width="1920" height="1200" alt="A figure under an umbrella walks along a concrete pier into thick fog; lamp posts fade into the white."></a>
+    <figcaption class="cap">
+      <a class="kicker" href="#/stories?cat=culture">Arts &amp; Culture</a>
+      <h2 class="title"><a href="#/story?id=fog-season">Fog Season: Ten Winters on the Harbour Wall</a></h2>
+      <p class="by"><a href="#/photographer?id=ada-brennan">Ada Brennan</a></p>
+    </figcaption>
+  </figure>
+
+  <section class="sec" aria-labelledby="latest-h">
+    <div class="wrap"><h2 id="latest-h" class="sec-title">Latest stories</h2></div>
+    <div class="strip-wrap">
+      <button class="icon-btn arrow" type="button" data-dir="-1" aria-label="Previous stories"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <div class="strip" data-strip="latest" tabindex="0" aria-label="Latest stories"></div>
+      <button class="icon-btn arrow" type="button" data-dir="1" aria-label="More stories"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <p class="more-btn"><a class="btn" href="#/stories">All stories</a></p>
+  </section>
+
+  <figure class="feature reveal">
+    <a href="#/learn" tabindex="-1" aria-hidden="true"><img src="images/contact-sheet.webp" width="1400" height="934" alt="A contact sheet on a light table, one frame boxed and another crossed out in red grease pencil, a loupe resting on the strips."></a>
+    <figcaption class="cap">
+      <a class="kicker" href="#/learn">Learn</a>
+      <h2 class="title"><a href="#/learn">Winter Workshops: Edit Like a Picture Desk</a></h2>
+      <p class="by">Five weeks, in person and online</p>
+    </figcaption>
+  </figure>
+
+  <section class="sec" aria-labelledby="prints-h">
+    <div class="wrap"><h2 id="prints-h" class="sec-title">From the print room</h2></div>
+    <div class="strip-wrap">
+      <button class="icon-btn arrow" type="button" data-dir="-1" aria-label="Previous prints"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <div class="strip" data-strip="prints" tabindex="0" aria-label="Prints"></div>
+      <button class="icon-btn arrow" type="button" data-dir="1" aria-label="More prints"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <p class="more-btn"><a class="btn" href="#/prints">All prints</a></p>
+  </section>
+</section>
+
+<!-- ==================== Stories ==================== -->
+<section data-view="stories" aria-labelledby="stories-h">
+  <header class="page-head">
+    <h1 id="stories-h" class="caps">Stories</h1>
+  </header>
+  <div class="wrap">
+    <h2 class="sec-title">Most recent</h2>
+    <div class="filters" role="group" aria-label="Filter stories">
+      <div class="select"><label class="sr" for="f-cat">Section</label><select id="f-cat"><option value="all">All sections</option><option value="news">News</option><option value="culture">Arts &amp; Culture</option><option value="practice">Practice</option><option value="books">Books</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div>
+      <div class="select"><label class="sr" for="f-who">Photographer</label><select id="f-who"><option value="">All photographers</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div>
+    </div>
+    <p class="count" data-count="cat" aria-live="polite" style="margin-bottom:48px">12 stories</p>
+    <ul class="list" id="story-list">
+      <li class="card" data-id="fog-season" data-cat="culture" data-who="ada-brennan" data-date="20 November 2026"><a class="thumb" href="#/story?id=fog-season" tabindex="-1"><img src="images/harbour.webp" width="1920" height="1200" alt="A pier in fog"></a><span class="kicker">Arts &amp; Culture</span><h3 class="card-title"><a href="#/story?id=fog-season">Fog Season: Ten Winters on the Harbour Wall</a></h3><p class="by">Ada Brennan</p></li>
+      <li class="card" data-id="across-the-strait" data-cat="news" data-who="mira-sokolova" data-date="14 November 2026"><a class="thumb" href="#/story?id=across-the-strait" tabindex="-1"><img src="images/ferry.webp" width="1400" height="934" alt="A couple at a ferry rail"></a><span class="kicker">News</span><h3 class="card-title"><a href="#/story?id=across-the-strait">Across the Strait, the Ferry Is the Only Road</a></h3><p class="by">Mira Sokolova</p></li>
+      <li class="card" data-id="salt-rakers" data-cat="news" data-who="amara-kone" data-date="9 November 2026"><a class="thumb" href="#/story?id=salt-rakers" tabindex="-1"><img src="images/saltpans.webp" width="1400" height="934" alt="Salt pans from above"></a><span class="kicker">News</span><h3 class="card-title"><a href="#/story?id=salt-rakers">The Salt Rakers of the Lagoon</a></h3><p class="by">Amara Koné</p></li>
+      <li class="card" data-id="night-routes" data-cat="culture" data-who="noor-haddad" data-date="3 November 2026"><a class="thumb" href="#/story?id=night-routes" tabindex="-1"><img src="images/bus-window.webp" width="1080" height="1350" alt="Rain on a bus window at night"></a><span class="kicker">Arts &amp; Culture</span><h3 class="card-title"><a href="#/story?id=night-routes">Night Routes: Riding the Last Bus Across the City</a></h3><p class="by">Noor Haddad</p></li>
+      <li class="card" data-id="white-months" data-cat="books" data-who="ilse-dahlgren" data-date="28 October 2026"><a class="thumb" href="#/story?id=white-months" tabindex="-1"><img src="images/snowfield.webp" width="1400" height="875" alt="Walkers on a snowfield"></a><span class="kicker">Books</span><h3 class="card-title"><a href="#/story?id=white-months">White Months, a Book of Walks</a></h3><p class="by">Ilse Dahlgren</p></li>
+      <li class="card" data-id="from-above" data-cat="practice" data-who="tomas-ferraz" data-date="21 October 2026"><a class="thumb" href="#/story?id=from-above" tabindex="-1"><img src="images/crossing.webp" width="1400" height="934" alt="A crossing seen from above"></a><span class="kicker">Practice</span><h3 class="card-title"><a href="#/story?id=from-above">Why I Photograph Crossings From the Fourth Floor</a></h3><p class="by">Tomás Ferraz</p></li>
+      <li class="card" data-id="washing-lines" data-cat="culture" data-who="esi-owusu" data-date="15 October 2026"><a class="thumb" href="#/story?id=washing-lines" tabindex="-1"><img src="images/laundry.webp" width="1080" height="1350" alt="Washing lines over an alley"></a><span class="kicker">Arts &amp; Culture</span><h3 class="card-title"><a href="#/story?id=washing-lines">What the Washing Lines Say</a></h3><p class="by">Esi Owusu</p></li>
+      <li class="card" data-id="sea-pool" data-cat="culture" data-who="lucia-marin" data-date="8 October 2026"><a class="thumb" href="#/story?id=sea-pool" tabindex="-1"><img src="images/seapool.webp" width="1100" height="1100" alt="A sea pool from above"></a><span class="kicker">Arts &amp; Culture</span><h3 class="card-title"><a href="#/story?id=sea-pool">Summer at the Sea Pool</a></h3><p class="by">Lucía Marín</p></li>
+      <li class="card" data-id="last-train" data-cat="books" data-who="kenji-iwata" data-date="1 October 2026"><a class="thumb" href="#/story?id=last-train" tabindex="-1"><img src="images/platform.webp" width="960" height="1440" alt="A figure on a station platform"></a><span class="kicker">Books</span><h3 class="card-title"><a href="#/story?id=last-train">Last Train: a New Photobook</a></h3><p class="by">Kenji Iwata</p></li>
+      <li class="card" data-id="market-hours" data-cat="news" data-who="joon-baek" data-date="24 September 2026"><a class="thumb" href="#/story?id=market-hours" tabindex="-1"><img src="images/market.webp" width="1400" height="934" alt="A night market under bulbs"></a><span class="kicker">News</span><h3 class="card-title"><a href="#/story?id=market-hours">Market Hours After Midnight</a></h3><p class="by">Joon Baek</p></li>
+      <li class="card" data-id="rooftops" data-cat="culture" data-who="esi-owusu" data-date="17 September 2026"><a class="thumb" href="#/story?id=rooftops" tabindex="-1"><img src="images/rooftop.webp" width="1400" height="875" alt="Children jumping on a rooftop"></a><span class="kicker">Arts &amp; Culture</span><h3 class="card-title"><a href="#/story?id=rooftops">Rooftops in the Hour After School</a></h3><p class="by">Esi Owusu</p></li>
+      <li class="card" data-id="contact-sheet" data-cat="practice" data-who="teodor-mihai" data-date="10 September 2026"><a class="thumb" href="#/story?id=contact-sheet" tabindex="-1"><img src="images/contact-sheet.webp" width="1400" height="934" alt="A marked contact sheet"></a><span class="kicker">Practice</span><h3 class="card-title"><a href="#/story?id=contact-sheet">How to Read a Contact Sheet</a></h3><p class="by">Teodor Mihai</p></li>
+    </ul>
+    <div class="more-btn"><button class="btn" type="button" id="more-stories">Load more</button></div>
+    <div class="empty" data-empty="cat" hidden><p>No stories match these filters.</p><button class="btn" type="button" data-reset="cat">Show all stories</button></div>
+  </div>
+</section>
+
+<!-- ==================== Story ==================== -->
+<article data-view="story" aria-labelledby="story-h">
+  <header class="art-head">
+    <a class="kicker" data-a="cat" href="#/stories?cat=culture">Arts &amp; Culture</a>
+    <h1 id="story-h" class="h1" data-a="title">Fog Season: Ten Winters on the Harbour Wall</h1>
+    <p class="dek" data-a="dek">For ten winters Ada Brennan walked the same harbour wall on the mornings the fog came in. The pictures are of almost nothing, and of everyone who still goes out.</p>
+    <p class="by"><a data-a="who" href="#/photographer?id=ada-brennan">Ada Brennan</a> · <span data-a="date">20 November 2026</span></p>
+    <div class="share"><button type="button" data-copy aria-label="Copy the link to this story"><svg aria-hidden="true"><use href="#i-link"/></svg></button><a href="mailto:?subject=A%20story%20from%20Tidemark" aria-label="Send this story by email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+  </header>
+  <figure class="art-photo">
+    <img data-a="img" src="images/harbour.webp" width="1920" height="1200" alt="A figure under an umbrella walks along a concrete pier into thick fog; lamp posts fade into the white.">
+    <figcaption class="credit" data-a="credit">Galway Bay, Ireland, 2025. © Ada Brennan / Tidemark</figcaption>
+  </figure>
+  <div class="prose" data-a="body">
+    <p>The harbour wall runs four hundred metres into the bay, and on a fog morning you cannot see the end of it from the start. Ada Brennan began walking it in the winter of 2015, when she moved back to the coast, and kept going because the same view never came twice.</p>
+    <p>“Fog takes things away,” she says. “The town goes, the hills go, the boats go. What is left is a person and a lamp post, and you start to see how people carry themselves when nobody is looking.”</p>
+    <blockquote class="quote">“What is left is a person and a lamp post.”<cite>– Ada Brennan</cite></blockquote>
+    <h3>Forty pictures in the old office</h3>
+    <p>She photographs on the same lens every morning and prints every frame she keeps at the same size. The series now runs to two hundred pictures; forty of them are in the exhibition that opens at the harbour master’s old office in January.</p>
+  </div>
+  <div data-a="extra">
+    <figure class="plate"><img src="images/ferry.webp" width="1400" height="934" alt="A couple at the stern rail of a ferry, the sun on the water"><figcaption class="credit">The morning boat, 2023. © Ada Brennan / Tidemark</figcaption></figure>
+    <div class="prose"><p>Some mornings the fog lifts by nine and the pictures stop. On others it stays all day, and the ferry sounds its horn every two minutes from somewhere out in the white.</p></div>
+    <figure class="plate"><img src="images/snowfield.webp" width="1400" height="875" alt="Walkers crossing a snowfield below bare trees"><figcaption class="credit">The walk out to the point, 2021. © Ada Brennan / Tidemark</figcaption></figure>
+    <div class="prose">
+      <p>Prints from the series are available in three sizes, signed and numbered, from the print room.</p>
+      <p class="end-note">Pictures © the photographer / Tidemark. To license any picture in this story, write to the picture desk.</p>
+    </div>
+  </div>
+  <aside class="next" aria-label="Next story"><a data-a="next" href="#/story?id=across-the-strait"><span class="label">Next story</span><span class="card-title" data-a="next-title">Across the Strait, the Ferry Is the Only Road</span><span class="by" data-a="next-who">Mira Sokolova</span></a></aside>
+  <section class="sec wrap" aria-labelledby="more-h">
+    <h2 id="more-h" class="sec-title">Explore more</h2>
+    <ul class="explore" data-more></ul>
+  </section>
+</article>
+
+<!-- ==================== Photographers ==================== -->
+<section data-view="photographers" aria-labelledby="ph-h">
+  <header class="page-head">
+    <h1 id="ph-h" class="caps">Photographers</h1>
+    <p class="intro">Tidemark is a cooperative owned and run by its photographers. New members are chosen by the members themselves, over three years: nominee, associate, then full member. The photographers meet once a year to decide everything else.</p>
+    <nav class="az" aria-label="Jump to a letter" data-az></nav>
+    <div class="page-tools">
+      <div class="filters"><div class="select"><label class="sr" for="p-status">Show</label><select id="p-status"><option value="all">All photographers</option><option value="member">Members</option><option value="associate">Associates</option><option value="nominee">Nominees</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+      <p class="count" data-count="status" aria-live="polite">12 photographers</p>
+    </div>
+  </header>
+  <ul class="people" id="people">
+    <li class="letter" data-letter="B" aria-hidden="true"><span>B</span></li>
+    <li class="person" data-id="joon-baek" data-status="member"><a href="#/photographer?id=joon-baek"><img class="face" src="images/portrait-09.webp" width="240" height="240" alt=""><span>Joon Baek</span></a></li>
+    <li class="person" data-id="ada-brennan" data-status="member"><a href="#/photographer?id=ada-brennan"><img class="face" src="images/portrait-01.webp" width="240" height="240" alt=""><span>Ada Brennan</span></a></li>
+    <li class="letter" data-letter="D" aria-hidden="true"><span>D</span></li>
+    <li class="person" data-id="ilse-dahlgren" data-status="member"><a href="#/photographer?id=ilse-dahlgren"><img class="face" src="images/portrait-05.webp" width="240" height="240" alt=""><span>Ilse Dahlgren</span></a></li>
+    <li class="letter" data-letter="F" aria-hidden="true"><span>F</span></li>
+    <li class="person" data-id="tomas-ferraz" data-status="associate"><a href="#/photographer?id=tomas-ferraz"><img class="face" src="images/portrait-06.webp" width="240" height="240" alt=""><span>Tomás Ferraz</span></a></li>
+    <li class="letter" data-letter="H" aria-hidden="true"><span>H</span></li>
+    <li class="person" data-id="noor-haddad" data-status="member"><a href="#/photographer?id=noor-haddad"><img class="face" src="images/portrait-02.webp" width="240" height="240" alt=""><span>Noor Haddad</span></a></li>
+    <li class="letter" data-letter="I" aria-hidden="true"><span>I</span></li>
+    <li class="person" data-id="kenji-iwata" data-status="member"><a href="#/photographer?id=kenji-iwata"><img class="face" src="images/portrait-03.webp" width="240" height="240" alt=""><span>Kenji Iwata</span></a></li>
+    <li class="letter" data-letter="K" aria-hidden="true"><span>K</span></li>
+    <li class="person" data-id="amara-kone" data-status="nominee"><a href="#/photographer?id=amara-kone"><img class="face" src="images/portrait-04.webp" width="240" height="240" alt=""><span>Amara Koné</span></a></li>
+    <li class="letter" data-letter="M" aria-hidden="true"><span>M</span></li>
+    <li class="person" data-id="lucia-marin" data-status="member"><a href="#/photographer?id=lucia-marin"><img class="face" src="images/portrait-08.webp" width="240" height="240" alt=""><span>Lucía Marín</span></a></li>
+    <li class="person" data-id="teodor-mihai" data-status="associate"><a href="#/photographer?id=teodor-mihai"><img class="face" src="images/portrait-11.webp" width="240" height="240" alt=""><span>Teodor Mihai</span></a></li>
+    <li class="letter" data-letter="O" aria-hidden="true"><span>O</span></li>
+    <li class="person" data-id="esi-owusu" data-status="nominee"><a href="#/photographer?id=esi-owusu"><img class="face" src="images/portrait-10.webp" width="240" height="240" alt=""><span>Esi Owusu</span></a></li>
+    <li class="letter" data-letter="S" aria-hidden="true"><span>S</span></li>
+    <li class="person" data-id="mira-sokolova" data-status="member"><a href="#/photographer?id=mira-sokolova"><img class="face" src="images/portrait-07.webp" width="240" height="240" alt=""><span>Mira Sokolova</span></a></li>
+    <li class="letter" data-letter="W" aria-hidden="true"><span>W</span></li>
+    <li class="person" data-id="hana-weiss" data-status="associate"><a href="#/photographer?id=hana-weiss"><img class="face" src="images/portrait-12.webp" width="240" height="240" alt=""><span>Hana Weiss</span></a></li>
+  </ul>
+  <div class="empty" data-empty="status" hidden><p>Nobody here yet.</p></div>
+</section>
+
+<!-- ==================== Photographer ==================== -->
+<section data-view="photographer" aria-labelledby="pp-h">
+  <div class="ph-head">
+    <a class="ph-nav" data-p="prev" href="#/photographer?id=joon-baek" aria-label="Previous photographer"><svg aria-hidden="true"><use href="#i-left"/></svg><img data-p="prev-face" src="images/portrait-09.webp" width="240" height="240" alt="" class="face"></a>
+    <div class="ph-id"><img class="face" data-p="face" src="images/portrait-01.webp" width="240" height="240" alt="Portrait of Ada Brennan"><h1 id="pp-h" class="ph-name" data-p="name">Ada Brennan</h1></div>
+    <a class="ph-nav" data-p="next" href="#/photographer?id=ilse-dahlgren" aria-label="Next photographer"><img data-p="next-face" src="images/portrait-05.webp" width="240" height="240" alt="" class="face"><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+  </div>
+  <div class="ph-actions"><a class="btn" data-p="commission" href="#/licensing?who=ada-brennan&amp;topic=other">Available for work</a><a class="btn" data-p="prints" href="#/prints?who=ada-brennan">Prints</a></div>
+  <div class="share"><button type="button" data-copy aria-label="Copy the link to this page"><svg aria-hidden="true"><use href="#i-link"/></svg></button><a href="mailto:?subject=A%20photographer%20at%20Tidemark" aria-label="Send this page by email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+  <nav class="ph-tabs" aria-label="On this page"><a href="#ph-profile">Profile</a><a href="#ph-work">Highlight</a><a href="#ph-stories" data-p="recent">Most recent</a></nav>
+  <div class="reel" data-p="work" aria-label="Selected pictures">
+    <button type="button" style="--r:1.6" data-i="0"><img src="images/harbour.webp" width="1920" height="1200" alt="A pier in fog"></button>
+    <button type="button" style="--r:1.5" data-i="1"><img src="images/ferry.webp" width="1400" height="934" alt="A couple at the stern rail of a ferry"></button>
+    <button type="button" style="--r:1.6" data-i="2"><img src="images/snowfield.webp" width="1400" height="875" alt="Walkers crossing a snowfield"></button>
+  </div>
+  <blockquote class="quote" id="ph-profile"><span data-p="quote">“Fog takes things away. What is left is a person and a lamp post.”</span><cite data-p="cite">– Ada Brennan</cite></blockquote>
+  <div class="ph-bio">
+    <dl class="pfacts">
+      <dt class="sr">Born</dt><dd data-p="born">b. 1979, Cork</dd>
+      <dt class="sr">Lives in</dt><dd data-p="lives">Based in Galway</dd>
+      <dt class="sr">Status</dt><dd data-p="status">Member</dd>
+      <dt class="sr">Commissions</dt><dd><a data-p="commission2" href="#/licensing?who=ada-brennan&amp;topic=other">Available for commissions and assignments</a></dd>
+    </dl>
+    <div class="bio" data-p="bio">Ada Brennan photographs the coast she grew up on: harbours, ferries and the people who keep working when the weather turns.</div>
+  </div>
+  <section class="sec wrap" id="ph-work" aria-labelledby="sw-h">
+    <h2 id="sw-h" class="sec-title">Selected works</h2>
+    <div class="featured" data-p="featured">
+      <div><span class="kicker" data-f="cat">Arts &amp; Culture</span><h3 class="card-title"><a data-f="link" href="#/story?id=fog-season">Fog Season: Ten Winters on the Harbour Wall</a></h3><p class="by" data-f="who">Ada Brennan</p><p data-f="dek">For ten winters Ada Brennan walked the same harbour wall on the mornings the fog came in.</p><a class="btn" data-f="open" href="#/story?id=fog-season">Open story</a></div>
+      <a data-f="pic" href="#/story?id=fog-season" tabindex="-1" aria-hidden="true"><img data-f="img" src="images/harbour.webp" width="1920" height="1200" alt=""></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="ph-stories" aria-labelledby="ps-h">
+    <h2 id="ps-h" class="sec-title">Most recent</h2>
+    <ul class="grid" data-p="stories"></ul>
+  </section>
+  <section class="sec wrap center" aria-labelledby="all-h">
+    <h2 id="all-h" class="sec-title">Tidemark photographers</h2>
+    <a class="btn" href="#/photographers">View all photographers</a>
+  </section>
+</section>
+
+<dialog class="viewer" id="viewer" aria-label="Picture viewer">
+  <div class="viewer-top"><span data-v="count"></span><button class="icon-btn" type="button" data-v="close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <figure><img data-v="img" src="images/harbour.webp" width="1920" height="1200" alt=""></figure>
+  <div class="viewer-foot"><button class="icon-btn" type="button" data-v="-1" aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-left"/></svg></button><span data-v="caption"></span><button class="icon-btn" type="button" data-v="1" aria-label="Next picture"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div>
+</dialog>
+
+<!-- ==================== Prints ==================== -->
+<section data-view="prints" aria-labelledby="pr-h">
+  <header class="page-head">
+    <h1 id="pr-h" class="caps">Prints</h1>
+    <p class="intro">Signed and numbered prints, made in our own darkroom on fibre-based paper and sent framed or rolled. Every sale pays the photographer first.</p>
+  </header>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="tabs" data-filter="kind" role="group" aria-label="Show prints">
+        <button class="tab" type="button" data-value="all" aria-pressed="true">All prints</button>
+        <button class="tab" type="button" data-value="bw" aria-pressed="false">Black and white</button>
+        <button class="tab" type="button" data-value="colour" aria-pressed="false">Colour</button>
+      </div>
+      <div class="tools-end">
+        <div class="select"><label class="sr" for="p-who">Photographer</label><select id="p-who"><option value="">All photographers</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div>
+        <div class="select"><label class="sr" for="sort">Sort prints</label><select id="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div>
+      </div>
+    </div>
+    <p class="count" data-count="kind" aria-live="polite" style="margin:-20px 0 32px">9 prints</p>
+    <ul class="prints" id="print-list">
+      <li class="print" data-id="harbour-wall" data-kind="bw" data-price="320" data-who="ada-brennan" data-key="harbour" data-year="2025"><a href="#/print?id=harbour-wall"><span class="wall"><span class="who">Ada Brennan</span><span class="framed" style="--r:1.6"><img src="images/harbour.webp" width="1920" height="1200" alt="Harbour Wall, a pier in fog"></span></span><h3 class="card-title">Harbour Wall, Galway</h3><p class="price">From $320</p></a></li>
+      <li class="print" data-id="crossing" data-kind="bw" data-price="280" data-who="tomas-ferraz" data-key="crossing" data-year="2024"><a href="#/print?id=crossing"><span class="wall"><span class="who">Tomás Ferraz</span><span class="framed" style="--r:1.5"><img src="images/crossing.webp" width="1400" height="934" alt="Crossing, people and shadows from above"></span></span><h3 class="card-title">Crossing, Lisbon</h3><p class="price">From $280</p></a></li>
+      <li class="print" data-id="salt-rakers" data-kind="colour" data-price="260" data-who="amara-kone" data-key="saltpans" data-year="2026"><a href="#/print?id=salt-rakers"><span class="wall"><span class="who">Amara Koné</span><span class="framed" style="--r:1.5"><img src="images/saltpans.webp" width="1400" height="934" alt="Salt pans from above"></span></span><h3 class="card-title">Salt Rakers, Lac Rose</h3><p class="price">From $260</p></a></li>
+      <li class="print" data-id="last-bus" data-kind="colour" data-price="300" data-who="noor-haddad" data-key="bus-window" data-year="2025"><a href="#/print?id=last-bus"><span class="wall"><span class="who">Noor Haddad</span><span class="framed" style="--r:0.8"><img src="images/bus-window.webp" width="1080" height="1350" alt="Rain on a bus window at night"></span></span><h3 class="card-title">Last Bus, Line 12</h3><p class="price">From $300</p></a></li>
+      <li class="print" data-id="white-months" data-kind="bw" data-price="340" data-who="ilse-dahlgren" data-key="snowfield" data-year="2022"><a href="#/print?id=white-months"><span class="wall"><span class="who">Ilse Dahlgren</span><span class="framed" style="--r:1.6"><img src="images/snowfield.webp" width="1400" height="875" alt="Walkers on a snowfield"></span></span><h3 class="card-title">White Months, No. 7</h3><p class="price">From $340</p></a></li>
+      <li class="print" data-id="sea-pool" data-kind="colour" data-price="380" data-who="lucia-marin" data-key="seapool" data-year="2024"><a href="#/print?id=sea-pool"><span class="wall"><span class="who">Lucía Marín</span><span class="framed" style="--r:1"><img src="images/seapool.webp" width="1100" height="1100" alt="A sea pool from above"></span></span><h3 class="card-title">Sea Pool, January</h3><p class="price">From $380</p></a></li>
+      <li class="print" data-id="platform-four" data-kind="bw" data-price="420" data-who="kenji-iwata" data-key="platform" data-year="2023"><a href="#/print?id=platform-four"><span class="wall"><span class="who">Kenji Iwata</span><span class="framed" style="--r:0.667"><img src="images/platform.webp" width="960" height="1440" alt="A figure in a shaft of light on a platform"></span></span><h3 class="card-title">Platform Four</h3><p class="price">From $420</p></a></li>
+      <li class="print" data-id="washing-lines" data-kind="colour" data-price="240" data-who="esi-owusu" data-key="laundry" data-year="2026"><a href="#/print?id=washing-lines"><span class="wall"><span class="who">Esi Owusu</span><span class="framed" style="--r:0.8"><img src="images/laundry.webp" width="1080" height="1350" alt="Washing lines across an alley"></span></span><h3 class="card-title">Washing Lines, Accra</h3><p class="price">From $240</p></a></li>
+      <li class="print" data-id="rooftops" data-kind="colour" data-price="240" data-who="esi-owusu" data-key="rooftop" data-year="2025"><a href="#/print?id=rooftops"><span class="wall"><span class="who">Esi Owusu</span><span class="framed" style="--r:1.6"><img src="images/rooftop.webp" width="1400" height="875" alt="Children jumping on a rooftop at dusk"></span></span><h3 class="card-title">After School, Rooftops</h3><p class="price">From $240</p></a></li>
+    </ul>
+    <div class="empty" data-empty="kind" hidden><p>No prints by this photographer yet.</p><a class="btn" href="#/prints">All prints</a></div>
+  </div>
+</section>
+
+<!-- ==================== Print ==================== -->
+<section data-view="print" aria-labelledby="pd-h">
+  <div class="wrap pd">
+    <div class="wall"><span class="framed" data-pr="frame" style="--r:1.6"><img data-pr="img" src="images/harbour.webp" width="1920" height="1200" alt="Harbour Wall, a pier in fog"></span></div>
+    <div class="pd-info">
+      <span class="kicker">Signed print</span>
+      <h1 id="pd-h" class="title" data-pr="title">Harbour Wall, Galway</h1>
+      <p class="by"><a data-pr="who" href="#/photographer?id=ada-brennan">Ada Brennan</a> · <span data-pr="year">2025</span></p>
+      <fieldset class="opts" data-opt="size">
+        <legend class="label">Size and edition</legend>
+        <label class="opt"><input type="radio" name="size" value="s" checked><span>30 × 40 cm</span><small data-size="s">Edition of 50 · $320</small></label>
+        <label class="opt"><input type="radio" name="size" value="m"><span>50 × 70 cm</span><small data-size="m">Edition of 20 · $680</small></label>
+        <label class="opt"><input type="radio" name="size" value="l"><span>80 × 120 cm</span><small data-size="l">Edition of 5 · $1,440</small></label>
+      </fieldset>
+      <fieldset class="opts" data-opt="finish">
+        <legend class="label">Finish</legend>
+        <label class="opt"><input type="radio" name="finish" value="rolled" checked><span>Unframed, sent rolled</span><small>Included</small></label>
+        <label class="opt"><input type="radio" name="finish" value="black"><span>Black ash frame</span><small>+ $180</small></label>
+        <label class="opt"><input type="radio" name="finish" value="oak"><span>Pale oak frame</span><small>+ $220</small></label>
+      </fieldset>
+      <p class="total"><span class="label">Total</span><output id="pr-total">$320</output></p>
+      <button class="btn solid" type="button" id="add" style="width:100%">Add to cart</button>
+      <p class="note" id="add-note" aria-live="polite"></p>
+      <div class="more">
+        <details><summary>Paper and printing<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Silver gelatin or pigment print on fibre-based paper, made in our darkroom and checked by the photographer, who signs and numbers each one on the back.</p></details>
+        <details><summary>Shipping and returns<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Rolled prints ship in a tube within five working days; framed prints within three weeks. Returns are accepted within fourteen days if the print arrives damaged.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Cart ==================== -->
+<section data-view="cart" aria-labelledby="cart-h">
+  <header class="page-head"><h1 id="cart-h" class="caps">Cart</h1></header>
+  <div class="narrow">
+    <ul class="lines" id="lines"></ul>
+    <div class="empty" id="cart-empty"><p>Your cart is empty.</p><a class="btn" href="#/prints">Browse prints</a></div>
+    <div class="sum" id="cart-sum" hidden>
+      <p class="total" style="margin:0;gap:24px"><span class="label">Subtotal</span><output id="subtotal">$0</output></p>
+      <p class="muted" style="margin:0;font-size:var(--fs-small)">Shipping and taxes are calculated at checkout.</p>
+      <button class="btn solid" type="button" id="checkout">Checkout</button>
+      <p class="note" id="checkout-note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Learn ==================== -->
+<section data-view="learn" aria-labelledby="learn-h">
+  <figure class="cover">
+    <img src="images/rooftop.webp" width="1400" height="875" alt="Two children jumping on a rooftop at dusk, the city behind them">
+    <figcaption class="cover-cap">
+      <h1 id="learn-h" class="big">Learn with Tidemark</h1>
+      <p>Small workshops led by the photographers, in the cities where they work and online, for photographers at every stage.</p>
+      <a class="btn on-photo" href="#learn-about">About</a>
+    </figcaption>
+  </figure>
+  <section class="sec wrap split" id="learn-about" aria-labelledby="mentor-h">
+    <img class="reveal" src="images/contact-sheet.webp" width="1400" height="934" alt="A contact sheet on a light table, marked in red grease pencil">
+    <div>
+      <h2 id="mentor-h" class="big2">The Long Edit</h2>
+      <p>A year of monthly conversations with one photographer, for people working on a book or a long story. Six places a year, chosen from your contact sheets.</p>
+      <a class="btn solid" href="#/licensing?topic=learn">Ask about a place</a>
+    </div>
+  </section>
+  <section class="sec wrap" aria-labelledby="ws-list-h">
+    <div class="big-head">
+      <h2 id="ws-list-h" class="big2">Workshops</h2>
+      <div class="tabs" data-filter="mode" role="group" aria-label="Show workshops">
+        <button class="tab" type="button" data-value="all" aria-pressed="true">All</button>
+        <button class="tab" type="button" data-value="person" aria-pressed="false">In person</button>
+        <button class="tab" type="button" data-value="online" aria-pressed="false">Online</button>
+      </div>
+    </div>
+    <p class="count sr" data-count="mode" aria-live="polite">5 workshops</p>
+    <ul class="wcards" id="sessions">
+      <li data-id="reading-light" data-mode="person"><a class="wcard" href="#/workshop?id=reading-light"><span class="wmeta"><span class="where">Stockholm, Sweden</span> • <span class="when">9–13 Feb 2027</span></span><span class="what">Reading the Light</span><span class="who">Ilse Dahlgren</span><span class="seats low">4 places left</span></a></li>
+      <li data-id="street-from-above" data-mode="person"><a class="wcard" href="#/workshop?id=street-from-above"><span class="wmeta"><span class="where">Lisbon, Portugal</span> • <span class="when">15–19 Mar 2027</span></span><span class="what">The Street From Above</span><span class="who">Tomás Ferraz</span><span class="seats">7 places left</span></a></li>
+      <li data-id="editing-a-story" data-mode="online"><a class="wcard" href="#/workshop?id=editing-a-story"><span class="wmeta"><span class="where">Online, six Tuesdays</span> • <span class="when">From 13 Apr 2027</span></span><span class="what">Editing a Story</span><span class="who">Teodor Mihai</span><span class="seats">Open</span></a></li>
+      <li data-id="working-at-night" data-mode="person"><a class="wcard" href="#/workshop?id=working-at-night"><span class="wmeta"><span class="where">Busan, South Korea</span> • <span class="when">20–24 May 2027</span></span><span class="what">Working at Night</span><span class="who">Noor Haddad</span><span class="seats low">Waiting list</span></a></li>
+      <li data-id="first-photobook" data-mode="online"><a class="wcard" href="#/workshop?id=first-photobook"><span class="wmeta"><span class="where">Online, four Thursdays</span> • <span class="when">From 3 Jun 2027</span></span><span class="what">Your First Photobook</span><span class="who">Kenji Iwata</span><span class="seats">Open</span></a></li>
+    </ul>
+  </section>
+  <section class="sec wrap split rev" aria-labelledby="online-h">
+    <img class="reveal" src="images/platform.webp" width="960" height="1440" alt="One figure waiting in a shaft of light on a station platform" style="max-height:560px;width:auto;margin-inline:auto">
+    <div>
+      <span class="label">On demand</span>
+      <h2 id="online-h" class="big2">Online Courses</h2>
+      <p>Short recorded courses by the photographers, with their own contact sheets and notes, to watch at your own pace.</p>
+      <a class="btn solid" href="#/licensing?topic=learn">Ask for the list</a>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== Workshop ==================== -->
+<section data-view="workshop" aria-labelledby="ws-h">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/learn">Learn</a><span aria-hidden="true">/</span><a href="#/learn">Workshops</a><span aria-hidden="true">/</span><span data-w="crumb">Reading the Light</span></nav>
+  <div class="wrap pd">
+    <figure><img data-w="img" src="images/snowfield.webp" width="1400" height="875" alt="A line of walkers crossing a snowfield below bare trees."><figcaption class="credit" data-w="credit">© Ilse Dahlgren / Tidemark</figcaption></figure>
+    <div class="pd-info">
+      <span class="kicker" data-w="kind">Workshop · In person</span>
+      <h1 id="ws-h" class="ws-title"><span data-w="title" style="display:inline;color:inherit">Reading the Light</span> <span data-w="by">Ilse Dahlgren</span></h1>
+      <dl class="kv">
+        <div><dt class="label">Dates</dt><dd data-w="when">9–13 Feb 2027</dd></div>
+        <div><dt class="label">Where</dt><dd data-w="where">Stockholm, Sweden</dd></div>
+        <div><dt class="label">Led by</dt><dd><a data-w="who" href="#/photographer?id=ilse-dahlgren">Ilse Dahlgren</a></dd></div>
+        <div><dt class="label">Places</dt><dd data-w="seats">4 places left</dd></div>
+        <div><dt class="label">Fee</dt><dd data-w="fee">$1,450</dd></div>
+      </dl>
+      <a class="btn solid" href="#apply" style="width:100%">Apply for a place</a>
+      <p class="muted" data-w="dek" style="margin-top:24px">Five days in Stockholm in the shortest light of the year, photographing the city between ten and three and editing every evening.</p>
+    </div>
+  </div>
+  <section class="sec wrap" aria-labelledby="prog-h">
+    <h2 id="prog-h" class="sec-title">The programme</h2>
+    <div class="prose" style="margin-top:0">
+      <ol class="days" data-w="days">
+        <li>Portfolio reviews and a walk to find your subject.</li>
+        <li>Photographing all day; a first edit of the contact sheets.</li>
+        <li>Photographing alone; the photographer’s own sheets.</li>
+        <li>The sequence: twelve pictures in an order that tells something.</li>
+        <li>Prints on the wall and a small show.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="sec wrap" id="apply" aria-labelledby="apply-h">
+    <h2 id="apply-h" class="sec-title">Apply for a place</h2>
+    <div class="form-grid">
+      <div>
+        <form data-form="apply" novalidate>
+          <div class="fields">
+            <div class="field"><label class="label" for="a-name">Name</label><input class="input" id="a-name" name="name" autocomplete="name" required aria-describedby="a-name-e"><p class="error" id="a-name-e" aria-live="polite"></p></div>
+            <div class="field"><label class="label" for="a-email">Email</label><input class="input" id="a-email" name="email" type="email" autocomplete="email" required aria-describedby="a-email-e"><p class="error" id="a-email-e" aria-live="polite"></p></div>
+            <div class="field full"><label class="label" for="a-link">Link to your work</label><input class="input" id="a-link" name="link" type="url" placeholder="https://" required aria-describedby="a-link-e"><p class="error" id="a-link-e" aria-live="polite"></p></div>
+            <div class="field full"><label class="label" for="a-level">How long have you been photographing?</label><div class="select" style="display:block"><select class="input" id="a-level" name="level" required aria-describedby="a-level-e"><option value="">Choose one</option><option>Less than two years</option><option>Two to five years</option><option>More than five years</option><option>It is my job</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div><p class="error" id="a-level-e" aria-live="polite"></p></div>
+            <div class="field full"><label class="label" for="a-why">What would you like to work on?</label><textarea class="input" id="a-why" name="why" minlength="40" required aria-describedby="a-why-e" data-too-short="A few sentences, please (40 characters or more)."></textarea><p class="error" id="a-why-e" aria-live="polite"></p></div>
+            <div class="field full"><label class="check"><input type="checkbox" name="terms" required aria-describedby="a-terms-e"><span>I have read the <a href="#/legal">terms and the privacy notice</a>.</span></label><p class="error" id="a-terms-e" aria-live="polite"></p></div>
+          </div>
+          <button class="btn solid" type="submit">Send application</button>
+        </form>
+        <div class="success" data-success="apply" hidden tabindex="-1" role="status">
+          <span class="kicker">Application received</span>
+          <p class="title">Thank you, <span data-echo="name"></span>.</p>
+          <p class="muted">We will read your work and write to <span data-echo="email"></span> within ten days about a place on <span data-echo="workshop"></span>.</p>
+          <button class="btn" type="button" data-again>Send another</button>
+        </div>
+      </div>
+      <aside class="aside" aria-label="About applying">
+        <div><span class="label">Places</span><p>Twelve per workshop. We read every application and keep a waiting list.</p></div>
+        <div><span class="label">Bursaries</span><p>Two places on each workshop are free for photographers who could not otherwise come.</p></div>
+        <div><span class="label">Questions</span><p><a href="#/licensing?topic=learn">Write to the learning team</a></p></div>
+      </aside>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== Licensing ==================== -->
+<section data-view="licensing" aria-labelledby="lic-h">
+  <header class="page-head">
+    <h1 id="lic-h" class="caps">Licensing</h1>
+    <p class="intro">Every picture in the archive can be licensed for editorial, books, exhibitions and advertising. Tell the picture desk what you need and an editor will answer the same working day.</p>
+  </header>
+  <div class="wrap form-grid">
+    <div>
+      <form data-form="licensing" novalidate>
+        <div class="fields">
+          <div class="field"><label class="label" for="l-name">Name</label><input class="input" id="l-name" name="name" autocomplete="name" required aria-describedby="l-name-e"><p class="error" id="l-name-e" aria-live="polite"></p></div>
+          <div class="field"><label class="label" for="l-email">Email</label><input class="input" id="l-email" name="email" type="email" autocomplete="email" required aria-describedby="l-email-e"><p class="error" id="l-email-e" aria-live="polite"></p></div>
+          <div class="field"><label class="label" for="l-org">Publication or company</label><input class="input" id="l-org" name="org" autocomplete="organization"></div>
+          <div class="field"><label class="label" for="l-use">Use</label><div class="select" style="display:block"><select class="input" id="l-use" name="use" required aria-describedby="l-use-e"><option value="">Choose one</option><option value="editorial">Editorial</option><option value="book">Book or catalogue</option><option value="exhibition">Exhibition</option><option value="advertising">Advertising</option><option value="learn">A workshop question</option><option value="other">Something else</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div><p class="error" id="l-use-e" aria-live="polite"></p></div>
+          <div class="field full"><label class="label" for="l-who">Photographer, if you know</label><div class="select" style="display:block"><select class="input" id="l-who" name="who"><option value="">Any photographer</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+          <div class="field full"><label class="label" for="l-msg">What do you need?</label><textarea class="input" id="l-msg" name="message" minlength="20" required aria-describedby="l-msg-e" placeholder="The pictures, the size, where and how long they will run" data-too-short="A little more, please (20 characters or more)."></textarea><p class="error" id="l-msg-e" aria-live="polite"></p></div>
+        </div>
+        <button class="btn" type="submit">Send to the picture desk</button>
+      </form>
+      <div class="success" data-success="licensing" hidden tabindex="-1" role="status">
+        <span class="kicker">Request sent</span>
+        <p class="title">Thank you, <span data-echo="name"></span>.</p>
+        <p class="muted">An editor will reply to <span data-echo="email"></span> today with pictures and a quote for <span data-echo="use"></span> use.</p>
+        <button class="btn" type="button" data-again>Send another</button>
+      </div>
+    </div>
+    <aside class="aside" aria-label="Picture desk">
+      <div><span class="label">Picture desk</span><p><a href="mailto:desk@tidemark.example">desk@tidemark.example</a><br>+1 555 0148</p></div>
+      <div><span class="label">Hours</span><p>Monday to Friday, 9:00 to 19:00, Lisbon time</p></div>
+      <div><span class="label">Commissions</span><p>To commission a photographer for a story or a campaign, choose “Something else” and tell us the dates.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== About ==================== -->
+<section data-view="about" aria-labelledby="about-h">
+  <header class="page-head">
+    <h1 id="about-h" class="h1">About the cooperative</h1>
+  </header>
+  <blockquote class="quote" style="margin-top:0">“We started the cooperative so that the pictures would stay with the people who took them.”<cite>– From the founding letter, 1994</cite></blockquote>
+  <div class="prose">
+    <p>Tidemark was founded in 1994 by six photographers who wanted to keep the rights to their own pictures. It is still owned by the photographers, who vote on every new member and every rule.</p>
+    <p>The agency keeps the archive, sells prints, licenses pictures and runs the workshops. The photographers keep their copyright, decide what they photograph and take the larger part of every fee.</p>
+  </div>
+  <figure class="feature reveal">
+    <img src="images/ferry.webp" width="1400" height="934" alt="A couple at a ferry rail">
+    <figcaption class="credit">Across the strait, 2024. © Mira Sokolova / Tidemark</figcaption>
+  </figure>
+  <section class="sec wrap" aria-labelledby="join-h">
+    <h2 id="join-h" class="sec-title">How a photographer joins</h2>
+    <ol class="steps">
+      <li><span class="kicker">Year one</span><h3 class="title">Nominee</h3><p>Proposed by a member and accepted by a vote. Shows a body of work at the annual meeting.</p></li>
+      <li><span class="kicker">Year two</span><h3 class="title">Associate</h3><p>Presents new work a year later. Takes part in stories, prints and workshops.</p></li>
+      <li><span class="kicker">Year three</span><h3 class="title">Member</h3><p>Voted in by two thirds of the members, and becomes an owner of the cooperative.</p></li>
+    </ol>
+  </section>
+  <section class="sec wrap" aria-labelledby="off-h">
+    <h2 id="off-h" class="sec-title">Offices</h2>
+    <ul class="offices">
+      <li><span class="label">Lisbon</span><p>Rua das Gaivotas 14<br>1200-202 Lisbon</p></li>
+      <li><span class="label">Busan</span><p>32 Haeun-daero, 4th floor<br>Haeundae-gu, Busan</p></li>
+      <li><span class="label">Montreal</span><p>5120 Boulevard Saint-Laurent<br>Montreal, Quebec</p></li>
+    </ul>
+  </section>
+</section>
+
+<!-- ==================== Legal ==================== -->
+<section data-view="legal" aria-labelledby="legal-h">
+  <header class="page-head"><h1 id="legal-h" class="caps">Privacy and terms</h1></header>
+  <div class="narrow legal">
+    <h2 id="privacy">Privacy</h2>
+    <p>We keep the details you give us in a form only for as long as we need them to answer you, and never sell them. The newsletter can be left with one click from any letter.</p>
+    <h2 id="terms">Terms</h2>
+    <p>Every picture on this site is copyright the photographer and may not be used without a licence. Prints are sold as described on each print page; editions are closed when the last print is sold.</p>
+    <h2 id="cookies">Cookies</h2>
+    <p>This site stores your colour choice, the letter bar and your cart in your own browser. It sets no tracking cookies.</p>
+  </div>
+</section>
+
+<!-- ==================== 404 ==================== -->
+<section data-view="404" aria-labelledby="nf-h">
+  <div class="notfound">
+    <span class="kicker">Error 404</span>
+    <h1 id="nf-h" class="h1">This page is not in the archive</h1>
+    <a class="btn" href="#/">Back to the front page</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot">
+    <nav aria-labelledby="f1"><h2 id="f1">Tidemark</h2><ul><li><a href="#/stories">Stories</a></li><li><a href="#/photographers">Photographers</a></li><li><a href="#/prints">Prints</a></li><li><a href="#/learn">Learn</a></li></ul></nav>
+    <nav aria-labelledby="f2"><h2 id="f2">About</h2><ul><li><a href="#/about">The cooperative</a></li><li><a href="#/about">How to join</a></li><li><a href="#/licensing">Licensing</a></li></ul></nav>
+    <nav aria-labelledby="f3"><h2 id="f3">Shop</h2><ul><li><a href="#/cart">Cart</a></li><li><a href="#/legal">Shipping and returns</a></li><li><a href="#/licensing">Contact</a></li></ul></nav>
+    <nav aria-labelledby="f4"><h2 id="f4">Policies</h2><ul><li><a href="#/legal">Privacy</a></li><li><a href="#/legal">Terms</a></li><li><a href="#/legal">Cookies</a></li></ul></nav>
+  </div>
+  <div class="foot-bottom"><p>© 2026 Tidemark Photos</p><a href="#/legal">Privacy policy</a><a href="#/legal">Terms and conditions</a><span class="foot-icons"><a href="mailto:desk@tidemark.example" aria-label="Write to the picture desk"><svg aria-hidden="true"><use href="#i-mail"/></svg></a><a href="#main" aria-label="Back to the top"><svg aria-hidden="true"><use href="#i-up"/></svg></a></span></div>
+</footer>
+
+<div class="letterbar" id="letterbar" data-capture-hide>
+  <form class="lb" data-form="newsletter" novalidate>
+    <button class="lb-title" type="button" aria-expanded="false" aria-controls="lb-row">Stay in touch</button>
+    <div class="lb-row" id="lb-row">
+      <label class="lb-label" for="nl-email">Enter your email address:</label>
+      <div class="lb-field"><input id="nl-email" name="email" type="email" autocomplete="email" required aria-describedby="nl-email-e"><p class="error" id="nl-email-e" aria-live="polite"></p></div>
+      <button class="icon-btn lb-go" type="submit" aria-label="Subscribe"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </form>
+  <p class="lb-done" data-success="newsletter" hidden tabindex="-1" role="status">Thank you. The next letter arrives on Friday at <span data-echo="email"></span>.</p>
+  <button class="icon-btn lb-close" type="button" aria-label="Close the newsletter bar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  let ready = false;
+  /* If anything fails before the first view is shown, drop the js class so every view stays readable */
+  const unhide = () => { if (!ready) root.classList.remove("js"); };
+  window.addEventListener("error", unhide);
+  try {
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+
+  /* ---------- Storage (sandbox-safe) ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: white by default following the system; black behind the toggle ---------- */
+  const themeButton = one("#theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+  }
+  const saved = store.get("tidemark-theme");
+  applyTheme(saved === "light" || saved === "dark" ? saved : systemDark.matches ? "dark" : "light");
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    store.set("tidemark-theme", next);
+  });
+  systemDark.addEventListener("change", (event) => { if (!store.get("tidemark-theme")) applyTheme(event.matches ? "dark" : "light"); });
+
+  /* ---------- The letter bar: fixed to the bottom; the close button hides it for good; on phones the title opens the field ---------- */
+  const bar = one("#letterbar");
+  const closeBar = () => { bar.hidden = true; root.classList.add("bar-closed"); };
+  if (store.get("tidemark-bar") === "closed") closeBar();
+  one(".lb-close", bar).addEventListener("click", () => { closeBar(); store.set("tidemark-bar", "closed"); });
+  one(".lb-title", bar).addEventListener("click", (event) => {
+    const open = bar.classList.toggle("open");
+    event.currentTarget.setAttribute("aria-expanded", String(open));
+    if (open) one("#nl-email").focus();
+  });
+
+  /* ---------- Pictures: paths written out in full so inline.mjs can embed them. [path, width, height, alt, place and year] ---------- */
+  const IMAGES = {
+    harbour: ["images/harbour.webp", 1920, 1200, "A figure under an umbrella walks along a concrete pier into thick fog.", "Galway Bay, Ireland, 2025"],
+    ferry: ["images/ferry.webp", 1400, 934, "A couple at the stern rail of a ferry, the sun on the water.", "The morning boat, 2024"],
+    snowfield: ["images/snowfield.webp", 1400, 875, "A line of walkers crossing a snowfield below bare trees.", "Västerbotten, Sweden, 2022"],
+    crossing: ["images/crossing.webp", 1400, 934, "People on a zebra crossing seen from above, with long shadows.", "Lisbon, Portugal, 2024"],
+    saltpans: ["images/saltpans.webp", 1400, 934, "Pink and white salt pans seen from above, workers raking.", "Lac Rose, Senegal, 2026"],
+    "bus-window": ["images/bus-window.webp", 1080, 1350, "Rain on a bus window at night, street lights blurred behind it.", "Line 12, Beirut, 2025"],
+    laundry: ["images/laundry.webp", 1080, 1350, "Washing lines strung across a narrow alley, two figures far down it.", "Jamestown, Accra, 2026"],
+    seapool: ["images/seapool.webp", 1100, 1100, "A sea pool on the rocks seen from above, swimmers in their lanes.", "Valparaíso, Chile, 2024"],
+    platform: ["images/platform.webp", 960, 1440, "One figure waiting in a shaft of light on a station platform.", "Osaka, Japan, 2023"],
+    market: ["images/market.webp", 1400, 934, "People walking past lit market stalls under strings of bulbs.", "Busan, South Korea, 2026"],
+    rooftop: ["images/rooftop.webp", 1400, 875, "Two children jumping on a rooftop at dusk.", "Accra, Ghana, 2025"],
+    "contact-sheet": ["images/contact-sheet.webp", 1400, 934, "A contact sheet marked in red grease pencil, a loupe on top.", "Bucharest, Romania, 2026"],
+  };
+  const keyOf = (src) => Object.keys(IMAGES).find((k) => IMAGES[k][0] === src);
+  const setImg = (img, key, alt) => {
+    const [src, w, h, text] = IMAGES[key];
+    img.src = src; img.width = w; img.height = h; img.alt = alt ?? text;
+  };
+
+  /* ---------- Photographers: what the round portrait does not say ---------- */
+  const PEOPLE = {
+    "joon-baek": { born: "1984, Busan", lives: "Seoul", quote: "The market is loudest at three in the morning, and nobody poses.", bio: "Joon Baek photographs cities after dark: markets, night buses and the people who work while others sleep.", work: ["market", "bus-window", "rooftop"] },
+    "ada-brennan": { born: "1979, Cork", lives: "Galway", quote: "Fog takes things away. What is left is a person and a lamp post.", bio: "Ada Brennan photographs the coast she grew up on: harbours, ferries and the people who keep working when the weather turns.", work: ["harbour", "ferry", "snowfield"] },
+    "ilse-dahlgren": { born: "1968, Umeå", lives: "Stockholm", quote: "I walk until the field forgets me, then I start.", bio: "Ilse Dahlgren photographs the north on foot. Her books follow walks, not places.", work: ["snowfield", "harbour", "platform"] },
+    "tomas-ferraz": { born: "1990, Porto", lives: "Lisbon", quote: "From four floors up, everyone is a shape and a shadow.", bio: "Tomás Ferraz photographs streets from windows and bridges, looking down at the patterns people make.", work: ["crossing", "laundry", "rooftop"] },
+    "noor-haddad": { born: "1986, Amman", lives: "Beirut", quote: "Rain on the glass does half the work.", bio: "Noor Haddad works at night, mostly on public transport, photographing the city through glass and rain.", work: ["bus-window", "market", "crossing"] },
+    "kenji-iwata": { born: "1975, Sapporo", lives: "Osaka", quote: "A platform after the last train is the quietest room in a city.", bio: "Kenji Iwata photographs stations and the minutes people spend waiting in them.", work: ["platform", "crossing", "ferry"] },
+    "amara-kone": { born: "1994, Dakar", lives: "Dakar", quote: "Work makes the landscape; I photograph both.", bio: "Amara Koné photographs work and the landscapes it makes, from salt lagoons to fishing beaches.", work: ["saltpans", "seapool", "laundry"] },
+    "lucia-marin": { born: "1982, Valparaíso", lives: "Valparaíso", quote: "From the cliff, a summer is a page of colour.", bio: "Lucía Marín photographs the edge of the sea in summer, from above, where people become shapes.", work: ["seapool", "saltpans", "rooftop"] },
+    "teodor-mihai": { born: "1988, Cluj", lives: "Bucharest", quote: "The best frame is rarely the first one.", bio: "Teodor Mihai is a photographer and picture editor who teaches sequencing.", work: ["contact-sheet", "crossing", "platform"] },
+    "esi-owusu": { born: "1996, Kumasi", lives: "Accra", quote: "Children own the roofs for one hour a day.", bio: "Esi Owusu photographs neighbourhoods in colour, at the hours when children own the streets.", work: ["laundry", "rooftop", "market"] },
+    "mira-sokolova": { born: "1977, Varna", lives: "Sofia", quote: "The ferry is where people tell the truth.", bio: "Mira Sokolova has photographed the ferries and crossings of the Black Sea for twenty years.", work: ["ferry", "harbour", "snowfield"] },
+    "hana-weiss": { born: "1985, Leipzig", lives: "Berlin", quote: "A building is finished when someone walks through it.", bio: "Hana Weiss photographs architecture and the few people who pass through it.", work: ["crossing", "platform", "laundry"] },
+  };
+
+  /* ---------- Story bodies (the first story is written in the page itself): [dek, paragraphs] ---------- */
+  const STORIES = {
+    "across-the-strait": ["When the bridge closed, the ferry became the only road. Mira Sokolova rode it every day for a month.", ["For four weeks the crossing took forty minutes instead of four, and commuters learned the deckhands’ names.", "Sokolova photographed from the stern, where people stood to smoke, to phone home, or to watch the town get smaller."]],
+    "salt-rakers": ["On the pink lagoon, salt is still raked by hand. Amara Koné spent the dry season with the women who rake it.", ["The work starts before the heat, waist-deep in brine so dense that nobody sinks.", "Koné photographed from above and from the water, to show both the pattern the work makes and the people who make it."]],
+    "night-routes": ["The last bus leaves the centre at 00:40. Noor Haddad rode it for a winter.", ["Night buses carry the people who keep a city running: nurses, bakers, guards and cleaners.", "Haddad photographed the city as they see it on the way home: blurred, lit and wet."]],
+    "white-months": ["Ilse Dahlgren’s new book follows thirty winter walks across the same frozen field.", ["The book has no captions and no map. Each spread is one walk, photographed at the same hour.", "It is printed in four tones of grey on uncoated paper."]],
+    "from-above": ["Tomás Ferraz explains how a fourth-floor window became his studio.", ["From above, people stop being faces and start being shapes, and shadows do the storytelling.", "He waits for low sun, when every shadow is three times as long as the person who casts it."]],
+    "washing-lines": ["In the old quarter, washing lines say who lives where. Esi Owusu photographed them for a year.", ["A white school shirt means a child; a row of overalls means a workshop downstairs.", "Owusu photographed from the street, looking up, at the hour the sun reaches the bottom of the alley."]],
+    "sea-pool": ["Lucía Marín spent a summer above the sea pool, photographing the swimmers from the cliff.", ["The pool fills with every high tide. By ten the lanes belong to the regulars; by noon, to everyone.", "From the cliff top, towels become colour and swimmers become marks on a page."]],
+    "last-train": ["Kenji Iwata’s sixth book collects ten years of pictures taken after the last train.", ["Iwata photographs platforms in the minutes after the last departure, when almost nobody is left.", "The book runs from the first station on the line to the last, one platform per spread."]],
+    "market-hours": ["The market opens at midnight. Joon Baek has photographed it for six years.", ["Under the bulbs the colours are louder than in daylight: chillies, persimmons, the blue of the ice boxes.", "Baek works with one small camera and no flash, so the traders forget he is there."]],
+    rooftops: ["After school, the rooftops become playgrounds. Esi Owusu photographed one summer of them.", ["The roofs are flat, warm and higher than any wall.", "Owusu photographed at dusk, against the light, so the children are shapes and the sky does the rest."]],
+    "contact-sheet": ["Teodor Mihai explains how an editor reads a contact sheet, and why the best frame is rarely the first.", ["A contact sheet records thinking: where the photographer stopped, moved closer, waited and gave up.", "Mark everything that surprises you, then choose. A box means yes, a cross means no, a dot means look again."]],
+  };
+  const FIRST_DEK = "For ten winters Ada Brennan walked the same harbour wall on the mornings the fog came in. The pictures are of almost nothing, and of everyone who still goes out.";
+
+  /* ---------- Prints: sizes multiply the starting price; finishes add a fixed amount and change the frame ---------- */
+  const SIZES = { s: ["30 × 40 cm", 1, 50], m: ["50 × 70 cm", 2.125, 20], l: ["80 × 120 cm", 4.5, 5] };
+  const FINISHES = { rolled: ["Unframed", 0], black: ["Black ash frame", 180], oak: ["Pale oak frame", 220] };
+  const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const priceOf = (base, size) => Math.round((base * SIZES[size][1]) / 10) * 10;
+
+  /* ---------- Workshops ---------- */
+  const WORKSHOPS = {
+    "reading-light": { kind: "In person", fee: 1450, dek: "Five days in Stockholm in the shortest light of the year, photographing the city between ten and three and editing every evening.", days: ["Portfolio reviews and a walk to find your subject.", "Photographing all day; a first edit of the contact sheets.", "Photographing alone; the photographer’s own sheets.", "The sequence: twelve pictures in an order that tells something.", "Prints on the wall and a small show."] },
+    "street-from-above": { kind: "In person", fee: 1200, dek: "Five days in Lisbon photographing streets from windows, stairs and bridges.", days: ["Finding high places.", "Morning light and long shadows.", "Waiting for the street to arrange itself.", "The edit and the sequence.", "A small show."] },
+    "editing-a-story": { kind: "Online", fee: 480, dek: "Six evenings online learning to choose and order pictures, with your own contact sheets.", days: ["Reading a contact sheet.", "What a picture must do.", "Openings, middles and endings.", "Pairs and spreads.", "Captions.", "Your story, edited together."] },
+    "working-at-night": { kind: "In person", fee: 1350, dek: "Five nights in Busan photographing markets, buses and harbours by the light that is already there.", days: ["Settings and walking at night.", "The night market.", "Rain, glass and reflections.", "The harbour before dawn.", "Edit, prints and breakfast."] },
+    "first-photobook": { kind: "Online", fee: 420, dek: "Four evenings online taking a body of work from loose prints to a book dummy.", days: ["A book, not an album.", "Sequencing and pacing.", "Paper, size and binding.", "Your dummy, reviewed."] },
+  };
+
+  /* ---------- Router: #/view?query; state first, so it works when the frame refuses URL changes ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = {
+    home: "Tidemark: documentary photographs from a cooperative of twelve photographers",
+    stories: "Stories · Tidemark", photographers: "Photographers · Tidemark", prints: "Prints · Tidemark", cart: "Cart · Tidemark",
+    learn: "Learn · Tidemark", licensing: "Licensing · Tidemark", about: "About the cooperative · Tidemark", legal: "Privacy and terms · Tidemark", "404": "Page not found · Tidemark",
+  };
+  /* Which header link stays underlined for each child view */
+  const section = { story: "stories", photographer: "photographers", print: "prints", workshop: "learn" };
+  let current = one("[data-view].is-active");
+  function parse(hash) {
+    if (!hash || !hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
+    const [path, query = ""] = hash.slice(2).split("?");
+    return { view: path || "home", params: new URLSearchParams(query) };
+  }
+  function show(route, { scroll = true } = {}) {
+    const p = route.params;
+    let name = views.has(route.view) ? route.view : "404";
+    if (name === "story" && !renderStory(p.get("id") || "fog-season")) name = "404";
+    if (name === "photographer" && !renderPerson(p.get("id") || "ada-brennan")) name = "404";
+    if (name === "print" && !renderPrint(p.get("id") || "harbour-wall")) name = "404";
+    if (name === "workshop" && !renderWorkshop(p.get("id") || "reading-light")) name = "404";
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    document.title = titles[name] || titles.home;
+    const active = section[name] || name;
+    all(".nav a, .sheet-links a").forEach((a) => {
+      if (parse(a.getAttribute("href")).view === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (name === "stories") { preselect("f-cat", p.get("cat")) || (one("#f-cat").value = "all"); preselect("f-who", p.get("who")) || (one("#f-who").value = ""); applyStories(); }
+    if (name === "photographers") { one("#p-status").value = ["member", "associate", "nominee"].includes(p.get("status")) ? p.get("status") : "all"; applyPeople(); }
+    if (name === "prints") { printWho = PEOPLE[p.get("who")] ? p.get("who") : ""; one("#p-who").value = printWho; applyFilter("kind", p.get("kind") || "all"); }
+    if (name === "learn") applyFilter("mode", p.get("mode") || "all");
+    if (name === "cart") renderCart();
+    if (name === "licensing") { preselect("l-who", p.get("who")); preselect("l-use", p.get("topic")); }
+    if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    observeReveals(current);
+  }
+  function go(hash) {
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  function preselect(id, value) {
+    const select = document.getElementById(id);
+    if (value && select.querySelector(`option[value="${CSS.escape(value)}"]`)) { select.value = value; return true; }
+    return false;
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) {
+      event.preventDefault();
+      if (menu.open) menu.close();
+      go(href);
+    } else if (href.length > 1) {
+      const target = document.getElementById(href.slice(1));
+      if (target) { event.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); if (target.id === "main") target.focus?.(); }
+    }
+  });
+  window.addEventListener("popstate", () => show(parse(location.hash)));
+
+  /* ---------- Header: links fold into the menu whenever they do not fit on one line ---------- */
+  const header = one(".site-header");
+  const nav = one(".nav", header);
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+  function fitNav() {
+    header.classList.remove("compact");
+    if (getComputedStyle(nav).display !== "none" && nav.scrollWidth > nav.clientWidth + 1) header.classList.add("compact");
+  }
+  window.addEventListener("resize", fitNav);
+  document.fonts.ready.then(fitNav);
+  fitNav();
+
+  /* ---------- Reveal: sections arrive once and their pictures develop (visible without JS; timed fallback) ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  function observeReveals(scope) { all(".reveal:not(.in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("in")), 2500);
+
+  /* ---------- Cards: the story list is the source; strips and the explore grid are copies of its cards ---------- */
+  const cards = all("#story-list > .card");
+  const cardOf = (id) => cards.find((c) => c.dataset.id === id);
+  const nameOf = (id) => one(`.person[data-id="${id}"] span`)?.textContent ?? "";
+  const copy = (el) => { const c = el.cloneNode(true); c.hidden = false; c.classList.remove("enter"); return c; };
+  one("[data-strip='latest']").append(...cards.slice(0, 8).map(copy));
+  const printItems = all("#print-list > .print");
+  const printCard = (li) => {
+    const card = document.createElement("li");
+    card.className = "card";
+    card.innerHTML = `<a class="thumb" href="#/print?id=${li.dataset.id}" tabindex="-1"></a><span class="kicker">Signed print</span><h3 class="card-title"><a href="#/print?id=${li.dataset.id}"></a></h3><p class="by"></p>`;
+    one(".thumb", card).append(one("img", li).cloneNode());
+    one(".card-title a", card).textContent = one(".card-title", li).textContent;
+    one(".by", card).textContent = `${one(".who", li).textContent} · ${one(".price", li).textContent}`;
+    return card;
+  };
+  one("[data-strip='prints']").append(...[...printItems.slice(4), ...printItems.slice(0, 4)].map(printCard));
+  all(".strip-wrap").forEach((wrap) => {
+    const strip = one(".strip", wrap);
+    const buttons = all(".arrow", wrap);
+    const update = () => buttons.forEach((b) => { b.disabled = b.dataset.dir === "-1" ? strip.scrollLeft <= 2 : strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2; });
+    buttons.forEach((b) => b.addEventListener("click", () => strip.scrollBy({ left: Number(b.dataset.dir) * strip.clientWidth, behavior: "smooth" })));
+    strip.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+  /* Photographer selects are filled from the index */
+  ["#f-who", "#p-who", "#l-who"].forEach((sel) => one(sel).append(...all(".person").map((p) => new Option(one("span", p).textContent, p.dataset.id))));
+
+  /* ---------- Share: copy the address; a sandboxed frame may refuse the clipboard ---------- */
+  all("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(location.href); ok = true; } catch { ok = false; }
+    b.setAttribute("aria-label", ok ? "Link copied" : "Copy the address from the address bar");
+    b.title = b.getAttribute("aria-label");
+  }));
+
+  /* ---------- The archive: two selects, nine at a time, then "Load more" ---------- */
+  const PAGE = 9;
+  let storyLimit = PAGE;
+  function applyStories(more = false) {
+    if (!more) storyLimit = PAGE;
+    const cat = one("#f-cat").value, who = one("#f-who").value;
+    let shown = 0;
+    cards.forEach((el) => {
+      const ok = (cat === "all" || el.dataset.cat === cat) && (!who || el.dataset.who === who);
+      if (ok) shown += 1;
+      el.hidden = !ok || shown > storyLimit;
+    });
+    one("#more-stories").parentElement.hidden = shown <= storyLimit;
+    one("[data-count='cat']").textContent = `${shown} ${shown === 1 ? "story" : "stories"}`;
+    one("[data-empty='cat']").hidden = shown > 0;
+  }
+  ["#f-cat", "#f-who"].forEach((sel) => one(sel).addEventListener("change", () => applyStories()));
+  one("#more-stories").addEventListener("click", () => { storyLimit += PAGE; applyStories(true); });
+  one("[data-reset='cat']").addEventListener("click", () => { one("#f-cat").value = "all"; one("#f-who").value = ""; applyStories(); });
+
+  /* ---------- Tabs: prints by kind (and photographer), workshops by mode ---------- */
+  let printWho = "";
+  const FILTERS = {
+    kind: { items: () => printItems, match: (el, v) => (v === "all" || el.dataset.kind === v) && (!printWho || el.dataset.who === printWho), one: "print", many: "prints" },
+    mode: { items: () => all("#sessions > li"), match: (el, v) => v === "all" || el.dataset.mode === v, one: "workshop", many: "workshops" },
+  };
+  function applyFilter(group, value) {
+    const bar = one(`[data-filter="${group}"]`);
+    const tabs = all("[data-value]", bar);
+    const chosen = tabs.some((t) => t.dataset.value === value) ? value : "all";
+    tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.value === chosen)));
+    const f = FILTERS[group];
+    let shown = 0;
+    f.items().forEach((el) => { const ok = f.match(el, chosen); el.hidden = !ok; if (ok) shown += 1; });
+    let label = `${shown} ${shown === 1 ? f.one : f.many}`;
+    if (group === "kind" && printWho) label += ` by ${nameOf(printWho)}`;
+    one(`[data-count="${group}"]`).textContent = label;
+    const empty = one(`[data-empty="${group}"]`);
+    if (empty) empty.hidden = shown > 0;
+  }
+  all("[data-filter]").forEach((bar) => all("[data-value]", bar).forEach((tab) => tab.addEventListener("click", () => applyFilter(bar.dataset.filter, tab.dataset.value))));
+  one("#p-who").addEventListener("change", (event) => go(`#/prints${event.target.value ? `?who=${event.target.value}` : ""}`));
+  const sortSelect = one("#sort");
+  sortSelect.addEventListener("change", () => {
+    const order = [...printItems];
+    if (sortSelect.value !== "featured") order.sort((a, b) => (Number(a.dataset.price) - Number(b.dataset.price)) * (sortSelect.value === "low" ? 1 : -1));
+    one("#print-list").append(...order);
+  });
+
+  /* ---------- Photographers: filter by status; a letter shows only while someone under it does ---------- */
+  const people = all("#people > li");
+  const ids = people.filter((li) => li.dataset.id).map((li) => li.dataset.id);
+  const letters = new Set(people.filter((li) => li.dataset.letter).map((li) => li.dataset.letter));
+  one("[data-az]").innerHTML = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((L) => (letters.has(L) ? `<a href="#letter-${L}" aria-label="Photographers under ${L}">${L}</a>` : `<span aria-hidden="true">${L}</span>`)).join("");
+  people.forEach((li) => { if (li.dataset.letter) li.id = `letter-${li.dataset.letter}`; });
+  function applyPeople() {
+    const status = one("#p-status").value;
+    let shown = 0;
+    let letter = null;
+    let i = 0;
+    people.forEach((li) => {
+      li.classList.remove("enter");
+      if (li.dataset.letter) { letter = li; li.hidden = true; return; }
+      const ok = status === "all" || li.dataset.status === status;
+      li.hidden = !ok;
+      if (ok) { shown += 1; if (letter) letter.hidden = false; }
+    });
+    people.filter((li) => !li.hidden).forEach((li) => { li.style.setProperty("--i", String(i++ % 12)); void li.offsetWidth; li.classList.add("enter"); });
+    one("[data-count='status']").textContent = `${shown} ${shown === 1 ? "photographer" : "photographers"}`;
+    one("[data-empty='status']").hidden = shown > 0;
+  }
+  one("#p-status").addEventListener("change", applyPeople);
+
+  /* ---------- Story view: built from the card and STORIES; next story and explore more from the list ---------- */
+  const A = (key) => one(`[data-a="${key}"]`);
+  const firstBody = A("body").innerHTML;
+  function renderStory(id) {
+    const i = cards.findIndex((c) => c.dataset.id === id);
+    const card = cards[i];
+    if (!card || (id !== "fog-season" && !STORIES[id])) return false;
+    const key = keyOf(one("img", card).getAttribute("src"));
+    const who = card.dataset.who;
+    A("cat").textContent = one(".kicker", card).textContent;
+    A("cat").setAttribute("href", `#/stories?cat=${card.dataset.cat}`);
+    A("title").textContent = one(".card-title", card).textContent;
+    A("who").textContent = nameOf(who);
+    A("who").setAttribute("href", `#/photographer?id=${who}`);
+    A("date").textContent = card.dataset.date;
+    setImg(A("img"), key);
+    A("credit").textContent = `${IMAGES[key][4]}. © ${nameOf(who)} / Tidemark`;
+    const first = id === "fog-season";
+    A("extra").hidden = !first;
+    if (first) { A("dek").textContent = FIRST_DEK; A("body").innerHTML = firstBody; }
+    else {
+      const [dek, paragraphs] = STORIES[id];
+      A("dek").textContent = dek;
+      A("body").replaceChildren(...paragraphs.map((t) => Object.assign(document.createElement("p"), { textContent: t })));
+    }
+    const next = cards[(i + 1) % cards.length];
+    A("next").setAttribute("href", `#/story?id=${next.dataset.id}`);
+    A("next-title").textContent = one(".card-title", next).textContent;
+    A("next-who").textContent = nameOf(next.dataset.who);
+    const others = cards.filter((c) => c !== card && c !== next);
+    one("[data-more]").replaceChildren(...others.slice(0, 5).map(copy));
+    titles.story = `${one(".card-title", card).textContent} · Tidemark`;
+    return true;
+  }
+
+  /* ---------- Photographer view: name row with neighbours, reel, quote, facts and biography, selected work ---------- */
+  const P = (key) => one(`[data-p="${key}"]`);
+  const F = (key) => one(`[data-f="${key}"]`);
+  let viewing = [];
+  function renderPerson(id) {
+    const li = one(`.person[data-id="${CSS.escape(id)}"]`);
+    const data = PEOPLE[id];
+    if (!li || !data) return false;
+    const name = nameOf(id);
+    const at = ids.indexOf(id);
+    [["prev", ids[(at - 1 + ids.length) % ids.length]], ["next", ids[(at + 1) % ids.length]]].forEach(([dir, other]) => {
+      P(dir).setAttribute("href", `#/photographer?id=${other}`);
+      P(dir).setAttribute("aria-label", `${dir === "prev" ? "Previous" : "Next"} photographer: ${nameOf(other)}`);
+      P(`${dir}-face`).src = one(`.person[data-id="${other}"] img`).getAttribute("src");
+    });
+    P("face").src = one("img", li).getAttribute("src");
+    P("face").alt = `Portrait of ${name}`;
+    P("name").textContent = name;
+    P("quote").textContent = `“${data.quote}”`;
+    P("cite").textContent = `– ${name}`;
+    P("born").textContent = `b. ${data.born}`;
+    P("lives").textContent = `Based in ${data.lives}`;
+    P("status").textContent = li.dataset.status.replace(/^./, (c) => c.toUpperCase());
+    P("bio").textContent = data.bio;
+    ["commission", "commission2"].forEach((k) => P(k).setAttribute("href", `#/licensing?who=${id}&topic=other`));
+    P("prints").setAttribute("href", `#/prints?who=${id}`);
+    viewing = data.work.map((key) => ({ key, caption: `© ${name} / Tidemark` }));
+    P("work").replaceChildren(...viewing.map(({ key }, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.style.setProperty("--r", (IMAGES[key][1] / IMAGES[key][2]).toFixed(3));
+      b.dataset.i = String(i);
+      b.setAttribute("aria-label", `Open picture ${i + 1} of ${viewing.length}`);
+      const img = document.createElement("img");
+      setImg(img, key);
+      b.append(img);
+      return b;
+    }));
+    const theirs = cards.filter((c) => c.dataset.who === id);
+    const lead = theirs[0];
+    one("#ph-work").hidden = !lead;
+    if (lead) {
+      const href = `#/story?id=${lead.dataset.id}`;
+      F("cat").textContent = one(".kicker", lead).textContent;
+      F("link").textContent = one(".card-title", lead).textContent;
+      ["link", "open", "pic"].forEach((k) => F(k).setAttribute("href", href));
+      F("who").textContent = name;
+      F("dek").textContent = lead.dataset.id === "fog-season" ? FIRST_DEK : STORIES[lead.dataset.id][0];
+      setImg(F("img"), keyOf(one("img", lead).getAttribute("src")), "");
+    }
+    P("stories").replaceChildren(...theirs.slice(1).map(copy));
+    one("#ph-stories").hidden = theirs.length < 2;
+    P("recent").setAttribute("href", theirs.length < 2 ? "#ph-work" : "#ph-stories");
+    titles.photographer = `${name} · Tidemark`;
+    return true;
+  }
+
+  /* ---------- Viewer: one picture at a time on black, arrow keys to move ---------- */
+  const viewer = one("#viewer");
+  const V = (key) => one(`[data-v="${key}"]`, viewer);
+  let at = 0;
+  function showPicture(i) {
+    at = (i + viewing.length) % viewing.length;
+    setImg(V("img"), viewing[at].key);
+    V("caption").textContent = viewing[at].caption;
+    V("count").textContent = `${at + 1} / ${viewing.length}`;
+  }
+  P("work").addEventListener("click", (event) => {
+    const b = event.target.closest("button[data-i]");
+    if (!b || !viewing.length) return;
+    showPicture(Number(b.dataset.i));
+    viewer.showModal();
+  });
+  V("close").addEventListener("click", () => viewer.close());
+  V("-1").addEventListener("click", () => showPicture(at - 1));
+  V("1").addEventListener("click", () => showPicture(at + 1));
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showPicture(at - 1);
+    if (event.key === "ArrowRight") showPicture(at + 1);
+  });
+
+  /* ---------- Print view and cart ---------- */
+  const PR = (key) => one(`[data-pr="${key}"]`);
+  let printing = null;
+  function updateTotal() {
+    if (!printing) return;
+    const size = one("input[name=size]:checked").value;
+    const finish = one("input[name=finish]:checked").value;
+    one("#pr-total").textContent = money(priceOf(printing.base, size) + FINISHES[finish][1]);
+    PR("frame").classList.toggle("black", finish === "black");
+    PR("frame").classList.toggle("oak", finish === "oak");
+  }
+  function renderPrint(id) {
+    const li = printItems.find((p) => p.dataset.id === id);
+    if (!li) return false;
+    printing = { id, base: Number(li.dataset.price), title: one(".card-title", li).textContent };
+    PR("frame").style.setProperty("--r", one(".framed", li).style.getPropertyValue("--r"));
+    setImg(PR("img"), li.dataset.key, one("img", li).alt);
+    PR("title").textContent = printing.title;
+    PR("who").textContent = nameOf(li.dataset.who);
+    PR("who").setAttribute("href", `#/photographer?id=${li.dataset.who}`);
+    PR("year").textContent = li.dataset.year;
+    Object.entries(SIZES).forEach(([k, [, , ed]]) => { one(`[data-size="${k}"]`).textContent = `Edition of ${ed} · ${money(priceOf(printing.base, k))}`; });
+    one("input[name=size][value=s]").checked = true;
+    one("input[name=finish][value=rolled]").checked = true;
+    one("#add-note").textContent = "";
+    updateTotal();
+    titles.print = `${printing.title} · Tidemark`;
+    return true;
+  }
+  all(".opts input").forEach((input) => input.addEventListener("change", updateTotal));
+  let cart = [];
+  try { cart = JSON.parse(store.get("tidemark-cart") || "[]").filter((l) => printItems.some((p) => p.dataset.id === l.id)); } catch { cart = []; }
+  const saveCart = () => {
+    store.set("tidemark-cart", JSON.stringify(cart));
+    one("#cart-count").textContent = `(${cart.reduce((n, l) => n + l.qty, 0)})`;
+  };
+  one("#add").addEventListener("click", () => {
+    const size = one("input[name=size]:checked").value;
+    const finish = one("input[name=finish]:checked").value;
+    const line = cart.find((l) => l.id === printing.id && l.size === size && l.finish === finish);
+    if (line) line.qty += 1; else cart.push({ id: printing.id, size, finish, qty: 1 });
+    saveCart();
+    one("#add-note").innerHTML = `Added to your cart. <a href="#/cart">View cart</a>`;
+  });
+  const lineTotal = (l) => (priceOf(Number(printItems.find((p) => p.dataset.id === l.id).dataset.price), l.size) + FINISHES[l.finish][1]) * l.qty;
+  function renderCart() {
+    one("#lines").replaceChildren(...cart.map((l, i) => {
+      const li = printItems.find((p) => p.dataset.id === l.id);
+      const row = document.createElement("li");
+      row.className = "line";
+      row.innerHTML = `<span></span><div><p class="card-title"><a href="#/print?id=${l.id}"></a></p><p class="by"></p></div><div class="line-end"><span class="qty"><button type="button" data-step="-1" aria-label="One fewer">−</button><output aria-live="polite">${l.qty}</output><button type="button" data-step="1" aria-label="One more">+</button></span><span class="price">${money(lineTotal(l))}</span><button class="linkish" type="button" data-remove>Remove</button></div>`;
+      const img = document.createElement("img");
+      setImg(img, li.dataset.key, "");
+      one("span", row).replaceWith(img);
+      one(".card-title a", row).textContent = one(".card-title", li).textContent;
+      one(".by", row).textContent = `${nameOf(li.dataset.who)} · ${SIZES[l.size][0]} · ${FINISHES[l.finish][0]}`;
+      all("[data-step]", row).forEach((b) => b.addEventListener("click", () => { l.qty += Number(b.dataset.step); if (l.qty < 1) cart.splice(i, 1); saveCart(); renderCart(); }));
+      one("[data-remove]", row).addEventListener("click", () => { cart.splice(i, 1); saveCart(); renderCart(); });
+      return row;
+    }));
+    one("#subtotal").textContent = money(cart.reduce((n, l) => n + lineTotal(l), 0));
+    one("#cart-empty").hidden = cart.length > 0;
+    one("#cart-sum").hidden = cart.length === 0;
+    one("#checkout-note").textContent = "";
+  }
+  one("#checkout").addEventListener("click", () => { one("#checkout-note").textContent = "Checkout is not connected in this preview. Connect a payment provider to take orders."; });
+  saveCart();
+
+  /* ---------- Workshop view: facts from the card, description and days from WORKSHOPS ---------- */
+  const W = (key) => one(`[data-w="${key}"]`);
+  function renderWorkshop(id) {
+    const li = one(`#sessions > li[data-id="${CSS.escape(id)}"]`);
+    const data = WORKSHOPS[id];
+    if (!li || !data) return false;
+    const by = one(".who", li).textContent;
+    const who = Object.keys(PEOPLE).find((k) => nameOf(k) === by);
+    const title = one(".what", li).textContent;
+    W("kind").textContent = `Workshop · ${data.kind}`;
+    W("title").textContent = title;
+    W("crumb").textContent = title;
+    W("by").textContent = by;
+    W("dek").textContent = data.dek;
+    W("when").textContent = one(".when", li).textContent;
+    W("where").textContent = one(".where", li).textContent;
+    W("seats").textContent = one(".seats", li).textContent;
+    W("who").textContent = by;
+    W("who").setAttribute("href", `#/photographer?id=${who}`);
+    W("fee").textContent = money(data.fee);
+    setImg(W("img"), PEOPLE[who].work[0]);
+    W("credit").textContent = `© ${by} / Tidemark`;
+    W("days").classList.toggle("weekly", data.kind === "Online");
+    W("days").replaceChildren(...data.days.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+    titles.workshop = `${title} · Tidemark`;
+    return true;
+  }
+
+  /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
+     The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
+     blocks submission before the submit event fires, while the click still arrives, including the one Enter triggers. ---------- */
+  const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please enter a valid address.", tooShort: "Please write a little more." };
+  function checkField(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (!error) return true;
+    const v = field.validity;
+    let text = "";
+    if (v.valueMissing) text = field.type === "checkbox" ? "Please tick this box to continue." : field.tagName === "SELECT" ? "Please choose one." : messages.valueMissing;
+    else if (v.typeMismatch) text = field.type === "email" ? "Please enter a valid email address." : "Please enter a full link, starting with https://";
+    if (!text && field.minLength > 0 && field.value.trim().length < field.minLength) text = field.dataset.tooShort || messages.tooShort;
+    error.textContent = text;
+    field.setAttribute("aria-invalid", String(Boolean(text)));
+    return !text;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form);
+    fields.forEach((field) => field.addEventListener(field.tagName === "SELECT" || field.type === "checkbox" ? "change" : "blur", () => checkField(field)));
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const button = one("[type=submit]", form);
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const valid = fields.map(checkField).every(Boolean);
+      if (!valid) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true;
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => {
+          const key = el.dataset.echo;
+          const field = form.elements[key];
+          if (key === "workshop") el.textContent = W("title").textContent;
+          else if (!field) el.textContent = "";
+          else if (field.tagName === "SELECT") el.textContent = field.selectedOptions[0].textContent.toLowerCase();
+          else el.textContent = key === "name" ? field.value.trim().split(/\s+/)[0] : field.value.trim();
+        });
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        button.disabled = false;
+      }, 600);
+    });
+    one("[data-again]", success)?.addEventListener("click", () => {
+      form.reset();
+      fields.forEach((f) => { f.removeAttribute("aria-invalid"); const e = document.getElementById(f.getAttribute("aria-describedby")); if (e) e.textContent = ""; });
+      success.hidden = true;
+      form.hidden = false;
+      one("input", form).focus();
+    });
+  });
+
+  /* ---------- Start ---------- */
+  show(parse(location.hash), { scroll: false });
+  ready = true;
+  } catch (error) {
+    root.classList.remove("js");
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>

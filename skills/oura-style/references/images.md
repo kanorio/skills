@@ -1,6 +1,6 @@
 # Pictures and images
 
-Two kinds of picture carry this style: **product renders** on a transparent background, which sit on oat cards and inside the hero panel, and **warm lifestyle photographs** for the story cards, the journal and the about page. Both share one warm, soft, low-contrast grade, so they belong to the same room.
+Two kinds of picture carry this style: **product renders** on a transparent background, which stand straight on the page in the shop and inside the hero and gallery panels, and **warm lifestyle photographs** for the photo heroes, story cards, bands, split rows, the journal and the about page. Both share one warm, soft, low-contrast grade, so they belong to the same room.
 
 ## The photographic language
 
@@ -16,12 +16,14 @@ Two kinds of picture carry this style: **product renders** on a transparent back
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
 | Hero render | about 20:9, transparent | 1600 x 720 | `.hero-media img` | Products in the middle third, a ribbon of fabric running edge to edge. It crops from the bottom centre, so keep the products low and central. |
-| Product | 1:1, transparent | 800 x 800 | `IMAGES[id]` in the script; `.prod-media`, `#p-main` | The object stands on the lower fifth, centred, with a soft shadow; same scale across products. |
+| Product | 1:1, transparent | 800 x 800 | `IMAGES[id]` in the script; `.item img`, `#p-main`, `.spec-pic`, `.mlist img` | The object stands on the lower fifth, centred, with a soft shadow; same scale across products. |
+| Photo hero | fills the panel (portrait or landscape) | 1600 x 1200 or larger | `.photo-head > img` | A dark, calm photograph for light text (`data-head="photo"`), or a pale one with `.light`. Keep the top left quiet for the title. |
+| Edge and split photographs | about 4:3 | 1600 x 1200 or the story files | `.edge > img`, `.split-pic img`, `.scroll-row img`, `.pcard img` | One subject in the middle; the crop runs to the screen edge on one side. |
 | Story card | 4:5 | 960 x 1200 | `.story img` | Quiet top and bottom for the chip and caption. |
-| Journal card | 3:2 (cropped from 4:5 or 3:2) | 1200 x 800 or the story files | `.post-card .media img` | Keep the subject centred so a 4:5 file crops well. |
-| Feature card | fills the ink band card | the story files | `.feature img` | Darkened at the bottom by the scrim. |
-| Article | wide | 2400 x 1000 or the story files | `.wide img` | The subject sits in the middle band. |
-| About pair | 4:5 | 1200 x 1500 | `.pair img` | Studio, process, people at work. |
+| Journal cards and rows | cropped to the card | 1200 x 800 or the story files | `.ocard img`, `.post-row img` | Keep the subject centred so a 4:5 file crops well; overlay cards need a quiet lower half for the title. |
+| Feature and dropdown cards | fill the card | the story files | `.feature img`, `.mcard img`, `.promo img` | Darkened at the bottom by the scrim. |
+| Article | 4:3 | 1600 x 1200 or the story files | `.art-pic img` | The subject sits in the middle. |
+| About and club blocks | 4:5 | 1200 x 1500 | `.split img`, `.tab-panel img`, `.overlap img` | Studio, process, people at work. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | Oat panel, the mark and one line. Export as PNG for production. |
 
 Every `<img>` has `alt`, `width` and `height`. Alt text says what is in the picture ("A balm jar, a dropper bottle and a jar of bath salts resting on a fold of cream silk"). Pictures inside a link that already names the thing use `alt=""`. Do not add `loading="lazy"` in a single-file delivery (the pictures are embedded anyway, and full-page captures skip them); on a deployed site, lazy-load pictures below the first screen. Export WebP (with alpha for renders) or AVIF, under 300 KB each.
@@ -56,6 +58,6 @@ Never hotlink stock photos, and never use photographs, packaging, logos or rende
 
 ## Wordmark and favicon
 
-- The wordmark is live text: the brand name in the serif (`.brand`). If the brand has a real logo, put its SVG inside `.brand` at about 28px tall.
+- The wordmark is live text: the brand name in the light grotesk, uppercase and widely tracked (`.brand`), with no mark above or across any letter. If the brand has a real logo, put its SVG inside `.brand` at about 20px tall.
 - The favicon (`illustrations/mark.svg`) is an oat rounded square with a simple charcoal line drawing (the sample draws a rising moon over a hill). Keep it that simple.
 - `illustrations/chevron.svg` is the arrow inside selects; its mid-tone stroke reads on both themes.

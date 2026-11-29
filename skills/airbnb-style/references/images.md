@@ -1,6 +1,6 @@
 # Pictures and images
 
-This style is photo first: the picture is what a visitor clicks. Pictures fill rounded frames edge to edge, with no borders, frames or text on top except a small white badge and the heart.
+This style is photo first: the picture is what a visitor clicks. Pictures fill rounded frames edge to edge (20px corners on cards, 24px on large images), with no borders, frames or text on top except a small white badge and the heart.
 
 ## The photographic language
 
@@ -16,8 +16,12 @@ One photographer, one way of looking:
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Place card (2 or 3 per place) | 20:19 | 1200 x 1140 | `.card .slides img` | The first photo is the outside or the best view. Keep the top left and top right calm for the badge and heart. |
-| Experience card | 4:5 | 960 x 1200 | `.card.tall .card-media img` | The activity, not the host's portrait. |
+| Place card (2 or 3 per place) | 20:19 in rails, 4:3 in the list | 1200 x 1140 | `.card .slides img` | The first photo is the outside or the best view. Keep the top left and top right calm for the badge and heart; the 4:3 crop trims top and bottom. |
+| Experience card | 3:4 | 960 x 1280 | `.card.tall .card-media img` | The activity, not the host's portrait. |
+| Experience photo grid | 1:1, four of them | 1000 x 1000 | `.exp-photos img` | The activity, hands at work, the result, the place. Outer corners 36px, inner 6px. |
+| Timeline step | 1:1 | 400 x 400 | `.timeline img` | One moment per step, matching the step's title. |
+| Service cover and offers | 2:1 and 1:1 | 1600 x 800, 600 x 600 | `.svc-cover img`, `.offer img` | The work from above or close up; one dish, one print, one result per offer. |
+| Guide hero | 16:9 | 1920 x 1080 | `.guide-hero > img` | A wide landscape; the search card covers the left fifth. |
 | Listing mosaic | 1 large + 4 small | 1600 x 1200 and 800 x 600 | `.mosaic` | The large one matches the card's first photo. The four small ones are rooms and details. |
 | Where you'll sleep | 4:3 | 800 x 600 | `.sleep img` | One per bedroom. |
 | Host band and estimate | 16:10 and 1:1 | 1600 x 1000 | `.host-band img`, `.estimate img` | A lived-in room or the outside of a place. |
@@ -26,7 +30,7 @@ One photographer, one way of looking:
 | People | none | none | `.av` | Initials in colored circles unless the user supplies real photos. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | White ground, the mark, one headline and a drawn search bar. Export PNG for production. |
 
-Every `<img>` has `alt`, `width` and `height`. Use `loading="lazy"` only for pictures far below the first screen or inside dialogs, so screenshots and the first scroll are never blank. Alt text says what is in the picture ("A white cottage on a green cliff above the sea").
+Every `<img>` has `alt`, `width` and `height`. Do not use `loading="lazy"` in a single-file page: full-page screenshots and quick scrolls show blank frames. Alt text says what is in the picture ("A white cottage on a green cliff above the sea").
 
 ## Generating pictures
 
@@ -44,6 +48,19 @@ Generate at the source size, crop to the slot ratio, export WebP or AVIF under 3
 The template's pictures are flat illustrations in the same spirit: one place or scene, soft gradients for sky and light, warm glowing windows, three to six colors each, no text. Make new ones the same way as SVG files in `images/` and reference them with `<img>` like photos so they can be swapped later. Tell the user which pictures are placeholders.
 
 Never hot-link stock photos, and never use photos of a real listing, hotel or person unless the user supplies them with permission.
+
+## Raised illustrated icons
+
+The big choices (header tabs, phone tab pills, the guide's categories, stats cards, feature columns, reassurance notes) use small raised drawings instead of line icons. They are `<symbol>`s in the template's sprite (`#d-cabin`, `#d-canoe`, `#d-pot`, `#d-bread`, `#d-vase`, `#d-pine`, `#d-shield`, `#d-star`, `#d-tag`, `#d-key`, `#d-chat`) drawn on a 48-unit grid:
+
+- One object per icon, seen slightly from above; show a second face (a side wall, a lid, a rim) in a darker tone so it reads as solid.
+- Three to five colors, each a soft diagonal gradient from the shared set (`#g-wood`, `#g-roof`, `#g-coral`, `#g-copper`, `#g-steel`, `#g-gold`, `#g-green`, `#g-blue`, `#g-glow`), light from the top left.
+- A white highlight stroke or shape at about 20 to 40 percent opacity on the lit edge.
+- A soft elliptical shadow underneath (`#g-sh`), about two thirds of the object's width.
+- No outlines except where the shape needs one (the star), no text, no faces.
+- Sizes: 46px in desktop tabs, 30px in the compact search pill and phone pills, 40 to 44px in categories and stats, 72px over feature columns.
+
+Draw new ones the same way for the user's own categories (a surfboard, a tent, a camera) and keep the set consistent. Line icons (24px grid, 1.75 stroke) stay for amenities, rules, steps and controls.
 
 ## Brand mark and favicon
 

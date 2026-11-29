@@ -1,0 +1,51 @@
+# Pages and sections
+
+Every view in `assets/template.html` is a `<div class="view" data-view="name">` inside `<main>`, reached by `#/name` links. The header and footer sit outside the views and stay on every page. In a framework project each view becomes a real route with the same anatomy.
+
+## Recipes by kind of site
+
+Pick the closest recipe. Keep the section order; drop what the brief cannot fill.
+
+| Site | Views | Home sections, in order |
+|---|---|---|
+| Video production studio (the template) | home, work, project, services, pricing, quote, about, journal, post, faq, legal, 404 | hero, showreel stage, three panels, dark band of review cards, audience list with quote, recent work, closing call |
+| Online video course or school | home, work (as the course catalog; chips are topics), project (as a course page: the stage plays the trailer, chapters are lessons, facts are level, length and price, results are what students learn), services (as tracks or levels), pricing (as course prices or a membership), quote (as enrolment or a waitlist), about (as the teachers), journal, post, faq, legal, 404 | hero with the course promise, trailer stage, three panels (how lessons work), dark band (practice, feedback, certificate cards), audience list (who it is for), recent courses, closing call |
+| Video software or hosting product | home (the stage as a product demo), work (as customer stories), project (as a case study), services (as features), pricing (plans with a monthly and yearly switch), quote (as "Talk to sales" or a demo request), journal (as the blog or changelog), faq, legal, 404 | hero, product stage, feature panels with interface stills, dark band of interface cards, audience list by team, customer stories, closing call |
+| Animation, motion or wedding film studio | the studio recipe; rename kinds of film in the chips and services | the studio recipe |
+| Event recording or live production company | home, work (events), project (event page with the recap on the stage and chapters per talk), services, pricing (per day packages), quote (as a booking enquiry), about, faq, legal, 404 | hero, recap stage, panels (record, stream, deliver), dark band, audience list (conferences, festivals, companies), recent events, closing call |
+
+Header, footer, home and 404 always ship.
+
+## Section anatomy
+
+| Section | Classes and IDs | Contents and rules |
+|---|---|---|
+| Header | `header.top[data-top]`, `.top-in`, `.brand` (mark from `#i-mark`), `nav.nav` (links and `.dd` menus: `.dd-btn[aria-controls]` with `.dd-panel`), `.top-end` (`.top-contact`, `.top-cta`, `#theme-toggle` with `.lbl[data-theme-label]`) | Five items at most in `.nav`, two of them small menus. From 980px down the nav and the header button hide and the Contact link and theme switch show as icons with labels. |
+| Dock (phones and tablets) | `nav#menu.menu[data-capture-hide]` (the sheet), `nav.dock[data-capture-hide]` with `.dock-tabs` (`button#menu-btn`, three links) and `a.dock-cta` | Shown from 980px down, fixed 12px above the bottom; the body keeps 92px for it. Four tabs at most, each an icon over a one-word label; the cyan tile is the main action. `data-capture-hide` keeps it out of full-page preview shots. |
+| Hero | `section.hero.wrap` with `.eyebrow`, `h1.display`, `.lead`, `.actions` (`.btn.btn-cyan.go`, `.link.go`) | One H1 per view. The eyebrow names what the business is in two to four words. |
+| Video stage | `.bleed#reel > .stage[data-player="reel"]`: `img.frame[data-frame]`, `.stage-title` (`.av`, `b`, `small`), `p.cap[data-cap]`, `.bar` (`[data-play]`, `.track[data-track]` with `.cues[data-ticks]`, `.fill`, `.knob`, `[data-time]`, `[data-speed]`, `[data-cc]`) | The static `src` is the first frame for readers without JavaScript. The script loads chapters into it (`makePlayer(el).load({ len, chapters })`). |
+| Three panels | `.cols-3 > article.feat` with `.panel > .shot` (`img`, `.mini-bar`), `h3`, `p`, `.link.go` | Three kinds of work, features or lessons. The still sits in the panel; text below it. |
+| Dark band | `section.band > .section.wrap`, `.head.center`, `.cols-3 > article.pcard` (`.pshot`, `h3`, `p`, `.btn.btn-glass.go`) | One per page. `.pshot` vignettes: a review (`.shot` + `.marks` + `.bubble`), versions (`ul.vers`), formats (`.fmts` with `.shapes`, `.langs`, `.bubble`). Mark them `aria-hidden` and say the same thing in the card text. |
+| Audience list | `.split` with `figure.qmedia` (`img`, `blockquote.qcard`) and `ul.aud > li > a` (icon, `span`, `.ar` arrow) | Four to six rows. The picture turns black and white through CSS. The quote must come from a real client; otherwise drop the `.qcard`. |
+| Recent work | `.row-head` (H2 and `.link.go.boxed`), `.grid[data-recent]` | Filled by the script with copies of cards from `#/work`. Hidden without JavaScript (`.needs-js`). |
+| Closing call | `section.cta.center` with two `svg.ghost[viewBox]` kites, `h2`, `.lead`, `.actions` | Once per page at most. Swap the kite symbol for the user's own mark shape and keep a `viewBox` on each outer `svg`, or it shrinks to 150px. |
+| Work banner | `.banner` with `.collage` (ten `img[data-img]`, filled from `IMAGES`), `h1`, `.banner-side` (`p`, `.banner-actions` with `.btn-white` and `.btn-cyan.go`) | The page H1 sits in it. Use the work's own stills in the collage; without JavaScript the banner stays a plain dark block. |
+| Work grid | `.filters` (`.search` with `#work-q`, `.chips` of `button[data-filter]`), `[data-count]`, `.grid[data-work] > article.card[data-id][data-type]`, `.empty[data-empty]` | Cards are static HTML: the image, title and client here are the single source the project page, the showreel and recent work copy. `data-type` matches a chip's `data-filter`. |
+| Project (theater) | `.view.theater`: `.stage.stage-full[data-player="project"]` (`[data-p-av]`, `[data-p-name]`, `[data-p-by]`), `.proj` (`.back.go`, `[data-p-eyebrow]`, `[data-p-title]`, `.acts` with `[data-like]`, `[data-later]`, `[data-share]` and `#share-box`, `[data-p-brief]`, `[data-chapters]`, `[data-p-made]`, `aside.facts.panel` with `[data-p-facts]`, `[data-p-cta]`), `ul.results[data-p-results]`, `blockquote.pquote[data-p-quote]`, `[data-p-more]` | Dark in both themes. Rendered from `WORK[id]`; the static HTML is the first project for readers without JavaScript. Like and Watch later only remember the choice for the visit until a backend stores them. |
+| Services | `.cols-3 > article.panel.svc#<kind>` (icon, `h2.h3`, `p`, `p.from`, `.link.go`), `section#process` with `ol.steps` | Ids let other pages link to `#/services?at=<kind>`. |
+| Pricing | `.billing[data-billing]` (`[data-side]`, `.knob-track`, `.save`), `.plans > article.plan` (`.pop` with `.tag` for the recommended one, `.price[data-once][data-plan]`, `[data-unit]`, `a[data-plan-link]`, `ul.ticks`), `.wide-card`, `section#compare` with `.cmp[data-compare]` | Prices for both billing modes live on `.price`. The comparison is built by the script: `.cmp-head` copies each plan card into a panel (`.cmp-plan`, `.mini-tag` on the recommended one), then one `details.cmp-group` per group in `COMPARE` (`[group, [[label, cells]]]`) with a `table.compare`; the recommended column's cells get `.pop`. |
+| Quote form | `.form-wrap`: intro with `ul.next`, `.form-card > form[data-form="quote"]` and `.success[data-success="quote"]` (`[data-q-done-title]`, `[data-q-done]`, `[data-q-summary]`, `[data-again]`) | Fields as listed in the template; `#/quote?type=&package=` preselects the selects. |
+| About | `.media-still` in `.bleed`, `ul.icon-list`, a `.band` with `ul.stats`, `ul.team` | Stats and team are the user's real facts only. |
+| Journal and post | `.chips` of `button[data-cat]`, `.grid.posts > article.card.post-card[data-post][data-cat]` (`.label`, `h2`, `p`, `.meta`; the first card is featured from 900px), newsletter `form.inline-form[data-form="newsletter"]`; post: `[data-n-cat]`, `[data-n-title]`, `[data-n-meta]`, `img[data-n-art]`, `.article[data-n-body]` | The first article body is written in the page; the others come from `POSTS` as `[tag, text]` pairs. |
+| FAQ | `.faq-grid`, `.qa[data-faq]` with `#faq-q`, `h2` group labels, `details > summary` (plus icon) and `p`, `[data-faq-empty]` | Groups hide when none of their questions match the search. |
+| Legal and 404 | `.legal` with `#privacy`, `#terms`; 404 with a centered head and two actions | Link to sections with `#/legal?at=privacy`. |
+| Footer | `footer.foot`: `.foot-top` (H2, link list, `.btn` with `.arrow-chip`; FAQ prompt), `.foot-cols` (`h2.fh` group titles; the first group has `.fsub` columns with `h3` sub-heads), `.foot-base` (`.social` icon links, `.lang` select, copyright) | Keep the closing "Start a project" block; groups follow the user's views. Only add languages to the select that the site really has, or remove it. |
+
+## Routing and data
+
+- Routes are hash links (`#/work`, `#/project?id=built-by-hand`). The router shows one view, sets the title as "<H1> · <brand>", marks the nav link (projects count as Work, posts as Journal), stops both players and scrolls to `?at=<id>` when given. It keeps working from state when a sandboxed frame refuses URL changes.
+- Query parameters: `#/work?type=documentary&q=lake`, `#/project?id=…`, `#/post?id=…`, `#/pricing?bill=plan`, `#/quote?type=brand&package=brand`, `?at=` on any view (`#/?at=reel` scrolls to the home stage, `#/quote?at=contact` to the contact details).
+- The router also closes the header menus and the dock's menu sheet, and marks the current item in the nav, the menu sheet and the dock.
+- Script data, top to bottom: `IMAGES` (every image path written out in full, used by `img[data-img]` and the player chapters), `WORK` (one entry per card id: kind, year, len in seconds, formats, brief, made, results, quote, chapters), `REEL_IDS` (the projects in the home showreel, sixteen seconds each), `COMPARE`, `POSTS`.
+- To add a project: add an `article.card` to `[data-work]` with a new `data-id`, `data-type`, image, title and client, then a matching entry in `WORK`. To remove one, delete both. Keep at least three.
+- Running times are in seconds and drive the stage clock, the chapter cues and the facts panel. Chapters start at 0 and stay in order.

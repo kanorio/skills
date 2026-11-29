@@ -4,11 +4,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The home page opens on one full screen of aurora through fluted glass: one glowing, widely spaced white title, one frosted white pill, one short line, and a row of quick links at the foot. Nothing else above the fold.
-- [ ] Each aurora surface has one glowing title at most; inner headings are solid, heavy and never glow.
-- [ ] Inner pages are plain white (night blue in dark) with one aurora surface each.
-- [ ] Colour comes from the aurora only; buttons on white pages are the one blue, buttons on aurora are the white pill.
-- [ ] White text on aurora stays readable to the bottom edge (`.deep` where needed); dark text only on pale `.au-dawn` in light mode.
+- [ ] The home page is one full screen of aurora through fluted glass: one glowing, widely spaced white title, one frosted white pill, one short line, a row of quick links and the footer.
+- [ ] Inner headings are solid weight 600 and never glow.
+- [ ] Colour comes from the glass only; buttons on white and pale glass are the azure, the button on the night aurora is the white pill.
+- [ ] The home page is one screen with nothing below it, and the footer sits on the glass on every one-screen view (home, download, sign-up, 404).
+- [ ] The glow and the night aurora appear only on the home hero and the 404; inner heads use pale ice or dawn glass with dark text.
+- [ ] Form submits are full-width 12px buttons; the footer is one centred line of links and the copyright.
 - [ ] Copy is calm and short, with no hype, lorem ipsum, exclamation marks or em dashes.
 
 ## Pictures
@@ -20,9 +21,9 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Motion and performance
 
-- [ ] Only the hero and the closing band drift; everything else is still, and the drift pauses off screen.
-- [ ] No `backdrop-filter` on aurora layers; only `transform` and `opacity` animate.
-- [ ] With reduced motion the aurora is still and everything appears at once.
+- [ ] Only the home hero drifts; everything else is still, and the drift pauses off screen.
+- [ ] No `backdrop-filter` on the glass layers; only `transform`, `opacity` and the dropdown blur animate.
+- [ ] With reduced motion the glass is still and everything appears at once.
 - [ ] Content is visible with JavaScript turned off.
 
 ## Completeness and interactions
@@ -30,7 +31,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every header link, dropdown item, card, row, footer link and pill reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] The current header link is blue on every view, including views that borrow one (`navOf`).
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
-- [ ] Download tabs work with a mouse and the arrow keys; `?p=` preselects one; the hero pill names the visitor's platform; download buttons point at real files or store listings.
+- [ ] `?p=` opens each platform's download screen; the hero pill names the visitor's platform; download and build buttons point at real files or store listings; the scan cards encode real links or are removed.
 - [ ] The release list, story and event filters, billing switch, help search and copy buttons all respond, with an empty message when nothing matches.
 - [ ] Every form shows an error under each invalid field without moving the button, a sending state, and a success panel.
 - [ ] Document titles change per view.
@@ -39,15 +40,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px, light and dark.
 - [ ] The header never wraps; below 1100px the links fold into the sheet.
-- [ ] The hero stays one screen; the title stacks into two lines below 820px; the platform row becomes a 3 by 2 grid on phones.
-- [ ] No horizontal page scrolling at any width (`document.documentElement.scrollWidth <= innerWidth`); tables, checksums and the version list scroll inside themselves.
+- [ ] One-screen views stay one screen; the title stacks into two lines below 820px; the platform row stays one row of six with labels under the icons on phones; the footer line fits without covering the platforms.
+- [ ] No horizontal page scrolling at any width (`document.documentElement.scrollWidth <= innerWidth`); tables and the help topics scroll inside themselves.
 - [ ] Touch targets are at least 44px (footer links at least 24px).
 
 ## Accessibility
 
 - [ ] Landmarks: header, nav, main, footer; one `h1` per view.
-- [ ] Text contrast meets WCAG 2.2 AA in both themes, including small text on aurora and blue links on `--surface`.
-- [ ] Focus rings are visible on every interactive element, white on aurora.
+- [ ] Text contrast meets WCAG 2.2 AA in both themes, including dark text on pale glass and azure links on `--surface`.
+- [ ] Focus rings are visible on every interactive element, white on the night aurora.
 - [ ] Form fields have labels; errors are announced and linked with `aria-describedby`.
 
 ## Sandbox

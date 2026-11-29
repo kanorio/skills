@@ -1,6 +1,6 @@
 # Motion
 
-Motion here is slow light. The aurora behind the hero and the closing band drifts over half a minute, as if the sky were moving behind the glass; the title, pill and version line rise once when the page opens; sections rise a little as they arrive. Everything else is still.
+Motion here is slow light. The aurora behind the home hero drifts over half a minute, as if the sky were moving behind the glass; the title, pill and version line rise once when the page opens. Everything else is still: the pale glass on inner pages never moves.
 
 ## Tokens
 
@@ -20,19 +20,20 @@ The drift uses `ease-in-out` over 26s (the light) and 19s (the flutes), alternat
 | `.live::before` (the light) | translate and scale a few percent | always, while on screen |
 | `.live .flutes` (the refracted copy) | slide up and down 6 to 7 percent | always, while on screen |
 | `.hero-in` children | fade in and rise 18px, 120ms apart | page load |
-| `.reveal` blocks | fade in and rise 18px | entering the viewport, once |
+| `.reveal` blocks (optional, none in the sample) | fade in and rise 18px | entering the viewport, once |
 | Views | fade in | changing route |
 | `.pill` | lift 1px and turn fully white | hover |
 | Story covers | lift 3px | hover on the card |
+| Header dropdown | fades in and the page behind blurs (filter on `main` and the footer) | hover or focus |
+| Scan card on phone links | fades in and rises 4px | hover or focus |
 | Arrows in `.link` and `.more` | slide 3px right | hover |
-| Header dropdown | fade in; the chevron turns | hover or focus |
 
-Only `.live` surfaces (the hero and the closing band) animate on their own. Cards, covers, page heads and the mixer are still, so a page with many aurora surfaces costs nothing at rest.
+Only the `.live` home hero animates on its own. Covers, page heads, the download and sign-up glass are still, so a page with many glass surfaces costs nothing at rest.
 
 ## How it is built
 
 - The drift animates only `transform` on two layers, so it runs on the compositor; an IntersectionObserver adds `.is-off` to pause it while the band is off screen.
-- The glass is a static repeating gradient (`::after`); it never animates. No `backdrop-filter` on the aurora; the one glass panel that blurs (`.mix-glass`) sits on a still card.
+- The glass is a static repeating gradient (`::after`); it never animates. No `backdrop-filter` on the aurora; the only blurs are the frosted shapes (`filter: blur`), the story page backdrop and the round previous and next buttons, all on still surfaces.
 - Entrances use `@keyframes` with fill mode `both`, so they play even when the class is added the moment the page loads.
 - `.reveal` hides content only under the `js` class. An IntersectionObserver adds `is-in`; a timer adds it to everything after 2.5 seconds in case the observer never fires (sandboxed frames, print, screenshots).
 

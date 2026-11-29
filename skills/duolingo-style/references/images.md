@@ -41,6 +41,11 @@ An image-generation tool can help explore a pose: ask for "a flat vector cartoon
 
 The colored bubbles in the strip, course cards and signup tiles are HTML (`.word` plus a color class), not images: one short word each (a greeting for languages, a symbol or short word for other subjects, such as "1+2", "abc" or "do re"). Keep them in Latin script unless the page language uses another.
 
+## Blog covers and the phone frame
+
+- **Covers** are HTML, not images: a 16:10 block in one saturated toy color (`.post-cover`, `--c`) with a 16px radius, holding a white speech bubble (`.cover-word`) with one short word or one reward icon, or a feature drawing for the featured post and the article. Vary the color from card to card; never a pale wash, never text longer than three words.
+- **Phone frame** (`.phone`): a lesson screen drawn in HTML inside a thick sky frame. Use it to show the product in a feature row; change `--c` for another product color. It is decorative and `aria-hidden`.
+
 ## Photos
 
 Use photos only when the user supplies them: the classroom, teachers, real lessons. Children's photos need the owner's confirmation that they have consent; otherwise use the drawings. Keep one treatment: bright daylight, cropped 4:3 for places and 1:1 for people, inside a 16px radius (`--r-media`) with no border, and never behind text. Never hot-link stock photos. Every image has `alt`, `width` and `height`; images below the first screen of a deployed site get `loading="lazy"` (the single-file page embeds everything, so it skips it).

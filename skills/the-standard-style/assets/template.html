@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Allnighter: a 112-room hotel on Tannery Row, Port Calder</title>
+<meta name="description" content="A hotel for people who come alive after dark: 112 rooms with walls of glass, a rooftop bar, a basement diner open till four, and something on every night.">
+<meta property="og:title" content="The Allnighter, Tannery Row">
+<meta property="og:description" content="Check in late. Check out later. 112 rooms, a rooftop bar and a diner that never quite closes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Fonts: a heavy condensed sans for everything loud, a friendly grotesque for reading ---------- */
+@font-face { font-family: "Oswald"; src: url("fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Karla"; src: url("fonts/karla-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+
+/* ---------- Tokens: white (light, default). One red does everything: type, frames, panels, shadows ---------- */
+:root {
+  color-scheme: light;
+  --bg: oklch(99.4% 0.002 25);         /* plain white page */
+  --surface: oklch(97.4% 0.008 25);    /* form panels, quiet bands */
+  --text: oklch(57% 0.215 27.5);       /* red: headlines, nav, labels, short copy */
+  --ink: oklch(25% 0.02 25);           /* long reading: articles, legal, what people type */
+  --text-muted: oklch(46% 0.07 25);
+  --border: oklch(57% 0.215 27.5);     /* every frame is red */
+  --hair: oklch(89% 0.035 25);         /* hairlines between rows */
+  --red: oklch(57% 0.215 27.5);        /* the one red: panels, buttons, offset shadows */
+  --on-red: oklch(99.4% 0.002 25);
+  --white: oklch(99.4% 0.002 25);      /* type and buttons on photographs, in both themes */
+  --focus: oklch(25% 0.02 25);
+  --photo: oklch(24% 0.03 25);         /* behind pictures while they load */
+  --cond: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --sans: "Karla", "Helvetica Neue", Arial, sans-serif;
+  --fs-display: clamp(3.25rem, 1.5rem + 6.6vw, 9rem);
+  --fs-h1: clamp(2.75rem, 1.6rem + 4.4vw, 6.25rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3.75rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-label: 1rem;
+  --page: 1680px;
+  --gutter: clamp(16px, 0.6rem + 1.2vw, 28px);
+  --gap: clamp(28px, 3.4vw, 48px);
+  --sec: clamp(56px, 7vw, 112px);
+  --hh: 72px;
+  --fast: 160ms;
+  --base: 420ms;
+  --slow: 900ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* ---------- Tokens: night (dark). Near-black, the same red for panels and buttons, a lighter red for type ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(16.5% 0.012 25); --surface: oklch(21.5% 0.016 25); --text: oklch(68% 0.19 26); --ink: oklch(94% 0.01 40);
+  --text-muted: oklch(76% 0.04 30); --border: oklch(62% 0.2 27); --hair: oklch(33% 0.04 25); --focus: oklch(94% 0.01 40); --photo: oklch(12% 0.01 25);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: oklch(16.5% 0.012 25); --surface: oklch(21.5% 0.016 25); --text: oklch(68% 0.19 26); --ink: oklch(94% 0.01 40);
+    --text-muted: oklch(76% 0.04 30); --border: oklch(62% 0.2 27); --hair: oklch(33% 0.04 25); --focus: oklch(94% 0.01 40); --photo: oklch(12% 0.01 25);
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--hh) + 12px); -webkit-text-size-adjust: 100%; }
+html.snap { scroll-snap-type: y proximity; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.55 var(--sans); }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; background: var(--photo); }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.on-red :focus-visible, .on-photo :focus-visible { outline-color: var(--white); }
+.skip { position: absolute; left: 8px; top: -80px; z-index: 60; background: var(--red); color: var(--on-red); padding: 12px 16px; font: 600 1rem/1 var(--cond); text-transform: uppercase; }
+.skip:focus { top: 8px; }
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.icon { width: 22px; height: 22px; flex: none; }
+
+/* ---------- Type: condensed and loud for anything short, the grotesque for anything you read ---------- */
+.kicker, .label { font: 500 var(--fs-label)/1.2 var(--cond); text-transform: uppercase; letter-spacing: 0; margin: 0 0 0.8rem; }
+.display, .h1, .h2, .h3 { font-family: var(--cond); font-weight: 600; margin: 0; text-wrap: balance; }
+.display { font-size: var(--fs-display); line-height: 0.9; letter-spacing: -0.012em; }
+.h1 { font-size: var(--fs-h1); line-height: 0.93; letter-spacing: -0.01em; margin-bottom: 0.3em; }
+.h2 { font-size: var(--fs-h2); line-height: 0.98; margin-bottom: 0.35em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.05; margin-bottom: 0.35em; }
+p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
+.lede { font-size: 1.25rem; line-height: 1.45; }
+.small { font-size: var(--fs-small); }
+.muted { color: var(--text-muted); }
+.prose { color: var(--ink); }
+.facts-line { font: 500 0.9375rem/1.3 var(--cond); text-transform: uppercase; letter-spacing: 0; margin: 0 0 0.5rem; }
+
+/* ---------- Buttons: white, framed in red, with a hard offset red shadow that the press pushes into; words in title case ---------- */
+.btn { --sh: var(--red); display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 44px; padding: 0.5em 0.95em 0.55em; background: var(--bg); color: var(--text); border: 1px solid var(--red); border-radius: 0; box-shadow: 4px 4px 0 var(--sh); font: 600 0.9375rem/1 var(--cond); letter-spacing: 0; text-decoration: none; white-space: nowrap; transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sh); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--sh); }
+.btn.solid { background: var(--red); color: var(--on-red); --sh: var(--bg); box-shadow: 4px 4px 0 var(--bg), 5px 5px 0 var(--red); }
+.btn.solid:hover { box-shadow: 6px 6px 0 var(--bg), 7px 7px 0 var(--red); }
+.btn.solid:active { box-shadow: none; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+:is(.on-photo, .tile, .hero) .btn:not(.solid), [data-hero] .site-header:not(.solid) .btn { background: var(--white); color: oklch(57% 0.215 27.5); }
+/* On red: small white-framed capitals, no shadow */
+.on-red .btn:not(.solid) { background: transparent; color: var(--on-red); border-color: var(--on-red); box-shadow: none; text-transform: uppercase; font-size: 0.875rem; }
+.on-red .btn:not(.solid):hover { background: var(--on-red); color: var(--red); transform: none; }
+.site-header .btn { text-transform: uppercase; }
+.acts { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 1.25rem; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; color: inherit; }
+.tag-link { display: inline-block; padding: 5px 9px; background: var(--bg); color: var(--text); border: 2px solid var(--red); box-shadow: 3px 3px 0 var(--red); font: 500 0.9375rem/1 var(--cond); text-transform: uppercase; text-decoration: none; }
+
+/* ---------- Header: red block wordmark, capital nav; floats over the first photograph (home and every photo hero), solid once you scroll past it ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 20px; height: var(--hh); padding-inline: var(--gutter); background: var(--bg); color: var(--text); border-bottom: 2px solid var(--red); }
+[data-hero] .site-header { margin-bottom: calc(-1 * var(--hh)); background: transparent; border-color: transparent; color: var(--white); transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+[data-hero] .site-header.solid { background: var(--bg); border-color: var(--red); color: var(--text); }
+.brand { display: inline-flex; flex: none; text-decoration: none; }
+.brand span { display: block; padding: 11px 20px 12px; background: var(--red); color: var(--on-red); font: 600 1.625rem/1 var(--cond); letter-spacing: 0; }
+.brand.inverse span { background: var(--on-red); color: var(--red); }
+.nav { display: flex; gap: clamp(14px, 1.6vw, 28px); margin-left: auto; min-width: 0; overflow: hidden; white-space: nowrap; }
+.nav a { padding: 12px 0; font: 500 1.0625rem/1 var(--cond); text-transform: uppercase; letter-spacing: 0; text-decoration: none; }
+.nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.header-end { display: flex; align-items: center; gap: 10px; flex: none; }
+.site-header .btn { min-height: 40px; padding: 0.45em 0.9em 0.5em; }
+.menu-btn { display: none; }
+.js .site-header.compact .nav { display: none; }
+.js .site-header.compact .menu-btn { display: inline-grid; }
+.site-header.compact .header-end { margin-left: auto; }
+
+/* Menu: a full-screen red sheet of huge white words */
+.sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--red); color: var(--on-red); }
+.sheet::backdrop { background: var(--red); }
+.sheet-inner { display: grid; grid-template-rows: auto 1fr auto; min-height: 100%; padding: 14px var(--gutter) 28px; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; }
+.sheet ul { list-style: none; margin: 24px 0; padding: 0; }
+.sheet ul a { display: block; padding: 4px 0; font: 600 clamp(2.5rem, 1.6rem + 4vw, 4.5rem)/1 var(--cond); text-decoration: none; }
+.sheet ul a:hover, .sheet ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* ---------- Home: full-screen pages, one idea each, with an index of pages on the right edge ---------- */
+.page { position: relative; display: grid; grid-template-rows: 1fr; min-height: 100vh; min-height: 100svh; overflow: clip; isolation: isolate; scroll-snap-align: start; }
+.page.on-photo { color: var(--white); }
+/* Every full-bleed picture (pages, halves, heroes, tiles) sits behind its words */
+.bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.page.on-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, oklch(10% 0.02 25 / 0.62), oklch(10% 0.02 25 / 0.08) 62%), linear-gradient(180deg, oklch(10% 0.02 25 / 0.5), transparent 22%); }
+.page-body { align-self: center; padding: calc(var(--hh) + 40px) var(--gutter) 72px; max-width: 980px; }
+.page-body .kicker a, .page-body .label a { text-decoration-thickness: 2px; }
+.page-body .display { margin-bottom: 0.22em; }
+.pager { position: absolute; right: var(--gutter); top: 50%; z-index: 3; display: grid; justify-items: end; gap: 6px; transform: translateY(-50%); }
+.pager a { padding: 4px 8px; color: var(--white); font: 500 0.9375rem/1 var(--cond); text-transform: uppercase; letter-spacing: 0; text-decoration: none; text-shadow: 0 0 8px oklch(0% 0 0 / 0.6), 0 1px 2px oklch(0% 0 0 / 0.6); }
+.pager a:hover { text-decoration: underline; }
+.pager a[aria-current="true"] { background: var(--white); color: oklch(57% 0.215 27.5); text-shadow: none; box-shadow: 3px 3px 0 var(--red); }
+
+/* Page 1: the stacked list of places; the open one turns red and shows its framed buttons beside it */
+.venues { list-style: none; margin: 0; padding: 0; }
+.venue { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }
+.venue-name { padding: 0; background: none; border: 0; color: inherit; font: 600 clamp(2.75rem, 1.1rem + 5.4vw, 6.5rem)/0.98 var(--cond); text-align: left; letter-spacing: -0.01em; }
+.venue.is-open .venue-name { color: oklch(63% 0.23 27.5); }
+.venue-acts { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.js .venue:not(.is-open) .venue-acts { display: none; }
+.venue.is-open .venue-acts { animation: slide var(--base) var(--ease) both; }
+@media (hover: hover) and (min-width: 900px) {
+  .venue-acts { gap: 10px; }
+  .on-photo .venue-acts .btn:not(.solid) { width: 60px; height: 60px; min-height: 0; padding: 4px; border: 0; border-radius: 50%; background: var(--red); color: var(--on-red); box-shadow: none; font-size: 0.8125rem; line-height: 1; text-align: center; white-space: normal; }
+  .on-photo .venue-acts .btn:not(.solid):hover { transform: scale(1.08); box-shadow: none; }
+}
+.promo.offer { position: absolute; top: calc(var(--hh) + 28px); right: calc(var(--gutter) + 8px); width: min(380px, 34vw); }
+.stamp { position: absolute; z-index: 2; right: calc(var(--gutter) + 8px); bottom: 32px; display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; background: var(--red); color: var(--on-red); font: 600 1.3rem/1 var(--cond); text-align: center; text-decoration: none; box-shadow: 0 0 0 3px var(--white); transition: transform var(--base) var(--ease); }
+.stamp:hover { transform: rotate(-8deg) scale(1.05); }
+
+/* The promo card: solid red with a white frame inset from its edge */
+.promo { position: relative; padding: 26px 24px 24px; background: var(--red); color: var(--on-red); box-shadow: inset 0 0 0 8px var(--red), inset 0 0 0 10px var(--on-red); }
+.promo .x { position: absolute; top: 12px; right: 12px; }
+.promo .h3 { padding-right: 36px; }
+.promo p:last-of-type { margin-bottom: 0.5rem; }
+
+/* The red split: a red panel listing names in white, a big photograph that follows the active row */
+.split { display: grid; grid-template-columns: minmax(340px, 1fr) 2fr; }
+.split-panel { display: flex; flex-direction: column; padding: calc(var(--hh) + 40px) 0 48px; background: var(--red); color: var(--on-red); }
+.split-panel > :not(.split-list) { margin-inline: var(--gutter); }
+.split-panel .display { margin-bottom: 0.12em; font-size: clamp(3.25rem, 1.9rem + 4vw, 5.75rem); }
+.split-list { list-style: none; margin: 16px 0 28px; padding: 0; border-bottom: 1px solid oklch(99% 0 0 / 0.45); }
+.split-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px var(--gutter); border-top: 1px solid oklch(99% 0 0 / 0.45); font: 600 clamp(1.5rem, 1.1rem + 1vw, 2.125rem)/1.05 var(--cond); text-decoration: none; }
+.split-row .icon { opacity: 0; }
+.split-row[aria-current="true"] { background: var(--bg); color: var(--text); }
+.split-row[aria-current="true"] .icon { opacity: 1; }
+.split-media { position: relative; margin: 0; min-height: 520px; color: var(--white); isolation: isolate; }
+.split-media img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.split-media::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(10% 0.02 25 / 0.6), transparent 55%); }
+.split-media figcaption { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 48px; }
+.split-media figcaption .h1 { margin-bottom: 0.15em; }
+.split.band { margin-top: var(--sec); }
+.split.band .split-panel { padding-top: 40px; }
+
+/* Page 3: one happening at a time, with arrows and dots */
+#tonight .page-body { padding-bottom: 112px; }
+.when { display: flex; gap: 40px; margin: 0 0 0.5rem; }
+.when dt { font: 400 0.9375rem/1.2 var(--sans); }
+.when dd { margin: 2px 0 0; font: 600 1.5rem/1.1 var(--cond); }
+.slider-ui { position: absolute; left: 50%; bottom: 26px; z-index: 2; display: flex; align-items: center; gap: 6px; transform: translateX(-50%); color: var(--white); }
+.dots { display: flex; }
+.dot { width: 44px; height: 44px; padding: 0; background: none; border: 0; display: grid; place-items: center; }
+.dot::before { content: ""; width: 11px; height: 11px; border: 2px solid var(--white); border-radius: 50%; }
+.dot[aria-current="true"]::before { background: var(--white); }
+
+/* Page 4: two halves, one per venue */
+.halves { grid-template-columns: 1fr 1fr; }
+.half { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--hh) + 40px) var(--gutter) 64px; color: var(--white); isolation: isolate; }
+.half::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(10% 0.02 25 / 0.75), oklch(10% 0.02 25 / 0.12) 62%); }
+.half + .half { border-left: 4px solid var(--red); }
+.half .display { margin-bottom: 0.2em; }
+
+/* ---------- Inner pages: a photo hero with the title bottom-left, then white ---------- */
+.chapters { position: fixed; right: var(--gutter); top: 50%; z-index: 15; display: none; justify-items: end; gap: 6px; transform: translateY(-50%); }
+.js .chapters { display: grid; }
+.chapters a { padding: 3px 7px; color: var(--white); font: 600 0.9375rem/1 var(--cond); text-transform: uppercase; letter-spacing: 0; text-decoration: none; text-shadow: 0 0 8px oklch(0% 0 0 / 0.6); }
+.chapters.solid a { background: var(--white); color: oklch(57% 0.215 27.5); text-shadow: none; box-shadow: 3px 3px 0 var(--red); }
+.chapters.solid a[aria-current="true"] { color: oklch(20% 0.01 25); }
+.js [data-view]:not(.is-active) { display: none; }
+[data-view]:not([data-view="home"]) { padding-bottom: var(--sec); }
+.hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 72vh; min-height: 72svh; padding: calc(var(--hh) + 40px) var(--gutter) clamp(28px, 4vw, 56px); color: var(--white); isolation: isolate; overflow: clip; }
+.hero.tall { min-height: 100vh; min-height: 100svh; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(10% 0.02 25 / 0.72), oklch(10% 0.02 25 / 0.05) 58%), linear-gradient(180deg, oklch(10% 0.02 25 / 0.45), transparent 22%); }
+.hero .h1 { max-width: 16ch; font-size: var(--fs-display); line-height: 0.9; margin-bottom: 0.25em; }
+.hero .lede { max-width: 52ch; margin-bottom: 0; }
+.hero .kicker a { text-decoration-thickness: 2px; }
+.hero .jump .tag-link { background: var(--white); color: oklch(57% 0.215 27.5); }
+.head { padding-block: clamp(40px, 6vw, 96px) clamp(20px, 3vw, 40px); }
+.head .lede { max-width: 54ch; }
+.below { padding-top: var(--gap); }
+.jump { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 1.5rem; }
+.empty { padding: 48px 0; text-align: center; }
+.empty p { margin-inline: auto; }
+.group { margin: var(--gap) 0 18px; }
+.group:first-child { margin-top: 0; }
+
+/* Tiles (rooms, happenings, stories): the photograph is the card; the name sits on it top-left, framed buttons at the bottom.
+   Built from data; the plain list inside each grid is what shows without JavaScript. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: var(--gutter); }
+.tile { position: relative; display: flex; flex-direction: column; min-height: clamp(260px, 21vw, 320px); padding: 16px 18px 18px; color: var(--white); isolation: isolate; overflow: clip; }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(10% 0.02 25 / 0.72), transparent 50%, oklch(10% 0.02 25 / 0.42)); }
+.tile .bg { transition: transform var(--slow) var(--ease); }
+.tile:hover .bg { transform: scale(1.04); }
+.tile .h3 { margin: 0; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); line-height: 1; }
+.tile .meta { margin: 6px 0 0; font: 500 0.9375rem/1.3 var(--cond); }
+.tile .acts { margin-top: auto; padding-top: 12px; }
+.tile.lead { grid-column: 1 / -1; min-height: clamp(320px, 38vw, 560px); }
+.tile.lead .h3 { font-size: var(--fs-h2); max-width: 18ch; }
+.ticket { display: inline-block; padding: 1px 6px; margin-left: 6px; background: var(--red); color: var(--on-red); font: 500 0.875rem/1.3 var(--cond); text-transform: uppercase; }
+
+/* Detail pages: white words on the left, a red panel on the right with the facts in big white type and the one action */
+.detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); }
+.detail-main { padding: clamp(32px, 4vw, 56px) var(--gutter) var(--gap); }
+.detail-main .lede { color: var(--text); }
+.detail-pic { margin: var(--gap) 0 14px; aspect-ratio: 16 / 10; overflow: hidden; }
+.detail-pic img { width: 100%; height: 100%; object-fit: cover; }
+.side { padding: clamp(32px, 4vw, 56px) var(--gutter) 48px; background: var(--red); color: var(--on-red); }
+.side dl { margin: 0 0 8px; }
+.side dt { font: 600 var(--fs-h2)/1 var(--cond); }
+.side dd { margin: 6px 0 26px; font: 600 1.5rem/1.15 var(--cond); }
+.on-red .err { background: var(--on-red); color: var(--red); }
+.on-red input:focus, .on-red select:focus { box-shadow: 4px 4px 0 var(--on-red); }
+.on-red .field input { border-color: var(--on-red); }
+
+/* Feature rows (venues): a big picture to the edge, red words beside it */
+.feature { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); align-items: center; margin-block: var(--gap); padding-right: var(--gutter); }
+.feature.flip { grid-template-columns: 1fr 2fr; padding: 0 0 0 var(--gutter); }
+.feature.flip .feature-media { order: 2; }
+.feature-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.feature-media img { width: 100%; height: 100%; object-fit: cover; }
+.feature h2 { font-size: clamp(2.25rem, 1.5rem + 1.9vw, 3.4rem); }
+.overview { display: grid; grid-template-columns: minmax(0, 1fr) 2fr; }
+.overview > div { padding: 24px var(--gutter) var(--gap); }
+.overview .display { font-size: clamp(3.5rem, 2.4rem + 3.2vw, 5.75rem); margin: 0.2em 0 0.25em; }
+.overview .contact { margin: 0 0 6px; font-size: 0.9375rem; line-height: 1.45; }
+.overview .contact a { text-decoration: underline; }
+.overview .clock { margin: 0 0 14px; font: 600 1.5rem/1 var(--cond); }
+.overview figure { margin: 0; min-height: 560px; }
+.overview figure img { width: 100%; height: 100%; object-fit: cover; }
+.split.reverse .split-panel { background: var(--bg); color: var(--text); padding-top: 32px; }
+.split.reverse .split-list { border-bottom-color: var(--red); margin-top: auto; }
+.split.reverse .split-row { border-top-color: var(--red); }
+.split.reverse .split-row[aria-current="true"] { background: var(--red); color: var(--on-red); }
+.split.reverse .split-media::before { background: linear-gradient(90deg, var(--bg), transparent 48%); }
+.split.reverse figcaption { color: var(--text); }
+.split.reverse figcaption .h1 { color: var(--text); }
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 18px; font: 500 0.9375rem/1 var(--cond); text-transform: uppercase; }
+.list-tools select { width: auto; min-height: 36px; padding: 4px 8px; margin-left: 6px; font: 500 0.9375rem/1 var(--sans); text-transform: none; }
+.list-tools .count { margin: 0 0 0 auto; }
+.tiles.flush { gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.hours { list-style: none; margin: 0 0 1.25rem; padding: 0; font: 500 1.125rem/1.4 var(--cond); text-transform: uppercase; letter-spacing: 0; }
+
+/* Tabs and menus */
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--red); margin-bottom: 8px; }
+.tabs button { min-height: 48px; padding: 0.5em 1.1em; background: none; border: 0; color: var(--text); font: 600 1.25rem/1 var(--cond); text-transform: uppercase; }
+.tabs button[aria-selected="true"] { background: var(--red); color: var(--on-red); }
+.menu-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); column-gap: var(--gap); }
+.menu-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.menu-list b { font: 600 1.375rem/1.1 var(--cond); }
+.menu-list span { grid-column: 1; color: var(--ink); font-size: 0.9375rem; }
+.menu-list em { grid-row: 1; grid-column: 2; font: 600 1.25rem/1.1 var(--cond); font-style: normal; }
+
+/* Article: a narrow column, the lede in red between red rules */
+.article { max-width: 780px; margin-inline: auto; padding-top: var(--gap); }
+.rule-lede { padding-block: 14px; border-block: 2px solid var(--red); font-size: 1.25rem; }
+.article .prose p { max-width: none; font-size: 1.1875rem; line-height: 1.65; }
+.pull { margin: 2.2rem 0; padding: 0; font: 600 clamp(2rem, 1.4rem + 2.4vw, 3.25rem)/1 var(--cond); color: var(--text); text-transform: uppercase; }
+
+/* ---------- Forms: red frames, labels in capitals, errors as small red tags that float below the field ---------- */
+.form-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: var(--gap); align-items: start; }
+fieldset { margin: 0 0 8px; padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: 18px; padding: 0; font: 600 1.75rem/1 var(--cond); color: var(--text); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+.field { position: relative; display: grid; gap: 7px; margin-bottom: 32px; }
+.field > label, .field > .label { margin: 0; font: 500 0.9375rem/1.2 var(--cond); text-transform: uppercase; letter-spacing: 0; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; background: var(--bg); color: var(--ink); border: 2px solid var(--red); border-radius: 0; font-size: 1rem; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--red); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[aria-invalid="true"] { border-style: dashed; }
+.err { position: absolute; left: 0; top: calc(100% + 4px); max-width: 100%; padding: 3px 7px; background: var(--red); color: var(--on-red); font: 500 0.8125rem/1.25 var(--sans); }
+.err:empty { display: none; }
+.check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 28px; color: var(--ink); }
+.check input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; accent-color: var(--red); flex: none; }
+.stepper { display: flex; border: 2px solid var(--red); }
+.stepper input { border: 0; text-align: center; font: 600 1.25rem/1 var(--cond); min-width: 0; }
+.stepper button { width: 48px; flex: none; background: none; border: 0; color: var(--text); display: grid; place-items: center; }
+.stepper button:hover { background: var(--red); color: var(--on-red); }
+.frame { padding: 24px; background: var(--bg); border: 2px solid var(--red); box-shadow: 8px 8px 0 var(--red); }
+.summary { position: sticky; top: calc(var(--hh) + 24px); }
+.summary dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0 0 18px; }
+.summary dt { font: 500 0.9375rem/1.3 var(--cond); text-transform: uppercase; }
+.summary dd { margin: 0; color: var(--ink); text-align: right; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 2px solid var(--red); font: 600 1.75rem/1 var(--cond); }
+.success { padding: 40px 32px 32px; }
+.success:focus { outline: none; }
+.success dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 20px; }
+.success dt { font: 500 0.9375rem/1.4 var(--cond); text-transform: uppercase; }
+.success dd { margin: 0; }
+.inline-form { display: flex; align-items: flex-start; gap: 14px; }
+.inline-form .field { flex: 1; margin-bottom: 26px; }
+.inline-form .btn { margin-top: 29px; }
+
+/* Dialog (RSVP) */
+dialog.frame { width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); color: var(--text); }
+dialog.frame::backdrop { background: oklch(10% 0.02 25 / 0.6); }
+.dialog-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+/* FAQ, map, legal, 404 */
+.faq { padding-top: 0; background: var(--red); color: var(--on-red); }
+.faq-group h2 { margin: 0; padding: 22px var(--gutter) 10px; }
+.faq-group + .faq-group { border-top: 6px solid var(--bg); }
+details { border-top: 1px solid oklch(99% 0 0 / 0.5); }
+details:last-child { border-bottom: 1px solid oklch(99% 0 0 / 0.5); }
+summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px var(--gutter); cursor: pointer; font: 600 1.375rem/1.15 var(--cond); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .icon { transition: transform var(--base) var(--ease); }
+details[open] summary .icon { transform: rotate(90deg); }
+summary .icon { width: 16px; height: 16px; }
+details p { color: inherit; margin: 0; padding: 0 var(--gutter) 18px calc(var(--gutter) + 30px); }
+.map { width: 100%; height: auto; border: 2px solid var(--red); box-shadow: 8px 8px 0 var(--red); background: var(--surface); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+.legal { max-width: 780px; }
+.legal h2 { margin-top: 1.5em; }
+.legal p, .legal li { color: var(--ink); }
+.notfound { min-height: 60vh; display: grid; align-content: center; padding-block: var(--sec); }
+.notfound .display { font-size: clamp(8rem, 4rem + 18vw, 20rem); color: transparent; -webkit-text-stroke: 3px var(--red); }
+
+/* ---------- Footer: contact lines centred on white, then a thin red bar of capital links ---------- */
+.site-footer { border-top: 1px solid var(--hair); }
+.foot-contact { padding: 28px var(--gutter) 24px; text-align: center; color: var(--ink); font-size: 0.9375rem; line-height: 1.45; }
+.foot-contact .label { margin-bottom: 8px; color: var(--ink); }
+.foot-contact p { margin: 0 auto; }
+.foot-contact a { text-decoration: underline; }
+.foot-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 28px; min-height: 70px; padding: 14px var(--gutter); background: var(--red); color: var(--on-red); }
+.foot-bar a { padding: 8px 0; font: 600 0.9375rem/1 var(--cond); text-transform: uppercase; letter-spacing: 0; text-decoration: none; }
+.foot-bar a:hover { text-decoration: underline; }
+.signup { padding-block: var(--sec); }
+.signup .promo { max-width: 760px; padding: 40px 36px 36px; }
+.signup .field input { background: var(--red); color: var(--on-red); border-color: var(--on-red); }
+.signup .field input::placeholder { color: oklch(99% 0 0 / 0.75); }
+
+/* ---------- Motion: keyframes only (a class added on load would not play a transition) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes swap { from { opacity: 0.2; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+.js .reveal { opacity: 0; }
+.js .reveal.in { animation: rise var(--slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.swap { animation: swap var(--base) var(--ease) both; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(320px, 1fr) 1.4fr; }
+  .feature, .feature.flip { grid-template-columns: 1.3fr 1fr; }
+  .feature.flip { grid-template-columns: 1fr 1.3fr; }
+  .foot-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .pager:not(.index), .stamp { display: none; }
+  .promo.offer { position: relative; top: auto; right: auto; width: auto; margin: 0 var(--gutter) 40px; }
+  .split, .halves { grid-template-columns: 1fr; }
+  .split .split-media { min-height: 0; aspect-ratio: 4 / 5; }
+  .page.split, .page.halves { min-height: 0; }
+  .half { min-height: 72svh; }
+  .half + .half { border-left: 0; border-top: 4px solid var(--red); }
+  .feature, .feature.flip { grid-template-columns: 1fr; padding: 0; }
+  .feature.flip .feature-media { order: 0; }
+  .feature > div { padding-inline: var(--gutter); }
+  .form-grid, .two, .detail, .overview { grid-template-columns: 1fr; }
+  .overview figure { min-height: 0; aspect-ratio: 4 / 3; }
+  .js .chapters { display: none; }
+  .split-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .split-list li { border-right: 1px solid oklch(99% 0 0 / 0.45); }
+  .split-row { justify-content: center; text-align: center; padding-inline: 8px; font-size: 1.25rem; }
+  .split-row .icon { display: none; }
+  .split.reverse .split-list li { border-right-color: var(--red); }
+  .hero .index { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; transform: none; }
+  .summary { position: static; }
+  .page-body { padding-bottom: 48px; }
+}
+@media (max-width: 760px) {
+  .js .nav { display: none; }
+  .js .menu-btn { display: inline-grid; }
+  .header-end { margin-left: auto; }
+  .nav { overflow-x: auto; }
+  .row2 { grid-template-columns: 1fr; }
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+  .when { gap: 24px; }
+  .inline-form { flex-direction: column; align-items: stretch; gap: 0; }
+  .inline-form .btn { margin-top: 0; }
+}
+@media (max-width: 420px) {
+  .brand span { font-size: 1.25rem; padding: 9px 14px 10px; }
+  .header-end { gap: 4px; }
+  .site-header .btn { padding-inline: 0.7em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; }
+  .btn:hover, .btn:active, .stamp:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M16 3 7 12l9 9" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m8 3 9 9-9 9" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16" stroke="currentColor" stroke-width="2.6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <a class="brand" href="#/" aria-label="The Allnighter, home"><span>The Allnighter</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/rooms">Rooms</a>
+    <a href="#/eat-drink">Eat &amp; Drink</a>
+    <a href="#/happenings">Happenings</a>
+    <a href="#/culture">Culture</a>
+    <a href="#/host">Host</a>
+  </nav>
+  <div class="header-end">
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to night colours"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="btn" href="#/book">Book</a>
+    <button class="icon-btn menu-btn" id="menu-open" type="button" aria-label="Open the menu" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-inner">
+    <div class="sheet-top">
+      <a class="brand inverse" href="#/"><span>The Allnighter</span></a>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ul>
+      <li><a href="#/rooms">Rooms</a></li>
+      <li><a href="#/eat-drink">Eat &amp; Drink</a></li>
+      <li><a href="#/happenings">Happenings</a></li>
+      <li><a href="#/culture">Culture</a></li>
+      <li><a href="#/host">Host</a></li>
+      <li><a href="#/about">About</a></li>
+      <li><a href="#/book">Book a room</a></li>
+    </ul>
+    <p class="small" style="margin:0">41 Tannery Row, Port Calder · Front desk open all night</p>
+  </div>
+</dialog>
+
+<main id="main">
+
+<!-- ======================= HOME: five full-screen pages ======================= -->
+<div data-view="home">
+  <section class="page on-photo" id="hello" data-page="Hello">
+    <img class="bg" src="images/tower.webp" alt="The hotel's concrete tower at night, a grid of lit windows and one glowing red" width="1600" height="1000">
+    <div class="page-body">
+      <h1 class="kicker reveal">The Allnighter · 41 Tannery Row, Port Calder</h1>
+      <ul class="venues">
+        <li class="venue is-open reveal" style="--i:1" data-pic="tower"><button class="venue-name" type="button" aria-expanded="true" aria-controls="v-rooms">Rooms</button><div class="venue-acts" id="v-rooms"><a class="btn" href="#/rooms">See Rooms</a><a class="btn" href="#/book">Book</a></div></li>
+        <li class="venue reveal" style="--i:2" data-pic="rooftop"><button class="venue-name" type="button" aria-expanded="false" aria-controls="v-roof">Skyhook</button><div class="venue-acts" id="v-roof"><a class="btn" href="#/eat-drink?at=skyhook">Rooftop Bar</a><a class="btn" href="#/eat-drink?at=menus">Drinks</a></div></li>
+        <li class="venue reveal" style="--i:3" data-pic="diner"><button class="venue-name" type="button" aria-expanded="false" aria-controls="v-diner">Undertow</button><div class="venue-acts" id="v-diner"><a class="btn" href="#/eat-drink?at=undertow">Basement Diner</a><a class="btn" href="#/eat-drink?at=menus">Menu</a></div></li>
+        <li class="venue reveal" style="--i:4" data-pic="disco"><button class="venue-name" type="button" aria-expanded="false" aria-controls="v-on">Happenings</button><div class="venue-acts" id="v-on"><a class="btn" href="#/happenings">This Month</a><a class="btn" href="#/?at=list">Get on the List</a></div></li>
+        <li class="venue reveal" style="--i:5" data-pic="stage"><button class="venue-name" type="button" aria-expanded="false" aria-controls="v-host">Host</button><div class="venue-acts" id="v-host"><a class="btn" href="#/host">Spaces</a><a class="btn" href="#/host?at=enquire">Enquire</a></div></li>
+      </ul>
+    </div>
+    <aside class="promo on-red offer reveal" id="offer" style="--i:6" aria-labelledby="offer-title">
+      <button class="icon-btn x" type="button" data-dismiss aria-label="Close the offer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <p class="h3" id="offer-title">Stay late. Pay less.</p>
+      <p class="small">Sunday nights are 20% off when you book here, and check-out slides to 3 pm.</p>
+      <a class="btn" href="#/book?offer=sunday">See the Deal</a>
+    </aside>
+    <a class="stamp" href="#/book">Book<br>Now</a>
+  </section>
+
+  <section class="page split" id="stay" data-page="Rooms" data-split="rooms">
+    <div class="split-panel on-red">
+      <h2 class="display reveal">Rooms</h2>
+      <p class="reveal" style="--i:1">112 rooms, each with a wall of glass. Pick a side: the city or the canal.</p>
+      <ul class="split-list">
+        <li><a class="split-row" data-key="classic-king" aria-current="true" href="#/room?id=classic-king">Classic King <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="canal-king" href="#/room?id=canal-king">Canal King <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="corner-king" href="#/room?id=corner-king">Corner King <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="bunk-room" href="#/room?id=bunk-room">Bunk Room <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="loft-suite" href="#/room?id=loft-suite">Loft Suite <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="top-floor-suite" href="#/room?id=top-floor-suite">Top Floor Suite <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+      <div><a class="btn" href="#/rooms">All Rooms</a></div>
+    </div>
+    <figure class="split-media on-photo">
+      <img src="images/room-king.webp" alt="A white king bed with a red throw in front of a wall of glass over the city at dusk" width="1600" height="1000">
+      <figcaption>
+        <p class="h1" data-split-title>Classic King</p>
+        <p class="label" data-split-meta>24 m² · King bed · City side · From $189</p>
+        <div class="acts"><a class="btn" data-split-see href="#/room?id=classic-king">See Details</a><a class="btn" data-split-book href="#/book?room=classic-king">Book</a></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="page on-photo" id="tonight" data-page="Happenings" data-slider>
+    <img class="bg" data-slide="img" src="images/disco.webp" alt="A mirror ball throwing beams of red and gold across a dark room" width="1600" height="1000">
+    <div class="page-body">
+      <p class="kicker"><a href="#/happenings">Happenings</a></p>
+      <p class="label" data-slide="date">Fri 12 Dec · Parties</p>
+      <h2 class="display" data-slide="title">Bingo, but louder</h2>
+      <p class="lede" data-slide="text">Numbers called by a drag legend, prizes nobody needs and a DJ between rounds.</p>
+      <dl class="when"><div><dt>When</dt><dd data-slide="when">9 pm till late</dd></div><div><dt>Where</dt><dd data-slide="where">Undertow</dd></div></dl>
+      <div class="acts"><a class="btn" data-slide="link" href="#/happening?id=bingo">See Details</a><a class="btn" href="#/happenings">Everything On</a></div>
+    </div>
+    <div class="slider-ui" hidden>
+      <button class="icon-btn" type="button" data-step="-1" aria-label="Previous happening"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <div class="dots"></div>
+      <button class="icon-btn" type="button" data-step="1" aria-label="Next happening"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </section>
+
+  <section class="page halves" id="eat" data-page="Eat &amp; Drink">
+    <div class="half">
+      <img class="bg" src="images/rooftop.webp" alt="Red umbrellas and string lights on a rooftop terrace as the sky turns pink" width="1600" height="1000">
+      <p class="kicker">Rooftop bar · 14th floor</p>
+      <h2 class="display">Skyhook</h2>
+      <p class="label">Daily 5 pm – 2 am</p>
+      <div class="acts on-photo"><a class="btn" href="#/eat-drink?at=skyhook">See the Bar</a></div>
+    </div>
+    <div class="half">
+      <img class="bg" src="images/diner.webp" alt="A burger, a red tray of fries and a cherry soda from above, under a hard flash" width="1600" height="1000">
+      <p class="kicker">Basement diner · Lower ground</p>
+      <h2 class="display">Undertow</h2>
+      <p class="label">Daily 7 am – 4 am</p>
+      <div class="acts on-photo"><a class="btn" href="#/eat-drink?at=undertow">See the Diner</a></div>
+    </div>
+  </section>
+
+  <section class="page on-photo" id="culture-page" data-page="Culture">
+    <img class="bg" src="images/records.webp" alt="A record player from above on a red table, the needle resting on a black disc" width="1600" height="1000">
+    <div class="page-body">
+      <p class="kicker"><a href="#/culture">Culture</a></p>
+      <p class="label">20 Nov 2026 · Playlists</p>
+      <h2 class="display">Ten records behind the bar</h2>
+      <p class="lede">Our night manager picks the songs that close Skyhook every night, and why the last one never changes.</p>
+      <div class="acts"><a class="btn" href="#/story">Read More</a></div>
+    </div>
+  </section>
+  <section class="wrap signup" id="list">
+    <div class="promo on-red">
+      <h2 class="h1">Get on the list</h2>
+      <p>First word on parties, rooftop openings and room sales. One email every two weeks.</p>
+      <form class="inline-form" data-form="newsletter" novalidate>
+        <div class="field"><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="n-email-err"><span class="err" id="n-email-err"></span></div>
+        <button class="btn" type="submit">Join</button>
+      </form>
+      <div data-success="newsletter" hidden tabindex="-1"><p class="h3">You're on the list.</p><p>Look out for a red envelope from stay@allnighter.example.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= ROOMS (photo hero, filters, tiles, offers split) ======================= -->
+<div data-view="rooms">
+  <section class="hero tall">
+    <img class="bg" src="images/room-corner.webp" alt="A red armchair in a corner room with two walls of glass and the city lit up beyond" width="1600" height="1000">
+    <p class="kicker">Stay</p>
+    <h1 class="h1">Rooms</h1>
+    <p class="lede">Every room has a wall of glass, a bed you will not want to leave and blackout blinds for the mornings after. City side faces the lights; canal side faces the water.</p>
+    <nav class="pager index" aria-label="Which rooms" data-index="side">
+      <a href="#/rooms?at=room-list" data-value="all" aria-current="true">All rooms</a>
+      <a href="#/rooms?side=city&amp;at=room-list" data-value="city">City side</a>
+      <a href="#/rooms?side=canal&amp;at=room-list" data-value="canal">Canal side</a>
+      <a href="#/rooms?side=suite&amp;at=room-list" data-value="suite">Suites</a>
+    </nav>
+  </section>
+  <section class="wrap below" id="room-list">
+    <div class="list-tools">
+      <label>Sleeps <select id="f-sleeps"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4</option></select></label>
+      <label>Sort by <select id="f-sort"><option value="rate">Price</option><option value="size">Size</option></select></label>
+      <p class="count" data-count="rooms" aria-live="polite">6 rooms</p>
+    </div>
+    <ul class="tiles" id="room-grid">
+      <li><p class="h3">Classic King</p><p class="facts-line">24 m² · King bed · City side · From $189</p></li>
+      <li><p class="h3">Canal King</p><p class="facts-line">26 m² · King bed · Canal side · From $219</p></li>
+      <li><p class="h3">Corner King</p><p class="facts-line">32 m² · King bed · City side · From $259</p></li>
+      <li><p class="h3">Bunk Room</p><p class="facts-line">22 m² · Two bunks · City side · From $169</p></li>
+      <li><p class="h3">Loft Suite</p><p class="facts-line">48 m² · King bed and sofa bed · Canal side · From $389</p></li>
+      <li><p class="h3">Top Floor Suite</p><p class="facts-line">70 m² · King bed and two singles · Canal side · From $590</p></li>
+    </ul>
+    <div class="empty" data-empty="rooms" hidden><p class="h2">Nothing fits that.</p><p>Try another side or fewer guests.</p><a class="btn" href="#/rooms?at=room-list">All Rooms</a></div>
+  </section>
+
+  <section class="split band" id="offers" data-split="offers">
+    <div class="split-panel on-red">
+      <h2 class="display">Offers</h2>
+      <ul class="split-list">
+        <li><a class="split-row" data-key="sunday" aria-current="true" href="#/book?offer=sunday">Stay late, pay less <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="third" href="#/book?offer=third">Third night on us <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="roof" href="#/book?offer=roof">Room and a round <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="long" href="#/book?offer=long">The long weekend <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </div>
+    <figure class="split-media on-photo">
+      <img src="images/bath.webp" alt="A deep white tub in front of a window over the city at night" width="1600" height="1000">
+      <figcaption>
+        <p class="h1" data-split-title>Stay late, pay less</p>
+        <p class="label" data-split-meta>Sunday nights 20% off · Check-out at 3 pm</p>
+        <div class="acts"><a class="btn" data-split-book href="#/book?offer=sunday">Book the Offer</a></div>
+      </figcaption>
+    </figure>
+  </section>
+</div>
+
+<!-- ======================= ROOM (full-screen hero, words left, red facts panel right; filled from data by ?id=) ======================= -->
+<div data-view="room">
+  <section class="hero tall">
+    <img class="bg" data-room="img" src="images/room-king.webp" alt="A white king bed with a red throw in front of a wall of glass over the city at dusk" width="1600" height="1000">
+    <p class="kicker"><a href="#/rooms">Rooms</a></p>
+    <h1 class="h1" data-room="name">Classic King</h1>
+  </section>
+  <div class="detail">
+    <div class="detail-main">
+      <h2 class="h1" data-room="title">Classic King</h2>
+      <p class="facts-line" data-room="facts">24 m² · King bed · Sleeps 2 · City side</p>
+      <p class="lede" data-room="text">Our most popular room: a king bed facing a wall of glass, the city lit up beyond it. Small enough to feel snug, big enough to dance.</p>
+      <h2 class="h3">In the room</h2>
+      <ul class="hours" data-room="extras"><li>Floor-to-ceiling windows</li><li>Rain shower</li><li>Blackout blinds</li><li>Minibar restocked at midnight</li></ul>
+      <figure class="detail-pic"><img data-room="pic" src="images/bath.webp" alt="A deep white tub in front of a window over the city at night" width="1600" height="1000"></figure>
+      <div class="jump" data-room="thumbs" style="margin-top:0"></div>
+    </div>
+    <aside class="side on-red">
+      <dl><dt>From</dt><dd><span data-room="rate">$189</span> a night</dd><dt>Sleeps</dt><dd data-room="sleeps">2 guests</dd></dl>
+      <form data-form="dates" novalidate>
+        <input type="hidden" name="room" value="classic-king">
+        <div class="field"><label for="d-arrive">Arrive</label><input id="d-arrive" name="arrive" type="date" required aria-describedby="d-arrive-err"><span class="err" id="d-arrive-err"></span></div>
+        <div class="field"><label for="d-leave">Leave</label><input id="d-leave" name="leave" type="date" required data-after="d-arrive" aria-describedby="d-leave-err" data-range-underflow="Leave after you arrive."><span class="err" id="d-leave-err"></span></div>
+        <button class="btn" type="submit">Check These Dates</button>
+      </form>
+    </aside>
+  </div>
+  <section class="wrap below">
+    <h2 class="h2">Other rooms</h2>
+    <ul class="tiles" data-room="more"></ul>
+  </section>
+</div>
+
+<!-- ======================= EAT & DRINK (hero, venues, hours, menus) ======================= -->
+<div data-view="eat-drink">
+  <section class="hero">
+    <img class="bg" src="images/cocktail.webp" alt="A red cocktail in a coupe on a black bar, a cherry on the rim" width="1600" height="1000">
+    <p class="kicker">Eat &amp; Drink</p>
+    <h1 class="h1">Two bars, one diner</h1>
+    <p class="lede">No last orders before 2 am.</p>
+  </section>
+  <nav class="chapters" aria-label="On this page"><a href="#skyhook">Skyhook</a><a href="#undertow">Undertow</a><a href="#menus">Menus</a></nav>
+  <section class="feature" id="skyhook">
+    <figure class="feature-media"><img src="images/rooftop.webp" alt="Red umbrellas and string lights on a rooftop terrace as the sky turns pink" width="1600" height="1000"></figure>
+    <div>
+      <p class="kicker">Rooftop bar · 14th floor</p>
+      <h2 class="h1">Skyhook</h2>
+      <ul class="hours"><li>Mon – Thu: 5 pm – 1 am</li><li>Fri – Sat: 3 pm – 2 am</li><li>Sun: 3 pm – midnight</li></ul>
+      <p>Spritzes at sunset, martinis after dark and a DJ on Fridays. Walk-ins only; the queue moves fast.</p>
+      <div class="acts"><a class="btn" href="#menus">Drinks Menu</a><a class="btn" href="#/host">Hire the Roof</a></div>
+    </div>
+  </section>
+  <section class="feature flip" id="undertow">
+    <figure class="feature-media"><img src="images/diner.webp" alt="A burger, a red tray of fries and a cherry soda from above, under a hard flash" width="1600" height="1000"></figure>
+    <div>
+      <p class="kicker">Basement diner · Lower ground</p>
+      <h2 class="h1">Undertow</h2>
+      <ul class="hours"><li>Breakfast: 7 am – noon</li><li>Diner: noon – 4 am</li><li>Room service: all night</li></ul>
+      <p>Burgers, pancakes and fries that taste better at 3 am. Booths for six, a jukebox and a counter for one.</p>
+      <div class="acts"><a class="btn" href="#menus">Food Menu</a><a class="btn" href="#/about?at=getting-here">Find Us</a></div>
+    </div>
+  </section>
+  <section class="wrap" id="menus" style="margin-top:var(--sec)">
+    <h2 class="h2">Menus</h2>
+    <div class="tabs" role="tablist" aria-label="Menus">
+      <button type="button" role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="true">Skyhook</button>
+      <button type="button" role="tab" id="t-food" aria-controls="p-food" aria-selected="false" tabindex="-1">Undertow</button>
+      <button type="button" role="tab" id="t-late" aria-controls="p-late" aria-selected="false" tabindex="-1">After 2 am</button>
+    </div>
+    <div role="tabpanel" id="p-drinks" aria-labelledby="t-drinks">
+      <ul class="menu-list">
+        <li><b>Red Eye Spritz</b><em>$14</em><span>Bitter orange, prosecco, soda, a twist</span></li>
+        <li><b>Night Shift Martini</b><em>$17</em><span>Gin or vodka, very cold, olive or lemon</span></li>
+        <li><b>Skyhook Sour</b><em>$15</em><span>Rye, lemon, cherry, egg white or aquafaba</span></li>
+        <li><b>Canal Cooler</b><em>$9</em><span>Cucumber, lime, soda; no alcohol, no lecture</span></li>
+        <li><b>House Lager</b><em>$8</em><span>Brewed four streets away</span></li>
+        <li><b>Bottle of Something</b><em>$48</em><span>Ask the bar what is open tonight</span></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-food" aria-labelledby="t-food" hidden>
+      <ul class="menu-list">
+        <li><b>The Double</b><em>$16</em><span>Two smashed patties, cheese, pickles, house sauce</span></li>
+        <li><b>Red Tray Fries</b><em>$7</em><span>Skin on, salted twice, with three sauces</span></li>
+        <li><b>Stack of Five</b><em>$12</em><span>Buttermilk pancakes, maple, salted butter</span></li>
+        <li><b>Green Plate</b><em>$13</em><span>Grilled greens, herbs, chilli, toasted seeds</span></li>
+        <li><b>Hot Honey Chicken</b><em>$15</em><span>Crisp thighs, slaw, a soft roll</span></li>
+        <li><b>Cherry Float</b><em>$8</em><span>Cherry soda, vanilla ice cream, two straws</span></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-late" aria-labelledby="t-late" hidden>
+      <ul class="menu-list">
+        <li><b>Grilled Cheese</b><em>$10</em><span>Three cheeses, sourdough, tomato soup to dip</span></li>
+        <li><b>Midnight Noodles</b><em>$12</em><span>Wheat noodles, chilli oil, spring onion, a soft egg</span></li>
+        <li><b>Toast and Jam</b><em>$6</em><span>Thick toast, salted butter, jam of the week</span></li>
+        <li><b>Hot Chocolate</b><em>$6</em><span>Dark, thick, a pinch of salt</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= HAPPENINGS (hero, filters, tiles grouped by month) ======================= -->
+<div data-view="happenings">
+  <section class="hero tall">
+    <img class="bg" src="images/disco.webp" alt="A mirror ball throwing beams of red and gold across a dark room" width="1600" height="1000">
+    <p class="kicker">What's on</p>
+    <h1 class="h1">Happenings</h1>
+    <p class="lede">Parties, live sets, talks and fairs across the hotel. Most are free for guests; RSVP so we know how many chairs to put out.</p>
+    <nav class="pager index" aria-label="Kinds of happening" data-index="kind">
+      <a href="#/happenings?at=event-section" data-value="all" aria-current="true">Everything</a>
+      <a href="#/happenings?kind=music&amp;at=event-section" data-value="music">Music</a>
+      <a href="#/happenings?kind=parties&amp;at=event-section" data-value="parties">Parties</a>
+      <a href="#/happenings?kind=talks&amp;at=event-section" data-value="talks">Talks</a>
+      <a href="#/happenings?kind=art&amp;at=event-section" data-value="art">Art</a>
+    </nav>
+  </section>
+  <section class="wrap below" id="event-section">
+    <div class="list-tools">
+      <label>Month <select id="f-month"><option value="all">Any</option><option value="2026-12">December</option><option value="2027-01">January</option></select></label>
+      <p class="count" data-count="events" aria-live="polite">6 happenings</p>
+    </div>
+    <div id="event-list">
+      <h2 class="h2 group">December 2026</h2>
+      <ul class="tiles">
+        <li><p class="h3"><a href="#/happening?id=bingo">Bingo, but louder</a></p><p class="facts-line">Fri 12 Dec · Undertow · 9 pm</p></li>
+        <li><p class="h3"><a href="#/happening?id=velvet">Rooftop Sessions: Velvet Static</a></p><p class="facts-line">Sat 13 Dec · Skyhook · 8 pm</p></li>
+        <li><p class="h3"><a href="#/happening?id=stories">Five-Minute Stories</a></p><p class="facts-line">Tue 16 Dec · The Vault · 7.30 pm</p></li>
+      </ul>
+    </div>
+    <div class="empty" data-empty="events" hidden><p class="h2">Quiet night.</p><p>Nothing matches yet. Try another month, or <a href="#/?at=list">get on the list</a> and hear first.</p><a class="btn" href="#/happenings?at=event-section">Everything On</a></div>
+  </section>
+</div>
+
+<!-- ======================= HAPPENING (one event: hero, words left, red When / Where panel right; filled by ?id=) ======================= -->
+<div data-view="happening">
+  <section class="hero tall">
+    <img class="bg" data-event="img" src="images/disco.webp" alt="A mirror ball throwing beams of red and gold across a dark room" width="1600" height="1000">
+    <p class="kicker"><a href="#/happenings">Happenings</a> · <span data-event="kind">Parties</span></p>
+    <h1 class="h1" data-event="title">Bingo, but louder</h1>
+  </section>
+  <div class="detail">
+    <div class="detail-main">
+      <h2 class="h1" data-event="heading">Bingo, but louder</h2>
+      <p class="lede" data-event="text">Numbers called by a drag legend, prizes nobody needs and a DJ between rounds.</p>
+      <p class="prose">RSVP and we hold a spot for you until fifteen minutes after the start. Walk-ins are welcome while there is room, and hotel guests always get in.</p>
+      <div class="acts"><a class="btn" href="#/happenings">Everything On</a><a class="btn" href="#/?at=list">Get on the List</a></div>
+    </div>
+    <aside class="side on-red">
+      <dl><dt>When</dt><dd data-event="when">Fri 12 Dec, 9 pm till late</dd><dt>Where</dt><dd data-event="where">Undertow</dd><dt>Price</dt><dd data-event="price">Free</dd></dl>
+      <button class="btn" type="button" data-rsvp="bingo">RSVP</button>
+    </aside>
+  </div>
+  <section class="wrap below">
+    <h2 class="h2">More happenings</h2>
+    <ul class="tiles" data-event="more"></ul>
+  </section>
+</div>
+
+<dialog class="frame" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="dialog-top">
+    <div><p class="kicker">RSVP</p><p class="h2" id="rsvp-title" data-rsvp-title>Bingo, but louder</p></div>
+    <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <form data-form="rsvp" novalidate>
+    <input type="hidden" name="event" value="">
+    <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" required aria-describedby="r-name-err"><span class="err" id="r-name-err"></span></div>
+    <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="r-email-err"><span class="err" id="r-email-err"></span></div>
+    <div class="field"><label for="r-guests">How many of you</label><select id="r-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <button class="btn solid" type="submit">Save My Spot</button>
+  </form>
+  <div class="success" data-success="rsvp" hidden tabindex="-1" style="padding:8px 0 0">
+    <p class="h3">You're in, <span data-echo="name"></span>.</p>
+    <p class="prose">We saved <span data-echo="guests"></span> for <span data-echo="event"></span>. Show this email at the door.</p>
+    <button class="btn" type="button" data-close>Done</button>
+  </div>
+</dialog>
+
+<!-- ======================= CULTURE (hero with an index of kinds on the right edge, tiles) ======================= -->
+<div data-view="culture">
+  <section class="hero">
+    <img class="bg" src="images/tower.webp" alt="The hotel's concrete tower at night, a grid of lit windows and one glowing red" width="1600" height="1000">
+    <h1 class="h1">Culture</h1>
+    <p class="lede">Notes from the night shift: playlists, neighbours, horoscopes and the people who keep the lights on.</p>
+    <nav class="pager index" aria-label="Kinds of story">
+      <a href="#/culture?at=post-section" data-kind="all" aria-current="true">All culture</a>
+      <a href="#/culture?kind=night-notes&amp;at=post-section" data-kind="night-notes">Night notes</a>
+      <a href="#/culture?kind=neighbours&amp;at=post-section" data-kind="neighbours">Neighbours</a>
+      <a href="#/culture?kind=playlists&amp;at=post-section" data-kind="playlists">Playlists</a>
+      <a href="#/culture?kind=horoscopes&amp;at=post-section" data-kind="horoscopes">Horoscopes</a>
+    </nav>
+  </section>
+  <section class="wrap below" id="post-section">
+    <div class="list-tools"><span>All stories</span><p class="count" data-count="posts" aria-live="polite">6 stories</p></div>
+    <ul class="tiles" id="post-grid">
+      <li><p class="h3"><a href="#/story">Ten records behind the bar</a></p><p class="facts-line">Playlists · 20 Nov 2026</p></li>
+      <li><p class="h3"><a href="#/story">Who keeps the lights on</a></p><p class="facts-line">Night notes · 14 Nov 2026</p></li>
+      <li><p class="h3"><a href="#/story">Tannery Row, block by block</a></p><p class="facts-line">Neighbours · 6 Nov 2026</p></li>
+    </ul>
+  </section>
+</div>
+
+<!-- ======================= STORY (hero, a narrow column, related tiles) ======================= -->
+<div data-view="story">
+  <section class="hero tall">
+    <img class="bg" src="images/records.webp" alt="A record player from above on a red table, the needle resting on a black disc" width="1600" height="1000">
+    <p class="kicker"><a href="#/culture?kind=playlists">Playlists</a> · 20 Nov 2026</p>
+    <h1 class="h1">Ten records behind the bar</h1>
+  </section>
+  <article class="wrap">
+    <div class="article">
+      <p class="rule-lede">Our night manager picks the songs that close Skyhook every night. The last one has not changed in three years.</p>
+      <div class="prose">
+        <p>At ten to two the lights on the roof drop by half, and the person behind the bar walks over to the shelf. There are ten records on it. Nobody else is allowed to touch them.</p>
+        <p>The rule is simple: the shelf only holds songs that make strangers sing together. Anything that needs explaining goes back downstairs. Anything that clears the floor is retired the same night.</p>
+        <blockquote class="pull">Play the last song like you mean it.</blockquote>
+        <p>The list moves with the seasons. Summer leans loud and long; winter gets slower and warmer, with more horns. The final record never moves, and we will not tell you what it is. Come up at ten to two and find out.</p>
+        <p>Writers, DJs and night owls who want to add a record can leave a note at the front desk. If it makes the shelf, your next round is on us.</p>
+      </div>
+      <div class="jump"><a class="tag-link" href="#/culture?kind=playlists">Playlists</a><a class="tag-link" href="#/eat-drink?at=skyhook">Skyhook</a><a class="tag-link" href="#/happenings?kind=music">Music</a></div>
+    </div>
+  </article>
+  <section style="margin-top:var(--sec)">
+    <h2 class="h2 wrap">Related stories</h2>
+    <ul class="tiles flush" data-related></ul>
+  </section>
+</div>
+
+<!-- ======================= BOOK (booking form with live summary) ======================= -->
+<div data-view="book">
+  <section class="head wrap">
+    <p class="kicker">Book</p>
+    <h1 class="h1">Book a room</h1>
+    <p class="lede">The best rate is always here. Send the request and we confirm within the hour, day or night. Nothing is charged until we do.</p>
+  </section>
+  <section class="wrap">
+    <div class="form-grid">
+      <div>
+        <form data-form="booking" novalidate>
+          <fieldset>
+            <legend>Your dates</legend>
+            <div class="row2">
+              <div class="field"><label for="b-arrive">Arrive</label><input id="b-arrive" name="arrive" type="date" required aria-describedby="b-arrive-err"><span class="err" id="b-arrive-err"></span></div>
+              <div class="field"><label for="b-leave">Leave</label><input id="b-leave" name="leave" type="date" required data-after="b-arrive" data-range-underflow="Leave after you arrive." aria-describedby="b-leave-err"><span class="err" id="b-leave-err"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Your room</legend>
+            <div class="row2">
+              <div class="field"><label for="b-room">Room</label>
+                <select id="b-room" name="room" required aria-describedby="b-room-err">
+                  <option value="">Choose a room</option>
+                  <option value="classic-king">Classic King · from $189</option>
+                  <option value="canal-king">Canal King · from $219</option>
+                  <option value="corner-king">Corner King · from $259</option>
+                  <option value="bunk-room">Bunk Room · from $169</option>
+                  <option value="loft-suite">Loft Suite · from $389</option>
+                  <option value="top-floor-suite">Top Floor Suite · from $590</option>
+                </select><span class="err" id="b-room-err"></span></div>
+              <div class="field"><span class="label" id="b-guests-label">Guests</span>
+                <div class="stepper"><button type="button" data-step="-1" aria-label="One guest fewer"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="b-guests" name="guests" type="number" inputmode="numeric" min="1" max="4" value="2" aria-labelledby="b-guests-label" aria-describedby="b-guests-err"><button type="button" data-step="1" aria-label="One guest more"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+                <span class="err" id="b-guests-err"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>You</legend>
+            <div class="row2">
+              <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" required aria-describedby="b-name-err"><span class="err" id="b-name-err"></span></div>
+              <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="b-email-err"><span class="err" id="b-email-err"></span></div>
+              <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\-\s]{7,20}" aria-describedby="b-phone-err"><span class="err" id="b-phone-err"></span></div>
+              <div class="field"><label for="b-time">Getting in around</label><select id="b-time" name="time"><option>Afternoon</option><option selected>Evening</option><option>After midnight</option><option>Not sure yet</option></select></div>
+            </div>
+            <div class="field"><label for="b-notes">Anything we should know</label><textarea id="b-notes" name="notes" placeholder="A late check-out, a birthday, a dog called Biscuit"></textarea></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="list" checked> Put me on the list for parties and room sales.</label>
+          <button class="btn solid" type="submit">Send Booking Request</button>
+        </form>
+        <div class="promo on-red success" data-success="booking" hidden tabindex="-1">
+          <p class="kicker">Request sent</p>
+          <p class="h2">See you soon, <span data-echo="name"></span>.</p>
+          <dl><dt>Room</dt><dd data-echo="room"></dd><dt>Arrive</dt><dd data-echo="arrive"></dd><dt>Leave</dt><dd data-echo="leave"></dd><dt>Guests</dt><dd data-echo="guests"></dd></dl>
+          <p>We will confirm by email within the hour. Nothing has been charged.</p>
+          <button class="btn" type="button" data-again>Book Another Room</button>
+        </div>
+      </div>
+      <aside class="frame summary" aria-live="polite">
+        <p class="kicker">Your stay</p>
+        <p class="h3" data-sum="room">Pick a room</p>
+        <dl><dt>Dates</dt><dd data-sum="dates">Pick your dates</dd><dt>Nights</dt><dd data-sum="nights">–</dd><dt>Guests</dt><dd data-sum="guests">2</dd></dl>
+        <p class="small prose" data-sum="offer" hidden></p>
+        <p class="total"><span>Estimate</span><span data-sum="total">$0</span></p>
+        <p class="small muted" style="margin:12px 0 0">Room rate before tax. Free cancellation until 24 hours before you arrive.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= HOST (hero, spaces in a red split, an enquiry form) ======================= -->
+<div data-view="host">
+  <section class="hero">
+    <img class="bg" src="images/stage.webp" alt="A small stage with a red curtain, one microphone and a spotlight" width="1600" height="1000">
+    <p class="kicker">Meetings &amp; events</p>
+    <h1 class="h1">Host with us</h1>
+    <p class="lede">Launches, birthdays, offsites and the occasional wedding. Four spaces, one events team, and a kitchen that stays open after the speeches.</p>
+  </section>
+  <nav class="chapters" aria-label="On this page"><a href="#spaces">Spaces</a><a href="#enquire">Enquire</a></nav>
+  <section class="split band" id="spaces" data-split="spaces" style="margin-top:var(--gap)">
+    <div class="split-panel on-red">
+      <h2 class="display">Spaces</h2>
+      <ul class="split-list">
+        <li><a class="split-row" data-key="roof" aria-current="true" href="#/host?at=enquire">Skyhook roof <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="diner" href="#/host?at=enquire">Undertow <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="vault" href="#/host?at=enquire">The Vault <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="studio" href="#/host?at=enquire">Studio 3 <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </div>
+    <figure class="split-media on-photo">
+      <img src="images/rooftop.webp" alt="Red umbrellas and string lights on a rooftop terrace as the sky turns pink" width="1600" height="1000">
+      <figcaption>
+        <p class="h1" data-split-title>Skyhook roof</p>
+        <p class="label" data-split-meta>120 standing · 60 seated · Heaters and a bar</p>
+        <div class="acts"><a class="btn" data-split-book href="#/host?at=enquire">Enquire</a></div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap two" id="enquire" style="margin-top:var(--sec)">
+    <div>
+      <h2 class="h2">Tell us the plan</h2>
+      <p>One events team looks after everything from the first call to the last song. Tell us the date, the crowd and the mood; we reply within a day with spaces, menus and a rough cost.</p>
+      <ul class="hours"><li>Up to 120 standing</li><li>Food and drink from both kitchens</li><li>Late licence until 2 am</li></ul>
+    </div>
+    <div>
+      <form data-form="contact" novalidate>
+        <div class="row2">
+          <div class="field"><label for="h-name">Name</label><input id="h-name" name="name" autocomplete="name" required aria-describedby="h-name-err"><span class="err" id="h-name-err"></span></div>
+          <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="h-email-err"><span class="err" id="h-email-err"></span></div>
+          <div class="field"><label for="h-date">Date</label><input id="h-date" name="date" type="date" aria-describedby="h-date-err"><span class="err" id="h-date-err"></span></div>
+          <div class="field"><label for="h-guests">Guests</label><input id="h-guests" name="guests" type="number" inputmode="numeric" min="2" max="120" placeholder="40" aria-describedby="h-guests-err" data-range-overflow="Our biggest space holds 120 standing."><span class="err" id="h-guests-err"></span></div>
+        </div>
+        <div class="field"><label for="h-space">Space</label><select id="h-space" name="space"><option>Not sure yet</option><option>Skyhook roof</option><option>Undertow</option><option>The Vault</option><option>Studio 3</option></select></div>
+        <div class="field"><label for="h-msg">What are you planning?</label><textarea id="h-msg" name="message" required minlength="10" aria-describedby="h-msg-err"></textarea><span class="err" id="h-msg-err"></span></div>
+        <button class="btn solid" type="submit">Send Enquiry</button>
+      </form>
+      <div class="promo on-red success" data-success="contact" hidden tabindex="-1">
+        <p class="h2">Got it, <span data-echo="name"></span>.</p>
+        <p>The events team will reply to <span data-echo="email"></span> within a day with dates and a rough cost.</p>
+        <button class="btn" type="button" data-again>Send Another</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= ABOUT and GETTING HERE ======================= -->
+<div data-view="about">
+  <section class="hero tall">
+    <img class="bg" src="images/canal.webp" alt="Brick warehouses lit up along a canal at dusk, a red bridge crossing the water" width="1600" height="1000">
+    <p class="kicker">About</p>
+    <h1 class="h1">A hotel for the hours after dark</h1>
+  </section>
+  <nav class="chapters" aria-label="On this page"><a href="#overview">Overview</a><a href="#about-happenings">Happenings</a><a href="#getting-here">Getting here</a></nav>
+  <section class="overview" id="overview">
+    <div>
+      <p class="small" style="margin:0">Local time</p>
+      <p class="clock" data-clock>10:42 PM</p>
+      <p class="contact"><a href="tel:+15550163">+1 555 0163</a><br><a href="#/about?at=getting-here">41 Tannery Row, Port Calder</a><br><a href="mailto:stay@allnighter.example">stay@allnighter.example</a></p>
+      <h2 class="display">Overview</h2>
+      <p>The building was a leather works for a hundred years. Now it is 112 rooms, a roof that hosts the neighbourhood and a diner that keeps the lights on for everyone else still awake.</p>
+      <p>We keep the front desk open all night, the music loud enough and the beds very quiet. Come for a party, stay for breakfast.</p>
+    </div>
+    <figure><img src="images/tower.webp" alt="The hotel's concrete tower at night, a grid of lit windows and one glowing red" width="1600" height="1000"></figure>
+  </section>
+  <section class="split band reverse" id="about-happenings" data-split="happen">
+    <div class="split-panel">
+      <h2 class="display">Happenings</h2>
+      <div><a class="btn" href="#/happenings">View All</a></div>
+      <ul class="split-list">
+        <li><a class="split-row" data-key="bingo" aria-current="true" href="#/happening?id=bingo">Bingo, but louder <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="velvet" href="#/happening?id=velvet">Rooftop Sessions: Velvet Static <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="stories" href="#/happening?id=stories">Five-Minute Stories <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="print" href="#/happening?id=print">Winter Print Fair <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a class="split-row" data-key="nye" href="#/happening?id=nye">Lights On: New Year's Eve <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </div>
+    <figure class="split-media">
+      <img src="images/disco.webp" alt="A mirror ball throwing beams of red and gold across a dark room" width="1600" height="1000">
+      <figcaption>
+        <p class="small" style="margin:0 0 6px" data-split-meta>Fri 12 Dec · Undertow</p>
+        <p class="h1" data-split-title>Bingo, but louder</p>
+        <div class="acts"><a class="btn solid" data-split-see href="#/happening?id=bingo">See Details</a><button class="btn" type="button" data-rsvp="bingo" data-split-rsvp>RSVP</button></div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap two" id="getting-here" style="margin-top:var(--sec)">
+    <svg class="map" viewBox="0 0 800 500" role="img" aria-labelledby="map-title">
+      <title id="map-title">Map: the hotel on Tannery Row, beside the canal, two streets from Calder Central station</title>
+      <path d="M0 330 C 200 300, 420 380, 800 320 L800 380 C 420 440, 200 360, 0 390 Z" fill="var(--hair)"/>
+      <g stroke="var(--text-muted)" stroke-width="10" fill="none" opacity="0.45"><path d="M0 120H800M0 230H800M160 0V500M420 0V500M640 0V500"/></g>
+      <path d="M520 0V500" stroke="var(--red)" stroke-width="4" stroke-dasharray="14 10"/>
+      <rect x="560" y="140" width="70" height="40" fill="var(--text-muted)" opacity="0.7"/>
+      <g fill="var(--ink)" font-family="Oswald, Arial Narrow, sans-serif" font-size="20" font-weight="500"><text x="176" y="112">TANNERY ROW</text><text x="20" y="460">CANAL</text><text x="544" y="214">CALDER CENTRAL</text></g>
+      <path d="M300 222c0-24 16-40 36-40s36 16 36 40c0 26-36 58-36 58s-36-32-36-58z" fill="var(--red)"/><circle cx="336" cy="222" r="11" fill="var(--on-red)"/>
+      <rect x="392" y="262" width="150" height="40" fill="var(--red)"/><rect x="386" y="256" width="150" height="40" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>
+      <text x="400" y="284" fill="var(--text)" font-family="Oswald, Arial Narrow, sans-serif" font-size="20" font-weight="600">WE ARE HERE</text>
+    </svg>
+    <div>
+      <h2 class="h2">Getting here</h2>
+      <p class="facts-line">41 Tannery Row, Port Calder</p>
+      <ul class="hours"><li>Train: Calder Central, 4 minutes on foot</li><li>Airport: 25 minutes by the night bus</li><li>Car: valet at the door, all night</li></ul>
+      <p>Arriving at 3 am? The front desk is open and the diner is still cooking.</p>
+      <div class="acts"><a class="btn" href="#/book">Book a Room</a><a class="btn" href="#/faq">Questions</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= FAQ (a red band of rows) ======================= -->
+<div data-view="faq">
+  <section class="head wrap"><p class="kicker">Questions</p><h1 class="h1">Before you check in</h1></section>
+  <section class="faq on-red">
+    <div>
+      <div class="faq-group">
+        <h2 class="h3">Staying</h2>
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>What time is check-in?</summary><p>From 3 pm, and at any hour after that. Check-out is noon, or 3 pm on Sundays.</p></details>
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>Can I bring my dog?</summary><p>Yes, one dog per room on the city side, with a bed and a bowl waiting.</p></details>
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>Is it loud?</summary><p>The parties are; the rooms are not. Every room has double glazing and blackout blinds.</p></details>
+      </div>
+      <div class="faq-group">
+        <h2 class="h3">Happenings</h2>
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>Do guests pay for events?</summary><p>Most happenings are free for guests. Ticketed nights show the price on the list.</p></details>
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>Can I hire the roof?</summary><p>Yes. Send an enquiry from the Host page and the events team will reply within a day.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= LEGAL (privacy and terms) ======================= -->
+<div data-view="legal">
+  <section class="head wrap"><p class="kicker">Small print</p><h1 class="h1">Privacy and terms</h1></section>
+  <section class="wrap legal">
+    <h2 class="h2" id="privacy">Privacy</h2>
+    <p>Placeholder text: replace with your own policy. We keep the details you send in a booking or enquiry only to answer it and to run your stay. We do not sell them. Ask us to delete them at any time.</p>
+    <h2 class="h2" id="terms">Terms of stay</h2>
+    <p>Placeholder text: replace with your own terms. Rates are per room per night before tax. Free cancellation until 24 hours before arrival; after that, we charge the first night.</p>
+  </section>
+</div>
+
+<!-- ======================= 404 ======================= -->
+<div data-view="404">
+  <section class="wrap notfound">
+    <p class="display" aria-hidden="true">404</p>
+    <h1 class="h2">This door is locked.</h1>
+    <p>The page you wanted is not here, but the bar is open.</p>
+    <div class="acts"><a class="btn" href="#/">Back to the Lobby</a><a class="btn" href="#/rooms">See Rooms</a></div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-contact">
+    <p class="label">The Allnighter · Port Calder</p>
+    <p><a href="tel:+15550163">+1 555 0163</a><br><a href="#/about?at=getting-here">41 Tannery Row, Port Calder</a><br><a href="mailto:stay@allnighter.example">stay@allnighter.example</a></p>
+  </div>
+  <nav class="foot-bar" aria-label="Footer">
+    <a href="#/about">About</a><a href="#/about?at=getting-here">Getting here</a><a href="#/host">Meetings &amp; events</a><a href="#/faq">FAQ</a><a href="#/?at=list">Newsletter</a><a href="#/legal?at=privacy">Privacy</a><a href="#/legal?at=terms">Terms</a>
+  </nav>
+</footer>
+
+<script>
+/* ---------- Data: rooms, happenings, stories, spaces and offers are written once here and rendered into tiles, split panels and detail pages.
+   Every picture path is written out in full so scripts/inline.mjs can embed it. ---------- */
+const IMAGES = {
+  tower: "images/tower.webp", king: "images/room-king.webp", corner: "images/room-corner.webp", bunk: "images/room-bunk.webp",
+  suite: "images/suite.webp", bath: "images/bath.webp", rooftop: "images/rooftop.webp", diner: "images/diner.webp",
+  cocktail: "images/cocktail.webp", disco: "images/disco.webp", stage: "images/stage.webp", pool: "images/pool.webp",
+  canal: "images/canal.webp", records: "images/records.webp",
+};
+const ALT = {
+  tower: "The hotel's concrete tower at night, a grid of lit windows and one glowing red",
+  king: "A white king bed with a red throw in front of a wall of glass over the city at dusk",
+  corner: "A red armchair in a corner room with two walls of glass and the city lit up beyond",
+  bunk: "Two white bunk beds with a red ladder beside a tall window",
+  suite: "A long red sofa and a record player in a dark suite, the sky purple through the glass",
+  bath: "A deep white tub in front of a window over the city at night",
+  rooftop: "Red umbrellas and string lights on a rooftop terrace as the sky turns pink",
+  diner: "A burger, a red tray of fries and a cherry soda from above, under a hard flash",
+  cocktail: "A red cocktail in a coupe on a black bar, a cherry on the rim",
+  disco: "A mirror ball throwing beams of red and gold across a dark room",
+  stage: "A small stage with a red curtain, one microphone and a spotlight",
+  pool: "A turquoise pool from above with a red and white ring floating in it",
+  canal: "Brick warehouses lit up along a canal at dusk, a red bridge crossing the water",
+  records: "A record player from above on a red table, the needle resting on a black disc",
+};
+const ROOMS = [
+  { id: "classic-king", name: "Classic King", tags: "city", side: "City side", size: 24, bed: "King bed", sleeps: 2, rate: 189, pics: ["king", "bath"],
+    text: "Our most popular room: a king bed facing a wall of glass, the city lit up beyond it. Small enough to feel snug, big enough to dance.",
+    extras: ["Floor-to-ceiling windows", "Rain shower", "Blackout blinds", "Minibar restocked at midnight"] },
+  { id: "canal-king", name: "Canal King", tags: "canal", side: "Canal side", size: 26, bed: "King bed", sleeps: 2, rate: 219, pics: ["bath", "king"],
+    text: "The quiet side. Wake up to boats and herons, take a bath with a view of the water, and sleep through anything.",
+    extras: ["Tub by the window", "Canal view", "Blackout blinds", "Record player on request"] },
+  { id: "corner-king", name: "Corner King", tags: "city", side: "City side", size: 32, bed: "King bed", sleeps: 2, rate: 259, pics: ["corner", "bath"],
+    text: "Two walls of glass meet at the corner, so the city wraps around the bed. The red armchair is the best seat in the building.",
+    extras: ["Two walls of glass", "Reading chair", "Rain shower", "Turntable and ten records"] },
+  { id: "bunk-room", name: "Bunk Room", tags: "city", side: "City side", size: 22, bed: "Two bunks", sleeps: 4, rate: 169, pics: ["bunk", "king"],
+    text: "Four beds, one ladder, zero arguments about who sleeps where. Built for friends in town for a gig.",
+    extras: ["Four single beds", "Lockers", "Two sinks", "Blackout blinds"] },
+  { id: "loft-suite", name: "Loft Suite", tags: "canal suite", side: "Canal side", size: 48, bed: "King bed and sofa bed", sleeps: 3, rate: 389, pics: ["suite", "bath"],
+    text: "A long red sofa, a turntable, a bar cart and a bedroom up a short flight of stairs. For the afterparty you are definitely not hosting.",
+    extras: ["Separate bedroom", "Bar cart", "Turntable", "Tub by the window"] },
+  { id: "top-floor-suite", name: "Top Floor Suite", tags: "canal suite", side: "Canal side", size: 70, bed: "King bed and two singles", sleeps: 4, rate: 590, pics: ["bath", "suite"],
+    text: "The whole top corner: a bath with the best view in Port Calder, a dining table for six and a key to the roof before it opens.",
+    extras: ["Wraparound windows", "Dining table for six", "Private roof access", "Bath with a view"] },
+];
+const EVENTS = [
+  { id: "bingo", kind: "parties", month: "2026-12", day: "12", dow: "Fri", mon: "Dec", title: "Bingo, but louder", when: "9 pm till late", where: "Undertow", price: "Free", pic: "disco", text: "Numbers called by a drag legend, prizes nobody needs and a DJ between rounds." },
+  { id: "velvet", kind: "music", month: "2026-12", day: "13", dow: "Sat", mon: "Dec", title: "Rooftop Sessions: Velvet Static", when: "8 pm", where: "Skyhook", price: "$15", pic: "rooftop", text: "A four-piece with a horn section plays the roof under the heaters." },
+  { id: "stories", kind: "talks", month: "2026-12", day: "16", dow: "Tue", mon: "Dec", title: "Five-Minute Stories", when: "7.30 pm", where: "The Vault", price: "Free", pic: "stage", text: "Eight strangers, one microphone, five minutes each. True stories only." },
+  { id: "print", kind: "art", month: "2026-12", day: "21", dow: "Sun", mon: "Dec", title: "Winter Print Fair", when: "Noon – 6 pm", where: "Lobby", price: "Free", pic: "canal", text: "Twenty local printmakers, posters from $10 and mulled wine at the door." },
+  { id: "nye", kind: "parties", month: "2026-12", day: "31", dow: "Wed", mon: "Dec", title: "Lights On: New Year's Eve", when: "10 pm – 4 am", where: "Every floor", price: "$45", pic: "cocktail", text: "Three floors, two DJs and the diner serving breakfast at 3 am." },
+  { id: "sauna", kind: "music", month: "2027-01", day: "10", dow: "Sat", mon: "Jan", title: "Steam and Synths", when: "6 pm", where: "Pool deck", price: "$25", pic: "pool", text: "Ambient sets by the pool, a sauna at full heat and cold plunges between tracks." },
+];
+const POSTS = [
+  { kind: "playlists", label: "Playlists", date: "20 Nov 2026", title: "Ten records behind the bar", pic: "records", text: "The songs that close Skyhook every night, and why the last one never changes." },
+  { kind: "night-notes", label: "Night notes", date: "14 Nov 2026", title: "Who keeps the lights on", pic: "tower", text: "A night with the people who work while the building sleeps." },
+  { kind: "neighbours", label: "Neighbours", date: "6 Nov 2026", title: "Tannery Row, block by block", pic: "canal", text: "Bakers, printers and one excellent record shop, all within a five-minute walk." },
+  { kind: "horoscopes", label: "Horoscopes", date: "1 Nov 2026", title: "November for night owls", pic: "disco", text: "What the stars say about your plans after midnight." },
+  { kind: "night-notes", label: "Night notes", date: "24 Oct 2026", title: "How we built a bar on the roof", pic: "rooftop", text: "Cranes, permits and four hundred light bulbs." },
+  { kind: "neighbours", label: "Neighbours", date: "12 Oct 2026", title: "The best fries in town are downstairs", pic: "diner", text: "We asked the neighbourhood. They were not wrong." },
+];
+const SPACES = {
+  roof: { pic: "rooftop", title: "Skyhook roof", meta: "120 standing · 60 seated · Heaters and a bar" },
+  diner: { pic: "diner", title: "Undertow", meta: "80 standing · 50 seated · Booths and a jukebox" },
+  vault: { pic: "stage", title: "The Vault", meta: "40 standing · 24 seated · A stage and a sound system" },
+  studio: { pic: "suite", title: "Studio 3", meta: "20 standing · 12 seated · Daylight and a long table" },
+};
+const OFFERS = {
+  sunday: { pic: "bath", title: "Stay late, pay less", meta: "Sunday nights 20% off · Check-out at 3 pm" },
+  third: { pic: "corner", title: "Third night on us", meta: "Stay three nights, pay for two · Any room" },
+  roof: { pic: "cocktail", title: "Room and a round", meta: "Two drinks at Skyhook with every night" },
+  long: { pic: "suite", title: "The long weekend", meta: "Friday to Monday · Late check-out on Monday" },
+};
+
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* Fail open: if anything throws before the first view is shown, drop the js class so every view stays readable */
+  let started = false;
+  addEventListener("error", () => { if (!started) root.classList.remove("js"); });
+  const one = (sel, el = document) => el.querySelector(sel); /* one element, or null */
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)]; /* always an array */
+  const money = (n) => `$${Number(n).toLocaleString("en-US")}`;
+  const roomById = (id) => ROOMS.find((room) => room.id === id);
+
+  /* ---------- Storage (sandbox-safe) ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: white (light) and night (dark); the system setting is the default ---------- */
+  const themeButton = one("#theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to day colours" : "Switch to night colours");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+  }
+  const savedTheme = store.get("allnighter-theme");
+  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemDark.matches ? "dark" : "light");
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    store.set("allnighter-theme", next);
+  });
+  systemDark.addEventListener("change", (event) => { if (!store.get("allnighter-theme")) applyTheme(event.matches ? "dark" : "light"); });
+
+  /* ---------- Header: the nav folds into the red menu sheet whenever its links do not fit on one line ---------- */
+  const header = one(".site-header");
+  const nav = one(".nav", header);
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+  function fitNav() {
+    header.classList.remove("compact");
+    if (getComputedStyle(nav).display !== "none" && nav.scrollWidth > nav.clientWidth + 1) header.classList.add("compact");
+  }
+  addEventListener("resize", fitNav);
+  document.fonts.ready.then(fitNav);
+  function solidHeader() {
+    const hero = root.dataset.route !== "home" && current && one(".hero", current);
+    const past = Boolean(hero) && hero.getBoundingClientRect().bottom <= header.offsetHeight;
+    header.classList.toggle("solid", past);
+    /* The chapter index: white words over the hero, white tags once it has gone, the section in view marked */
+    const chapters = current && one(".chapters", current);
+    if (!chapters) return;
+    chapters.classList.toggle("solid", past);
+    let mark = null;
+    for (const link of all("a", chapters)) {
+      const target = one(link.getAttribute("href"), current);
+      if (target && target.getBoundingClientRect().top <= innerHeight * 0.45) mark = link;
+    }
+    all("a", chapters).forEach((link) => (link === mark ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+  }
+  addEventListener("scroll", solidHeader, { passive: true });
+
+  /* ---------- Reveal: rise into place once, as things come into view (visible without JS; timed fallback) ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }, { rootMargin: "0px 0px -6% 0px" }) : null;
+  function observeReveals(scope) { all(".reveal:not(.in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("in")), 2500);
+
+  /* ---------- Home pages: each page gets its own index on the right edge, with itself marked ---------- */
+  const pages = all(".page");
+  pages.forEach((page) => {
+    const index = document.createElement("nav");
+    index.className = "pager";
+    index.setAttribute("aria-label", "Pages");
+    index.innerHTML = pages.map((p) => `<a href="#${p.id}"${p === page ? ' aria-current="true"' : ""}>${p.dataset.page}</a>`).join("");
+    page.append(index);
+  });
+  const snapQuery = matchMedia("(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+
+  /* The list of places: the open one turns red and shows its buttons (hover, focus or tap) */
+  const venues = all(".venue");
+  const helloImg = one("#hello .bg");
+  function openVenue(venue) {
+    if (venue.classList.contains("is-open")) return;
+    venues.forEach((item) => {
+      item.classList.toggle("is-open", item === venue);
+      one(".venue-name", item).setAttribute("aria-expanded", String(item === venue));
+    });
+    const pic = venue.dataset.pic;
+    if (pic && IMAGES[pic]) {
+      helloImg.src = IMAGES[pic];
+      helloImg.alt = ALT[pic];
+      helloImg.classList.remove("swap");
+      void helloImg.offsetWidth;
+      helloImg.classList.add("swap");
+    }
+  }
+  venues.forEach((venue) => {
+    venue.addEventListener("mouseenter", () => openVenue(venue));
+    venue.addEventListener("focusin", () => openVenue(venue));
+    one(".venue-name", venue).addEventListener("click", () => openVenue(venue));
+  });
+  const offer = one("#offer");
+  if (store.get("allnighter-offer") === "closed") offer.hidden = true;
+  one("[data-dismiss]", offer).addEventListener("click", () => { offer.hidden = true; store.set("allnighter-offer", "closed"); });
+
+  /* ---------- The red split: rows swap the photograph and its caption ---------- */
+  const SPLITS = {
+    rooms: Object.fromEntries(ROOMS.map((r) => [r.id, { pic: r.pics[0], title: r.name, meta: `${r.size} m² · ${r.bed} · ${r.side} · From ${money(r.rate)}`, see: `#/room?id=${r.id}`, book: `#/book?room=${r.id}` }])),
+    offers: Object.fromEntries(Object.entries(OFFERS).map(([key, o]) => [key, { ...o, book: `#/book?offer=${key}` }])),
+    spaces: Object.fromEntries(Object.entries(SPACES).map(([key, o]) => [key, { ...o, book: "#/host?at=enquire" }])),
+    happen: Object.fromEntries(EVENTS.map((e) => [e.id, { pic: e.pic, title: e.title, meta: `${e.dow} ${e.day} ${e.mon} · ${e.where}`, see: `#/happening?id=${e.id}`, rsvp: e.id }])),
+  };
+  all("[data-split]").forEach((split) => {
+    const data = SPLITS[split.dataset.split];
+    const img = one(".split-media img", split);
+    const rows = all(".split-row", split);
+    function select(row) {
+      const item = data[row.dataset.key];
+      if (!item || row.getAttribute("aria-current") === "true") return;
+      rows.forEach((r) => r.setAttribute("aria-current", String(r === row)));
+      img.src = IMAGES[item.pic];
+      img.alt = ALT[item.pic];
+      one("[data-split-title]", split).textContent = item.title;
+      one("[data-split-meta]", split).textContent = item.meta;
+      const see = one("[data-split-see]", split);
+      if (see) see.href = item.see;
+      const book = one("[data-split-book]", split);
+      if (book) book.href = item.book;
+      const rsvpButton = one("[data-split-rsvp]", split);
+      if (rsvpButton) rsvpButton.dataset.rsvp = item.rsvp;
+      img.classList.remove("swap");
+      void img.offsetWidth;
+      img.classList.add("swap");
+    }
+    rows.forEach((row) => {
+      row.addEventListener("mouseenter", () => select(row));
+      row.addEventListener("focus", () => select(row));
+    });
+  });
+
+  /* ---------- Home slider: one happening at a time ---------- */
+  const slider = one("[data-slider]");
+  const slides = EVENTS.slice(0, 4);
+  let slideAt = 0;
+  const ui = one(".slider-ui", slider);
+  const dots = one(".dots", ui);
+  dots.innerHTML = slides.map((e, i) => `<button class="dot" type="button" data-to="${i}" aria-label="Show ${e.title}"></button>`).join("");
+  function showSlide(i) {
+    slideAt = (i + slides.length) % slides.length;
+    const e = slides[slideAt];
+    const field = (name) => one(`[data-slide="${name}"]`, slider);
+    field("img").src = IMAGES[e.pic];
+    field("img").alt = ALT[e.pic];
+    field("date").textContent = `${e.dow} ${e.day} ${e.mon} · ${e.kind[0].toUpperCase()}${e.kind.slice(1)}`;
+    field("title").textContent = e.title;
+    field("text").textContent = e.text;
+    field("when").textContent = e.when;
+    field("where").textContent = e.where;
+    field("link").href = `#/happening?id=${e.id}`;
+    all(".dot", dots).forEach((dot, n) => dot.setAttribute("aria-current", String(n === slideAt)));
+    field("img").classList.remove("swap");
+    void field("img").offsetWidth;
+    field("img").classList.add("swap");
+  }
+  ui.hidden = false;
+  all("[data-step]", ui).forEach((button) => button.addEventListener("click", () => showSlide(slideAt + Number(button.dataset.step))));
+  all(".dot", dots).forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.to))));
+
+  /* ---------- Filters: the index on the hero's right edge is the filter; the chosen link is marked ---------- */
+  function markIndex(view, value) {
+    const links = all("[data-index] [data-value]", view);
+    const chosen = links.some((a) => a.dataset.value === value) ? value : "all";
+    links.forEach((a) => (a.dataset.value === chosen ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    return chosen;
+  }
+  let roomSide = "all";
+  let eventKind = "all";
+  function setCount(group, shown, single, many) {
+    one(`[data-count="${group}"]`).textContent = `${shown} ${shown === 1 ? single : many}`;
+    const empty = one(`[data-empty="${group}"]`);
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  /* ---------- Tiles: the photograph is the card, the name sits on it, framed buttons at the bottom ---------- */
+  const tile = (pic, i, head, meta, buttons, extra = "") => `<li class="tile reveal${extra}" style="--i:${i % 3}">
+    <img class="bg" src="${IMAGES[pic]}" alt="" width="1600" height="1000">${head}<p class="meta">${meta}</p>
+    <div class="acts">${buttons}</div></li>`;
+  const roomTile = (r, i = 0, tag = "h2") => tile(r.pics[0], i, `<${tag} class="h3">${r.name}</${tag}>`,
+    `${r.size} m² · ${r.bed} · Sleeps ${r.sleeps} · ${r.side}<br>From ${money(r.rate)} a night`,
+    `<a class="btn" href="#/room?id=${r.id}">See Details</a><a class="btn solid" href="#/book?room=${r.id}">Book</a>`);
+  const eventTile = (e, i = 0, tag = "h3") => tile(e.pic, i, `<${tag} class="h3">${e.title}</${tag}>`,
+    `${e.dow} ${e.day} ${e.mon} · ${e.where} · ${e.when}<span class="ticket">${e.price}</span>`,
+    `<a class="btn" href="#/happening?id=${e.id}">See Details</a><button class="btn" type="button" data-rsvp="${e.id}">RSVP</button>`);
+  const postTile = (p, i = 0, lead = false) => tile(p.pic, i, `<h2 class="h3">${p.title}</h2>`, `${p.date} · ${p.label}`,
+    `<a class="btn" href="#/story">Read More</a>`, lead ? " lead" : "");
+
+  /* ---------- Rooms: filtered by side and guests, sorted by price or size ---------- */
+  const sleepsSelect = one("#f-sleeps");
+  const sortSelect = one("#f-sort");
+  function renderRooms() {
+    const side = roomSide;
+    const min = Number(sleepsSelect.value);
+    const list = ROOMS.filter((r) => (side === "all" || r.tags.split(" ").includes(side)) && r.sleeps >= min)
+      .sort((a, b) => (sortSelect.value === "size" ? b.size - a.size : a.rate - b.rate));
+    one("#room-grid").innerHTML = list.map((r, i) => roomTile(r, i)).join("");
+    setCount("rooms", list.length, "room", "rooms");
+    observeReveals(one("#room-grid"));
+  }
+  [sleepsSelect, sortSelect].forEach((select) => select.addEventListener("change", renderRooms));
+
+  /* ---------- One room: filled from data by ?id= ---------- */
+  const roomView = one('[data-view="room"]');
+  const roomField = (name) => one(`[data-room="${name}"]`, roomView);
+  function showPic(img, pic) {
+    img.src = IMAGES[pic];
+    img.alt = ALT[pic];
+    img.classList.remove("swap");
+    void img.offsetWidth;
+    img.classList.add("swap");
+  }
+  function fillRoom(id) {
+    const r = roomById(id) || ROOMS[0];
+    roomField("name").textContent = r.name;
+    roomField("title").textContent = r.name;
+    roomField("facts").textContent = `${r.size} m² · ${r.bed} · Sleeps ${r.sleeps} · ${r.side}`;
+    roomField("text").textContent = r.text;
+    roomField("rate").textContent = money(r.rate);
+    roomField("sleeps").textContent = `${r.sleeps} guests`;
+    roomField("extras").innerHTML = r.extras.map((x) => `<li>${x}</li>`).join("");
+    roomField("img").src = IMAGES[r.pics[0]];
+    roomField("img").alt = ALT[r.pics[0]];
+    showPic(roomField("pic"), r.pics[1]);
+    roomField("thumbs").innerHTML = r.pics.map((pic, i) => `<button class="tag-link" type="button" data-pic="${pic}" aria-pressed="${i === 1}">View ${i + 1}</button>`).join("");
+    roomField("more").innerHTML = ROOMS.filter((x) => x.id !== r.id).slice(0, 3).map((x, i) => roomTile(x, i, "h3")).join("");
+    one('[data-form="dates"] [name="room"]').value = r.id;
+    titles.room = `${r.name} · The Allnighter`;
+  }
+  roomField("thumbs").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-pic]");
+    if (!button) return;
+    all("[data-pic]", roomView).forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    showPic(roomField("pic"), button.dataset.pic);
+  });
+
+  /* ---------- Happenings: tiles grouped by month, filtered by kind and month ---------- */
+  const monthSelect = one("#f-month");
+  const monthName = (key) => new Date(`${key}-01T12:00:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  function renderEvents() {
+    const kind = eventKind;
+    const list = EVENTS.filter((e) => (kind === "all" || e.kind === kind) && (monthSelect.value === "all" || e.month === monthSelect.value));
+    const months = [...new Set(list.map((e) => e.month))];
+    one("#event-list").innerHTML = months.map((m) => `<h2 class="h2 group">${monthName(m)}</h2>
+      <ul class="tiles">${list.filter((e) => e.month === m).map((e, i) => eventTile(e, i)).join("")}</ul>`).join("");
+    setCount("events", list.length, "happening", "happenings");
+    observeReveals(one("#event-list"));
+  }
+  monthSelect.addEventListener("change", renderEvents);
+
+  /* ---------- One happening: filled from data by ?id= ---------- */
+  const eventView = one('[data-view="happening"]');
+  const eventField = (name) => one(`[data-event="${name}"]`, eventView);
+  function fillEvent(id) {
+    const e = EVENTS.find((x) => x.id === id) || EVENTS[0];
+    eventField("img").src = IMAGES[e.pic];
+    eventField("img").alt = ALT[e.pic];
+    eventField("kind").textContent = `${e.kind[0].toUpperCase()}${e.kind.slice(1)}`;
+    eventField("title").textContent = e.title;
+    eventField("heading").textContent = e.title;
+    eventField("text").textContent = e.text;
+    eventField("when").textContent = `${e.dow} ${e.day} ${e.mon}, ${e.when}`;
+    eventField("where").textContent = e.where;
+    eventField("price").textContent = e.price;
+    one("[data-rsvp]", eventView).dataset.rsvp = e.id;
+    eventField("more").innerHTML = EVENTS.filter((x) => x.id !== e.id).slice(0, 3).map((x, i) => eventTile(x, i)).join("");
+    titles.happening = `${e.title} · The Allnighter`;
+  }
+
+  /* RSVP: any [data-rsvp] button opens the dialog for its happening */
+  const rsvp = one("#rsvp");
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-rsvp]");
+    if (!button) return;
+    const e = EVENTS.find((x) => x.id === button.dataset.rsvp);
+    resetForm(one("form", rsvp));
+    one("[data-rsvp-title]", rsvp).textContent = e.title;
+    one('[name="event"]', rsvp).value = e.title;
+    rsvp.showModal();
+  });
+  all("[data-close]", rsvp).forEach((button) => button.addEventListener("click", () => rsvp.close()));
+
+  /* ---------- Culture: the index on the hero's right edge filters by kind; the newest story leads ---------- */
+  function renderPosts(kind) {
+    const links = all("[data-kind]");
+    const chosen = links.some((a) => a.dataset.kind === kind) ? kind : "all";
+    links.forEach((a) => (a.dataset.kind === chosen ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const list = POSTS.filter((p) => chosen === "all" || p.kind === chosen);
+    one("#post-grid").innerHTML = list.map((p, i) => postTile(p, i, i === 0 && list.length > 2)).join("");
+    setCount("posts", list.length, "story", "stories");
+    observeReveals(one("#post-grid"));
+  }
+  one("[data-related]").innerHTML = POSTS.slice(1, 4).map((p, i) => postTile(p, i).replace(/<h2 /, "<h3 ").replace(/<\/h2>/, "</h3>")).join("");
+
+  /* Local time on the overview, from the visitor's clock (set timeZone to the hotel's zone for a real site) */
+  const clock = one("[data-clock]");
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+  tick();
+  setInterval(tick, 30000);
+
+  /* ---------- Tabs (menus); arrow keys move between them ---------- */
+  const tabs = all("[role='tab']");
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ---------- Booking: dates, room and guests drive the summary card ---------- */
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const day = (value) => { const [y, m, d] = value.split("-").map(Number); return new Date(y, m - 1, d); };
+  const pretty = (value) => (value ? day(value).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "");
+  function linkDates(arrive, leave) {
+    arrive.min = iso(new Date());
+    leave.min = iso(new Date(Date.now() + 864e5));
+    arrive.addEventListener("change", () => { if (arrive.value) { const d = day(arrive.value); leave.min = iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)); } });
+  }
+  linkDates(one("#b-arrive"), one("#b-leave"));
+  linkDates(one("#d-arrive"), one("#d-leave"));
+  one("#h-date").min = iso(new Date());
+  const booking = one('[data-form="booking"]');
+  const sum = (name) => one(`[data-sum="${name}"]`);
+  let bookingOffer = null;
+  function updateSummary() {
+    const r = roomById(booking.elements.room.value);
+    const a = booking.elements.arrive.value;
+    const l = booking.elements.leave.value;
+    const nights = a && l ? Math.round((day(l) - day(a)) / 864e5) : 0;
+    sum("room").textContent = r ? r.name : "Pick a room";
+    sum("dates").textContent = a && l ? `${pretty(a)} – ${pretty(l)}` : "Pick your dates";
+    sum("nights").textContent = nights > 0 ? String(nights) : "–";
+    sum("guests").textContent = booking.elements.guests.value;
+    sum("total").textContent = money(r && nights > 0 ? r.rate * nights : 0);
+    sum("offer").hidden = !bookingOffer;
+    if (bookingOffer) sum("offer").textContent = `Offer: ${bookingOffer.title}. ${bookingOffer.meta}.`;
+  }
+  booking.addEventListener("input", updateSummary);
+  booking.addEventListener("change", updateSummary);
+  all(".stepper [data-step]", booking).forEach((button) => button.addEventListener("click", () => {
+    const input = booking.elements.guests;
+    input.value = String(Math.min(Number(input.max), Math.max(Number(input.min), Number(input.value || 0) + Number(button.dataset.step))));
+    updateSummary();
+  }));
+  function prefillBooking(params) {
+    const room = params.get("room");
+    if (room && roomById(room)) booking.elements.room.value = room;
+    for (const name of ["arrive", "leave"]) if (params.get(name)) booking.elements[name].value = params.get(name);
+    bookingOffer = OFFERS[params.get("offer")] || null;
+    updateSummary();
+  }
+
+  /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
+     The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
+     blocks submission before the submit event fires, while the click still arrives, including the one Enter triggers. ---------- */
+  const MESSAGES = {
+    valueMissing: "Fill this in.",
+    typeMismatch: "That email looks wrong.",
+    patternMismatch: "Digits, spaces, + and brackets only.",
+    rangeUnderflow: "Pick a later date.",
+    rangeOverflow: "That is more than we can fit.",
+    tooShort: "A few more words, please.",
+  };
+  function checkField(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (!error) return true;
+    let problem = Object.keys(MESSAGES).find((key) => field.validity[key]);
+    const after = field.dataset.after && document.getElementById(field.dataset.after);
+    if (!problem && after && after.value && field.value && field.value <= after.value) problem = "rangeUnderflow";
+    error.textContent = problem ? field.dataset[problem] || MESSAGES[problem] : "";
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  function readable(form, name) {
+    const field = form.elements[name];
+    if (!field) return "";
+    if (name === "guests" && form.dataset.form === "rsvp") return field.value === "1" ? "one spot" : `${field.value} spots`;
+    if (field.tagName === "SELECT") return field.selectedOptions[0]?.textContent.split(" · ")[0] ?? "";
+    if (field.type === "date") return pretty(field.value);
+    return field.value;
+  }
+  function resetForm(form) {
+    form.reset();
+    all("[aria-invalid]", form).forEach((field) => field.removeAttribute("aria-invalid"));
+    all(".err", form).forEach((error) => { error.textContent = ""; });
+    form.hidden = false;
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    if (success) success.hidden = true;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form).filter((field) => field.matches("input, select, textarea"));
+    fields.forEach((field) => field.addEventListener(field.tagName === "SELECT" || field.type === "date" ? "change" : "blur", () => checkField(field)));
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const button = one("[type=submit]", form);
+    const label = button.textContent;
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const valid = fields.map(checkField).every(Boolean);
+      if (!valid) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      if (form.dataset.form === "dates") {
+        go(`#/book?room=${form.elements.room.value}&arrive=${form.elements.arrive.value}&leave=${form.elements.leave.value}`);
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        button.disabled = false;
+        button.textContent = label;
+      }, 600);
+    });
+    if (success) one("[data-again]", success)?.addEventListener("click", () => {
+      resetForm(form);
+      if (form === booking) updateSummary();
+      one("input:not([type=hidden]), select", form).focus();
+    });
+  });
+
+  /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = {
+    home: "The Allnighter: a 112-room hotel on Tannery Row, Port Calder",
+    rooms: "Rooms · The Allnighter",
+    room: "Room · The Allnighter",
+    happening: "Happening · The Allnighter",
+    "eat-drink": "Eat & Drink · The Allnighter",
+    happenings: "Happenings · The Allnighter",
+    culture: "Culture · The Allnighter",
+    story: "Ten records behind the bar · The Allnighter",
+    book: "Book a room · The Allnighter",
+    host: "Host with us · The Allnighter",
+    about: "About · The Allnighter",
+    faq: "Questions · The Allnighter",
+    legal: "Privacy and terms · The Allnighter",
+    "404": "Page not found · The Allnighter",
+  };
+  /* Which nav link stays underlined for each child view */
+  const parentOf = { room: "rooms", happening: "happenings", story: "culture" };
+  let current = null;
+  let shown = null;
+  function parse(hash) {
+    if (!hash || !hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
+    const [path, query = ""] = hash.slice(2).split("?");
+    return { view: path || "home", params: new URLSearchParams(query) };
+  }
+  function show(route, { scroll = true } = {}) {
+    const name = views.has(route.view) ? route.view : "404";
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    root.dataset.route = name;
+    root.toggleAttribute("data-hero", Boolean(one(":scope > .hero, :scope > .page", current)));
+    root.classList.toggle("snap", name === "home" && snapQuery.matches);
+    const p = route.params;
+    if (name === "rooms") { roomSide = markIndex(current, p.get("side")); if (!p.get("side")) sleepsSelect.value = "0"; renderRooms(); }
+    if (name === "room") fillRoom(p.get("id"));
+    if (name === "happening") fillEvent(p.get("id"));
+    if (name === "happenings") { eventKind = markIndex(current, p.get("kind")); if (!p.get("kind")) monthSelect.value = "all"; renderEvents(); }
+    if (name === "culture") renderPosts(p.get("kind"));
+    if (name === "book") prefillBooking(p);
+    document.title = titles[name] || titles.home;
+    const active = parentOf[name] || name;
+    all(".nav a, .sheet a").forEach((a) => {
+      if (parse(a.getAttribute("href")).view === active && name !== "home") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    const at = p.get("at");
+    const target = at && current.querySelector(`#${CSS.escape(at)}`);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    observeReveals(current);
+    fitNav();
+    solidHeader();
+  }
+  function go(hash) {
+    shown = hash;
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  function sync() {
+    if (location.hash === shown) return;
+    shown = location.hash;
+    show(parse(location.hash));
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) {
+      event.preventDefault();
+      if (menu.open) menu.close();
+      go(href);
+    } else if (href.length > 1) {
+      const target = (current && current.querySelector(href)) || document.querySelector(href);
+      if (target) { event.preventDefault(); target.scrollIntoView({ behavior: snapQuery.matches ? "smooth" : "auto", block: "start" }); }
+    }
+  });
+  addEventListener("popstate", sync);
+  addEventListener("hashchange", sync);
+  snapQuery.addEventListener("change", () => root.classList.toggle("snap", root.dataset.route === "home" && snapQuery.matches));
+
+  /* ---------- Start ---------- */
+  try {
+    shown = location.hash;
+    show(parse(location.hash), { scroll: false });
+    showSlide(0);
+    started = true;
+  } catch (error) {
+    root.classList.remove("js");
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

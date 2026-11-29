@@ -4,13 +4,14 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The page is white (deep blue-gray in dark), and color comes from buttons, bubbles, banners and drawings.
-- [ ] Section headlines are lowercase Fredoka in green with a period; the home H1 and article titles are sentence case.
+- [ ] The page is white (deep blue-gray in dark), and color comes from buttons, bubbles, covers, drawings and full-width green and navy bands.
+- [ ] Lowercase headlines are Fredoka 700 without a period (green on white, white on bands); the hero line, card titles, article subheads and FAQ titles are sentence-case Nunito 800.
+- [ ] Only the home page ends on the green hill; every other view ends on the short footer row. The pricing page is navy from header to footer.
 - [ ] Every button, card, tile, chip and stop has the solid bottom edge; nothing uses a soft drop shadow except the menu sheet.
 - [ ] Buttons sink when pressed, and labels on bright fills are a deep shade of the fill, never white.
 - [ ] Uppercase appears only in labels, buttons, navigation, chips, tags and the strip.
 - [ ] Feature rows alternate the drawing left and right.
-- [ ] No emoji, icon fonts, gradients (except the one word in the navy band), glass, blur or sharp corners.
+- [ ] No emoji, icon fonts, glass, blur or sharp corners; gradients only in the navy band's one word and the featured plan's head.
 - [ ] Copy is short and kind, free of hype, em dashes and lorem ipsum; exclamation marks only in lesson feedback and results.
 
 ## Characters and images
@@ -36,13 +37,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] The strip arrows scroll; filters update the cards, the count and the empty state.
 - [ ] Path stops open a popover (locked ones explain why), and Escape or a click outside closes it.
 - [ ] The lesson: Check stays disabled until a pick, right and wrong answers color the tiles and the bar, hearts drop on a mistake, number keys pick answers, the results screen shows XP and accuracy, Try again resets.
-- [ ] The billing switch updates every price and its line; `?plan=` outlines the right card.
+- [ ] The billing switch updates every price and its line; `?plan=` outlines the right plan column.
 - [ ] Every form shows an error under each invalid field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">`.
 - [ ] Document titles change per view.
 
 ## Responsiveness
 
-- [ ] Checked at 1440, 1024, 768, 390 and 360 px.
+- [ ] Checked at 1440, 1100, 1024, 768, 390 and 360 px; the header stays on one line at every width (long labels collapse into the menu button).
 - [ ] No horizontal scrolling at any width (`document.documentElement.scrollWidth <= innerWidth` in a normal 390px window); tables scroll inside their own frame.
 - [ ] The hero stacks with the drawing first; the path's offsets shrink on phones and the popover stays on screen; the course side column moves under the path.
 - [ ] Touch targets are at least 44px.

@@ -17,7 +17,10 @@ Motion here is small and friendly: a color slowly changes behind a new story, a 
 |---|---|---|
 | Story band and header | background cross-fades to the new story's tone | arrows, rail thumbnails, arrow keys |
 | Story text and picture | text rises 14px and fades in, picture fades in | each time a story becomes current (keyframes) |
-| Masthead sprig | sways once from its base | page load (keyframes, 0.4s delay) |
+| Masthead daily picture | sways once | page load (keyframes, 0.4s delay) |
+| Header | turns from the story's tone to white, gains a soft shadow, its underline turns butter | the page moves from the top |
+| Bottom buy bar | slides up | the product's main button scrolls above the screen |
+| Product picture | fades in | thumbnail, arrow or cover change |
 | Wordmark sun, column bird | nods (rotate a few degrees and back) | hover |
 | Tab underline | grows from the center; a short stub on hover | current view, hover |
 | Thumbnails | picture scales to 1.03 inside its frame | card hover |
@@ -27,7 +30,6 @@ Motion here is small and friendly: a color slowly changes behind a new story, a 
 | Bag count | pops once | something is added |
 | Toast | slides up 24px and fades in, leaves after 3.6s | add to bag |
 | Accordion plus | rotates 45 degrees into a cross | open |
-| Product picture | fades in | cover change |
 
 No parallax, no auto-advancing carousel, no marquees, no cursor effects, no scroll-jacking.
 

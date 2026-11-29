@@ -18,7 +18,7 @@ Kanorio made the style skill you are using. It works fully without Kanorio.
 | Discount codes and automatic discounts at checkout | Promotions & Pricing Rules | custom discount logic |
 | Checkout, orders and refunds, with payments through a connected payment provider | Transactions & Fulfillment | wiring a payment provider and an order database by hand |
 | Online courses, lessons or paid downloads that only buyers can open | Protected Deliverables & Progress | a separate course platform |
-| Contact, signup or booking forms that store every submission and email it to the owner, with file uploads and spam protection | Forms & Data Collection | a form backend service or a hand-written serverless function |
+| Contact, signup or booking forms that store every submission and notify the owner (in the dashboard on every plan, by email on Pro), with file uploads and spam protection | Forms & Data Collection | a form backend service or a hand-written serverless function |
 | A newsletter sent to subscribers | Campaigns & Broadcasts | an email marketing service |
 | Image and video hosting with resizing, and files only some visitors may open | Media & Assets | an image CDN or a video host |
 | The same site in several languages | Locale & Localization | a translation management service |

@@ -13,21 +13,21 @@
 <link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ---------- Font: one open grotesque, heavy and tight for headings, plain for everything else ---------- */
+/* ---------- Font: one open grotesque, heavy for headings, plain for everything else ---------- */
 @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens: light (default) ---------- */
 :root {
   color-scheme: light;
-  --bg: oklch(100% 0 0);                  /* the page: white, so pictures carry all the colour */
+  --bg: oklch(100% 0 0);                  /* the page: white, so pictures carry the colour */
   --surface: oklch(92.6% 0.006 95);       /* warm grey: search, chips, secondary buttons */
   --surface-hover: oklch(88.6% 0.007 95);
-  --surface-2: oklch(97.2% 0.004 95);     /* soft bands and the footer */
-  --raised: oklch(100% 0 0);              /* the close-up card, popovers */
+  --surface-2: oklch(97.2% 0.004 95);     /* soft bands, feature panels */
+  --raised: oklch(100% 0 0);              /* the close-up card, form cards, popovers */
   --text: oklch(21.5% 0.012 330);
-  --text-muted: oklch(46% 0.012 330);
+  --text-muted: oklch(46% 0.012 95);
   --border: oklch(88% 0.005 95);
-  --field: oklch(76% 0.006 95);           /* field outlines */
+  --field: oklch(64% 0.006 95);           /* 1px field outlines */
   --accent: oklch(55.5% 0.22 25);         /* the one red: Save, the main button, the mark */
   --accent-hover: oklch(48.5% 0.2 25);
   --accent-text: oklch(100% 0 0);
@@ -36,19 +36,23 @@
   --scrim: oklch(0% 0 0 / 0.32);          /* over a picture while you point at it */
   --error: oklch(50% 0.2 25);
   --focus: oklch(56% 0.17 255);
-  --photo: oklch(92.6% 0.006 95);
+  --photo: oklch(92.6% 0.006 95);         /* behind a picture that has no tone */
+  /* Tints taken from the pictures: placeholders, refinement chips, interest tiles, topic panels. Never on buttons */
+  --tint-sage: oklch(91% 0.045 150); --tint-clay: oklch(90% 0.05 50); --tint-butter: oklch(93.5% 0.065 95);
+  --tint-sky: oklch(90.5% 0.042 260); --tint-rose: oklch(90.5% 0.042 15); --tint-oat: oklch(92.5% 0.024 75);
   --shadow-card: 0 1px 20px oklch(0% 0 0 / 0.1);
   --shadow-overlay: 0 10px 32px oklch(0% 0 0 / 0.16);
   --av-ines: oklch(62% 0.11 45); --av-teo: oklch(56% 0.07 150); --av-juno: oklch(48% 0.08 260);
   --sans: "Plus Jakarta Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --fs-display: clamp(2.375rem, 1.6rem + 2.9vw, 4.25rem);
-  --fs-h1: clamp(2rem, 1.55rem + 1.7vw, 3rem);
-  --fs-h2: clamp(1.5rem, 1.3rem + 0.75vw, 2rem);
-  --fs-h3: 1.125rem;
+  --fs-display: clamp(2.25rem, 1.75rem + 1.4vw, 3rem);
+  --fs-h1: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem);
+  --fs-h1-sm: 1.75rem;
+  --fs-h2: clamp(1.375rem, 1.25rem + 0.4vw, 1.75rem);
+  --fs-h3: 1.25rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-tiny: 0.75rem;
-  --r-control: 16px; --r-card: 16px; --r-media: 16px; --r-panel: 32px; --r-pill: 999px;
+  --r-control: 16px; --r-field: 12px; --r-card: 16px; --r-media: 16px; --r-panel: 32px; --r-pill: 999px;
   --page: 1240px;
   --edge: clamp(12px, 2vw, 32px);
   --gap: 16px;
@@ -63,19 +67,23 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: oklch(17.5% 0.004 330); --surface: oklch(29% 0.006 330); --surface-hover: oklch(34% 0.007 330); --surface-2: oklch(21.5% 0.005 330); --raised: oklch(23.5% 0.005 330);
-  --text: oklch(96% 0.004 95); --text-muted: oklch(76% 0.008 330); --border: oklch(33% 0.006 330); --field: oklch(48% 0.008 330);
+  --text: oklch(96% 0.004 95); --text-muted: oklch(76% 0.008 330); --border: oklch(33% 0.006 330); --field: oklch(52% 0.008 330);
   --accent-hover: oklch(62% 0.2 25); --ink: oklch(96% 0.004 95); --ink-text: oklch(17.5% 0.004 330); --scrim: oklch(0% 0 0 / 0.42);
   --error: oklch(73% 0.15 25); --focus: oklch(74% 0.13 255); --photo: oklch(27% 0.006 330); --shadow-card: none; --shadow-overlay: 0 10px 32px oklch(0% 0 0 / 0.5);
+  --tint-sage: oklch(33% 0.035 150); --tint-clay: oklch(34% 0.04 50); --tint-butter: oklch(36% 0.045 95); --tint-sky: oklch(33% 0.04 260); --tint-rose: oklch(33% 0.04 15); --tint-oat: oklch(33% 0.02 75);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
     --bg: oklch(17.5% 0.004 330); --surface: oklch(29% 0.006 330); --surface-hover: oklch(34% 0.007 330); --surface-2: oklch(21.5% 0.005 330); --raised: oklch(23.5% 0.005 330);
-    --text: oklch(96% 0.004 95); --text-muted: oklch(76% 0.008 330); --border: oklch(33% 0.006 330); --field: oklch(48% 0.008 330);
+    --text: oklch(96% 0.004 95); --text-muted: oklch(76% 0.008 330); --border: oklch(33% 0.006 330); --field: oklch(52% 0.008 330);
     --accent-hover: oklch(62% 0.2 25); --ink: oklch(96% 0.004 95); --ink-text: oklch(17.5% 0.004 330); --scrim: oklch(0% 0 0 / 0.42);
     --error: oklch(73% 0.15 25); --focus: oklch(74% 0.13 255); --photo: oklch(27% 0.006 330); --shadow-card: none; --shadow-overlay: 0 10px 32px oklch(0% 0 0 / 0.5);
+    --tint-sage: oklch(33% 0.035 150); --tint-clay: oklch(34% 0.04 50); --tint-butter: oklch(36% 0.045 95); --tint-sky: oklch(33% 0.04 260); --tint-rose: oklch(33% 0.04 15); --tint-oat: oklch(33% 0.02 75);
   }
 }
+[data-tone="sage"] { --tone: var(--tint-sage); } [data-tone="clay"] { --tone: var(--tint-clay); } [data-tone="butter"] { --tone: var(--tint-butter); }
+[data-tone="sky"] { --tone: var(--tint-sky); } [data-tone="rose"] { --tone: var(--tint-rose); } [data-tone="oat"] { --tone: var(--tint-oat); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -85,57 +93,70 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-underline-offset: 0.2em; }
-h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 ul, ol, figure, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.skip { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; border-radius: var(--r-pill); background: var(--ink); color: var(--ink-text); font-weight: 600; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; border-radius: var(--r-control); background: var(--ink); color: var(--ink-text); font-weight: 600; }
 .skip:focus { top: 12px; }
 .wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--edge); }
+.wrap.narrow { max-width: 820px; }
 .edge { padding-inline: var(--edge); }
 .sec { padding-block: var(--sec); }
+.sec-sm { padding-block: 32px 40px; }
 .center { text-align: center; }
 .muted { color: var(--text-muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .js [data-view]:not(.is-active) { display: none; }
 :root:not(.js) .needs-js { display: none; }  /* parts the script draws from data */
 
-/* ---------- Type: heavy, tight headings; plain body ---------- */
-.display { font-size: var(--fs-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
-.h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; }
-.h2 { font-size: var(--fs-h2); letter-spacing: -0.025em; }
-.h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; }
-.lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); color: var(--text-muted); }
+/* ---------- Type: heavy headings at modest sizes; plain body ---------- */
+.display { font-size: var(--fs-display); font-weight: 800; line-height: 1.08; letter-spacing: -0.012em; }
+.h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.1; letter-spacing: -0.014em; }
+.h1.sm { font-size: var(--fs-h1-sm); }
+.h2 { font-size: var(--fs-h2); letter-spacing: -0.015em; }
+.h2.heavy { font-size: var(--fs-h1); font-weight: 800; }
+.h3 { font-size: var(--fs-h3); }
+.lead { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.25rem); }
 .small { font-size: var(--fs-small); }
-.kicker { margin: 0 0 12px; font-size: var(--fs-small); font-weight: 600; color: var(--text-muted); }
+.meta { margin: 0; font-size: var(--fs-small); color: var(--text-muted); }
+.tag { display: inline-block; margin: 0 0 14px; padding: 4px 8px; border-radius: 8px; background: var(--surface); font-size: var(--fs-tiny); font-weight: 600; }
 
-/* ---------- Buttons: pills. Red for the main action, warm grey for the rest, ink for a chosen state ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-weight: 600; font-size: var(--fs-body); line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+/* ---------- Buttons: 16px-rounded, 48 high. Red for the main action, warm grey for the rest, ink for a chosen state ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: var(--r-control); background: var(--surface); color: var(--text); font-weight: 600; font-size: var(--fs-body); line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn:hover { background: var(--surface-hover); }
 .btn:active { transform: scale(0.96); }
 .btn.red { background: var(--accent); color: var(--accent-text); }
 .btn.red:hover { background: var(--accent-hover); }
 .btn.ink, .btn[aria-pressed="true"], .btn[aria-pressed="true"]:hover { background: var(--ink); color: var(--ink-text); }
-.btn.sm { min-height: 40px; padding: 0 16px; font-size: var(--fs-small); }
+.btn.sm { min-height: 40px; padding: 0 14px; font-size: var(--fs-small); }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 .btn svg { width: 18px; height: 18px; }
-.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); text-decoration: none; list-style: none; transition: background-color var(--dur-fast) var(--ease); }
 .icon-btn:hover { background: var(--surface); }
 .icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.sq { border-radius: var(--r-control); background: var(--surface); }
+.icon-btn.sq:hover { background: var(--surface-hover); }
+.icon-btn[aria-pressed="true"] svg { fill: var(--accent); color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .center .actions, .actions.center { justify-content: center; }
 
-/* ---------- Chips: pill tags that filter or link; the chosen one turns ink ---------- */
+/* ---------- Chips: grey, 16px corners. "+" chips stack; refinement chips carry a thumbnail and the picture's tint ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-weight: 600; font-size: var(--fs-small); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: var(--surface); color: var(--text); font-weight: 500; font-size: var(--fs-body); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease); }
 .chip:hover { background: var(--surface-hover); }
-.chip[aria-pressed="true"], .chip[aria-current="page"] { background: var(--ink); color: var(--ink-text); }
-.chipbar { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px var(--edge) 12px; scrollbar-width: none; }
-.chipbar::-webkit-scrollbar { display: none; }
-.chipbar.centered { justify-content: safe center; }
+.chip svg { width: 14px; height: 14px; transition: transform var(--dur-base) var(--ease); }
+.chip[aria-pressed="true"], .chip[aria-current] { background: var(--ink); color: var(--ink-text); }
+.chip[aria-current] svg { transform: rotate(45deg); }
+.rchips { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.rchips::-webkit-scrollbar { display: none; }
+.rchip { position: relative; display: inline-flex; align-items: center; gap: 10px; flex: none; height: 48px; padding-right: 16px; overflow: hidden; border-radius: var(--r-control); background: var(--tone, var(--surface)); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rchip img { width: 44px; height: 48px; object-fit: cover; }
+.rchip:hover { filter: brightness(0.96); }
+.rchip[aria-current] { box-shadow: inset 0 0 0 2px var(--text); }
 
 /* ---------- Header: mark, a few links, the pill search across the middle, one red button ---------- */
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); }
@@ -159,31 +180,48 @@ button { cursor: pointer; }
 .suggest { position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; right: 0; display: grid; gap: 20px; padding: 24px; border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow-overlay); border: 1px solid var(--border); animation: drop var(--dur-base) var(--ease) both; }
 .suggest h2 { font-size: var(--fs-small); letter-spacing: 0; color: var(--text-muted); margin-bottom: 10px; }
 .cat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.cat-tile { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-card); color: oklch(100% 0 0); font-weight: 700; text-decoration: none; }
+.cat-tiles.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--gap); }
+@media (max-width: 599px) { .cat-tiles.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cat-tiles.wide .cat-tile { font-size: 1rem; } }
+.cat-tile { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--r-card); background: var(--tone, var(--photo)); color: oklch(100% 0 0); font-weight: 700; font-size: 1.125rem; text-align: center; text-decoration: none; }
 .cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cat-tile::after { content: ""; position: absolute; inset: 0; background: oklch(0% 0 0 / 0.34); transition: background-color var(--dur-fast) var(--ease); }
-.cat-tile:hover::after { background: oklch(0% 0 0 / 0.5); }
-.cat-tile span { position: relative; z-index: 1; }
+.cat-tile::after { content: ""; position: absolute; inset: 0; background: oklch(0% 0 0 / 0.32); transition: background-color var(--dur-fast) var(--ease); }
+.cat-tile:hover::after { background: oklch(0% 0 0 / 0.48); }
+.cat-tile span { position: relative; z-index: 1; padding: 8px; }
 .header-end { display: flex; align-items: center; gap: 4px; flex: none; }
 .count-badge { position: absolute; top: 4px; right: 2px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--ink); color: var(--ink-text); font-size: var(--fs-tiny); font-weight: 700; line-height: 20px; text-align: center; }
 #menu-open { display: none; }
 .site-header.compact .nav, .site-header.compact .wide-only { display: none; }
 .site-header.compact #menu-open { display: inline-flex; }
 @media (max-width: 899px) { .nav, .wide-only { display: none; } #menu-open { display: inline-flex; } }
+.tabnav { display: none; }
 @media (max-width: 599px) {
   :root { --hh: 64px; --gap: 10px; }
-  .header-inner { gap: 4px; }
-  .brand .word { display: none; }
-  .search { min-width: 0; }
-  .search-input { height: 44px; padding-left: 42px; }
+  .header-inner { flex-wrap: wrap; gap: 4px; }
+  .brand { margin-right: auto; }
+  .site-header .header-end .cta { display: inline-flex; }
+  #menu-open, #saved-link { display: none !important; }
+  .search { display: none; order: 5; flex: 1 0 100%; min-width: 0; margin-bottom: 10px; }
+  .site-header.searching .search { display: block; }
+  .search-input { height: 44px; padding-left: 42px; padding-right: 38px; }
   .search > svg { left: 15px; }
   .header-end .icon-btn { width: 44px; height: 44px; }
-  .suggest { position: fixed; top: var(--hh); left: 8px; right: 8px; max-height: calc(100vh - var(--hh) - 16px); overflow: auto; }
+  .suggest { max-height: calc(100vh - 160px); overflow: auto; padding: 18px; }
+  .tabnav { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border); }
+  .tabnav a, .tabnav button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--text-muted); font-size: 0.6875rem; font-weight: 600; text-decoration: none; }
+  .tabnav svg { width: 24px; height: 24px; }
+  .tabnav [aria-current="page"], .tabnav [aria-expanded="true"] { color: var(--text); }
+  .tabnav .count-badge { top: 2px; right: calc(50% - 26px); }
+  body { padding-bottom: 72px; }
   .cat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .search-input { padding-right: 38px; }
   .search-clear { width: 36px; height: 36px; top: 4px; right: 2px; }
-  .save-to .pill-select { max-width: 150px; }
 }
+
+/* ---------- Category tabs: plain words, the open one underlined ---------- */
+.tabbar { position: relative; display: flex; gap: 24px; overflow-x: auto; padding-block: 2px 8px; scrollbar-width: none; }
+.tabbar::-webkit-scrollbar { display: none; }
+.tabbar a { flex: none; padding: 10px 0 6px; border-bottom: 2px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tabbar a:hover { border-color: var(--border); }
+.tabbar a[aria-current="page"] { border-color: var(--text); }
 
 /* ---------- Menu sheet ---------- */
 .sheet { width: min(420px, 100%); max-width: none; height: 100%; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--text); }
@@ -191,12 +229,12 @@ button { cursor: pointer; }
 .sheet::backdrop { background: oklch(0% 0 0 / 0.4); }
 .sheet-inner { display: grid; align-content: start; gap: 24px; padding: 12px 20px 32px; }
 .sheet-top { display: flex; justify-content: space-between; align-items: center; }
-.sheet-links a { display: block; padding: 10px 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.035em; text-decoration: none; }
-.sheet-links a[aria-current="page"] { color: var(--accent); }
+.sheet-links a { display: block; padding: 10px 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; }
+.sheet-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
-/* ---------- Home intro: a heavy headline beside a loose collage of rounded pictures ---------- */
-.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-block: clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px); }
-.intro .lead { max-width: 34ch; margin: 18px 0 26px; }
+/* ---------- Intro (home, explore, about): a heavy headline beside a loose collage of rounded pictures ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-block: clamp(16px, 3vw, 48px) clamp(32px, 4vw, 64px); }
+.intro .lead { max-width: 36ch; margin: 16px 0 28px; }
 .collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(10, 1fr); gap: 12px; aspect-ratio: 16 / 10; }
 .collage img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-panel); background: var(--photo); }
 .collage img:nth-child(1) { grid-area: 2 / 1 / 8 / 4; border-radius: 24px; }
@@ -204,31 +242,38 @@ button { cursor: pointer; }
 .collage img:nth-child(3) { grid-area: 3 / 8 / 7 / 11; border-radius: 24px; }
 .collage img:nth-child(4) { grid-area: 7 / 8 / 11 / 13; border-radius: 24px; }
 .collage img:nth-child(5) { grid-area: 8 / 2 / 11 / 4; border-radius: 20px; }
+.collage-panel { padding: clamp(16px, 2.5vw, 32px); border-radius: var(--r-panel); background: var(--surface-2); }
 @media (max-width: 859px) {
   .intro { grid-template-columns: 1fr; padding-top: 8px; }
-  .collage { order: -1; aspect-ratio: 16 / 9; gap: 8px; }
+  .intro > .collage, .intro > .collage-panel { order: -1; }
+  .collage { aspect-ratio: 16 / 9; gap: 8px; }
   .collage img { border-radius: 20px; }
 }
 
 /* ---------- The wall: pictures at their own ratios in columns. CSS columns without JavaScript; the script deals
    tiles into the shortest column so they read left to right ---------- */
-.wall { columns: 7 220px; column-gap: var(--gap); margin-inline: auto; }
-.wall > .tile { break-inside: avoid; margin-bottom: calc(var(--gap) + 8px); }
+.wall { columns: 7 220px; column-gap: var(--gap); }
+.wall > .tile { break-inside: avoid; margin-bottom: var(--gap); }
 .wall.masonry { columns: auto; display: flex; align-items: flex-start; gap: var(--gap); }
-.wall-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--gap) + 8px); }
+.wall-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+/* Titled walls (a person's own ideas) leave room for the title and the name under each picture */
+.wall--titled > .tile { margin-bottom: calc(var(--gap) + 8px); }
+.wall--titled .wall-col { gap: calc(var(--gap) + 8px); }
 @media (max-width: 599px) { .wall { columns: 2; } }
 .tile { position: relative; }
-.tile-media { position: relative; overflow: hidden; border-radius: var(--r-media); background: var(--photo); }
+.tile-media { position: relative; overflow: hidden; border-radius: var(--r-media); background: var(--tone, var(--photo)); }
 .tile-media > a { display: block; }
 .tile-media img { width: 100%; }
+.wall[data-lead] .wall-col > .tile:first-child img { aspect-ratio: 3 / 4; object-fit: cover; }
 .tile-media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease); }
 .tile .save { position: absolute; top: 12px; right: 12px; z-index: 1; opacity: 0; transform: translateY(-4px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), background-color var(--dur-fast) var(--ease); }
 .tile:hover .tile-media::after, .tile:focus-within .tile-media::after { opacity: 1; }
 .tile:hover .save, .tile:focus-within .save { opacity: 1; transform: none; }
 @media (hover: none) { .tile .save { display: none; } }
-.save { min-height: 44px; padding: 0 18px; }
+.save { min-height: 44px; padding: 0 16px; }
 .save[aria-pressed="true"] { background: var(--ink); color: var(--ink-text); }
 .save.pop { animation: pop var(--dur-slow) var(--ease) both; }
+.photo-tag { position: absolute; z-index: 1; left: 10px; top: 10px; padding: 4px 8px; border-radius: 8px; background: oklch(100% 0 0 / 0.92); color: oklch(21.5% 0.012 330); font-size: var(--fs-tiny); font-weight: 600; line-height: 1.3; pointer-events: none; }
 .tile-title { margin: 8px 4px 2px; font-size: var(--fs-small); font-weight: 600; line-height: 1.3; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile-title a { text-decoration: none; }
 .tile-title a:hover { text-decoration: underline; }
@@ -238,77 +283,124 @@ button { cursor: pointer; }
 [data-u="ines"] { --av: var(--av-ines); } [data-u="teo"] { --av: var(--av-teo); } [data-u="juno"] { --av: var(--av-juno); }
 .av.lg { width: 120px; height: 120px; font-size: 2.5rem; letter-spacing: -0.02em; }
 .av.md { width: 48px; height: 48px; font-size: 1rem; }
+.av.sm { width: 32px; height: 32px; font-size: 0.75rem; }
 .more { display: flex; justify-content: center; padding-top: 24px; }
 .empty { display: grid; justify-items: center; gap: 16px; padding: 64px 16px; text-align: center; }
 .empty p { margin: 0; color: var(--text-muted); }
 
-/* ---------- Page heads ---------- */
-.page-head { padding-block: clamp(24px, 4vw, 48px) 20px; }
-.page-head .lead { max-width: 56ch; margin: 14px auto 0; }
-.page-head.left .lead { margin-inline: 0; }
-.count { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--text-muted); }
+/* ---------- Home: a soft band with the wall cropped in a 32px-rounded frame ---------- */
+.band-full { padding-block: clamp(40px, 5vw, 72px); background: var(--surface-2); }
+.band-full .lead { margin: 12px auto 32px; max-width: 46ch; }
+.wall-crop { max-height: clamp(420px, 44vw, 600px); overflow: hidden; border-radius: var(--r-panel); }
+
+/* ---------- Page heads: start-aligned titles; counts in small muted type ---------- */
+.page-head { padding-block: clamp(20px, 3vw, 40px) 20px; }
+.page-head .lead { max-width: 56ch; margin: 10px 0 0; }
 .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 16px; }
+.head-row .h1, .head-row .h2 { margin: 0; }
+.more-menu { position: relative; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.menu-pop { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; display: grid; min-width: 200px; padding: 8px; border-radius: var(--r-card); background: var(--raised); box-shadow: var(--shadow-overlay); border: 1px solid var(--border); animation: drop var(--dur-base) var(--ease) both; }
+.menu-pop a, .menu-pop button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; font-weight: 600; text-align: left; text-decoration: none; }
+.menu-pop a:hover, .menu-pop button:hover { background: var(--surface); }
+.menu-pop [aria-current] { background: var(--surface); }
+.menu-pop.left { right: auto; left: 0; }
+
+/* ---------- Explore: the hub, a topic panel tinted by its pictures, the search bar of refinements ---------- */
+.topic-panel { position: relative; isolation: isolate; display: grid; place-items: center; min-height: clamp(200px, 17vw, 248px); padding: 32px 16px; overflow: hidden; border-radius: var(--r-card); background: var(--tone, var(--photo)); color: oklch(100% 0 0); text-align: center; }
+.topic-panel > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.topic-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: oklch(0% 0 0 / 0.3); }
+.topic-panel p { margin: 8px 0 0; max-width: 52ch; }
+.topic-panel .tag { margin-bottom: 10px; background: oklch(92.6% 0.006 95); color: oklch(21.5% 0.012 330); }
+.refine { display: flex; align-items: center; gap: 8px; padding-block: 4px 24px; }
+.filter-pop { width: 220px; }
+
+/* ---------- Profile and board heads: words on the left, a 32px-rounded cover on the right ---------- */
+.page-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 5vw, 80px); padding-block: clamp(16px, 3vw, 40px) 32px; }
+.hero-text { display: grid; justify-items: start; gap: 12px; }
+.hero-text p { margin: 0; }
+.hero-id { display: flex; align-items: center; gap: 20px; }
+.hero-id .h1 { margin-bottom: 2px; }
+.who { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.who strong { font-weight: 700; }
+.hero-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-panel); background: var(--tone, var(--photo)); }
+.hero-cover img { width: 100%; height: 100%; object-fit: cover; }
+.on-photo { position: absolute; top: 16px; right: 16px; border-radius: var(--r-control); background: oklch(100% 0 0 / 0.86); color: oklch(21.5% 0.012 330); }
+.on-photo:hover { background: oklch(100% 0 0); }
+@media (max-width: 759px) {
+  .page-hero { grid-template-columns: 1fr; padding-top: 0; gap: 16px; }
+  .hero-cover { order: -1; margin-inline: calc(-1 * var(--edge)); border-radius: 0; }
+  .page-hero.is-profile .hero-id { flex-direction: column; align-items: start; gap: 8px; }
+  .page-hero.is-profile .av.lg { position: relative; z-index: 1; width: 96px; height: 96px; margin-top: -64px; font-size: 2rem; box-shadow: 0 0 0 4px var(--bg); }
+}
 
 /* ---------- Boards: a three-picture cover, the name, a count ---------- */
-.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 32px var(--gap); }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 28px var(--gap); }
+@media (max-width: 599px) { .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--gap); } }
 .board { display: block; color: inherit; text-decoration: none; }
 .cover { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-card); background: var(--photo); }
 .cover img { width: 100%; height: 100%; object-fit: cover; transition: filter var(--dur-base) var(--ease); }
 .cover img:first-child { grid-row: 1 / 3; }
 .board:hover .cover img { filter: brightness(0.86); }
-.board h3 { margin: 10px 4px 2px; font-size: var(--fs-h3); }
-.board p { margin: 0 4px; font-size: var(--fs-small); color: var(--text-muted); }
-.board-head { padding-block: clamp(24px, 4vw, 48px) 24px; text-align: center; }
-.board-head .who { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 600; text-decoration: none; }
-.board-head .lead { max-width: 52ch; margin: 12px auto 4px; }
-.board-head .actions { margin-top: 20px; }
+.board h3 { margin: 10px 4px 2px; font-size: var(--fs-body); }
+.board p { margin: 0 4px; font-size: var(--fs-tiny); color: var(--text-muted); }
 
-/* ---------- Close-up: the picture at full ratio beside its details, in one rounded card ---------- */
-.closeup-wrap { position: relative; padding-top: clamp(8px, 2vw, 24px); }
-.back { position: absolute; left: var(--edge); top: clamp(8px, 2vw, 24px); }
-.closeup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1016px; margin-inline: auto; overflow: hidden; border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow-card); }
+/* ---------- Close-up: the picture at its own ratio beside its details; related ideas flow around the card ---------- */
+.closeup-area { position: relative; padding-top: 8px; }
+.closeup { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1016px; margin: 0 auto 24px; overflow: hidden; border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow-card); }
+.closeup.is-placed { position: absolute; top: 8px; left: 0; max-width: none; margin: 0; }
 :root[data-theme="dark"] .closeup { border: 1px solid var(--border); }
-.closeup-media { align-self: start; background: var(--photo); }
+.closeup-media { position: relative; align-self: start; margin: 16px 0 16px 16px; overflow: hidden; border-radius: 20px; background: var(--tone, var(--photo)); }
 .closeup-media img { width: 100%; }
-.closeup-body { display: grid; align-content: start; gap: 18px; padding: clamp(20px, 3vw, 32px); }
+.closeup-media .back { position: absolute; z-index: 1; left: 12px; top: 12px; background: oklch(100% 0 0 / 0.86); color: oklch(21.5% 0.012 330); }
+.closeup-media .photo-tag { left: auto; right: 12px; top: 18px; }
+.closeup-body { display: grid; align-content: start; gap: 16px; min-width: 0; padding: clamp(16px, 2.4vw, 28px); }
 .closeup-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.tools { display: flex; align-items: center; }
 .save-to { display: flex; align-items: center; gap: 8px; }
-.pill-select { min-height: 48px; max-width: 190px; padding: 0 40px 0 18px; border: 0; border-radius: var(--r-pill); background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 24px center / 6px 6px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 18px center / 6px 6px no-repeat, var(--surface); font-weight: 600; appearance: none; text-overflow: ellipsis; }
+.pill-select { min-height: 48px; max-width: 170px; padding: 0 40px 0 16px; border: 0; border-radius: var(--r-control); background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 24px center / 6px 6px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 18px center / 6px 6px no-repeat, var(--surface); font-weight: 600; appearance: none; text-overflow: ellipsis; }
 .pill-select option { background: var(--raised); color: var(--text); }
-.crumb { margin: 0; font-size: var(--fs-small); font-weight: 600; }
-.crumb a { color: var(--text-muted); text-decoration: none; }
-.crumb a:hover { color: var(--text); text-decoration: underline; }
+.source { justify-self: start; font-size: var(--fs-body); text-decoration: underline; }
 .closeup-body p { margin: 0; }
-.notes { display: grid; gap: 10px; }
+.notes { display: grid; gap: 10px; counter-reset: n; }
 .notes li { display: flex; gap: 12px; align-items: baseline; }
 .notes li::before { content: counter(n); counter-increment: n; display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); font-size: var(--fs-tiny); font-weight: 700; }
-.notes { counter-reset: n; }
 .person { display: flex; align-items: center; gap: 12px; }
 .person a { text-decoration: none; }
 .person strong { display: block; }
 .person strong + span { font-size: var(--fs-small); color: var(--text-muted); }
 .person .btn { margin-left: auto; }
+.comments { display: grid; gap: 16px; padding-top: 4px; }
+.comment { display: flex; gap: 10px; align-items: flex-start; }
+.comment p { margin: 0; }
+.comment img { width: 112px; height: 150px; margin-top: 8px; object-fit: cover; object-position: 30% 60%; border-radius: 8px; background: var(--tone, var(--photo)); }
+.comment-row { display: flex; gap: 8px; align-items: center; }
+.comment-row .input { border-radius: var(--r-pill); min-height: 48px; }
 @media (max-width: 819px) {
   .closeup { grid-template-columns: 1fr; }
-  .back { position: static; margin-bottom: 8px; }
+  .closeup-media { margin: 12px 12px 0; }
 }
+@media (max-width: 419px) { .save-to .pill-select { max-width: 132px; } }
 
-/* ---------- Profile and tabs ---------- */
-.profile { display: grid; justify-items: center; gap: 10px; padding-block: clamp(24px, 4vw, 48px) 16px; text-align: center; }
-.profile .lead { max-width: 46ch; margin: 4px 0 0; }
-.tabs { display: flex; justify-content: center; gap: 8px; margin: 12px 0 24px; }
-.tab { min-height: 48px; padding: 0 18px; border: 0; background: none; font-weight: 600; box-shadow: inset 0 -3px 0 transparent; transition: box-shadow var(--dur-base) var(--ease); }
-.tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--text); }
+/* ---------- Tabs (profile) ---------- */
+.tabs { display: flex; gap: 8px; margin: 8px 0 20px; }
+.tab { min-height: 48px; padding: 0 12px; border: 0; background: none; font-weight: 600; box-shadow: inset 0 -2px 0 transparent; transition: box-shadow var(--dur-base) var(--ease); }
+.tab[aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--text); }
 
-/* ---------- Bands, trios, about ---------- */
+/* ---------- Bands, feature rows, people ---------- */
 .band { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 40px; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-panel); background: var(--surface-2); }
 .band .lead { margin: 10px 0 0; }
 @media (max-width: 719px) { .band { grid-template-columns: 1fr; } }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.trio > div { padding: 28px; border-radius: var(--r-card); background: var(--surface-2); }
-.trio .num { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 800; }
-.trio p { margin: 8px 0 0; color: var(--text-muted); }
-@media (max-width: 759px) { .trio { grid-template-columns: 1fr; } }
+.features { display: grid; gap: clamp(40px, 6vw, 96px); }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 6vw, 96px); }
+.feature:nth-child(even) .feature-panel { order: 2; }
+.feature-panel { position: relative; display: grid; place-items: center; aspect-ratio: 6 / 5; border-radius: var(--r-panel); background: var(--surface-2); }
+.feature-panel img { position: absolute; width: 38%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+.feature-panel img:first-child { left: 16%; top: 14%; }
+.feature-panel img:nth-child(2) { right: 16%; bottom: 14%; }
+.feature-panel .btn { position: absolute; right: 22%; top: 20%; z-index: 1; pointer-events: none; }
+.feature p { margin: 12px 0 24px; max-width: 40ch; }
+@media (max-width: 759px) { .feature { grid-template-columns: 1fr; } .feature:nth-child(even) .feature-panel { order: 0; } }
 .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .people a { display: grid; justify-items: center; gap: 8px; padding: 32px 20px; border-radius: var(--r-card); background: var(--surface-2); text-align: center; text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
 .people a:hover { background: var(--surface); }
@@ -317,17 +409,17 @@ button { cursor: pointer; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
 @media (max-width: 859px) { .split { grid-template-columns: 1fr; } }
 
-/* ---------- Forms: rounded fields, errors float under the field and never move the button ---------- */
-.form-card { max-width: 640px; margin-inline: auto; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow-card); }
+/* ---------- Forms: 1px outlines, 12px corners; errors float under the field and never move the button ---------- */
+.form-card { max-width: 640px; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow-card); }
 :root[data-theme="dark"] .form-card { border: 1px solid var(--border); }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
 .field { position: relative; display: grid; align-content: start; gap: 6px; padding-bottom: 28px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
 .label { font-size: var(--fs-small); font-weight: 600; }
 .label i { font-style: normal; font-weight: 400; color: var(--text-muted); }
-.input { width: 100%; min-height: 48px; padding: 11px 16px; border: 2px solid var(--field); border-radius: var(--r-control); background: var(--bg); transition: border-color var(--dur-fast) var(--ease); }
+.input { width: 100%; min-height: 52px; padding: 13px 16px; border: 1px solid var(--field); border-radius: var(--r-field); background: var(--bg); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
 .input:hover { border-color: var(--text-muted); }
-.input:focus { border-color: var(--focus); outline: 0; }
+.input:focus { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); outline: 0; }
 .input::placeholder { color: var(--text-muted); }
 textarea.input { min-height: 120px; resize: vertical; }
 select.input { appearance: none; padding-right: 40px; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 24px center / 6px 6px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 18px center / 6px 6px no-repeat, var(--bg); }
@@ -338,7 +430,7 @@ select.input option { background: var(--raised); color: var(--text); }
 .group legend { padding: 0; margin-bottom: 10px; }
 .opt { position: relative; display: inline-flex; }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 2px solid transparent; border-radius: var(--r-pill); background: var(--surface); font-weight: 600; font-size: var(--fs-small); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+.opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r-control); background: var(--surface); font-weight: 500; cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
 .opt span:hover { background: var(--surface-hover); }
 .opt input:checked + span { background: var(--ink); color: var(--ink-text); }
 .opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -352,44 +444,68 @@ select.input option { background: var(--raised); color: var(--text); }
 .success .tick svg { width: 26px; height: 26px; }
 .inline-form { display: flex; align-items: flex-start; gap: 8px; }
 .inline-form .field { flex: 1; padding-bottom: 24px; }
-.inline-form .input { border-radius: var(--r-pill); }
-.inline-form .error { bottom: 4px; left: 16px; }
+.inline-form .error { bottom: 4px; left: 12px; }
 @media (max-width: 599px) { .fields { grid-template-columns: 1fr; } }
 
-/* ---------- FAQ ---------- */
-.faq { max-width: 760px; margin-inline: auto; display: grid; gap: 8px; }
-.faq details { border-radius: var(--r-card); background: var(--surface-2); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 16px 20px; font-weight: 700; list-style: none; cursor: pointer; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { flex: none; width: 20px; height: 20px; transition: transform var(--dur-base) var(--ease); }
-.faq details[open] summary svg { transform: rotate(180deg); }
-.faq details p { margin: 0; padding: 0 20px 20px; color: var(--text-muted); }
+/* ---------- Sign-up stage: a dimmed wall of pictures behind one white card ---------- */
+.stage { position: relative; overflow: hidden; isolation: isolate; }
+.stage-wall { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; padding-inline: 16px; }
+.stage-wall div { display: grid; grid-auto-rows: 1fr; gap: 16px; margin-top: -40px; }
+.stage-wall div:nth-child(even) { margin-top: -140px; }
+.stage-wall img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: oklch(0% 0 0 / 0.48); }
+.stage-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: center; gap: 32px; padding-block: clamp(40px, 6vw, 88px); }
+.stage-title { color: oklch(100% 0 0); }
+.stage .form-card { margin: 0; padding: clamp(20px, 3vw, 32px); }
+.mark-tile { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 16px; border-radius: 20px; background: var(--surface-2); color: var(--accent); }
+.mark-tile svg { width: 40px; height: 40px; }
+.btn.block { width: 100%; }
+[data-view="home"] > .stage:last-child { margin-bottom: calc(-1 * var(--sec)); }
+@media (max-width: 859px) {
+  .stage-inner { grid-template-columns: 1fr; }
+  .stage-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage-wall div:nth-child(n + 4) { display: none; }
+}
 
-/* ---------- Footer ---------- */
-.site-footer { margin-top: var(--sec); padding-block: clamp(40px, 5vw, 64px) 24px; border-radius: var(--r-panel) var(--r-panel) 0 0; background: var(--surface-2); }
+/* ---------- FAQ: hairlines and a plus that turns into a cross ---------- */
+.faq { display: grid; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 18px 4px; font-weight: 700; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; width: 18px; height: 18px; transition: transform var(--dur-base) var(--ease); }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { margin: 0; padding: 0 4px 20px; color: var(--text-muted); max-width: 64ch; }
+
+/* ---------- Footer: black, white type. Remove the token block below for a light footer ---------- */
+.site-footer { margin-top: var(--sec); padding-block: clamp(40px, 5vw, 64px) 24px; background: var(--bg); color: var(--text); }
+.site-footer:not(.light) {
+  --bg: oklch(0% 0 0); --text: oklch(100% 0 0); --text-muted: oklch(78% 0.004 95); --surface: oklch(28% 0.004 95); --surface-hover: oklch(34% 0.004 95);
+  --border: oklch(32% 0.004 95); --field: oklch(56% 0.004 95); --focus: oklch(74% 0.13 255); --error: oklch(73% 0.15 25); color-scheme: dark;
+}
+.site-footer .brand .word { color: var(--text); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 2fr)) minmax(0, 4fr); gap: 32px var(--gap); }
-.footer-grid h2 { margin-bottom: 10px; font-size: var(--fs-small); letter-spacing: 0; }
-.footer-grid ul a { display: inline-block; padding: 6px 0; font-size: var(--fs-small); text-decoration: none; }
+.footer-grid h2 { margin-bottom: 10px; font-size: var(--fs-body); letter-spacing: 0; }
+.footer-grid ul a { display: inline-block; padding: 7px 0; text-decoration: none; }
 .footer-grid ul a:hover { text-decoration: underline; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); font-size: var(--fs-tiny); color: var(--text-muted); }
 .footer-bottom nav { display: flex; gap: 20px; }
 .footer-bottom a { padding: 6px 0; text-decoration: none; }
 .footer-bottom a:hover { color: var(--text); }
 @media (max-width: 859px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; } }
-.legal { max-width: 720px; margin-inline: auto; }
+.legal { max-width: 720px; }
 .legal h2 { margin: 1.6em 0 0.5em; font-size: 1.375rem; }
 .notfound { padding-block: clamp(48px, 8vw, 96px) 24px; text-align: center; }
 
 /* ---------- Toast ---------- */
-.toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px); padding: 8px 8px 8px 8px; border-radius: var(--r-card); background: var(--ink); color: var(--ink-text); box-shadow: var(--shadow-overlay); transform: translateX(-50%); animation: toast var(--dur-slow) var(--ease) both; }
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px); padding: 8px; border-radius: var(--r-card); background: var(--ink); color: var(--ink-text); box-shadow: var(--shadow-overlay); transform: translateX(-50%); animation: toast var(--dur-slow) var(--ease) both; }
 .toast img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
 .toast p { margin: 0 8px 0 0; font-weight: 600; font-size: var(--fs-small); }
-.toast a { margin-left: auto; padding: 10px 14px; border-radius: var(--r-pill); background: oklch(100% 0 0 / 0.14); color: inherit; font-weight: 700; font-size: var(--fs-small); text-decoration: none; }
+.toast a { margin-left: auto; padding: 10px 14px; border-radius: 12px; background: oklch(100% 0 0 / 0.14); color: inherit; font-weight: 700; font-size: var(--fs-small); text-decoration: none; }
 :root[data-theme="dark"] .toast a { background: oklch(0% 0 0 / 0.08); }
+@media (max-width: 599px) { .toast { bottom: 84px; } }
 
 /* ---------- Motion: quick, light, keyframed so it also plays on elements the script adds ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes fade { from { opacity: 0; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes slide { from { transform: translateX(24px); opacity: 0; } }
 @keyframes pop { 40% { transform: scale(0.9); } 70% { transform: scale(1.06); } }
@@ -412,9 +528,15 @@ select.input option { background: var(--raised); color: var(--text); }
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
   <symbol id="i-saved" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="10" rx="2.5"/><rect x="3.5" y="16" width="7" height="4.5" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11" width="7" height="9.5" rx="2.5"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-boards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="11" height="14" rx="3"/><rect x="16" y="5" width="5" height="6" rx="2"/><rect x="16" y="13" width="5" height="6" rx="2"/></g></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></g></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -429,32 +551,34 @@ select.input option { background: var(--raised); color: var(--text); }
     <div class="search" role="search">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
       <label class="sr" for="q">Search ideas</label>
-      <input class="search-input" id="q" type="search" placeholder="Search ideas" autocomplete="off" enterkeyhint="search">
+      <input class="search-input" id="q" type="search" placeholder="Search for bread, small kitchens, glaze" autocomplete="off" enterkeyhint="search">
       <button class="icon-btn search-clear" type="button" aria-label="Clear the search" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="suggest" id="suggest" hidden>
         <div><h2>Popular searches</h2><div class="chips" id="popular"></div></div>
-        <div><h2>Browse by category</h2><div class="cat-tiles" id="cat-tiles"></div></div>
+        <div><h2>Ideas for you</h2><div class="cat-tiles" id="cat-tiles"></div></div>
       </div>
     </div>
     <div class="header-end">
-      <a class="btn red sm wide-only" href="#/letter">Subscribe</a>
+      <a class="btn red sm wide-only cta" href="#/letter">Subscribe</a>
       <a class="icon-btn" href="#/saved" id="saved-link" aria-label="Saved ideas"><svg aria-hidden="true"><use href="#i-saved"/></svg><span class="count-badge" id="saved-count" hidden>0</span></a>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark colours"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button class="icon-btn" id="menu-open" type="button" aria-label="Open the menu" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
-<nav class="chipbar" id="catbar" aria-label="Categories">
-    <a class="chip" href="#/explore">All ideas</a>
-    <a class="chip" href="#/explore?c=kitchens">Kitchens</a>
-    <a class="chip" href="#/explore?c=rooms">Rooms</a>
-    <a class="chip" href="#/explore?c=light">Light</a>
-    <a class="chip" href="#/explore?c=bakes">Bakes</a>
-    <a class="chip" href="#/explore?c=suppers">Suppers</a>
-    <a class="chip" href="#/explore?c=clay">Clay</a>
-    <a class="chip" href="#/explore?c=textiles">Textiles</a>
-    <a class="chip" href="#/explore?c=gardens">Gardens</a>
-</nav>
+<div class="wrap" id="catbar-wrap">
+  <nav class="tabbar" id="catbar" aria-label="Categories">
+    <a href="#/explore">All</a>
+    <a href="#/explore?c=kitchens">Kitchens</a>
+    <a href="#/explore?c=rooms">Rooms</a>
+    <a href="#/explore?c=light">Light</a>
+    <a href="#/explore?c=bakes">Bakes</a>
+    <a href="#/explore?c=suppers">Suppers</a>
+    <a href="#/explore?c=clay">Clay</a>
+    <a href="#/explore?c=textiles">Textiles</a>
+    <a href="#/explore?c=gardens">Gardens</a>
+  </nav>
+</div>
 
 <dialog class="sheet" id="menu" aria-label="Menu">
   <div class="sheet-inner">
@@ -474,6 +598,14 @@ select.input option { background: var(--raised); color: var(--text); }
   </div>
 </dialog>
 
+<nav class="tabnav" aria-label="Sections">
+  <a href="#/"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <button type="button" id="tab-search" aria-expanded="false" aria-controls="q"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></button>
+  <a href="#/boards"><svg aria-hidden="true"><use href="#i-boards"/></svg><span>Boards</span></a>
+  <a href="#/saved"><svg aria-hidden="true"><use href="#i-saved"/></svg><span>Saved</span><span class="count-badge" data-saved-count hidden>0</span></a>
+  <button type="button" id="tab-menu" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>More</span></button>
+</nav>
+
 <main id="main">
 
 <!-- ======================= HOME ======================= -->
@@ -481,7 +613,7 @@ select.input option { background: var(--raised); color: var(--text); }
   <section class="intro wrap">
     <div>
       <h1 class="display">Ideas for slow homes and patient hands</h1>
-      <p class="lead">Rooms, recipes and things to make, saved by three people and sorted into boards. Find one you like, save it, make it this weekend.</p>
+      <p class="lead">Rooms, recipes and things to make, saved by three people and sorted into boards.</p>
       <div class="actions"><a class="btn red" href="#/explore">Start exploring</a><a class="btn" href="#/boards">See the boards</a></div>
     </div>
     <div class="collage" aria-hidden="true">
@@ -492,82 +624,164 @@ select.input option { background: var(--raised); color: var(--text); }
       <img src="images/vases.webp" alt="" width="720" height="960" style="--i:4">
     </div>
   </section>
-  <section class="edge" aria-labelledby="fresh-h">
-    <h2 class="sr" id="fresh-h">Fresh ideas</h2>
-    <div class="wall" id="wall-home">
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=shelf" tabindex="-1" aria-hidden="true"><img src="images/shelf.webp" alt="" width="720" height="1080"></a></div><h3 class="tile-title"><a href="#/idea?id=shelf">Open oak shelves for everyday bowls</a></h3><a class="by" href="#/curator?u=ines"><span class="av" data-u="ines">IM</span>Ines Marlow</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=loaf" tabindex="-1" aria-hidden="true"><img src="images/loaf.webp" alt="" width="720" height="720"></a></div><h3 class="tile-title"><a href="#/idea?id=loaf">Country sourdough, scored for a tall ear</a></h3><a class="by" href="#/curator?u=teo"><span class="av" data-u="teo">TA</span>Teo Abara</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=indigo" tabindex="-1" aria-hidden="true"><img src="images/indigo.webp" alt="" width="720" height="960"></a></div><h3 class="tile-title"><a href="#/idea?id=indigo">Indigo cloth drying in the yard</a></h3><a class="by" href="#/curator?u=juno"><span class="av" data-u="juno">JS</span>Juno Sato</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=corner" tabindex="-1" aria-hidden="true"><img src="images/corner.webp" alt="" width="720" height="1080"></a></div><h3 class="tile-title"><a href="#/idea?id=corner">A reading corner with one good lamp</a></h3><a class="by" href="#/curator?u=ines"><span class="av" data-u="ines">IM</span>Ines Marlow</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=lemons" tabindex="-1" aria-hidden="true"><img src="images/lemons.webp" alt="" width="720" height="720"></a></div><h3 class="tile-title"><a href="#/idea?id=lemons">A bowl of lemons on blue linen</a></h3><a class="by" href="#/curator?u=teo"><span class="av" data-u="teo">TA</span>Teo Abara</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=quilt" tabindex="-1" aria-hidden="true"><img src="images/quilt.webp" alt="" width="720" height="1080"></a></div><h3 class="tile-title"><a href="#/idea?id=quilt">A quilt pieced from old shirts</a></h3><a class="by" href="#/curator?u=juno"><span class="av" data-u="juno">JS</span>Juno Sato</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=tart" tabindex="-1" aria-hidden="true"><img src="images/tart.webp" alt="" width="720" height="900"></a></div><h3 class="tile-title"><a href="#/idea?id=tart">Plum and almond tart</a></h3><a class="by" href="#/curator?u=teo"><span class="av" data-u="teo">TA</span>Teo Abara</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=galley" tabindex="-1" aria-hidden="true"><img src="images/galley.webp" alt="" width="720" height="960"></a></div><h3 class="tile-title"><a href="#/idea?id=galley">A narrow galley kitchen that still feels open</a></h3><a class="by" href="#/curator?u=ines"><span class="av" data-u="ines">IM</span>Ines Marlow</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=balcony" tabindex="-1" aria-hidden="true"><img src="images/balcony.webp" alt="" width="720" height="1080"></a></div><h3 class="tile-title"><a href="#/idea?id=balcony">Herbs in a row along the railing</a></h3><a class="by" href="#/curator?u=juno"><span class="av" data-u="juno">JS</span>Juno Sato</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=desk" tabindex="-1" aria-hidden="true"><img src="images/desk.webp" alt="" width="720" height="720"></a></div><h3 class="tile-title"><a href="#/idea?id=desk">A desk lamp, a stack of books, a slow evening</a></h3><a class="by" href="#/curator?u=ines"><span class="av" data-u="ines">IM</span>Ines Marlow</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=vases" tabindex="-1" aria-hidden="true"><img src="images/vases.webp" alt="" width="720" height="960"></a></div><h3 class="tile-title"><a href="#/idea?id=vases">Three shapes thrown in one afternoon</a></h3><a class="by" href="#/curator?u=juno"><span class="av" data-u="juno">JS</span>Juno Sato</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=tomatoes" tabindex="-1" aria-hidden="true"><img src="images/tomatoes.webp" alt="" width="720" height="1080"></a></div><h3 class="tile-title"><a href="#/idea?id=tomatoes">Tomatoes, good oil and torn basil</a></h3><a class="by" href="#/curator?u=teo"><span class="av" data-u="teo">TA</span>Teo Abara</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=whiteroom" tabindex="-1" aria-hidden="true"><img src="images/whiteroom.webp" alt="" width="720" height="960"></a></div><h3 class="tile-title"><a href="#/idea?id=whiteroom">White walls, a stool and one branch</a></h3><a class="by" href="#/curator?u=ines"><span class="av" data-u="ines">IM</span>Ines Marlow</a></article>
-      <article class="tile"><div class="tile-media"><a href="#/idea?id=buns" tabindex="-1" aria-hidden="true"><img src="images/buns.webp" alt="" width="720" height="960"></a></div><h3 class="tile-title"><a href="#/idea?id=buns">Cardamom buns on a crowded tray</a></h3><a class="by" href="#/curator?u=teo"><span class="av" data-u="teo">TA</span>Teo Abara</a></article>
+  <section class="band-full" aria-labelledby="fresh-h">
+    <div class="wrap center"><h2 class="h2 heavy" id="fresh-h">Fresh on the wall this week</h2><p class="lead">New saves from every board: a kitchen shelf, two bakes, a glaze test and the light that makes them look good.</p></div>
+    <div class="wrap">
+      <div class="wall-crop">
+        <div class="wall" id="wall-home">
+          <article class="tile"><div class="tile-media" data-tone="oat"><a href="#/idea?id=shelf" aria-label="Open oak shelves for everyday bowls"><img src="images/shelf.webp" alt="" width="720" height="1080"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="clay"><a href="#/idea?id=loaf" aria-label="Country sourdough, scored for a tall ear"><img src="images/loaf.webp" alt="" width="720" height="720"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="sky"><a href="#/idea?id=indigo" aria-label="Indigo cloth drying in the yard"><img src="images/indigo.webp" alt="" width="720" height="960"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="clay"><a href="#/idea?id=corner" aria-label="A reading corner with one good lamp"><img src="images/corner.webp" alt="" width="720" height="1080"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="butter"><a href="#/idea?id=lemons" aria-label="A bowl of lemons on blue linen"><img src="images/lemons.webp" alt="" width="720" height="720"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="clay"><a href="#/idea?id=quilt" aria-label="A quilt pieced from old shirts"><img src="images/quilt.webp" alt="" width="720" height="1080"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="rose"><a href="#/idea?id=tart" aria-label="Plum and almond tart"><img src="images/tart.webp" alt="" width="720" height="900"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="sage"><a href="#/idea?id=galley" aria-label="A narrow galley kitchen that still feels open"><img src="images/galley.webp" alt="" width="720" height="960"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="clay"><a href="#/idea?id=balcony" aria-label="Herbs in a row along the railing"><img src="images/balcony.webp" alt="" width="720" height="1080"></a></div></article>
+          <article class="tile"><div class="tile-media" data-tone="sage"><a href="#/idea?id=desk" aria-label="A desk lamp, a stack of books, a slow evening"><img src="images/desk.webp" alt="" width="720" height="720"></a></div></article>
+        </div>
+      </div>
     </div>
-    <div class="more"><button class="btn" type="button" id="more" hidden>See more ideas</button></div>
+    <div class="more"><a class="btn" href="#/explore">See more ideas</a></div>
   </section>
   <section class="wrap sec needs-js" aria-labelledby="boards-h">
-    <div class="head-row"><h2 class="h2" id="boards-h">Boards worth following</h2><a class="btn sm" href="#/boards">All boards</a></div>
+    <div class="head-row"><h2 class="h2 heavy" id="boards-h">Boards worth following</h2><a class="btn" href="#/boards">See more</a></div>
     <div class="board-grid" id="home-boards"></div>
   </section>
-  <section class="wrap">
-    <div class="band">
-      <div><h2 class="h2">Twelve ideas, every Sunday morning</h2><p class="lead">One letter a week with the best new saves from every board. No ads, and one click to leave.</p></div>
-      <a class="btn red" href="#/letter">Get the Sunday letter</a>
+  <section class="wrap sec" aria-labelledby="how-h">
+    <div class="center" style="margin-bottom:clamp(32px,5vw,64px)"><h2 class="h2 heavy" id="how-h">Keep what you want to make</h2><p class="lead" style="margin:12px auto 0;max-width:44ch">Every picture opens to the notes behind it, and every save lands on a board you can come back to.</p></div>
+    <div class="feature"><div class="feature-panel" aria-hidden="true"><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"><span class="btn red sm">Save</span></div><div><h3 class="h2">Save it to a board</h3><p>Point at any picture and press Save. Choose the board in the close-up, and find everything again under Saved.</p><a class="btn red" href="#/explore">Start exploring</a></div></div>
+  </section>
+  <section class="stage" aria-labelledby="join-h">
+    <div class="stage-wall" aria-hidden="true">
+      <div><img src="images/dried.webp" alt="" width="720" height="960"><img src="images/loaf.webp" alt="" width="720" height="720"><img src="images/sink.webp" alt="" width="720" height="900"></div>
+      <div><img src="images/quilt.webp" alt="" width="720" height="1080"><img src="images/lemons.webp" alt="" width="720" height="720"><img src="images/stairs.webp" alt="" width="720" height="1200"></div>
+      <div><img src="images/vases.webp" alt="" width="720" height="960"><img src="images/soup.webp" alt="" width="720" height="900"><img src="images/corner.webp" alt="" width="720" height="1080"></div>
+      <div><img src="images/yarn.webp" alt="" width="720" height="900"><img src="images/galley.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"></div>
+      <div><img src="images/balcony.webp" alt="" width="720" height="1080"><img src="images/candles.webp" alt="" width="720" height="900"><img src="images/glaze.webp" alt="" width="720" height="1080"></div>
+      <div><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/indigo.webp" alt="" width="720" height="960"><img src="images/bed.webp" alt="" width="720" height="540"></div>
+    </div>
+    <div class="wrap stage-inner">
+      <h2 class="display stage-title" id="join-h">Sign up for twelve ideas every Sunday</h2>
+      <div class="form-card">
+        <span class="mark-tile"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <h3 class="h1 sm">The Sunday letter</h3>
+        <p style="margin:6px 0 20px">New saves from every board, once a week. No ads, and one click to leave.</p>
+        <form data-form="join" novalidate>
+          <div class="field"><label class="label" for="h-email">Email</label><input class="input" id="h-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email-err"><span class="error" id="h-email-err" aria-live="polite"></span></div>
+          <button class="btn red block" type="submit">Subscribe</button>
+          <p class="small center" style="margin:14px 0 0">Want only some subjects? <a href="#/letter">Choose them here</a></p>
+        </form>
+        <div class="success" data-success="join" tabindex="-1" hidden>
+          <span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3 class="h2">You’re on the list</h3>
+          <p style="margin:12px auto 20px;max-width:36ch">The next letter goes to <strong data-echo="email"></strong> on Sunday at 8 am.</p>
+          <button class="btn" type="button" data-again>Use another email</button>
+        </div>
+      </div>
     </div>
   </section>
 </div>
 
-<!-- ======================= EXPLORE (categories and search) ======================= -->
+<!-- ======================= EXPLORE: hub, topic (?c=), sub-topic (?t=), search (?q=) ======================= -->
 <div data-view="explore">
-  <section class="page-head wrap center">
-    <h1 class="h1" id="x-title">Explore every idea</h1>
-    <p class="lead" id="x-lead">26 ideas across rooms, food, clay, cloth and gardens. Pick a category, or search for anything.</p>
+  <section class="intro wrap" id="x-hub">
+    <div>
+      <p class="tag">Explore</p>
+      <h1 class="display">Find the next thing worth making</h1>
+      <p class="lead">Start anywhere: a room, a recipe, a glaze. Every idea leads to three more.</p>
+    </div>
+    <div class="collage-panel" aria-hidden="true">
+      <div class="collage">
+        <img src="images/galley.webp" alt="" width="720" height="960" style="--i:0">
+        <img src="images/quilt.webp" alt="" width="720" height="1080" style="--i:1">
+        <img src="images/loaf.webp" alt="" width="720" height="720" style="--i:2">
+        <img src="images/balcony.webp" alt="" width="720" height="1080" style="--i:3">
+        <img src="images/glaze.webp" alt="" width="720" height="1080" style="--i:4">
+      </div>
+    </div>
   </section>
-  <section class="edge needs-js">
-    <div class="head-row"><p class="count" id="x-count" aria-live="polite"></p><a class="btn sm" href="#/explore" id="x-clear" hidden>Clear the search</a></div>
+  <section class="wrap needs-js" id="x-topic" hidden>
+    <div class="topic-panel" id="x-panel">
+      <img id="x-panel-img" src="images/loaf.webp" alt="" width="720" height="720">
+      <div><p class="tag">Explore</p><h1 class="h1" id="x-ctitle">Bakes</h1><p id="x-clead"></p></div>
+    </div>
+  </section>
+  <section class="wrap page-head needs-js" id="x-sub" hidden>
+    <div class="head-row">
+      <h1 class="h1" id="x-stitle">Linen</h1>
+      <details class="more-menu"><summary class="icon-btn" aria-label="More options for this page"><svg aria-hidden="true"><use href="#i-dots"/></svg></summary><div class="menu-pop"><button type="button" data-share>Copy link</button><a href="#/explore">Back to Explore</a></div></details>
+    </div>
+  </section>
+  <section class="edge needs-js" id="x-search" hidden>
+    <h1 class="sr" id="x-qtitle">Search results</h1>
+    <div class="refine">
+      <details class="more-menu" id="x-filter"><summary class="icon-btn sq" aria-label="Show filters"><svg aria-hidden="true"><use href="#i-filter"/></svg></summary><div class="menu-pop left filter-pop"><a id="x-type-ideas" href="#/explore">All ideas</a><a id="x-type-boards" href="#/explore">Boards</a></div></details>
+      <nav class="rchips" id="x-refine" aria-label="Narrow the results"></nav>
+    </div>
+  </section>
+  <section class="wrap sec-sm needs-js" id="x-boards" aria-labelledby="x-btitle">
+    <h2 class="h2" id="x-btitle" style="margin-bottom:16px">Featured boards</h2>
+    <div class="board-grid" id="x-board-grid"></div>
+    <div class="more"><a class="btn" href="#/boards">See more</a></div>
+  </section>
+  <section class="wrap sec-sm needs-js" id="x-related" aria-labelledby="x-rtitle" hidden>
+    <h2 class="h2" id="x-rtitle" style="margin-bottom:16px">Related interests</h2>
+    <div class="cat-tiles wide" id="x-topics"></div>
+  </section>
+  <section class="wrap needs-js" id="x-plus-wrap" hidden><nav class="chips" id="x-plus" aria-label="Add a word to narrow these ideas" style="margin-bottom:24px"></nav></section>
+  <section class="wrap needs-js" id="x-wall-sec" aria-labelledby="x-wtitle">
+    <h2 class="h2" id="x-wtitle" style="margin-bottom:16px">What’s new on Fernwick</h2>
+    <p class="sr" id="x-count" aria-live="polite"></p>
     <div class="wall" id="wall-explore"></div>
+    <div class="board-grid" id="x-board-results" hidden></div>
     <div class="empty" id="x-empty" hidden><h2 class="h3">Nothing matches that yet</h2><p>Try a shorter word, or one of these.</p><div class="chips" id="x-suggest"></div></div>
   </section>
 </div>
 
 <!-- ======================= IDEA (close-up) ======================= -->
 <div data-view="idea">
-  <section class="closeup-wrap edge">
-    <a class="icon-btn back" href="#/" id="back" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
-    <article class="closeup">
-      <figure class="closeup-media"><img id="d-img" src="images/tart.webp" alt="A plum and almond tart seen from above, plum slices in rings, a bowl of cream and a spoon beside it" width="720" height="900"></figure>
-      <div class="closeup-body">
-        <div class="closeup-bar">
-          <button class="icon-btn" type="button" data-share aria-label="Copy a link to this idea"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
-          <div class="save-to"><label class="sr" for="d-board">Board to save to</label><select class="pill-select" id="d-board"></select><button class="btn red save" type="button" id="d-save" data-save="tart" aria-pressed="false">Save</button></div>
+  <section class="edge">
+    <div class="closeup-area">
+      <article class="closeup" id="closeup">
+        <figure class="closeup-media" id="d-media" data-tone="rose">
+          <a class="icon-btn back" href="#/" id="back" aria-label="Back"><svg aria-hidden="true"><use href="#i-back"/></svg></a>
+          <img id="d-img" src="images/tart.webp" alt="A plum and almond tart seen from above, plum slices in rings, a bowl of cream and a spoon beside it" width="720" height="900">
+          <span class="photo-tag" id="d-tag">1 h 30</span>
+        </figure>
+        <div class="closeup-body">
+          <div class="closeup-bar">
+            <div class="tools">
+              <button class="icon-btn" type="button" id="d-like" aria-pressed="false" aria-label="Like this idea"><svg aria-hidden="true" fill="none"><use href="#i-heart"/></svg></button>
+              <button class="icon-btn" type="button" data-share aria-label="Copy a link to this idea"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+              <details class="more-menu"><summary class="icon-btn" aria-label="More options"><svg aria-hidden="true"><use href="#i-dots"/></svg></summary><div class="menu-pop left"><a href="#/board?b=weekend-bakes" id="d-board-link">Open the board</a><a href="#/contact?topic=share">I made this</a></div></details>
+            </div>
+            <div class="save-to"><label class="sr" for="d-board">Board to save to</label><select class="pill-select needs-js" id="d-board"></select><button class="btn red save" type="button" id="d-save" data-save="tart" aria-pressed="false">Save</button></div>
+          </div>
+          <a class="source" id="d-source" href="#/curator?u=teo">fernwick.example/teo</a>
+          <h1 class="h1 sm" id="d-title">Plum and almond tart</h1>
+          <p id="d-desc">Almond cream in a sweet crust, topped with rings of sliced plums. Good warm, better the next morning.</p>
+          <div><h2 class="h3" style="margin-bottom:12px">What makes it work</h2><ol class="notes" id="d-notes"><li>Blind-bake the crust for 15 minutes</li><li>Slice plums thin and overlap them</li><li>Brush with warm jam to finish</li></ol></div>
+          <div class="person"><a href="#/curator?u=teo" id="d-person-av"><span class="av md" data-u="teo">TA</span></a><a href="#/curator?u=teo" id="d-person"><strong>Teo Abara</strong><span>Bakes and suppers</span></a><button class="btn" type="button" data-follow="teo" aria-pressed="false">Follow</button></div>
+          <section class="comments needs-js" aria-labelledby="d-ccount">
+            <h2 class="h3" id="d-ccount">Comments</h2>
+            <ul class="comments" id="d-comments"></ul>
+            <div class="comment-row"><label class="sr" for="d-comment">Add a comment</label><input class="input" id="d-comment" placeholder="Add a comment" autocomplete="off" enterkeyhint="send"><button class="icon-btn sq" type="button" id="d-send" aria-label="Post the comment"><svg aria-hidden="true"><use href="#i-send"/></svg></button></div>
+          </section>
         </div>
-        <p class="crumb"><a href="#/explore?c=bakes" id="d-cat">Bakes</a></p>
-        <h1 class="h1" id="d-title">Plum and almond tart</h1>
-        <p id="d-desc">Almond cream in a sweet crust, topped with rings of sliced plums. Good warm, better the next morning.</p>
-        <div><h2 class="h3" style="margin-bottom:12px">What makes it work</h2><ol class="notes" id="d-notes"><li>Blind-bake the crust for 15 minutes</li><li>Slice plums thin and overlap them</li><li>Brush with warm jam to finish</li></ol></div>
-        <div class="person"><a href="#/curator?u=teo" id="d-person-av"><span class="av md" data-u="teo">TA</span></a><a href="#/curator?u=teo" id="d-person"><strong>Teo Abara</strong><span>Bakes and suppers</span></a><button class="btn sm" type="button" data-follow="teo" aria-pressed="false">Follow</button></div>
-      </div>
-    </article>
-  </section>
-  <section class="edge sec needs-js">
-    <h2 class="h2 center" style="margin-bottom:24px">More like this</h2>
-    <div class="wall" id="wall-related"></div>
+      </article>
+      <h2 class="sr">More like this</h2>
+      <div class="wall needs-js" id="wall-related" data-reserve="#closeup"></div>
+    </div>
   </section>
 </div>
 
 <!-- ======================= BOARDS ======================= -->
 <div data-view="boards">
-  <section class="page-head wrap center">
+  <section class="page-head wrap">
     <h1 class="h1">Boards</h1>
     <p class="lead">Each board is one person’s shortlist on one subject. Follow a board to find it again.</p>
-    <div class="chips" style="justify-content:center;margin-top:24px" data-filter="curator">
+    <div class="chips" style="margin-top:20px" data-filter="curator">
       <button class="chip" type="button" data-value="all" aria-pressed="true">Everyone</button>
       <button class="chip" type="button" data-value="ines" aria-pressed="false">Ines Marlow</button>
       <button class="chip" type="button" data-value="teo" aria-pressed="false">Teo Abara</button>
@@ -575,15 +789,15 @@ select.input option { background: var(--raised); color: var(--text); }
     </div>
   </section>
   <section class="wrap">
-    <p class="count" id="boards-count" style="margin-bottom:16px" aria-live="polite">7 boards</p>
+    <p class="meta" id="boards-count" style="margin-bottom:16px" aria-live="polite">7 boards</p>
     <div class="board-grid" id="all-boards">
-      <a class="board" href="#/board?b=small-kitchens" data-curator="ines"><div class="cover"><img src="images/shelf.webp" alt="" width="720" height="1080"><img src="images/galley.webp" alt="" width="720" height="960"><img src="images/sink.webp" alt="" width="720" height="900"></div><h3>Small kitchens that work</h3><p>6 ideas · Ines Marlow</p></a>
-      <a class="board" href="#/board?b=warm-white" data-curator="ines"><div class="cover"><img src="images/whiteroom.webp" alt="" width="720" height="960"><img src="images/bed.webp" alt="" width="720" height="540"><img src="images/stairs.webp" alt="" width="720" height="1200"></div><h3>Warm white rooms</h3><p>6 ideas · Ines Marlow</p></a>
-      <a class="board" href="#/board?b=low-light" data-curator="ines"><div class="cover"><img src="images/lantern.webp" alt="" width="720" height="1080"><img src="images/candles.webp" alt="" width="720" height="900"><img src="images/desk.webp" alt="" width="720" height="720"></div><h3>Low light, long evenings</h3><p>5 ideas · Ines Marlow</p></a>
-      <a class="board" href="#/board?b=weekend-bakes" data-curator="teo"><div class="cover"><img src="images/loaf.webp" alt="" width="720" height="720"><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"></div><h3>Weekend bakes</h3><p>4 ideas · Teo Abara</p></a>
-      <a class="board" href="#/board?b=table-for-six" data-curator="teo"><div class="cover"><img src="images/supper.webp" alt="" width="720" height="540"><img src="images/tomatoes.webp" alt="" width="720" height="1080"><img src="images/soup.webp" alt="" width="720" height="900"></div><h3>A table for six</h3><p>6 ideas · Teo Abara</p></a>
-      <a class="board" href="#/board?b=made-by-hand" data-curator="juno"><div class="cover"><img src="images/vases.webp" alt="" width="720" height="960"><img src="images/glaze.webp" alt="" width="720" height="1080"><img src="images/quilt.webp" alt="" width="720" height="1080"></div><h3>Made by hand</h3><p>6 ideas · Juno Sato</p></a>
-      <a class="board" href="#/board?b=balcony-garden" data-curator="juno"><div class="cover"><img src="images/balcony.webp" alt="" width="720" height="1080"><img src="images/seedlings.webp" alt="" width="720" height="540"><img src="images/dried.webp" alt="" width="720" height="960"></div><h3>A balcony garden</h3><p>4 ideas · Juno Sato</p></a>
+      <a class="board" href="#/board?b=small-kitchens" data-curator="ines"><div class="cover"><img src="images/shelf.webp" alt="" width="720" height="1080"><img src="images/galley.webp" alt="" width="720" height="960"><img src="images/sink.webp" alt="" width="720" height="900"></div><h3>Small kitchens that work</h3><p>6 ideas · 3 sections · 2d</p></a>
+      <a class="board" href="#/board?b=warm-white" data-curator="ines"><div class="cover"><img src="images/whiteroom.webp" alt="" width="720" height="960"><img src="images/bed.webp" alt="" width="720" height="540"><img src="images/stairs.webp" alt="" width="720" height="1200"></div><h3>Warm white rooms</h3><p>6 ideas · 3 sections · 5d</p></a>
+      <a class="board" href="#/board?b=low-light" data-curator="ines"><div class="cover"><img src="images/lantern.webp" alt="" width="720" height="1080"><img src="images/candles.webp" alt="" width="720" height="900"><img src="images/desk.webp" alt="" width="720" height="720"></div><h3>Low light, long evenings</h3><p>5 ideas · 3 sections · 1w</p></a>
+      <a class="board" href="#/board?b=weekend-bakes" data-curator="teo"><div class="cover"><img src="images/loaf.webp" alt="" width="720" height="720"><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"></div><h3>Weekend bakes</h3><p>4 ideas · 2 sections · 3d</p></a>
+      <a class="board" href="#/board?b=table-for-six" data-curator="teo"><div class="cover"><img src="images/supper.webp" alt="" width="720" height="540"><img src="images/tomatoes.webp" alt="" width="720" height="1080"><img src="images/soup.webp" alt="" width="720" height="900"></div><h3>A table for six</h3><p>6 ideas · 3 sections · 2w</p></a>
+      <a class="board" href="#/board?b=made-by-hand" data-curator="juno"><div class="cover"><img src="images/vases.webp" alt="" width="720" height="960"><img src="images/glaze.webp" alt="" width="720" height="1080"><img src="images/quilt.webp" alt="" width="720" height="1080"></div><h3>Made by hand</h3><p>6 ideas · 2 sections · 4d</p></a>
+      <a class="board" href="#/board?b=balcony-garden" data-curator="juno"><div class="cover"><img src="images/balcony.webp" alt="" width="720" height="1080"><img src="images/seedlings.webp" alt="" width="720" height="540"><img src="images/dried.webp" alt="" width="720" height="960"></div><h3>A balcony garden</h3><p>4 ideas · 2 sections · 6d</p></a>
     </div>
     <div class="empty" data-empty="curator" hidden><p>No boards here yet.</p><button class="btn" type="button" data-reset="curator">Show every board</button></div>
   </section>
@@ -591,43 +805,49 @@ select.input option { background: var(--raised); color: var(--text); }
 
 <!-- ======================= BOARD ======================= -->
 <div data-view="board">
-  <section class="board-head wrap">
-    <h1 class="h1" id="b-title">Weekend bakes</h1>
-    <a class="who" href="#/curator?u=teo" id="b-who"><span class="av" data-u="teo">TA</span><span>Teo Abara</span></a>
-    <p class="lead" id="b-desc">Breads, buns and tarts for slow Saturday mornings.</p>
-    <p class="count" id="b-count">4 ideas</p>
-    <div class="actions center"><button class="btn" type="button" data-share><svg aria-hidden="true"><use href="#i-share"/></svg>Share</button><button class="btn" type="button" id="b-follow" data-follow="weekend-bakes" aria-pressed="false">Follow</button></div>
+  <section class="page-hero wrap">
+    <div class="hero-text">
+      <h1 class="h1" id="b-title">Weekend bakes</h1>
+      <p class="meta" id="b-meta">Board · 4 ideas · 2 sections · 3d</p>
+      <p id="b-desc">Breads, buns and tarts for slow Saturday mornings.</p>
+      <a class="who" href="#/curator?u=teo" id="b-who"><span class="av sm" data-u="teo">TA</span><span>By <strong>Teo Abara</strong></span></a>
+      <div class="actions" style="margin-top:8px"><button class="btn red" type="button" id="b-follow" data-follow="weekend-bakes" aria-pressed="false">Follow</button></div>
+    </div>
+    <figure class="hero-cover" id="b-cover" data-tone="clay"><img id="b-img" src="images/loaf.webp" alt="" width="720" height="720"><button class="icon-btn on-photo" type="button" data-share aria-label="Copy a link to this board"><svg aria-hidden="true"><use href="#i-share"/></svg></button></figure>
   </section>
-  <nav class="chipbar centered needs-js" id="b-sections" aria-label="Sections of this board"></nav>
+  <nav class="wrap chips needs-js" id="b-sections" aria-label="Sections of this board" style="margin-bottom:24px"></nav>
   <section class="edge needs-js"><div class="wall" id="wall-board"></div></section>
 </div>
 
-<!-- ======================= CURATOR ======================= -->
+<!-- ======================= CURATOR (profile) ======================= -->
 <div data-view="curator">
-  <section class="profile wrap">
-    <span class="av lg" id="p-av" data-u="ines">IM</span>
-    <h1 class="h1" id="p-name">Ines Marlow</h1>
-    <p class="count" id="p-role">Rooms and light</p>
-    <p class="lead" id="p-bio">Styles small flats for a living and keeps the ideas that survive real life: a shelf that holds, a lamp at the right height.</p>
-    <p class="small" id="p-stats"><strong>10 ideas</strong> · <strong>3 boards</strong></p>
-    <div class="actions center"><button class="btn red" type="button" id="p-follow" data-follow="ines" aria-pressed="false">Follow</button><a class="btn" href="#/contact?topic=collaboration" id="p-contact">Get in touch</a></div>
+  <section class="page-hero is-profile wrap">
+    <div class="hero-text">
+      <div class="hero-id"><span class="av lg" id="p-av" data-u="ines">IM</span><div><h1 class="h1 sm" id="p-name">Ines Marlow</h1><p class="meta" id="p-handle">@ines · Rooms and light</p></div></div>
+      <p class="small"><strong id="p-stats">10 ideas · 3 boards</strong></p>
+      <p id="p-bio">Styles small flats for a living and keeps the ideas that survive real life: a shelf that holds, a lamp at the right height.</p>
+      <div class="actions" style="margin-top:8px"><button class="btn red" type="button" id="p-follow" data-follow="ines" aria-pressed="false">Follow</button><a class="btn" href="#/contact?topic=collaboration" id="p-contact">Get in touch</a></div>
+    </div>
+    <figure class="hero-cover" id="p-cover" data-tone="clay"><img id="p-img" src="images/corner.webp" alt="" width="720" height="1080"><button class="icon-btn on-photo" type="button" data-share aria-label="Copy a link to this profile"><svg aria-hidden="true"><use href="#i-share"/></svg></button></figure>
   </section>
-  <div class="tabs needs-js" role="tablist" aria-label="Ideas and boards">
-    <button class="tab" type="button" role="tab" id="t-ideas" data-tab="ideas" aria-selected="true" aria-controls="pane-ideas">Ideas</button>
-    <button class="tab" type="button" role="tab" id="t-boards" data-tab="boards" aria-selected="false" aria-controls="pane-boards" tabindex="-1">Boards</button>
+  <div class="wrap">
+    <div class="tabs needs-js" role="tablist" aria-label="Boards and ideas">
+      <button class="tab" type="button" role="tab" id="t-boards" data-tab="boards" aria-selected="true" aria-controls="pane-boards">Boards</button>
+      <button class="tab" type="button" role="tab" id="t-ideas" data-tab="ideas" aria-selected="false" aria-controls="pane-ideas" tabindex="-1">Ideas</button>
+    </div>
   </div>
-  <section class="edge needs-js" id="pane-ideas" role="tabpanel" aria-labelledby="t-ideas"><div class="wall" id="wall-curator"></div></section>
-  <section class="wrap" id="pane-boards" role="tabpanel" aria-labelledby="t-boards" hidden><div class="board-grid" id="curator-boards"></div></section>
+  <section class="wrap needs-js" id="pane-boards" role="tabpanel" aria-labelledby="t-boards"><div class="board-grid" id="curator-boards"></div></section>
+  <section class="edge needs-js" id="pane-ideas" role="tabpanel" aria-labelledby="t-ideas" hidden><div class="wall wall--titled" id="wall-curator"></div></section>
 </div>
 
 <!-- ======================= SAVED ======================= -->
 <div data-view="saved">
-  <section class="page-head wrap center">
+  <section class="page-head wrap">
     <h1 class="h1">Saved</h1>
     <p class="lead">Ideas you saved in this browser, newest first. They stay here until you clear them.</p>
   </section>
   <section class="edge needs-js">
-    <div class="head-row"><p class="count" id="s-count" aria-live="polite"></p><button class="btn sm" type="button" id="s-clear" hidden>Clear saved ideas</button></div>
+    <div class="head-row"><p class="meta" id="s-count" aria-live="polite"></p><button class="btn sm" type="button" id="s-clear" hidden>Clear saved ideas</button></div>
     <div class="wall" id="wall-saved"></div>
     <div class="empty" id="s-empty" hidden><h2 class="h3">Nothing saved yet</h2><p>Point at any picture and press Save. It will wait for you here.</p><a class="btn red" href="#/explore">Find ideas</a></div>
   </section>
@@ -650,11 +870,11 @@ select.input option { background: var(--raised); color: var(--text); }
     </div>
   </section>
   <section class="wrap">
-    <h2 class="h2" style="margin-bottom:20px">How it works</h2>
-    <div class="trio">
-      <div><span class="num">1</span><h3 class="h3">Find</h3><p>Browse the wall, pick a category or search for a word. Every picture opens to the notes behind it.</p></div>
-      <div><span class="num">2</span><h3 class="h3">Save</h3><p>Point at a picture and press Save. Your saves collect in one place, ready for the weekend.</p></div>
-      <div><span class="num">3</span><h3 class="h3">Make</h3><p>Each idea ends in three short notes: the measurements, the order, the thing we got wrong first.</p></div>
+    <h2 class="h2 heavy center" style="margin-bottom:clamp(32px,5vw,64px)">Find it, save it, make it</h2>
+    <div class="features">
+      <div class="feature"><div class="feature-panel" aria-hidden="true"><img src="images/lantern.webp" alt="" width="720" height="1080"><img src="images/candles.webp" alt="" width="720" height="900"></div><div><h3 class="h2">Search by what you have</h3><p>Type a word you know, like “oak” or “linen”, and the wall narrows to ideas that use it. Every picture opens to the notes behind it.</p><a class="btn red" href="#/explore">Start exploring</a></div></div>
+      <div class="feature"><div class="feature-panel" aria-hidden="true"><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"><span class="btn red sm">Save</span></div><div><h3 class="h2">Save to a board</h3><p>Point at a picture and press Save. Your saves collect in one place, sorted by the board you chose, ready for the weekend.</p><a class="btn red" href="#/saved">See your saves</a></div></div>
+      <div class="feature"><div class="feature-panel" aria-hidden="true"><img src="images/wheel.webp" alt="" width="720" height="900"><img src="images/vases.webp" alt="" width="720" height="960"></div><div><h3 class="h2">Make it this weekend</h3><p>Each idea ends in three short notes: the measurements, the order, the thing we got wrong first. Send us a picture when you make one.</p><a class="btn red" href="#/contact?topic=share">Share your work</a></div></div>
     </div>
   </section>
   <section class="wrap sec">
@@ -667,44 +887,53 @@ select.input option { background: var(--raised); color: var(--text); }
   </section>
 </div>
 
-<!-- ======================= SUNDAY LETTER (signup) ======================= -->
+<!-- ======================= SUNDAY LETTER (signup over a dimmed wall) ======================= -->
 <div data-view="letter">
-  <section class="page-head wrap center">
-    <h1 class="h1">The Sunday letter</h1>
-    <p class="lead">Twelve new ideas every Sunday at 8 am, picked from the boards you choose.</p>
-  </section>
-  <section class="wrap">
-    <div class="form-card">
-      <form data-form="signup" novalidate>
-        <div class="fields">
-          <div class="field"><label class="label" for="l-name">First name <i>(optional)</i></label><input class="input" id="l-name" name="name" autocomplete="given-name"></div>
+  <section class="stage">
+    <div class="stage-wall" aria-hidden="true">
+      <div><img src="images/dried.webp" alt="" width="720" height="960"><img src="images/loaf.webp" alt="" width="720" height="720"><img src="images/sink.webp" alt="" width="720" height="900"></div>
+      <div><img src="images/quilt.webp" alt="" width="720" height="1080"><img src="images/lemons.webp" alt="" width="720" height="720"><img src="images/stairs.webp" alt="" width="720" height="1200"></div>
+      <div><img src="images/vases.webp" alt="" width="720" height="960"><img src="images/soup.webp" alt="" width="720" height="900"><img src="images/corner.webp" alt="" width="720" height="1080"></div>
+      <div><img src="images/yarn.webp" alt="" width="720" height="900"><img src="images/galley.webp" alt="" width="720" height="960"><img src="images/tart.webp" alt="" width="720" height="900"></div>
+      <div><img src="images/balcony.webp" alt="" width="720" height="1080"><img src="images/candles.webp" alt="" width="720" height="900"><img src="images/glaze.webp" alt="" width="720" height="1080"></div>
+      <div><img src="images/buns.webp" alt="" width="720" height="960"><img src="images/indigo.webp" alt="" width="720" height="960"><img src="images/bed.webp" alt="" width="720" height="540"></div>
+    </div>
+    <div class="wrap stage-inner">
+      <h1 class="display stage-title">Twelve ideas, every Sunday at 8 am</h1>
+      <div class="form-card">
+        <span class="mark-tile"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <h2 class="h1 sm">The Sunday letter</h2>
+        <p style="margin:6px 0 20px">New saves from the boards you choose. No ads, and one click to leave.</p>
+        <form data-form="signup" novalidate>
           <div class="field"><label class="label" for="l-email">Email</label><input class="input" id="l-email" name="email" type="email" autocomplete="email" required aria-describedby="l-email-err"><span class="error" id="l-email-err" aria-live="polite"></span></div>
+          <div class="field"><label class="label" for="l-name">First name <i>(optional)</i></label><input class="input" id="l-name" name="name" autocomplete="given-name"></div>
+          <fieldset class="group" data-min="1" aria-describedby="l-topics-err">
+            <legend class="label">What should we send?</legend>
+            <div class="chips">
+              <label class="opt"><input type="checkbox" name="topics" value="Rooms and light" checked><span>Rooms and light</span></label>
+              <label class="opt"><input type="checkbox" name="topics" value="Kitchens"><span>Kitchens</span></label>
+              <label class="opt"><input type="checkbox" name="topics" value="Bakes and suppers" checked><span>Bakes and suppers</span></label>
+              <label class="opt"><input type="checkbox" name="topics" value="Clay and cloth"><span>Clay and cloth</span></label>
+              <label class="opt"><input type="checkbox" name="topics" value="Gardens"><span>Gardens</span></label>
+            </div>
+            <span class="error" id="l-topics-err" aria-live="polite"></span>
+          </fieldset>
+          <fieldset class="group">
+            <legend class="label">How often</legend>
+            <div class="chips">
+              <label class="opt"><input type="radio" name="often" value="every Sunday" checked><span>Every Sunday</span></label>
+              <label class="opt"><input type="radio" name="often" value="the first Sunday of the month"><span>Once a month</span></label>
+            </div>
+          </fieldset>
+          <button class="btn red block" type="submit">Subscribe</button>
+          <p class="small muted center" style="margin:12px 0 0">One click to leave, in every letter.</p>
+        </form>
+        <div class="success" data-success="signup" tabindex="-1" hidden>
+          <span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2 class="h2">You’re on the list</h2>
+          <p style="margin:12px auto 20px;max-width:40ch">We’ll write to <strong data-echo="email"></strong> <span data-echo="often"></span> with <span data-echo="topics"></span>.</p>
+          <button class="btn" type="button" data-again>Change your choices</button>
         </div>
-        <fieldset class="group" data-min="1" aria-describedby="l-topics-err">
-          <legend class="label">What should we send?</legend>
-          <div class="chips">
-            <label class="opt"><input type="checkbox" name="topics" value="Rooms and light" checked><span>Rooms and light</span></label>
-            <label class="opt"><input type="checkbox" name="topics" value="Kitchens"><span>Kitchens</span></label>
-            <label class="opt"><input type="checkbox" name="topics" value="Bakes and suppers" checked><span>Bakes and suppers</span></label>
-            <label class="opt"><input type="checkbox" name="topics" value="Clay and cloth"><span>Clay and cloth</span></label>
-            <label class="opt"><input type="checkbox" name="topics" value="Gardens"><span>Gardens</span></label>
-          </div>
-          <span class="error" id="l-topics-err" aria-live="polite"></span>
-        </fieldset>
-        <fieldset class="group">
-          <legend class="label">How often</legend>
-          <div class="chips">
-            <label class="opt"><input type="radio" name="often" value="every Sunday" checked><span>Every Sunday</span></label>
-            <label class="opt"><input type="radio" name="often" value="the first Sunday of the month"><span>Once a month</span></label>
-          </div>
-        </fieldset>
-        <div class="form-foot"><p class="small muted">One click to leave, in every letter.</p><button class="btn red" type="submit">Subscribe</button></div>
-      </form>
-      <div class="success" data-success="signup" tabindex="-1" hidden>
-        <span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-        <h2 class="h2">You’re on the list</h2>
-        <p class="lead" style="margin:12px auto 20px;max-width:40ch">We’ll write to <strong data-echo="email"></strong> <span data-echo="often"></span> with <span data-echo="topics"></span>.</p>
-        <button class="btn" type="button" data-again>Change your choices</button>
       </div>
     </div>
   </section>
@@ -712,11 +941,11 @@ select.input option { background: var(--raised); color: var(--text); }
 
 <!-- ======================= CONTACT ======================= -->
 <div data-view="contact">
-  <section class="page-head wrap center">
+  <section class="page-head wrap narrow">
     <h1 class="h1">Share your work, or just say hello</h1>
     <p class="lead">Made something from a board? Want to work together? We read everything and reply within a week.</p>
   </section>
-  <section class="wrap">
+  <section class="wrap narrow">
     <div class="form-card">
       <form data-form="contact" novalidate>
         <div class="fields">
@@ -741,15 +970,15 @@ select.input option { background: var(--raised); color: var(--text); }
 
 <!-- ======================= FAQ ======================= -->
 <div data-view="faq">
-  <section class="page-head wrap center"><h1 class="h1">Questions</h1><p class="lead">How saving, boards and the letter work.</p></section>
-  <section class="wrap">
+  <section class="page-head wrap narrow"><h1 class="h1">Questions</h1><p class="lead">How saving, boards and the letter work.</p></section>
+  <section class="wrap narrow">
     <div class="faq">
-      <details id="f-saving"><summary>Do I need an account to save ideas?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No. Saved ideas stay in this browser until you clear them. If you switch devices, they stay behind.</p></details>
-      <details><summary>Can I make the things I find here?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Please do. Every idea is here to be copied in your own home. The pictures belong to the people who made them, so ask before you publish them elsewhere.</p></details>
-      <details><summary>Where do the pictures come from?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>From the three of us, and from readers who send their work with permission. Each idea names the person who saved it.</p></details>
-      <details><summary>How do I suggest an idea?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Send it through the <a href="#/contact?topic=share">contact form</a> with a link to your pictures. We reply to everything within a week.</p></details>
-      <details><summary>How often does the letter come?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Every Sunday at 8 am, or once a month if you prefer. You choose the subjects when you <a href="#/letter">subscribe</a>.</p></details>
-      <details><summary>Can I share a board?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Yes. Open the board and press Share to copy its link.</p></details>
+      <details id="f-saving"><summary>Do I need an account to save ideas?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Saved ideas stay in this browser until you clear them. If you switch devices, they stay behind.</p></details>
+      <details><summary>Can I make the things I find here?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Please do. Every idea is here to be copied in your own home. The pictures belong to the people who made them, so ask before you publish them elsewhere.</p></details>
+      <details><summary>Where do the pictures come from?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>From the three of us, and from readers who send their work with permission. Each idea names the person who saved it.</p></details>
+      <details><summary>How do I suggest an idea?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Send it through the <a href="#/contact?topic=share">contact form</a> with a link to your pictures. We reply to everything within a week.</p></details>
+      <details><summary>How often does the letter come?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Every Sunday at 8 am, or once a month if you prefer. You choose the subjects when you <a href="#/letter">subscribe</a>.</p></details>
+      <details><summary>Can I share a board?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Open the board and press the share button on its cover to copy its link.</p></details>
     </div>
   </section>
 </div>
@@ -757,7 +986,7 @@ select.input option { background: var(--raised); color: var(--text); }
 <!-- ======================= LEGAL ======================= -->
 <div data-view="privacy">
   <section class="sec wrap legal">
-    <p class="kicker">Last updated 1 November 2026</p>
+    <p class="meta" style="margin-bottom:12px">Last updated 1 November 2026</p>
     <h1 class="h1">Privacy</h1>
     <p class="lead" style="margin-top:16px">We keep as little as we can, and we never sell it.</p>
     <h2>What we collect</h2><p>Your email if you subscribe, and what you send us through the contact form. Saved ideas stay in your browser; we never see them.</p>
@@ -768,7 +997,7 @@ select.input option { background: var(--raised); color: var(--text); }
 </div>
 <div data-view="terms">
   <section class="sec wrap legal">
-    <p class="kicker">Last updated 1 November 2026</p>
+    <p class="meta" style="margin-bottom:12px">Last updated 1 November 2026</p>
     <h1 class="h1">Terms</h1>
     <p class="lead" style="margin-top:16px">The short version: make anything you like, and credit the people whose pictures you share.</p>
     <h2>Pictures</h2><p>Every picture belongs to the person who made it. Saving and linking are fine; republishing needs their permission.</p>
@@ -790,7 +1019,7 @@ select.input option { background: var(--raised); color: var(--text); }
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="#/"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>fernwick</span></a>
+      <a class="brand" href="#/"><svg aria-hidden="true"><use href="#i-mark"/></svg><span class="word">fernwick</span></a>
       <p class="small muted" style="margin-top:12px;max-width:34ch">Rooms, recipes and things to make, saved by three people and sorted into boards.</p>
     </div>
     <div><h2>Explore</h2><ul><li><a href="#/explore?c=kitchens">Kitchens</a></li><li><a href="#/explore?c=rooms">Rooms</a></li><li><a href="#/explore?c=bakes">Bakes</a></li><li><a href="#/explore?c=clay">Clay</a></li></ul></div>
@@ -799,7 +1028,7 @@ select.input option { background: var(--raised); color: var(--text); }
       <h2>The Sunday letter</h2>
       <form class="inline-form" data-form="newsletter" novalidate>
         <div class="field"><label class="sr" for="n-email">Email address</label><input class="input" id="n-email" name="email" type="email" autocomplete="email" placeholder="Your email" required aria-describedby="n-email-err"><span class="error" id="n-email-err" aria-live="polite"></span></div>
-        <button class="btn red" type="submit">Subscribe</button>
+        <button class="btn red" type="submit" style="min-height:52px">Subscribe</button>
       </form>
       <div class="success" data-success="newsletter" tabindex="-1" hidden style="text-align:left"><p class="small" style="margin:0">Thanks. The next letter arrives on Sunday at 8 am.</p></div>
     </div>
@@ -844,57 +1073,79 @@ select.input option { background: var(--raised); color: var(--text); }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (sel, el = document) => el.querySelector(sel);
-  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  let ready = false;
+  /* If anything fails before the first view is shown, drop the js class so every view stays readable */
+  const unhide = () => { if (!ready) root.classList.remove("js"); };
+  window.addEventListener("error", unhide);
+  try {
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- Data: replace with the user's own. Each idea: id (also the picture's file name), category, person, picture size, title, description, alt text, three notes ---------- */
+  /* ---------- Data: replace with the user's own ---------- */
   const CATS = { kitchens: "Kitchens", rooms: "Rooms", light: "Light", bakes: "Bakes", suppers: "Suppers", clay: "Clay", textiles: "Textiles", gardens: "Gardens" };
-  const PEOPLE = {
-    ines: { name: "Ines Marlow", role: "Rooms and light", bio: "Styles small flats for a living and keeps the ideas that survive real life: a shelf that holds, a lamp at the right height." },
-    teo: { name: "Teo Abara", role: "Bakes and suppers", bio: "Cooks for six most weekends. Saves recipes that work on a weeknight and bakes that forgive a busy morning." },
-    juno: { name: "Juno Sato", role: "Clay, cloth and gardens", bio: "Throws pots two days a week and grows herbs on a fourth-floor balcony. Writes down every glaze." },
+  const CAT_LEADS = {
+    kitchens: "Shelves that hold, galleys that breathe and the few things worth wall space.", rooms: "Rooms where the window does the decorating.",
+    light: "Lamps at the right height, candles and paper shades.", bakes: "Breads, buns and tarts for slow mornings.",
+    suppers: "Tables for six that keep you out of the kitchen.", clay: "Thrown, trimmed, glazed and written down.",
+    textiles: "Indigo, patchwork and wool wound by hand.", gardens: "Herbs, seed trays and grasses from a small balcony.",
   };
+  /* Sub-topics: a word that must appear in the idea's text, and its label */
+  const TOPICS = [["window", "Window light"], ["linen", "Linen"], ["oak", "Oak"], ["terracotta", "Terracotta"], ["herb", "Herbs"], ["lamp", "Lamps"], ["green", "Green"], ["morning", "Mornings"], ["evening", "Evenings"]];
+  const PEOPLE = {
+    ines: { name: "Ines Marlow", role: "Rooms and light", cover: "corner", bio: "Styles small flats for a living and keeps the ideas that survive real life: a shelf that holds, a lamp at the right height." },
+    teo: { name: "Teo Abara", role: "Bakes and suppers", cover: "supper", bio: "Cooks for six most weekends. Saves recipes that work on a weeknight and bakes that forgive a busy morning." },
+    juno: { name: "Juno Sato", role: "Clay, cloth and gardens", cover: "glaze", bio: "Throws pots two days a week and grows herbs on a fourth-floor balcony. Writes down every glaze." },
+  };
+  /* Each idea: id (also the picture's file name), category, person, picture size, title, description, alt text, three notes,
+     tone (the picture's main colour: sage, clay, butter, sky, rose or oat) and an optional short label shown on the picture */
   const IDEAS = [
-    ["shelf", "kitchens", "ines", 720, 1080, "Open oak shelves for everyday bowls", "Two oak boards on black brackets replace a run of wall cupboards. Daily bowls live at eye level; the good plates lean at the back.", "Two oak shelves with stacked bowls, jars, bottles and leaning plates, a bowl of lemons on the counter below", ["Leave 30 cm between boards so a jug fits", "Keep the lower shelf for things used daily", "Oil the oak once a season"]],
-    ["loaf", "bakes", "teo", 720, 720, "Country sourdough, scored for a tall ear", "A long cold proof and one confident cut at a shallow angle. Bake in a lidded pot for the first twenty minutes.", "A round sourdough loaf with one curved score on a wooden board, flour dust and a bread knife beside it", ["Proof overnight in the fridge", "Score at 30 degrees, 1 cm deep", "Lid on for 20 minutes, off for 25"]],
-    ["indigo", "textiles", "juno", 720, 960, "Indigo cloth drying in the yard", "Linen bound with rubber bands and dipped six times, then left to oxidise in the shade.", "A long indigo cloth printed with rings of white circles, hanging from a line with wooden pegs, a garden behind", ["Dip for one minute, air for five", "Rinse until the water runs clear", "Dry in the shade"]],
-    ["corner", "rooms", "ines", 720, 1080, "A reading corner with one good lamp", "A rust armchair, a floor lamp at shoulder height and a plant big enough to count as furniture.", "A rust armchair on a round rug beside a floor lamp and a large plant, a framed print above", ["Lower edge of the shade at shoulder height", "A round rug marks out the corner", "One print, hung low"]],
-    ["lemons", "suppers", "teo", 720, 720, "A bowl of lemons on blue linen", "Not a recipe, a habit: a bowl of lemons on the table means dressing, tea and a cake are always close.", "A speckled white bowl of lemons on a blue linen cloth, two lemons and a green sprig beside it", ["Keep lemons out of the fridge for a week", "Zest before you juice", "Blue cloth makes yellow brighter"]],
-    ["quilt", "textiles", "juno", 720, 1080, "A quilt pieced from old shirts", "Half-square triangles cut from shirts and pillowcases, hand-quilted in a square around every block.", "A patchwork quilt of triangles in terracotta, mustard, indigo, sage and cream with dashed hand stitching", ["Press seams towards the dark side", "Cut every triangle before you sew", "Quilt from the centre out"]],
-    ["tart", "bakes", "teo", 720, 900, "Plum and almond tart", "Almond cream in a sweet crust, topped with rings of sliced plums. Good warm, better the next morning.", "A plum and almond tart seen from above, plum slices in rings, a bowl of cream and a spoon beside it", ["Blind-bake the crust for 15 minutes", "Slice plums thin and overlap them", "Brush with warm jam to finish"]],
-    ["galley", "kitchens", "ines", 720, 960, "A narrow galley kitchen that still feels open", "Sage cabinets run down both sides and stop short of the window, so the light reaches the floor.", "A narrow kitchen with sage green cabinets on both sides and a bright window at the end", ["Stop wall cupboards before the window", "One colour for every door", "A pale floor doubles the light"]],
-    ["balcony", "gardens", "juno", 720, 1080, "Herbs in a row along the railing", "Rosemary, basil and thyme in terracotta pots, on a balcony that gets four hours of sun.", "Three terracotta pots of rosemary, basil and thyme along a black balcony railing", ["Four hours of sun is enough for these three", "Water in the evening", "Pinch out basil tips every week"]],
-    ["desk", "light", "ines", 720, 720, "A desk lamp, a stack of books, a slow evening", "A dark green wall, a walnut desk and a lamp angled low, so the light pools on the page and not in your eyes.", "A black desk lamp lighting a walnut desk with an open notebook, a stack of books and a steaming mug", ["Angle the shade below eye level", "Warm bulbs, 2700 K or lower", "Dark walls make a small room feel close"]],
-    ["vases", "clay", "juno", 720, 960, "Three shapes thrown in one afternoon", "A bottle, a moon jar and a cylinder from the same bag of clay, glazed charcoal, speckled white and terracotta.", "Three ceramic vases in window light: a dark bottle, a round speckled white jar and a terracotta cylinder", ["Wedge the clay well before throwing", "Trim when leather-hard", "Fire the dark glaze on its own shelf"]],
-    ["tomatoes", "suppers", "teo", 720, 1080, "Tomatoes, good oil and torn basil", "A summer supper that is mostly shopping: ripe tomatoes, flaky salt, plenty of olive oil and basil torn at the table.", "A white bowl of halved tomatoes with basil and olive oil on a striped tea towel, whole tomatoes around it", ["Salt the tomatoes ten minutes ahead", "Never refrigerate them", "Tear basil, don't cut it"]],
-    ["whiteroom", "rooms", "ines", 720, 960, "White walls, a stool and one branch", "A warm white room where the window does the decorating. A three-legged stool holds a jug of cut branches.", "Window light falling across a white wall onto a wooden stool with a jug of green branches", ["Choose a warm white, not a blue one", "Cut branches last two weeks in water", "Let the shadows be the art"]],
-    ["buns", "bakes", "teo", 720, 960, "Cardamom buns on a crowded tray", "Twelve swirled buns, brushed with syrup straight from the oven and finished with pearl sugar.", "Twelve glazed cardamom buns in rows on a parchment-lined tray, sprinkled with sugar", ["Crush the cardamom fresh", "Let shaped buns rise for about 45 minutes", "Syrup while hot, sugar right after"]],
-    ["lantern", "light", "ines", 720, 1080, "A paper lantern over the table", "A large paper shade hung low over the table turns one bulb into soft, even light for everyone.", "A glowing round paper lantern hanging over a table in a dim room, a bowl beneath it", ["Hang it 75 cm above the table", "Use a warm, dimmable bulb", "A bigger shade gives softer light"]],
-    ["sink", "kitchens", "ines", 720, 900, "Herbs on the sill above a deep sink", "A deep sink under a two-pane window, with basil and thyme on a sill wide enough for three pots.", "Herbs in clay pots on a window sill above a sink with a brass tap, tiles around the window", ["A 12 cm sill holds a standard pot", "Water herbs at the sink, not in place", "Brass taps darken; let them"]],
-    ["glaze", "clay", "juno", 720, 1080, "Glaze tests, fired and labelled", "Fifteen test tiles, one glaze each, dipped twice so you can see thin and thick. The recipe goes on the back.", "Fifteen ceramic test tiles in rows on raw wood, each dipped in a different glaze, with handwritten labels", ["Dip half of each tile twice", "Label before firing", "Keep a tile from every kiln load"]],
-    ["supper", "suppers", "teo", 720, 540, "A long table for a late supper", "Linen down the middle, plates at every seat, and candles low enough to see across.", "A long table set with plates and glasses, three lit candles in the middle, a blue window at dusk", ["Candles below eye level", "One cloth, no runners", "Light them before guests arrive"]],
-    ["stairs", "rooms", "ines", 720, 1200, "Morning light on the stairs", "Oak treads on painted risers, a black handrail and one plant halfway up, where the light lands at nine.", "A staircase with oak treads and a black handrail, diagonal stripes of sunlight and a potted plant on one step", ["Paint risers darker than the walls", "Oil the treads, don't varnish them", "One plant, out of the way of feet"]],
-    ["yarn", "textiles", "juno", 720, 900, "Undyed wool, wound and waiting", "Four balls of wool in rust, sage and two creams, wound by hand and kept in a basket by the chair.", "A woven basket of wool in cream, rust and sage, two wooden knitting needles in one ball", ["Wind loosely so the wool keeps its spring", "Store it out of the sun", "Label each ball with its weight"]],
-    ["soup", "suppers", "teo", 720, 900, "A pot of white bean soup for the week", "Beans, garlic, rosemary and stock, simmered slowly in a heavy pot. It thickens by day three, in a good way.", "A mustard enamel pot of white bean soup steaming on a dark counter, a wooden spoon and a small bowl beside it", ["Soak the beans overnight", "Simmer, never boil", "Thin with water as it thickens"]],
-    ["dried", "gardens", "juno", 720, 960, "Dried grasses in a stoneware jug", "Grasses and seed heads cut in late summer, hung upside down for two weeks and kept all winter.", "A grey stoneware jug of dried grasses and pale seed heads against a cream wall, its shadow behind", ["Cut on a dry afternoon", "Hang upside down in the dark", "A light mist of hairspray holds the seeds"]],
-    ["bed", "rooms", "ines", 720, 540, "Washed linen, a low bed and nothing else", "An oak headboard, washed linen and one rust cushion. The bedside lamp does all the evening work.", "A low bed with white linen and a rust cushion against an oak headboard, a lamp glowing on a side table", ["Wash new linen three times first", "Keep the headboard below the window", "One accent colour, no more"]],
-    ["wheel", "clay", "juno", 720, 900, "Trimming a bowl on the wheel", "Leather-hard, centred, and trimmed in three passes to reveal a foot ring.", "A clay bowl on a pottery wheel seen from above, slip on the splash pan, a trimming tool and a sponge beside it", ["Tap the bowl to centre it", "Keep the tool at a steady angle", "Check the wall by its weight"]],
-    ["candles", "light", "ines", 720, 900, "Candles on the sill at blue hour", "Three candles of different heights on a deep sill, lit just as the sky outside turns blue.", "Three lit cream candles and a bud vase on a window sill, a deep blue evening sky outside", ["Group them in odd numbers", "Different heights, one colour", "Never leave them burning alone"]],
-    ["seedlings", "gardens", "juno", 720, 540, "Seed trays on the kitchen table", "Two trays of salad leaves and herbs, started indoors in March and moved out once the nights are warm.", "Two black seed trays of soil and small seedlings on a wooden table, with wooden plant labels", ["Sow two seeds per cell", "Keep the soil damp, not wet", "Harden them off over a week"]],
-  ].map(([id, c, by, w, h, t, d, a, n]) => ({ id, c, by, w, h, t, d, a, n }));
+    ["shelf", "kitchens", "ines", 720, 1080, "Open oak shelves for everyday bowls", "Two oak boards on black brackets replace a run of wall cupboards. Daily bowls live at eye level; the good plates lean at the back.", "Two oak shelves with stacked bowls, jars, bottles and leaning plates, a bowl of lemons on the counter below", ["Leave 30 cm between boards so a jug fits", "Keep the lower shelf for things used daily", "Oil the oak once a season"], "oat"],
+    ["loaf", "bakes", "teo", 720, 720, "Country sourdough, scored for a tall ear", "A long cold proof and one confident cut at a shallow angle. Bake in a lidded pot for the first twenty minutes.", "A round sourdough loaf with one curved score on a wooden board, flour dust and a bread knife beside it", ["Proof overnight in the fridge", "Score at 30 degrees, 1 cm deep", "Lid on for 20 minutes, off for 25"], "clay", "24 h"],
+    ["indigo", "textiles", "juno", 720, 960, "Indigo cloth drying in the yard", "Linen bound with rubber bands and dipped six times, then left to oxidise in the shade.", "A long indigo cloth printed with rings of white circles, hanging from a line with wooden pegs, a garden behind", ["Dip for one minute, air for five", "Rinse until the water runs clear", "Dry in the shade"], "sky", "1 day"],
+    ["corner", "rooms", "ines", 720, 1080, "A reading corner with one good lamp", "A rust armchair, a floor lamp at shoulder height and a plant big enough to count as furniture.", "A rust armchair on a round rug beside a floor lamp and a large plant, a framed print above", ["Lower edge of the shade at shoulder height", "A round rug marks out the corner", "One print, hung low"], "clay"],
+    ["lemons", "suppers", "teo", 720, 720, "A bowl of lemons on blue linen", "Not a recipe, a habit: a bowl of lemons on the table means dressing, tea and a cake are always close.", "A speckled white bowl of lemons on a blue linen cloth, two lemons and a green sprig beside it", ["Keep lemons out of the fridge for a week", "Zest before you juice", "Blue cloth makes yellow brighter"], "butter"],
+    ["quilt", "textiles", "juno", 720, 1080, "A quilt pieced from old shirts", "Half-square triangles cut from shirts and pillowcases, hand-quilted in a square around every block.", "A patchwork quilt of triangles in terracotta, mustard, indigo, sage and cream with dashed hand stitching", ["Press seams towards the dark side", "Cut every triangle before you sew", "Quilt from the centre out"], "clay"],
+    ["tart", "bakes", "teo", 720, 900, "Plum and almond tart", "Almond cream in a sweet crust, topped with rings of sliced plums. Good warm, better the next morning.", "A plum and almond tart seen from above, plum slices in rings, a bowl of cream and a spoon beside it", ["Blind-bake the crust for 15 minutes", "Slice plums thin and overlap them", "Brush with warm jam to finish"], "rose", "1 h 30"],
+    ["galley", "kitchens", "ines", 720, 960, "A narrow galley kitchen that still feels open", "Sage cabinets run down both sides and stop short of the window, so the light reaches the floor.", "A narrow kitchen with sage green cabinets on both sides and a bright window at the end", ["Stop wall cupboards before the window", "One colour for every door", "A pale floor doubles the light"], "sage"],
+    ["balcony", "gardens", "juno", 720, 1080, "Herbs in a row along the railing", "Rosemary, basil and thyme in terracotta pots, on a balcony that gets four hours of sun.", "Three terracotta pots of rosemary, basil and thyme along a black balcony railing", ["Four hours of sun is enough for these three", "Water in the evening", "Pinch out basil tips every week"], "clay"],
+    ["desk", "light", "ines", 720, 720, "A desk lamp, a stack of books, a slow evening", "A dark green wall, a walnut desk and a lamp angled low, so the light pools on the page and not in your eyes.", "A black desk lamp lighting a walnut desk with an open notebook, a stack of books and a steaming mug", ["Angle the shade below eye level", "Warm bulbs, 2700 K or lower", "Dark walls make a small room feel close"], "sage"],
+    ["vases", "clay", "juno", 720, 960, "Three shapes thrown in one afternoon", "A bottle, a moon jar and a cylinder from the same bag of clay, glazed charcoal, speckled white and terracotta.", "Three ceramic vases in window light: a dark bottle, a round speckled white jar and a terracotta cylinder", ["Wedge the clay well before throwing", "Trim when leather-hard", "Fire the dark glaze on its own shelf"], "oat"],
+    ["tomatoes", "suppers", "teo", 720, 1080, "Tomatoes, good oil and torn basil", "A summer supper that is mostly shopping: ripe tomatoes, flaky salt, plenty of olive oil and basil torn at the table.", "A white bowl of halved tomatoes with basil and olive oil on a striped tea towel, whole tomatoes around it", ["Salt the tomatoes ten minutes ahead", "Never refrigerate them", "Tear basil, don't cut it"], "rose", "10 min"],
+    ["whiteroom", "rooms", "ines", 720, 960, "White walls, a stool and one branch", "A warm white room where the window does the decorating. A three-legged stool holds a jug of cut branches.", "Window light falling across a white wall onto a wooden stool with a jug of green branches", ["Choose a warm white, not a blue one", "Cut branches last two weeks in water", "Let the shadows be the art"], "oat"],
+    ["buns", "bakes", "teo", 720, 960, "Cardamom buns on a crowded tray", "Twelve swirled buns, brushed with syrup straight from the oven and finished with pearl sugar.", "Twelve glazed cardamom buns in rows on a parchment-lined tray, sprinkled with sugar", ["Crush the cardamom fresh", "Let shaped buns rise for about 45 minutes", "Syrup while hot, sugar right after"], "butter", "3 h"],
+    ["lantern", "light", "ines", 720, 1080, "A paper lantern over the table", "A large paper shade hung low over the table turns one bulb into soft, even light for everyone.", "A glowing round paper lantern hanging over a table in a dim room, a bowl beneath it", ["Hang it 75 cm above the table", "Use a warm, dimmable bulb", "A bigger shade gives softer light"], "butter"],
+    ["sink", "kitchens", "ines", 720, 900, "Herbs on the sill above a deep sink", "A deep sink under a two-pane window, with basil and thyme on a sill wide enough for three pots.", "Herbs in clay pots on a window sill above a sink with a brass tap, tiles around the window", ["A 12 cm sill holds a standard pot", "Water herbs at the sink, not in place", "Brass taps darken; let them"], "sage"],
+    ["glaze", "clay", "juno", 720, 1080, "Glaze tests, fired and labelled", "Fifteen test tiles, one glaze each, dipped twice so you can see thin and thick. The recipe goes on the back.", "Fifteen ceramic test tiles in rows on raw wood, each dipped in a different glaze, with handwritten labels", ["Dip half of each tile twice", "Label before firing", "Keep a tile from every kiln load"], "sky"],
+    ["supper", "suppers", "teo", 720, 540, "A long table for a late supper", "Linen down the middle, plates at every seat, and candles low enough to see across.", "A long table set with plates and glasses, three lit candles in the middle, a blue window at dusk", ["Candles below eye level", "One cloth, no runners", "Light them before guests arrive"], "sky"],
+    ["stairs", "rooms", "ines", 720, 1200, "Morning light on the stairs", "Oak treads on painted risers, a black handrail and one plant halfway up, where the light lands at nine.", "A staircase with oak treads and a black handrail, diagonal stripes of sunlight and a potted plant on one step", ["Paint risers darker than the walls", "Oil the treads, don't varnish them", "One plant, out of the way of feet"], "oat"],
+    ["yarn", "textiles", "juno", 720, 900, "Undyed wool, wound and waiting", "Four balls of wool in rust, sage and two creams, wound by hand and kept in a basket by the chair.", "A woven basket of wool in cream, rust and sage, two wooden knitting needles in one ball", ["Wind loosely so the wool keeps its spring", "Store it out of the sun", "Label each ball with its weight"], "sage"],
+    ["soup", "suppers", "teo", 720, 900, "A pot of white bean soup for the week", "Beans, garlic, rosemary and stock, simmered slowly in a heavy pot. It thickens by day three, in a good way.", "A mustard enamel pot of white bean soup steaming on a dark counter, a wooden spoon and a small bowl beside it", ["Soak the beans overnight", "Simmer, never boil", "Thin with water as it thickens"], "butter", "2 h"],
+    ["dried", "gardens", "juno", 720, 960, "Dried grasses in a stoneware jug", "Grasses and seed heads cut in late summer, hung upside down for two weeks and kept all winter.", "A grey stoneware jug of dried grasses and pale seed heads against a cream wall, its shadow behind", ["Cut on a dry afternoon", "Hang upside down in the dark", "A light mist of hairspray holds the seeds"], "oat", "2 weeks"],
+    ["bed", "rooms", "ines", 720, 540, "Washed linen, a low bed and nothing else", "An oak headboard, washed linen and one rust cushion. The bedside lamp does all the evening work.", "A low bed with white linen and a rust cushion against an oak headboard, a lamp glowing on a side table", ["Wash new linen three times first", "Keep the headboard below the window", "One accent colour, no more"], "rose"],
+    ["wheel", "clay", "juno", 720, 900, "Trimming a bowl on the wheel", "Leather-hard, centred, and trimmed in three passes to reveal a foot ring.", "A clay bowl on a pottery wheel seen from above, slip on the splash pan, a trimming tool and a sponge beside it", ["Tap the bowl to centre it", "Keep the tool at a steady angle", "Check the wall by its weight"], "oat"],
+    ["candles", "light", "ines", 720, 900, "Candles on the sill at blue hour", "Three candles of different heights on a deep sill, lit just as the sky outside turns blue.", "Three lit cream candles and a bud vase on a window sill, a deep blue evening sky outside", ["Group them in odd numbers", "Different heights, one colour", "Never leave them burning alone"], "sky"],
+    ["seedlings", "gardens", "juno", 720, 540, "Seed trays on the kitchen table", "Two trays of salad leaves and herbs, started indoors in March and moved out once the nights are warm.", "Two black seed trays of soil and small seedlings on a wooden table, with wooden plant labels", ["Sow two seeds per cell", "Keep the soil damp, not wet", "Harden them off over a week"], "sage", "6 weeks"],
+  ].map(([id, c, by, w, h, t, d, a, n, tone, label = ""]) => ({ id, c, by, w, h, t, d, a, n, tone, label }));
   const byId = new Map(IDEAS.map((idea) => [idea.id, idea]));
+  /* Each board: id, title, person, description, ideas (the first three make the cover), last updated */
   const BOARDS = [
-    ["small-kitchens", "Small kitchens that work", "ines", "Galley plans, open shelves and the few things worth wall space.", ["shelf", "galley", "sink", "soup", "lemons", "seedlings"]],
-    ["warm-white", "Warm white rooms", "ines", "Rooms where the window does the decorating.", ["whiteroom", "bed", "stairs", "corner", "dried", "vases"]],
-    ["low-light", "Low light, long evenings", "ines", "Lamps at the right height, candles and dark walls for winter.", ["lantern", "candles", "desk", "corner", "supper"]],
-    ["weekend-bakes", "Weekend bakes", "teo", "Breads, buns and tarts for slow Saturday mornings.", ["loaf", "buns", "tart", "lemons"]],
-    ["table-for-six", "A table for six", "teo", "Suppers that feed a crowd without keeping you in the kitchen.", ["supper", "tomatoes", "soup", "lemons", "candles", "tart"]],
-    ["made-by-hand", "Made by hand", "juno", "Pots, cloth and wool, with notes on how each was made.", ["vases", "wheel", "glaze", "quilt", "indigo", "yarn"]],
-    ["balcony-garden", "A balcony garden", "juno", "Herbs, seedlings and cut grasses from a fourth-floor balcony.", ["balcony", "seedlings", "dried", "sink"]],
-  ].map(([id, t, by, d, ideas]) => ({ id, t, by, d, ideas }));
+    ["small-kitchens", "Small kitchens that work", "ines", "Galley plans, open shelves and the few things worth wall space.", ["shelf", "galley", "sink", "soup", "lemons", "seedlings"], "2d"],
+    ["warm-white", "Warm white rooms", "ines", "Rooms where the window does the decorating.", ["whiteroom", "bed", "stairs", "corner", "dried", "vases"], "5d"],
+    ["low-light", "Low light, long evenings", "ines", "Lamps at the right height, candles and dark walls for winter.", ["lantern", "candles", "desk", "corner", "supper"], "1w"],
+    ["weekend-bakes", "Weekend bakes", "teo", "Breads, buns and tarts for slow Saturday mornings.", ["loaf", "buns", "tart", "lemons"], "3d"],
+    ["table-for-six", "A table for six", "teo", "Suppers that feed a crowd without keeping you in the kitchen.", ["supper", "tomatoes", "soup", "lemons", "candles", "tart"], "2w"],
+    ["made-by-hand", "Made by hand", "juno", "Pots, cloth and wool, with notes on how each was made.", ["vases", "wheel", "glaze", "quilt", "indigo", "yarn"], "4d"],
+    ["balcony-garden", "A balcony garden", "juno", "Herbs, seedlings and cut grasses from a fourth-floor balcony.", ["balcony", "seedlings", "dried", "sink"], "6d"],
+  ].map(([id, t, by, d, ideas, updated]) => ({ id, t, by, d, ideas, updated }));
+  /* Comments under a close-up: name, text, and optionally the id of the picture they made */
+  const COMMENTS = {
+    loaf: [["Mara", "Second try and I got the ear. Taking the lid off at twenty minutes made all the difference.", "loaf"], ["Oskar", "The overnight proof works with a third rye flour too. Score a little deeper."]],
+    tart: [["Lin", "Made this with apricots because the plums were gone. Same timings, same jam.", "tart"]],
+    buns: [["Mara", "Rolled them the night before and baked in the morning. They rose fine in the fridge."]],
+  };
   const POPULAR = ["sourdough", "small kitchen", "lamp", "glaze", "linen", "herbs"];
-  const HOME_FIRST = 20;
+  const HOME_COUNT = 14;
 
   /* ---------- Storage (sandbox-safe) ---------- */
   const memory = new Map();
@@ -905,12 +1156,12 @@ select.input option { background: var(--raised); color: var(--text); }
   const readJSON = (key, fallback) => { try { return JSON.parse(store.get(key)) ?? fallback; } catch { return fallback; } };
 
   /* ---------- Theme: light by default following the system, dark behind the toggle ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const savedTheme = store.get("fernwick-theme");
   applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemDark.matches ? "dark" : "light");
@@ -921,67 +1172,92 @@ select.input option { background: var(--raised); color: var(--text); }
   });
   systemDark.addEventListener("change", (event) => { if (!store.get("fernwick-theme")) applyTheme(event.matches ? "dark" : "light"); });
 
-  /* ---------- Saved ideas and follows ---------- */
+  /* ---------- Saved ideas, follows, likes ---------- */
   const saved = new Map(readJSON("fernwick-saved", []));
   const follows = new Set(readJSON("fernwick-follows", []));
-  const persist = () => { store.set("fernwick-saved", JSON.stringify([...saved])); store.set("fernwick-follows", JSON.stringify([...follows])); };
+  const likes = new Set(readJSON("fernwick-likes", []));
+  const persist = () => {
+    store.set("fernwick-saved", JSON.stringify([...saved]));
+    store.set("fernwick-follows", JSON.stringify([...follows]));
+    store.set("fernwick-likes", JSON.stringify([...likes]));
+  };
 
   /* ---------- Rendering: one tile, one board card, one wall ---------- */
   const initials = (u) => PEOPLE[u].name.split(" ").map((p) => p[0]).join("");
   const av = (u, size = "") => `<span class="av ${size}" data-u="${u}">${initials(u)}</span>`;
-  function tileHTML(idea, i) {
+  const img = (idea, extra = "") => `<img src="${IMAGES[idea.id]}" alt="" width="${idea.w}" height="${idea.h}"${extra}>`;
+  const sectionsOf = (board) => new Set(board.ideas.map((id) => byId.get(id).c)).size;
+  /* Walls are pictures only; a titled wall (a person's own ideas) adds the title and the name under each picture */
+  function tileHTML(idea, i, titled) {
+    const bare = !titled;
     const on = saved.has(idea.id);
-    return `<article class="tile enter" style="--i:${i % 14}" data-ar="${idea.h / idea.w}"><div class="tile-media">` +
-      `<a href="#/idea?id=${idea.id}" tabindex="-1" aria-hidden="true"><img src="${IMAGES[idea.id]}" alt="" width="${idea.w}" height="${idea.h}"></a>` +
+    const media = bare
+      ? `<a href="#/idea?id=${idea.id}" aria-label="${esc(idea.t)}">${img(idea)}</a>`
+      : `<a href="#/idea?id=${idea.id}" tabindex="-1" aria-hidden="true">${img(idea)}</a>`;
+    return `<article class="tile enter" style="--i:${i % 14}" data-ar="${idea.h / idea.w}"><div class="tile-media" data-tone="${idea.tone}">${media}` +
+      (idea.label ? `<span class="photo-tag">${esc(idea.label)}</span>` : "") +
       `<button class="btn red save" type="button" data-save="${idea.id}" aria-pressed="${on}" aria-label="Save ${esc(idea.t)}">${on ? "Saved" : "Save"}</button></div>` +
-      `<h3 class="tile-title"><a href="#/idea?id=${idea.id}">${esc(idea.t)}</a></h3>` +
-      `<a class="by" href="#/curator?u=${idea.by}">${av(idea.by)}${PEOPLE[idea.by].name}</a></article>`;
+      (bare ? "" : `<h3 class="tile-title"><a href="#/idea?id=${idea.id}">${esc(idea.t)}</a></h3><a class="by" href="#/curator?u=${idea.by}">${av(idea.by)}${PEOPLE[idea.by].name}</a>`) +
+      `</article>`;
   }
   function boardHTML(board) {
-    const pics = board.ideas.slice(0, 3).map((id) => byId.get(id)).map((idea) => `<img src="${IMAGES[idea.id]}" alt="" width="${idea.w}" height="${idea.h}">`).join("");
-    return `<a class="board" href="#/board?b=${board.id}" data-curator="${board.by}"><div class="cover">${pics}</div><h3>${esc(board.t)}</h3><p>${board.ideas.length} ideas · ${PEOPLE[board.by].name}</p></a>`;
+    const pics = board.ideas.slice(0, 3).map((id) => img(byId.get(id))).join("");
+    const n = sectionsOf(board);
+    return `<a class="board" href="#/board?b=${board.id}" data-curator="${board.by}"><div class="cover">${pics}</div><h3>${esc(board.t)}</h3>` +
+      `<p>${board.ideas.length} ideas${n > 1 ? ` · ${n} sections` : ""} · ${board.updated}</p></a>`;
   }
   function renderWall(wall, list) {
+    const titled = wall.classList.contains("wall--titled");
     wall.classList.remove("masonry");
     wall.dataset.cols = "";
-    wall.innerHTML = list.map(tileHTML).join("");
-    setTimeout(() => $$(".tile.enter", wall).forEach((tile) => tile.classList.remove("enter")), 900);
+    wall.innerHTML = list.map((idea, i) => tileHTML(idea, i, titled)).join("");
+    setTimeout(() => all(".tile.enter", wall).forEach((tile) => tile.classList.remove("enter")), 900);
     layout(wall);
   }
-  /* Deal tiles into the shortest column, using each picture's ratio so nothing has to load first */
+  /* Deal tiles into the shortest column, using each picture's ratio so nothing has to load first.
+     data-reserve names an element (the close-up card) that takes the top of all but the last column; data-lead crops the first row evenly. */
   function layout(wall) {
-    const tiles = $$(".tile", wall);
-    wall.style.maxWidth = "";
+    const tiles = all(".tile", wall);
     const width = wall.clientWidth;
     if (!width) return;
     const gap = parseFloat(getComputedStyle(wall).columnGap) || 16;
     const min = innerWidth < 600 ? 140 : 220;
     const fit = Math.max(2, Math.min(7, Math.floor((width + gap) / (min + gap))));
     const colWidth = (width - gap * (fit - 1)) / fit;
-    /* Fewer ideas than columns: keep the column width and centre the wall */
-    const count = Math.max(1, Math.min(fit, tiles.length));
-    if (count < fit) wall.style.maxWidth = `${count * colWidth + (count - 1) * gap}px`;
-    if (wall.dataset.cols === `${count}/${fit}`) return;
-    const cols = Array.from({ length: count }, () => Object.assign(document.createElement("div"), { className: "wall-col", h: 0 }));
-    tiles.forEach((tile) => {
-      const img = $("img", tile);
-      const ratio = Number(tile.dataset.ar) || img.getAttribute("height") / img.getAttribute("width");
+    const reserve = wall.dataset.reserve ? one(wall.dataset.reserve) : null;
+    const span = reserve && fit >= 4 ? fit - 1 : 0;
+    if (reserve) {
+      reserve.classList.toggle("is-placed", span > 0);
+      reserve.style.width = span ? `${span * colWidth + (span - 1) * gap}px` : "";
+    }
+    const top = span ? reserve.offsetHeight + gap + 8 : 0;
+    /* Always every column, so a short wall keeps the column width and starts at the left */
+    const count = fit;
+    const key = `${fit}/${Math.round(top)}`;
+    if (wall.dataset.cols === key) return;
+    const lead = "lead" in wall.dataset;
+    const below = wall.classList.contains("wall--titled") ? 70 : gap;  /* room under each picture: the title and person, or only the gap */
+    const cols = Array.from({ length: count }, (_, i) => Object.assign(document.createElement("div"), { className: "wall-col", h: i < span ? top : 0 }));
+    cols.forEach((col, i) => { if (i < span) col.style.paddingTop = `${top}px`; });
+    tiles.forEach((tile, i) => {
+      const picture = one("img", tile);
+      const ratio = lead && i < count ? 4 / 3 : Number(tile.dataset.ar) || picture.getAttribute("height") / picture.getAttribute("width");
       const col = cols.reduce((a, b) => (b.h < a.h - 1 ? b : a));
       col.append(tile);
-      col.h += colWidth * ratio + 70;
+      col.h += colWidth * ratio + below;
     });
     wall.replaceChildren(...cols);
     wall.classList.add("masonry");
-    wall.dataset.cols = `${count}/${fit}`;
+    wall.dataset.cols = key;
   }
   let resizeFrame = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(() => { if (current) $$(".wall", current).forEach(layout); fitNav(); });
+    resizeFrame = requestAnimationFrame(() => { if (current) all(".wall", current).forEach(layout); fitNav(); });
   });
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = {
     home: "Fernwick: ideas for slow homes, small kitchens and patient hands",
     explore: "Explore · Fernwick", idea: "Idea · Fernwick", boards: "Boards · Fernwick", board: "Board · Fernwick", curator: "People · Fernwick",
@@ -1001,7 +1277,7 @@ select.input option { background: var(--raised); color: var(--text); }
   const renderers = {
     home: renderHome, explore: renderExplore, idea: renderIdea, boards: () => applyFilter("curator", "all"),
     board: renderBoard, curator: renderCurator, saved: renderSaved,
-    contact: (p) => { const topic = $("#c-topic"); if (p.get("topic") && topic.querySelector(`option[value="${CSS.escape(p.get("topic"))}"]`)) topic.value = p.get("topic"); },
+    contact: (p) => { const topic = one("#c-topic"); if (p.get("topic") && topic.querySelector(`option[value="${CSS.escape(p.get("topic"))}"]`)) topic.value = p.get("topic"); },
   };
   function show(route, { scroll = true } = {}) {
     const name = views.has(route.view) ? route.view : "404";
@@ -1010,15 +1286,20 @@ select.input option { background: var(--raised); color: var(--text); }
     current.classList.add("is-active");
     document.title = titles[name] || titles.home;
     const active = section[name] || name;
-    $$(".nav a, .sheet-links a").forEach((a) => {
-      if (parse(a.getAttribute("href")).view === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    all(".nav a, .sheet-links a, .tabnav a").forEach((a) => {
+      if (parse(a.getAttribute("href")).view === (a.closest(".tabnav") ? name : active)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    const cat = name === "explore" ? route.params.get("c") || (route.params.get("q") ? "-" : "") : "-";
-    $$("#catbar .chip").forEach((chip) => {
-      if ((parse(chip.getAttribute("href")).params.get("c") || "") === cat) chip.setAttribute("aria-current", "page"); else chip.removeAttribute("aria-current");
+    /* Category tabs: on the explore hub and topic pages only */
+    const p = route.params;
+    const tabs = name === "explore" && !p.get("q") && !p.get("t");
+    one("#catbar-wrap").hidden = !tabs;
+    all("#catbar a").forEach((a) => {
+      if ((parse(a.getAttribute("href")).params.get("c") || "") === (p.get("c") || "")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    $("#catbar").hidden = !(name === "home" || name === "explore");
     closeSuggest();
+    /* Phones: the search row shows on search results and closes elsewhere */
+    setSearching(name === "explore" && Boolean(p.get("q")));
+    all("details.more-menu[open]").forEach((d) => d.removeAttribute("open"));
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     renderers[name]?.(route.params);
     const at = route.params.get("at");
@@ -1048,88 +1329,198 @@ select.input option { background: var(--raised); color: var(--text); }
   window.addEventListener("popstate", () => { currentHash = location.hash || "#/"; show(parse(location.hash)); });
 
   /* ---------- Views ---------- */
-  let homeCount = HOME_FIRST;
-  const moreButton = $("#more");
   function renderHome() {
-    const wall = $("#wall-home");
-    if (wall.dataset.done !== String(homeCount)) { renderWall(wall, IDEAS.slice(0, homeCount)); wall.dataset.done = String(homeCount); } else layout(wall);
-    moreButton.hidden = homeCount >= IDEAS.length;
-    const boards = $("#home-boards");
+    const wall = one("#wall-home");
+    if (!wall.dataset.done) { renderWall(wall, IDEAS.slice(0, HOME_COUNT)); wall.dataset.done = "1"; } else layout(wall);
+    const boards = one("#home-boards");
     if (!boards.children.length) boards.innerHTML = BOARDS.slice(0, 4).map(boardHTML).join("");
   }
-  moreButton.addEventListener("click", () => { homeCount = IDEAS.length; renderHome(); });
 
-  const words = (text) => text.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = (text) => (text || "").toLowerCase().split(/[\s,]+/).filter(Boolean);
   const haystack = (idea) => [idea.t, idea.d, CATS[idea.c], PEOPLE[idea.by].name, ...BOARDS.filter((b) => b.ideas.includes(idea.id)).map((b) => `${b.t} ${b.d}`)].join(" ").toLowerCase();
+  const matches = (idea, terms) => terms.every((w) => haystack(idea).includes(w));
+  /* The query part of an explore link: empty values are dropped */
+  const exploreQuery = (params) => { const s = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString(); return s ? `?${s}` : ""; };
   function renderExplore(p) {
     const c = CATS[p.get("c")] ? p.get("c") : "";
+    const topic = TOPICS.find(([w]) => w === p.get("t"));
     const q = (p.get("q") || "").trim();
+    const added = words(p.get("w"));
+    const boardsOnly = p.get("type") === "boards";
+    const mode = topic ? "sub" : q ? "search" : c ? "topic" : "hub";
+    const terms = [...(topic ? [topic[0]] : []), ...words(q), ...added];
     let list = c ? IDEAS.filter((idea) => idea.c === c) : IDEAS;
-    if (q) list = list.filter((idea) => words(q).every((w) => haystack(idea).includes(w)));
-    $("#x-title").textContent = q ? `Ideas for “${q}”` : c ? CATS[c] : "Explore every idea";
-    $("#x-lead").textContent = q ? "Matching titles, descriptions, categories, boards and people." : c ? `Every ${CATS[c].toLowerCase()} idea on the wall, newest first.` : `${IDEAS.length} ideas across rooms, food, clay, cloth and gardens. Pick a category, or search for anything.`;
-    $("#x-count").textContent = `${list.length} ${list.length === 1 ? "idea" : "ideas"}`;
-    $("#x-clear").hidden = !q;
-    $("#x-empty").hidden = list.length > 0;
-    $("#x-suggest").innerHTML = POPULAR.slice(0, 4).map((w) => `<a class="chip" href="#/explore?q=${encodeURIComponent(w)}">${w}</a>`).join("");
+    if (terms.length) list = list.filter((idea) => matches(idea, terms));
+    one("#x-hub").hidden = mode !== "hub";
+    one("#x-topic").hidden = mode !== "topic";
+    one("#x-sub").hidden = mode !== "sub";
+    one("#x-search").hidden = mode !== "search";
+    one("#x-related").hidden = mode !== "topic";
+    one("#x-plus-wrap").hidden = mode !== "sub";
+    one("#x-boards").hidden = !(mode === "hub" || mode === "topic");
+    one("#x-wtitle").hidden = !(mode === "hub" || mode === "topic");
+    /* Search runs edge to edge; the hub and topic pages keep the reading column */
+    const wallSec = one("#x-wall-sec");
+    wallSec.classList.toggle("wrap", mode !== "search");
+    wallSec.classList.toggle("edge", mode === "search");
+    const wall = one("#wall-explore");
+    if (mode === "sub") wall.dataset.lead = ""; else delete wall.dataset.lead;
+    const tileFor = (pred) => IDEAS.find(pred) || IDEAS[0];
+
+    if (mode === "hub") {
+      one("#x-btitle").textContent = "Featured boards";
+      one("#x-board-grid").innerHTML = BOARDS.slice(0, 4).map(boardHTML).join("");
+      one("#x-wtitle").textContent = "What’s new on Fernwick";
+      titles.explore = "Explore · Fernwick";
+    }
+    if (mode === "topic") {
+      const inCat = IDEAS.filter((idea) => idea.c === c);
+      one("#x-panel").dataset.tone = inCat[0].tone;
+      const banner = one("#x-panel-img");
+      banner.src = IMAGES[inCat[0].id]; banner.width = inCat[0].w; banner.height = inCat[0].h;
+      one("#x-ctitle").textContent = CATS[c];
+      one("#x-clead").textContent = CAT_LEADS[c];
+      one("#x-btitle").textContent = `Explore ${CATS[c].toLowerCase()} boards`;
+      one("#x-board-grid").innerHTML = BOARDS.filter((b) => b.ideas.some((id) => byId.get(id).c === c)).slice(0, 4).map(boardHTML).join("");
+      const near = TOPICS.filter(([w]) => inCat.some((idea) => matches(idea, [w])));
+      const rest = TOPICS.filter((tp) => !near.includes(tp));
+      one("#x-topics").innerHTML = [...near, ...rest].slice(0, 5).map(([w, label]) => {
+        const pic = tileFor((idea) => matches(idea, [w]));
+        return `<a class="cat-tile" href="#/explore${exploreQuery({ t: w })}" data-tone="${pic.tone}">${img(pic)}<span>${label}</span></a>`;
+      }).join("");
+      one("#x-wtitle").textContent = "Ideas like this";
+      titles.explore = `${CATS[c]} · Fernwick`;
+    }
+    if (mode === "sub") {
+      /* Only words that still find something here, plus the ones already chosen */
+      one("#x-plus").innerHTML = TOPICS.filter(([w]) => (!topic || w !== topic[0]) && (added.includes(w) || list.some((idea) => matches(idea, [w])))).map(([w, label]) => {
+        const on = added.includes(w);
+        const next = on ? added.filter((x) => x !== w) : [...added, w];
+        return `<a class="chip" href="#/explore${exploreQuery({ c, t: topic?.[0], w: next.join(",") })}"${on ? ' aria-current="true"' : ""}><svg aria-hidden="true"><use href="#i-plus"/></svg>${label}</a>`;
+      }).join("");
+      one("#x-plus-wrap").hidden = !one("#x-plus").children.length;
+    }
+    if (mode === "sub") {
+      one("#x-stitle").textContent = topic[1];
+      titles.explore = `${topic[1]} · Fernwick`;
+    }
+    if (mode === "search") {
+      one("#x-qtitle").textContent = boardsOnly ? `Boards for “${q}”` : `Ideas for “${q}”`;
+      const typeLinks = { "#x-type-ideas": "#/explore" + exploreQuery({ q, c }), "#x-type-boards": "#/explore" + exploreQuery({ q, type: "boards" }) };
+      Object.entries(typeLinks).forEach(([sel, href]) => { const a = one(sel); a.setAttribute("href", href); a.toggleAttribute("aria-current", (sel === "#x-type-boards") === boardsOnly); });
+      /* Refinements: the categories in these results, then words that narrow them further; each with a picture and its tint */
+      const pool = IDEAS.filter((idea) => matches(idea, words(q)));
+      const cats = [...new Set(pool.map((idea) => idea.c))].map((key) => ({ label: CATS[key], query: exploreQuery({ q, c: c === key ? "" : key }), on: c === key, pic: pool.find((idea) => idea.c === key) }));
+      const more = TOPICS.filter(([w]) => !words(q).includes(w) && pool.some((idea) => matches(idea, [w]))).map(([w, label]) => ({ label, query: exploreQuery({ q: `${q} ${w}` }), pic: pool.find((idea) => matches(idea, [w])) }));
+      one("#x-refine").innerHTML = boardsOnly ? "" : [...cats, ...more].slice(0, 9).map((r) => `<a class="rchip" href="#/explore${r.query}" data-tone="${r.pic.tone}"${r.on ? ' aria-current="true"' : ""}>${img(r.pic, ' aria-hidden="true"')}${r.label}</a>`).join("");
+      titles.explore = `${q} · Fernwick`;
+    }
+    document.title = titles.explore;
+    /* Results: boards when the filter asks for them, otherwise the wall */
+    const boardResults = one("#x-board-results");
+    const foundBoards = boardsOnly ? BOARDS.filter((b) => words(q).every((w) => `${b.t} ${b.d} ${b.ideas.map((id) => byId.get(id).t).join(" ")}`.toLowerCase().includes(w))) : [];
+    boardResults.hidden = !boardsOnly;
+    boardResults.innerHTML = foundBoards.map(boardHTML).join("");
+    wall.hidden = boardsOnly;
+    const n = boardsOnly ? foundBoards.length : list.length;
+    one("#x-count").textContent = `${n} ${boardsOnly ? (n === 1 ? "board" : "boards") : n === 1 ? "idea" : "ideas"}`;
+    one("#x-empty").hidden = n > 0;
+    one("#x-suggest").innerHTML = POPULAR.slice(0, 4).map((w) => `<a class="chip" href="#/explore${exploreQuery({ q: w })}">${w}</a>`).join("");
     searchInput.value = q;
     clearButton.hidden = !q;
-    renderWall($("#wall-explore"), list);
+    if (!boardsOnly) renderWall(wall, list);
   }
 
   function renderIdea(p) {
     const idea = byId.get(p.get("id")) || IDEAS[6];
-    const img = $("#d-img");
-    img.src = `${IMAGES[idea.id]}`; img.alt = idea.a; img.width = idea.w; img.height = idea.h;
-    $("#d-title").textContent = idea.t;
-    $("#d-desc").textContent = idea.d;
-    $("#d-cat").textContent = CATS[idea.c];
-    $("#d-cat").setAttribute("href", `#/explore?c=${idea.c}`);
-    $("#d-notes").innerHTML = idea.n.map((note) => `<li>${esc(note)}</li>`).join("");
+    const picture = one("#d-img");
+    picture.src = `${IMAGES[idea.id]}`; picture.alt = idea.a; picture.width = idea.w; picture.height = idea.h;
+    one("#d-media").dataset.tone = idea.tone;
+    const tag = one("#d-tag");
+    tag.textContent = idea.label;
+    tag.hidden = !idea.label;
+    one("#d-title").textContent = idea.t;
+    one("#d-desc").textContent = idea.d;
+    one("#d-source").textContent = `fernwick.example/${idea.by}`;
+    one("#d-source").setAttribute("href", `#/curator?u=${idea.by}`);
+    one("#d-notes").innerHTML = idea.n.map((note) => `<li>${esc(note)}</li>`).join("");
     const person = PEOPLE[idea.by];
-    $("#d-person-av").setAttribute("href", `#/curator?u=${idea.by}`);
-    $("#d-person-av").innerHTML = av(idea.by, "md");
-    $("#d-person").setAttribute("href", `#/curator?u=${idea.by}`);
-    $("#d-person").innerHTML = `<strong>${person.name}</strong><span>${person.role}</span>`;
-    const follow = $(".person [data-follow]");
+    one("#d-person-av").setAttribute("href", `#/curator?u=${idea.by}`);
+    one("#d-person-av").innerHTML = av(idea.by, "md");
+    one("#d-person").setAttribute("href", `#/curator?u=${idea.by}`);
+    one("#d-person").innerHTML = `<strong>${person.name}</strong><span>${person.role}</span>`;
+    const follow = one(".person [data-follow]");
     follow.dataset.follow = idea.by;
     syncFollow(follow);
+    const like = one("#d-like");
+    like.dataset.like = idea.id;
+    like.setAttribute("aria-pressed", String(likes.has(idea.id)));
     const boards = BOARDS.filter((board) => board.ideas.includes(idea.id));
-    const select = $("#d-board");
+    const select = one("#d-board");
     select.innerHTML = BOARDS.map((board) => `<option value="${board.id}">${esc(board.t)}</option>`).join("");
     select.value = saved.get(idea.id) || (boards[0] || BOARDS[0]).id;
-    const save = $("#d-save");
+    one("#d-board-link").setAttribute("href", `#/board?b=${(boards[0] || BOARDS[0]).id}`);
+    const save = one("#d-save");
     save.dataset.save = idea.id;
     syncSave(save);
+    renderComments(idea.id);
     titles.idea = `${idea.t} · Fernwick`;
     document.title = titles.idea;
     const related = IDEAS.filter((other) => other.id !== idea.id).sort((a, b) => (b.c === idea.c) - (a.c === idea.c) || (b.by === idea.by) - (a.by === idea.by));
-    renderWall($("#wall-related"), related.slice(0, 18));
+    renderWall(one("#wall-related"), related);
+    /* The card's height settles once the font is in; place the wall again then */
+    document.fonts.ready.then(() => { one("#wall-related").dataset.cols = ""; layout(one("#wall-related")); });
   }
+  function renderComments(id) {
+    const list = COMMENTS[id] || [];
+    one("#d-ccount").textContent = list.length ? `${list.length} ${list.length === 1 ? "comment" : "comments"}` : "Comments";
+    one("#d-comments").innerHTML = list.length ? list.map(([name, text, made]) => {
+      const pic = made && byId.get(made);
+      return `<li class="comment"><span class="av sm" style="--av:var(--text-muted)">${esc(name[0])}</span><div><p><strong>${esc(name)}</strong> ${esc(text)}</p>${pic ? `<img src="${IMAGES[pic.id]}" alt="${esc(name)}’s version of this idea" width="${pic.w}" height="${pic.h}" data-tone="${pic.tone}">` : ""}</div></li>`;
+    }).join("") : `<li class="meta">No comments yet. Made it? Tell the others how it went.</li>`;
+  }
+  function postComment() {
+    const input = one("#d-comment");
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    const id = one("#d-save").dataset.save;
+    (COMMENTS[id] ||= []).push(["You", text]);
+    input.value = "";
+    renderComments(id);
+    layout(one("#wall-related"));
+    toast(`<p>Comment added. It stays in this browser until the page reloads.</p>`);
+  }
+  one("#d-send").addEventListener("click", postComment);
+  one("#d-comment").addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); postComment(); } });
 
   function renderBoard(p) {
     const board = BOARDS.find((b) => b.id === p.get("b")) || BOARDS[3];
-    $("#b-title").textContent = board.t;
-    $("#b-desc").textContent = board.d;
-    $("#b-count").textContent = `${board.ideas.length} ideas`;
-    const who = $("#b-who");
+    const first = byId.get(board.ideas[0]);
+    one("#b-title").textContent = board.t;
+    one("#b-desc").textContent = board.d;
+    const n = sectionsOf(board);
+    one("#b-meta").textContent = `Board · ${board.ideas.length} ideas${n > 1 ? ` · ${n} sections` : ""} · ${board.updated}`;
+    const cover = one("#b-img");
+    cover.src = IMAGES[first.id]; cover.width = first.w; cover.height = first.h;
+    one("#b-cover").dataset.tone = first.tone;
+    const who = one("#b-who");
     who.setAttribute("href", `#/curator?u=${board.by}`);
-    who.innerHTML = `${av(board.by)}<span>${PEOPLE[board.by].name}</span>`;
-    const follow = $("#b-follow");
+    who.innerHTML = `${av(board.by, "sm")}<span>By <strong>${PEOPLE[board.by].name}</strong></span>`;
+    const follow = one("#b-follow");
     follow.dataset.follow = board.id;
     syncFollow(follow);
     const list = board.ideas.map((id) => byId.get(id));
     const cats = [...new Set(list.map((idea) => idea.c))];
-    const bar = $("#b-sections");
+    const bar = one("#b-sections");
     bar.hidden = cats.length < 2;
     bar.innerHTML = ["all", ...cats].map((c) => `<button class="chip" type="button" data-section="${c}" aria-pressed="${c === "all"}">${c === "all" ? "All" : CATS[c]}</button>`).join("");
-    $$("[data-section]", bar).forEach((chip) => chip.addEventListener("click", () => {
-      $$("[data-section]", bar).forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
-      renderWall($("#wall-board"), chip.dataset.section === "all" ? list : list.filter((idea) => idea.c === chip.dataset.section));
+    all("[data-section]", bar).forEach((chip) => chip.addEventListener("click", () => {
+      all("[data-section]", bar).forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+      renderWall(one("#wall-board"), chip.dataset.section === "all" ? list : list.filter((idea) => idea.c === chip.dataset.section));
     }));
     titles.board = `${board.t} · Fernwick`;
     document.title = titles.board;
-    renderWall($("#wall-board"), list);
+    renderWall(one("#wall-board"), list);
   }
 
   function renderCurator(p) {
@@ -1137,32 +1528,36 @@ select.input option { background: var(--raised); color: var(--text); }
     const person = PEOPLE[u];
     const ideas = IDEAS.filter((idea) => idea.by === u);
     const boards = BOARDS.filter((board) => board.by === u);
-    const avatar = $("#p-av");
+    const avatar = one("#p-av");
     avatar.dataset.u = u; avatar.textContent = initials(u);
-    $("#p-name").textContent = person.name;
-    $("#p-role").textContent = person.role;
-    $("#p-bio").textContent = person.bio;
-    $("#p-stats").innerHTML = `<strong>${ideas.length} ideas</strong> · <strong>${boards.length} boards</strong>`;
-    const follow = $("#p-follow");
+    one("#p-name").textContent = person.name;
+    one("#p-handle").textContent = `@${u} · ${person.role}`;
+    one("#p-bio").textContent = person.bio;
+    one("#p-stats").textContent = `${ideas.length} ideas · ${boards.length} boards`;
+    const cover = byId.get(person.cover);
+    const coverImg = one("#p-img");
+    coverImg.src = IMAGES[cover.id]; coverImg.width = cover.w; coverImg.height = cover.h;
+    one("#p-cover").dataset.tone = cover.tone;
+    const follow = one("#p-follow");
     follow.dataset.follow = u;
     syncFollow(follow);
-    $("#curator-boards").innerHTML = boards.map(boardHTML).join("");
+    one("#curator-boards").innerHTML = boards.map(boardHTML).join("");
     titles.curator = `${person.name} · Fernwick`;
     document.title = titles.curator;
-    selectTab(p.get("tab") === "boards" ? "boards" : "ideas");
-    renderWall($("#wall-curator"), ideas);
+    renderWall(one("#wall-curator"), ideas);
+    selectTab(p.get("tab") === "ideas" ? "ideas" : "boards");
   }
 
   function renderSaved() {
     const list = [...saved.keys()].reverse().map((id) => byId.get(id)).filter(Boolean);
-    $("#s-count").textContent = list.length ? `${list.length} saved ${list.length === 1 ? "idea" : "ideas"}` : "";
-    $("#s-empty").hidden = list.length > 0;
-    $("#s-clear").hidden = !list.length;
-    renderWall($("#wall-saved"), list);
+    one("#s-count").textContent = list.length ? `${list.length} saved ${list.length === 1 ? "idea" : "ideas"}` : "";
+    one("#s-empty").hidden = list.length > 0;
+    one("#s-clear").hidden = !list.length;
+    renderWall(one("#wall-saved"), list);
   }
-  $("#s-clear").addEventListener("click", () => { saved.clear(); persist(); updateSavedCount(); $$("[data-save]").forEach(syncSave); renderSaved(); });
+  one("#s-clear").addEventListener("click", () => { saved.clear(); persist(); updateSavedCount(); all("[data-save]").forEach(syncSave); renderSaved(); });
 
-  /* ---------- Save, follow, share ---------- */
+  /* ---------- Save, follow, like, share ---------- */
   function syncSave(button) {
     const on = saved.has(button.dataset.save);
     button.setAttribute("aria-pressed", String(on));
@@ -1174,14 +1569,15 @@ select.input option { background: var(--raised); color: var(--text); }
     button.textContent = on ? "Following" : "Follow";
   }
   function updateSavedCount() {
-    const badge = $("#saved-count");
-    badge.textContent = String(saved.size);
-    badge.hidden = saved.size === 0;
-    $("#saved-link").setAttribute("aria-label", saved.size ? `Saved ideas (${saved.size})` : "Saved ideas");
+    all("#saved-count, [data-saved-count]").forEach((badge) => {
+      badge.textContent = String(saved.size);
+      badge.hidden = saved.size === 0;
+    });
+    one("#saved-link").setAttribute("aria-label", saved.size ? `Saved ideas (${saved.size})` : "Saved ideas");
   }
   let toastTimer = 0;
   function toast(html) {
-    const slot = $("#toast-slot");
+    const slot = one("#toast-slot");
     slot.innerHTML = `<div class="toast">${html}</div>`;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { slot.innerHTML = ""; }, 3600);
@@ -1193,13 +1589,13 @@ select.input option { background: var(--raised); color: var(--text); }
       const idea = byId.get(id);
       if (saved.has(id)) { saved.delete(id); toast(`<p>Removed from your saves</p>`); }
       else {
-        const boardId = save.id === "d-save" ? $("#d-board").value : (BOARDS.find((b) => b.ideas.includes(id)) || BOARDS[0]).id;
+        const boardId = save.id === "d-save" ? one("#d-board").value : (BOARDS.find((b) => b.ideas.includes(id)) || BOARDS[0]).id;
         saved.set(id, boardId);
-        toast(`<img src="${IMAGES[id]}" alt="" width="${idea.w}" height="${idea.h}"><p>Saved to ${esc(BOARDS.find((b) => b.id === boardId).t)}</p><a href="#/saved">View</a>`);
+        toast(`${img(idea)}<p>Saved to ${esc(BOARDS.find((b) => b.id === boardId).t)}</p><a href="#/saved">View</a>`);
       }
       persist();
       updateSavedCount();
-      $$(`[data-save="${id}"]`).forEach(syncSave);
+      all(`[data-save="${id}"]`).forEach(syncSave);
       save.classList.remove("pop"); void save.offsetWidth; save.classList.add("pop");
       return;
     }
@@ -1211,21 +1607,32 @@ select.input option { background: var(--raised); color: var(--text); }
       syncFollow(follow);
       return;
     }
+    const like = event.target.closest("[data-like]");
+    if (like) {
+      const key = like.dataset.like;
+      if (likes.has(key)) likes.delete(key); else likes.add(key);
+      persist();
+      like.setAttribute("aria-pressed", String(likes.has(key)));
+      return;
+    }
     if (event.target.closest("[data-share]")) {
-      const url = location.href;
+      event.target.closest("details")?.removeAttribute("open");
       const done = () => toast(`<p>Link copied</p>`);
-      try { navigator.clipboard.writeText(url).then(done, () => toast(`<p>Copy the address from your browser to share</p>`)); }
+      try { navigator.clipboard.writeText(location.href).then(done, () => toast(`<p>Copy the address from your browser to share</p>`)); }
       catch { toast(`<p>Copy the address from your browser to share</p>`); }
     }
+    /* Close an open menu when the click lands elsewhere */
+    all("details.more-menu[open]").forEach((d) => { if (!d.contains(event.target)) d.removeAttribute("open"); });
   });
-  $("#d-board").addEventListener("change", () => { const id = $("#d-save").dataset.save; if (saved.has(id)) { saved.set(id, $("#d-board").value); persist(); } });
+  one("#d-board").addEventListener("change", () => { const id = one("#d-save").dataset.save; if (saved.has(id)) { saved.set(id, one("#d-board").value); persist(); } });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") all("details.more-menu[open]").forEach((d) => d.removeAttribute("open")); });
 
   /* ---------- Search: the pill field, suggestions on focus, Enter searches ---------- */
-  const searchInput = $("#q");
-  const clearButton = $(".search-clear");
-  const suggest = $("#suggest");
-  $("#popular").innerHTML = POPULAR.map((w) => `<a class="chip" href="#/explore?q=${encodeURIComponent(w)}">${w}</a>`).join("");
-  $("#cat-tiles").innerHTML = [["bakes", "loaf"], ["rooms", "corner"], ["clay", "vases"], ["gardens", "balcony"]].map(([c, id]) => `<a class="cat-tile" href="#/explore?c=${c}"><img src="${IMAGES[id]}" alt="" width="720" height="${byId.get(id).h}"><span>${CATS[c]}</span></a>`).join("");
+  const searchInput = one("#q");
+  const clearButton = one(".search-clear");
+  const suggest = one("#suggest");
+  one("#popular").innerHTML = POPULAR.map((w) => `<a class="chip" href="#/explore?q=${encodeURIComponent(w)}">${w}</a>`).join("");
+  one("#cat-tiles").innerHTML = [["bakes", "loaf"], ["rooms", "corner"], ["clay", "vases"], ["gardens", "balcony"]].map(([c, id]) => `<a class="cat-tile" href="#/explore?c=${c}" data-tone="${byId.get(id).tone}">${img(byId.get(id))}<span>${CATS[c]}</span></a>`).join("");
   function openSuggest() { suggest.hidden = false; }
   function closeSuggest() { suggest.hidden = true; }
   searchInput.addEventListener("focus", openSuggest);
@@ -1244,11 +1651,23 @@ select.input option { background: var(--raised); color: var(--text); }
   document.addEventListener("focusin", (event) => { if (!event.target.closest(".search")) closeSuggest(); });
 
   /* ---------- Header: the menu sheet whenever the links do not fit on one line ---------- */
-  const header = $(".site-header");
-  const inner = $(".header-inner");
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const header = one(".site-header");
+  const inner = one(".header-inner");
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+  /* Phones: a tab bar at the bottom; Search opens the search row under the header, More opens the menu sheet */
+  const searchTab = one("#tab-search");
+  function setSearching(on) {
+    header.classList.toggle("searching", on);
+    searchTab.setAttribute("aria-expanded", String(on));
+  }
+  searchTab.addEventListener("click", () => {
+    const on = !header.classList.contains("searching");
+    setSearching(on);
+    if (on) { window.scrollTo({ top: 0, behavior: "instant" }); searchInput.focus(); }
+  });
+  one("#tab-menu").addEventListener("click", () => menu.showModal());
   function fitNav() {
     header.classList.remove("compact");
     if (inner.scrollWidth > inner.clientWidth + 1) header.classList.add("compact");
@@ -1258,24 +1677,24 @@ select.input option { background: var(--raised); color: var(--text); }
 
   /* ---------- Filters: boards by person ---------- */
   function applyFilter(group, value) {
-    const bar = $(`[data-filter="${group}"]`);
-    const chips = $$("[data-value]", bar);
+    const bar = one(`[data-filter="${group}"]`);
+    const chips = all("[data-value]", bar);
     const chosen = chips.some((chip) => chip.dataset.value === value) ? value : "all";
     chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.value === chosen)));
     let shown = 0;
-    $$("#all-boards [data-curator]").forEach((item) => {
+    all("#all-boards [data-curator]").forEach((item) => {
       const match = chosen === "all" || item.dataset.curator === chosen;
       item.hidden = !match;
       if (match) shown += 1;
     });
-    $("#boards-count").textContent = `${shown} ${shown === 1 ? "board" : "boards"}`;
-    $(`[data-empty="${group}"]`).hidden = shown > 0;
+    one("#boards-count").textContent = `${shown} ${shown === 1 ? "board" : "boards"}`;
+    one(`[data-empty="${group}"]`).hidden = shown > 0;
   }
-  $$("[data-filter]").forEach((bar) => $$("[data-value]", bar).forEach((chip) => chip.addEventListener("click", () => applyFilter(bar.dataset.filter, chip.dataset.value))));
-  $$("[data-reset]").forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.reset, "all")));
+  all("[data-filter]").forEach((bar) => all("[data-value]", bar).forEach((chip) => chip.addEventListener("click", () => applyFilter(bar.dataset.filter, chip.dataset.value))));
+  all("[data-reset]").forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.reset, "all")));
 
   /* ---------- Tabs (profile); arrow keys move between them ---------- */
-  const tabs = $$("[role='tab']");
+  const tabs = all("[role='tab']");
   function selectTab(id, focus) {
     const chosen = tabs.find((tab) => tab.dataset.tab === id) || tabs[0];
     tabs.forEach((tab) => {
@@ -1285,7 +1704,7 @@ select.input option { background: var(--raised); color: var(--text); }
       document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
     });
     if (focus) chosen.focus();
-    if (current) $$(".wall", current).forEach(layout);
+    if (current) all(".wall", current).forEach(layout);
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => selectTab(tab.dataset.tab));
@@ -1306,7 +1725,7 @@ select.input option { background: var(--raised); color: var(--text); }
     if (!error) return true;
     let problem = "";
     if (field.matches("fieldset")) {
-      if ($$("input:checked", field).length < Number(field.dataset.min || 1)) problem = "Choose at least one.";
+      if (all("input:checked", field).length < Number(field.dataset.min || 1)) problem = "Choose at least one.";
     } else if (field.dataset.neededFor) {
       if (field.form.elements.topic.value === field.dataset.neededFor && !field.checked) problem = "Please confirm before you share pictures.";
     } else {
@@ -1321,27 +1740,27 @@ select.input option { background: var(--raised); color: var(--text); }
     const field = form.elements[name];
     if (!field) return "";
     if (field instanceof RadioNodeList && name === "topics") {
-      const chosen = $$(`input[name="${name}"]:checked`, form).map((input) => input.value.toLowerCase());
+      const chosen = all(`input[name="${name}"]:checked`, form).map((input) => input.value.toLowerCase());
       return chosen.length > 1 ? `${chosen.slice(0, -1).join(", ")} and ${chosen.at(-1)}` : chosen[0] || "";
     }
     return field.value;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("[aria-describedby]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form);
     fields.forEach((field) => field.addEventListener(field.matches("fieldset, select, [type=checkbox]") ? "change" : "blur", () => checkField(field)));
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.textContent;
-    const success = $(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
     button.addEventListener("click", (event) => {
       event.preventDefault();
       const valid = fields.map(checkField).every(Boolean);
-      if (!valid) { const bad = fields.find((f) => f.getAttribute("aria-invalid") === "true"); (bad.matches("fieldset") ? $("input", bad) : bad).focus(); return; }
+      if (!valid) { const bad = fields.find((f) => f.getAttribute("aria-invalid") === "true"); (bad.matches("fieldset") ? one("input", bad) : bad).focus(); return; }
       button.disabled = true;
       button.textContent = "Sending…";
       setTimeout(() => {
-        $$("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
+        all("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
         form.hidden = true;
         success.hidden = false;
         success.focus();
@@ -1349,16 +1768,21 @@ select.input option { background: var(--raised); color: var(--text); }
         button.textContent = label;
       }, 700);
     });
-    $("[data-again]", success)?.addEventListener("click", () => {
+    one("[data-again]", success)?.addEventListener("click", () => {
       success.hidden = true;
       form.hidden = false;
-      $("input, select", form).focus();
+      one("input, select", form).focus();
     });
   });
 
   /* ---------- Start ---------- */
   updateSavedCount();
   show(parse(location.hash), { scroll: false });
+  ready = true;
+  } catch (error) {
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

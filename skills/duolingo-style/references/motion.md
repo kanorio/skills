@@ -33,5 +33,5 @@ The "start" bubble is the only loop. No carousels, parallax, marquees, confetti 
 
 - Entrance effects use keyframes on a class the script adds (`.is-in`), never a transition from a class set at load: a transition from the first frame does not play.
 - Reveal styles apply only under the `js` class, so everything is visible without JavaScript, and a timer marks every element as revealed after 2.5 seconds in case the observer never fires (sandboxed frames, print, screenshots).
-- `prefers-reduced-motion: reduce` cuts every animation and transition to 1ms, stops the bobbing bubble and removes the overshoot; buttons still sink on press, without the transition.
+- `prefers-reduced-motion: reduce` cuts every animation and transition to 1ms, shows every reveal at once, stops the bobbing bubble and removes the overshoot; buttons still sink on press, without the transition.
 - Animate only `transform` and `opacity` (and colors on hover). The progress bar uses `scaleX`, not `width`.

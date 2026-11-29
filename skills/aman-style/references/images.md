@@ -4,23 +4,29 @@ Photographs carry this style. The page around them is almost empty on purpose, s
 
 ## The photographic language
 
-- **Light:** natural only. First light, overcast noon, or the last half hour of the day. Soft shadows, no flash, no lamps as the main light except at dusk.
-- **Colour:** low saturation, warm neutrals, a lifted matte black. Stone, limewash, cedar, slate-blue water, sage grass. One grade across the whole set; never teal-and-orange, HDR or heavy vignettes.
-- **Composition:** one subject and a lot of nothing: a horizon, a bed facing a window, a bowl on a tray, a path. Leave a third of the frame empty. Level horizons, eye-level or slightly low, no wide-angle distortion.
-- **People:** rarely, small in the frame, seen from behind or in passing. Never posed at the camera.
+- **Light:** natural only. First light, overcast noon, or the last half hour of the day; interiors by window light, with lamps only at dusk. Soft shadows, no flash.
+- **Colour:** natural and warm: stone, limewash, cedar, lacquer, slate-blue water, moss. Shadows can go deep, but never crushed or blue. One grade across the whole set; never teal-and-orange, HDR or heavy vignettes.
+- **Composition:** one subject and a lot of nothing: a horizon, a bed facing a window, a bowl on a tray, a path. Level horizons, eye-level or slightly low, no wide-angle distortion. Mix wide landscapes with close details and the occasional portrait-shaped frame; the photo strip and the gallery need all three shapes.
+- **People:** rarely, small in the frame, seen from behind or at work (a cook, a gardener, someone at the bath). Never posed at the camera.
 - **Never:** text, logos or watermarks in pictures; drone shots of crowded pools; champagne toasts; stock smiles; rounded corners, frames or shadows added in CSS.
 
 ## Slots and ratios
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Home hero | about 16:9 on desktop, 4:5 on phones | 2400 x 1600 | `.hero-media` | Keep the subject in the middle third so both crops work; a calm sky helps. |
-| Pair picture | 3:2 | 1800 x 1200 | `.g12 .ph` | One room or one detail. |
-| Card | 4:5 (`.tall`) or 3:2 | 1200 x 1500 or 1500 x 1000 | `.card .ph` | 3:2 sources are cropped to the centre in 4:5 slots, so keep the subject centred. |
-| Wide picture | 21:9 | 2400 x 1030 | full-bleed `.ph` | A horizon or a long pool; it is shown edge to edge. |
-| Room row and room gallery | 3:2, 16:9 | 2400 x 1350 | `.room .ph`, `.gallery-main` | The first gallery picture is the room itself. |
-| Article | 16:9 wide, 3:2 inside | 2400 x 1350 | `.article-wide`, `.prose figure` | |
-| Thumbnails | 3:2 | the same files | `.thumb` | |
+| Home hero | about 1.85:1 on desktop (`min(84vh, 54vw)` tall), 16:9 on phones | 2400 x 1350 | `.hero .ph` | Full width, nothing on it. Keep the subject in the middle third. A muted, text-free video can replace it (see motion.md). |
+| Photo strip | 13:8, 3:4 and 1:1 mixed | 1500 x 1000 and 1000 x 1250 | `.strip .land`, `.port`, `.sq` | Five to eight frames; alternate the shapes. |
+| Wide picture | 2:1 (21:9 on home, 21:8 with `.cinema`) | 2400 x 1200 | `.wide .ph` | The first picture of every inner page. |
+| Two pictures and text | 15:16 each | 1200 x 1280 | `.mod > .ph` | One wider view and one detail. |
+| Picture over two thirds | 16:10 | 2000 x 1250 | `.split > .ph` | |
+| Duo and trio cards | free height (duo), 4:5 (trio) | 1500 x 1000, 1200 x 1500 | `.duo`, `.trio-cards` | |
+| Pavilion card | 8:9 | 1200 x 1350 | `.cards3 .slides` | Two or three pictures per card: the room first. |
+| Room slider | 2:1 | 2400 x 1200 | `.gallery-main` | Four to nine pictures, each with a caption in `data-cap`. |
+| Rail card | 3:2, or 1:1 in `.rail-split` | 1500 x 1000 | `.rail .ph` | |
+| Journal | 1:1 | 1400 x 1400 | `.posts2 .ph` | |
+| Gallery | per picture (`--r`): 3:4, 4:3, 1:1, 3:2, 2:3, 4:5 | the same files | `.masonry .ph` | Mix the shapes so the columns stagger. |
+| Article | 2:1 wide, 12:11 pairs, 16:9 full | 2400 x 1200 | `.art-*` | |
+| Menu feature | 1:1 | 1000 x 1000 | `.feature .ph` | |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | Limewash, the wordmark and one line. Export as PNG for production. |
 
 Every `<img>` has `alt`, `width` and `height`. Alt text says what is in the picture ("A long stone bath under a high window, steam rising into the light"), not what it means. Card pictures inside a link that already names the place use `alt=""`. Do not add `decoding="async"` or `loading="lazy"` in a single-file delivery (the pictures are embedded anyway, and full-page captures skip them); on a deployed site, lazy-load pictures below the first screen. Export WebP or AVIF under 300 KB each.
@@ -33,9 +39,9 @@ Every `<img>` has `alt`, `width` and `height`. Alt text says what is in the pict
 
 When an image tool is available, keep one base prompt and change only the subject:
 
-> Quiet editorial travel photograph, [subject], soft natural light, early morning haze, muted warm neutral colours, low saturation, matte blacks, generous empty space, level horizon, shot on a 50mm lens, no people facing the camera, no text, no logos.
+> Quiet editorial travel photograph, [subject], soft natural window or daylight, warm natural colours of stone, wood and water, deep soft shadows, generous empty space, level horizon, shot on a 50mm lens, no people facing the camera, no text, no logos.
 
-Subjects that suit the style: a low bed facing a wall of glass and a pale sea; cedar trunks in fog; a stone bath with steam under a high window; a long pool running to the horizon; a wooden tray with a tea bowl; stone steps through long grass; a limewashed wall with the shadow of a branch; a single boat on still water; a long table at dusk with one lamp. Generate at the source size, crop to the slot, and check the set side by side: same light, same grade.
+Subjects that suit the style: a low bed facing a wall of glass and a pale sea; cedar trunks in fog; a stone bath with steam under a high window; a long pool running to the horizon; a wooden tray with a tea bowl; stone steps through long grass; a limewashed wall with the shadow of a branch; a single boat on still water; a long table at dusk with one lamp; a cook's hands over a bowl; a sitting room facing a garden. Make some portrait-shaped for the strip and the gallery. Generate at the source size, crop to the slot, and check the set side by side: same light, same grade.
 
 ## Without an image tool
 
@@ -45,5 +51,5 @@ Never hotlink stock photos, and never use photographs, logos or artwork from a r
 
 ## Wordmark and favicon
 
-- The wordmark is live text: the brand name in the serif, uppercase, letter-spacing 0.5em (`.brand`). If the brand has a real logo, put its SVG inside `.brand` at the same height (about 22px) and keep the space around it.
+- The wordmark is live text: the brand name in Mulish 300, uppercase, letter-spacing 0.32em (`.brand`). If the brand has a real logo, put its SVG inside `.brand` at the same height (about 24px) and keep the space around it. The property name in the second header row and the footer stays live text in tracked serif capitals.
 - The favicon (`illustrations/mark.svg`) is a limewash square with two or three thin charcoal lines (the sample draws a horizon and a rising sun). Keep it that simple.

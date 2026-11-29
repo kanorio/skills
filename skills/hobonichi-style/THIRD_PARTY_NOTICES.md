@@ -5,7 +5,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 ## SIL Open Font License 1.1
 
 - **Klee One**: Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
-- **Zen Maru Gothic**: Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
+- **Zen Kaku Gothic New**: Copyright 2021 The Zen Project Authors (https://github.com/googlefonts/zen-kakugothic)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

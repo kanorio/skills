@@ -4,10 +4,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The page is warm cream, cards are white without borders, and green appears only on pills, chips, the send button and one line in the ink band.
-- [ ] Headlines are Albert Sans at weight 400 and very large; nothing in the page is set in uppercase.
-- [ ] Home keeps at least five signatures: the photo hero with floating bubbles, the voices around one statement, phone rows that alternate, the ink band with a green second line, the mint panel of cards, pill buttons.
-- [ ] Every page has at least one chat bubble, and every bubble reads like a real message with a time on it.
+- [ ] Each view has its tone and the header matches it: cream marketing pages with mint bands, white plain pages, mint for the quote, ink for the trust page; every page curves into the dark footer.
+- [ ] Cards are white (or mist on white pages) without borders; bright green appears on pills, chips, the send button, page numbers and the top of trade cards, never as a whole section.
+- [ ] Headlines are Albert Sans at weight 400 at the template's sizes (80, 60, 48, 32, 24px); no eyebrow above page titles; nothing set in uppercase.
+- [ ] Home keeps at least five signatures: the photo hero with floating bubbles and a green pill, the voices around one statement, phone rows that alternate, the ink band with a green second line, a card track with round arrows, pill buttons.
+- [ ] Feature pages keep the split hero, the mint feature list, a card track, help rows and a discover track; the trust page keeps green words, three columns and control cards.
+- [ ] Home and feature pages show the service as messages, and every bubble reads like a real message with a time on it.
 - [ ] Outgoing bubbles are pale green on the right, incoming ones white on the left; only the first of a run has a tail.
 - [ ] Copy is short, warm and specific, with no exclamation marks in headlines and no lorem ipsum.
 - [ ] No emoji in bubbles, reactions or anywhere else; no logos or interface screenshots of real messaging apps.
@@ -29,14 +31,16 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Completeness and interactions
 
 - [ ] Every nav, footer, card and pill link reaches a view, a section or a real page; the 404 view catches the rest.
-- [ ] The menu opens and closes with the button, Escape and a link, and closes when the window grows past 1100px.
+- [ ] The menu opens and closes with the button, Escape and a link, and closes when the window grows past 1200px.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
-- [ ] The weekday and evening toggle swaps every price that has both values.
+- [ ] The weekday and evening tabs swap every price that has both values, and the current tab is underlined in green.
 - [ ] Price chips and search update the list and the live count; the empty state offers the quote form.
 - [ ] Event chips filter the dates; every "Save a place" fills the date in the form and scrolls to it; the people stepper stays between 1 and 4.
 - [ ] Note chips and search filter the notes; every note opens its own article with its own title, picture and steps.
-- [ ] The notes track scrolls with the arrows, which disable at each end.
-- [ ] FAQ search opens matching questions and hides empty groups.
+- [ ] Every card track scrolls with its arrows, which disable at each end.
+- [ ] The feature list opens one item at a time and shows its fragment; the Services dropdown opens, closes with Escape and an outside click.
+- [ ] Note pages switch with the round page buttons, the first note on page one shows large, each row and the article have email, text and copy-link buttons, and copying confirms.
+- [ ] Help search opens matching questions and hides empty groups; topic cards scroll to their group.
 - [ ] The quote preview mirrors the message and the counter updates; after sending, the phone shows read ticks, typing and a reply.
 - [ ] Every form shows an error under each invalid field without moving the submit button, then a success state, also inside `<iframe sandbox="allow-scripts">` and with Enter.
 - [ ] Document titles change per view and per note.
@@ -44,7 +48,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Responsiveness
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
-- [ ] The header never wraps at 1440, 1024 or 768; below 1100px the links move into the menu.
+- [ ] The header never wraps at 1440, 1200, 1024 or 768; below 1200px the links move into the menu and the menu button sits left of the wordmark.
 - [ ] No horizontal scrolling at any width (`scrollWidth <= innerWidth` in a normal 390px window); the notes track scrolls inside itself.
 - [ ] On phones the hero bubbles hide, rows stack copy first, voices move above and below the statement without being cut off, and forms go to one column.
 - [ ] Touch targets are at least 40px.
@@ -54,7 +58,8 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Landmarks: header, nav, main, footer; one `h1` per view.
 - [ ] Ink text on the bright green, ink on pale green bubbles and white on the ink band meet WCAG 2.2 AA in both themes.
 - [ ] Focus rings are visible on every interactive element in both themes, including radio pills and chips.
-- [ ] Decorative phones, floating bubbles and voices are `aria-hidden`; whatever they say is also in the copy.
+- [ ] Decorative phones, screen fragments, floating bubbles and voices are `aria-hidden`; whatever they say is also in the copy.
+- [ ] Green words in headlines use `.hl` (deep green on light pages) so large text keeps 3:1 contrast.
 - [ ] Chips and the segmented control use `aria-pressed`; counts and errors use `aria-live`; FAQ uses native `<details>`.
 
 ## Performance and sandbox

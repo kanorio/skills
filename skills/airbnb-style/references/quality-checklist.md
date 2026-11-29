@@ -5,16 +5,17 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The page is white (or near-black in dark), and photographs are the strongest color on screen.
-- [ ] Coral appears only on the search orb, the main booking button, saved hearts, the saved count and the logo.
-- [ ] The search bar reads as a sentence (where, when, who), opens panels, and folds into the header after scrolling on home.
-- [ ] Cards have rounded photos, a badge top left, a heart top right, a bold first line with the rating, muted lines and a price with the number in 600.
-- [ ] The listing page has the mosaic, the sticky booking card with a price breakdown, the big rating and the host card.
+- [ ] Coral appears only on the search orb, one gradient primary pill per screen, saved hearts, the saved count, the logo, small availability notes and the current phone tab. Secondary actions are soft gray buttons.
+- [ ] The search bar reads as a sentence (where, when, who), sits in the header band on home, opens panels, and folds into the header after scrolling (always folded on inner pages).
+- [ ] Cards have 20px-rounded photos, a badge top left, a heart top right, a first line in 600 with the rating, muted lines and an underlined price (struck through for deals).
+- [ ] Tabs, categories, stats and feature columns use raised illustrated icons; amenities and rules use line icons.
+- [ ] The stay page has the mosaic, the sticky booking card with a price breakdown, the big rating and the host card. The experience page has the 2×2 photo grid, the timeline and the slot card. Both show the anchor bar after the photos scroll away.
 - [ ] Copy is warm and specific: real times, distances and prices; no slogans, exclamation marks, em dashes or lorem ipsum.
 
 ## Pictures
 
 - [ ] One photographic language; first photos show the place, later ones the rooms.
-- [ ] Every image has `alt`, `width` and `height`; lazy loading only far below the fold or in dialogs.
+- [ ] Every image has `alt`, `width` and `height`; no `loading="lazy"` in a single-file page.
 - [ ] Placeholder pictures and the drawn map are listed in your reply.
 
 ## Motion
@@ -30,6 +31,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Categories, the filters dialog (live count, Clear all) and the empty state work together.
 - [ ] Hearts toggle, show a toast, update the header count and the saved view, and are remembered.
 - [ ] The calendar picks a range, skips struck-out nights, and the booking card and request summary recalculate.
+- [ ] Time slots build from `data-slots`, sold-out ones are disabled, choosing one turns "Show dates" into "Book", and the summary shows one slot × guests.
 - [ ] The map toggle shows pins on the right spots; hovering a card marks its pin.
 - [ ] Every form shows errors under the fields without moving anything, a sending state and a success message, and works inside a sandbox without `allow-forms`.
 - [ ] The theme toggle switches light and dark and remembers the choice; the system setting is the default.
@@ -39,7 +41,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px, in light and dark.
 - [ ] No horizontal scrolling at any width (check `scrollWidth <= innerWidth` in a normal browser window at 390, not only in device emulation).
-- [ ] On phones: the header shows the "Where to?" pill, the search bar stacks, rails peek the next card, the mosaic swipes with a counter, and the reserve bar sits at the bottom of the listing.
+- [ ] On phones: the header shows the "Start your search" pill and the tab pills, the bottom tab bar shows on browsing pages, detail pages show the top bar and a floating booking card (or the stay's bar), the photos swipe with a counter, and rails peek the next card.
 - [ ] Touch targets are at least 40px.
 
 ## Accessibility

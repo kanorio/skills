@@ -4,8 +4,8 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
+- **Hanken Grotesk**: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
 - **Instrument Serif**: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) (https://github.com/Instrument/instrument-serif)
-- **Schibsted Grotesk**: Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) (https://github.com/schibsted/schibsted-grotesk)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
