@@ -4,8 +4,8 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
+- **Figtree**: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 - **Jost**: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
-- **Space Mono**: Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

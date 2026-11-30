@@ -1,6 +1,6 @@
 # Motion
 
-Motion in this style is athletic and brief: the campaign headline rises into place once, product images lean in a little on hover, panels drop and slide on a fast-out curve. Everything else is instant. Nothing bounces, spins or loops, except the promo strip, which changes its line every six seconds.
+Motion in this style is athletic and brief: the campaign headline rises into place once, product images lean in a little on hover, panels drop and slide on a fast-out curve. Everything else is instant. Nothing bounces or spins. Three things repeat: the promo strip changes its line every six seconds, department bands rotate every seven seconds until paused, and the membership marquee scrolls slowly.
 
 ## Tokens
 
@@ -28,6 +28,10 @@ The hero headline lines take 900ms, staggered 110ms per line, starting 150ms aft
 | Rails | smooth scroll by one card | arrow buttons; native swipe on touch |
 | Added popover | drops 12px and fades in | adding to the bag; hides after 6 s |
 | Phone menu | slides in from the right | menu button |
+| Mega menu | fades in under the header | hovering or focusing a main link; closes after a click or Escape |
+| Campaign slides | the next band fades in | every 7 s, paused by the pause button; previous and next change it at once |
+| Membership marquee | scrolls left, 40 s per loop | always, except with reduced motion |
+| Phone "Add to bag" bar | rises from the bottom | the main button leaves the viewport on the product page |
 | Free-delivery meter | the green bar grows to the new share | bag changes |
 | Accordion chevron | turns 180 degrees | opening a `<details>` |
 
@@ -39,4 +43,4 @@ The `js` class on `<html>` gates every hidden starting state. Without it all vie
 
 ## Reduced motion
 
-`prefers-reduced-motion: reduce` removes every animation and transition, turns off smooth scrolling and stops the promo strip from rotating (its arrows still work). Reveals start visible. Nothing else changes: layout, colors and states are identical.
+`prefers-reduced-motion: reduce` removes every animation and transition, turns off smooth scrolling and stops the promo strip, the campaign slides and the marquee (arrows and slide buttons still work). Reveals start visible. Nothing else changes: layout, colors and states are identical.

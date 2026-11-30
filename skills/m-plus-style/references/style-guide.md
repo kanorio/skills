@@ -1,6 +1,6 @@
 # Style guide: M+ style
 
-The look in one sentence: three tall stripes of saturated color fill the whole page, white type sits straight on them, and a huge hairline outline of the wordmark stands behind the opening screen.
+The look in one sentence: three tall stripes of saturated color fill every page, a new trio for each page, white type sits straight on them in big geometric letters, titles are set on blocks of a neighboring color, and every action is an outlined oval.
 
 ## Tokens
 
@@ -8,74 +8,92 @@ All values live as CSS custom properties on `:root` in `assets/template.html`, a
 
 | Token | Day (light, default) | Night (dark) | Use |
 |---|---|---|---|
-| `--s1` / `--s2` / `--s3` (`tintStripeLeft`, `tintStripeMiddle`, `tintStripeRight`) | vermilion / rose / cobalt, all near 56% lightness | oxblood / plum / navy, near 33% | the three stripes behind every page, the header and the menu; date plates on pictures |
-| `--stripes` | the gradient that paints them | the same | `body`, `.site-header`, `.menu` |
-| `--bg` (`background`) | the middle stripe | the middle stripe | the fallback color when gradients are off |
-| `--text` | white | warm off-white | every word, rule and outline |
-| `--text-muted` | white (same as text) | light warm gray | night only; in day there is no gray text, hierarchy comes from size |
-| `--border` | white | light warm gray | hairline rules, field and button outlines |
-| `--accent` / `--accent-text` | white / ink | off-white / deep ink | the filled oval, pressed pills, hover fills |
-| `--plate` / `--plate-text` (`surface`) | ink / white | deep ink / off-white | plates, the option list of a select |
-| `--signal` / `--signal-text` | lemon / ink | the same | "open now" plates, "free" labels, form errors, the focus ring |
+| `--c-orange` … `--c-magenta` | nine stripe colors near 55 to 58% lightness | the same hues near 33% | the palette every page draws its stripes from |
+| `--s1` / `--s2` / `--s3` (`tintStripeLeft`, `tintStripeMiddle`, `tintStripeRight`) | the home trio: orange, pink, blue | the same, deep | the three stripes of the current view; date plates, title plates, phone bands |
+| `--stripes` | the gradient that paints them | the same | `body` |
+| `--text` | white | warm off-white | every word, rule and outline on the stripes |
+| `--accent` / `--accent-text` | white / ink | off-white / deep ink | oval and pill hover fills, the filled "Tickets" pill, pressed filters |
+| `--tag` / `--tag-text` | white / ink | off-white / deep ink | the small uppercase tags on pictures, error plates |
+| `--paper` / `--ink` (`surface`) | white / ink | deep ink / off-white | the reading surface: detail text, articles, legal text, the newsletter dialog |
+| `--night` | near black | the same | the menu panel |
+| `--deep` | deep teal | darker teal | the article head band |
+| `--focus` (`tintSignal`) | lemon | the same | the focus ring only |
 
-The stripe lightness is the rule that makes the style accessible: white body text needs 4.5:1, which caps each stripe at about 57% OKLCH lightness. When you change the hues, keep the lightness and check white text on each stripe. Pick three hues that are far apart (warm, middle, cool) and keep their chroma similar, so no stripe looks louder than the others.
+**Palettes per view.** Each view sets its own trio on `:root[data-page="…"]` (the router writes `data-page`): exhibitions blue, pink, lilac; what's on blue, teal, periwinkle; magazine pink, orange, periwinkle; visit and tickets lilac, blue, teal; membership blue, magenta, lilac; and so on. The three colors are registered with `@property`, so moving between views cross-fades the stripes. Pick trios that keep a warm, a cool and a middle hue apart, and never put the same color in two stripes.
+
+**Lightness is the accessibility rule.** White 16px text needs 4.5:1, which caps each day stripe at about 55 to 58% OKLCH lightness (greens and teals sit lower). When you change hues, keep the lightness and check white text on each one; the template's nine pass between 4.55:1 and 4.9:1.
 
 ## Typography
 
-- One family: **Outfit**, variable weight, geometric and round. Weight 400 for everything large; 500 only for small text (labels, captions, plates) so it holds up on color.
-- Display (section titles and page titles): 400 weight, letter-spacing about -0.045em, line-height 0.92, centered across all three stripes. Once per section.
-- H1 (the hero line): 400, -0.03em, left-aligned, at most two lines on desktop.
-- H2 and H3: 400, -0.02em to -0.025em. Card and row titles are H3 at about 36px on desktop: big type is the decoration.
-- Body: 17px, line-height 1.55. Small text is 14px at 500 weight.
-- No bold headlines, no italics, no all-caps except the tiny category tag on pictures (12px, 0.08em tracking).
-- Headlines are names or short descriptions without a period ("Exhibitions", "Plan your visit", "A waterfront museum of design and the moving image"). Only full sentences in the 404 and quotes end with a period.
+- One family: **Outfit**, variable weight, geometric and round. Weight 400 for every headline and every big line, whatever its tag (link rows, menu links, plan names, dates, plates); 500 only for text on color at 16px, labels, pills and captions.
+- Measured ladder at 1440px, and the job of each step:
+
+| Step | Size / weight / tracking / leading | Where |
+|---|---|---|
+| Display | 128px / 400 / -0.04em / 0.94 | page titles (on plates, left) and home section titles (centered) |
+| H1 | 64px / 400 / -0.03em / 1.12 | the hero line, detail titles, big link rows |
+| H2 | 48px / 400 / -0.021em / 1.02 | section labels in the left stripe, home card and row titles, ledes, plan names and prices |
+| H3 | 24px / 400 / -0.02em / 1.33 | list card titles, compact event rows, hero cells |
+| Plate | 24px / 400 | date and status plates |
+| Body on color | 16px / 500 / 1.5 | every paragraph on the stripes |
+| Reading | 20px / 400 / 1.625 | paragraphs on the white reading surface |
+| Tag | 11px / 500 / +0.045em / uppercase | category tags on pictures only |
+
+- Phones: display 52px, H1 36px, H2 28px; plates and body stay.
+- No bold, no italics, no all-caps except the tag. Headlines are names or short descriptions without a period; full sentences only in the 404 and quotes.
 
 ## Layout, spacing and radius
 
-- **The stripe grid.** The page is three equal columns that match the three stripes exactly (`.tri`). Every cell has the same inside gutter (`--cell`, 16 to 40px). Content snaps to a stripe: one card per stripe, a row read left to right across the stripes (when, picture, what), plan columns, footer columns.
-- **Two exceptions** cross all three stripes on purpose: the giant centered section titles, and the big link rows at the end of a page.
-- No max-width container: the stripes are full-bleed and so is the grid. Paragraphs stop at about 30 to 36 em inside their cell.
-- Sections are tall: 80 to 168px of vertical padding. Separate sections with space and white hairlines inset by the gutter, never with boxes or background changes.
-- Radius: 50% for oval buttons (a true ellipse, not a pill); 999px for pills, chips, switches and single-line fields; 28px for a textarea; 0 for pictures, which are always square-cornered and edge to edge inside their stripe.
-- Under 760px the grid becomes one column that runs across all three stripes; the stripes stay. Pictures in cards go full-bleed.
+- **The stripe grid.** Three equal columns that match the stripes exactly (`.tri`), each with a 40px inside gutter at desktop (`--cell`). Content snaps to a stripe.
+- **Inner pages read left to right:** the left stripe holds the section label (48px plus a one-line sub) or the facts and filters; the two right stripes hold the content (cards two per row, a wide card across both, rows, forms, the reading surface).
+- **Home** is the exception: giant centered titles across all three stripes, one card or one row cell per stripe.
+- **Phones:** the grid becomes one column and every cell takes the color of the stripe it sits on at desktop width, so the page becomes a stack of color bands.
+- No max-width container; the reading surface keeps paragraphs to about 720px inside it.
+- Hairlines are 2px white on color and 2px ink on paper. Sections are separated by space and hairlines.
+- Radius: 50% for ovals (true ellipses), 999px for pills, 0 for everything else: pictures, plan boxes, the reading surface, plates, dialogs.
 
 ## Surfaces and depth
 
-- There are no cards, no shadows and no tinted panels. Type sits directly on the stripes.
-- Structure comes from three things only: the stripe edges, white hairlines (1px), and white outlines (1.5px) on controls.
-- The only solid fills are plates (small text blocks), the filled oval, and pictures.
+- No shadows, no blur, no gradients inside elements (except the dark fade under text on photographs).
+- Type sits straight on the stripes. Short facts, lists and cards never get a box.
+- Long text sits on a white reading surface (`.paper.read`) across the two right stripes: the detail view, articles and legal pages. In night it becomes deep ink.
+- Membership plans are 2px outlined rectangles with an arrow, stacked in the two right stripes.
+- The menu is a near-black panel over two stripes; the newsletter form is one white dialog.
 
 ## Signature elements
 
-These make the style recognizable. Every page keeps the first three; the home page shows all six.
+These make the style recognizable. Keep the first five on every page.
 
-1. **Three full-height stripes.** A three-stop gradient on `body` and on the sticky header, so the header blends into the page. Never four, never horizontal, never with text boxes over them.
-2. **The giant outlined wordmark.** The brand's wordmark drawn as a hairline outline (1.25px, `vector-effect: non-scaling-stroke`) across the full width of the hero, behind the headline. It draws itself once when the home view appears. The 404 view reuses it.
-3. **Oval buttons.** A 1.5px white outline with `border-radius: 50%`, about 216 by 68px, sentence-case label. Hover fills it white with ink text. One filled oval (`.oval.solid`) marks the main action of a form or plan.
-4. **Plates.** Short text set on a solid block with no gap between stacked plates: ink for facts, lemon for "now" and "free", a stripe color for dates on pictures. They wipe in from the left when revealed.
-5. **Giant centered section titles** that cross the stripes, with a small one-line subtitle under them.
-6. **Big link rows.** Huge text with a small note and an arrow, between hairlines, at the end of a page.
+1. **Three full-height stripes, a new trio per page.** A three-stop gradient on `body`; the trio changes with the view and cross-fades.
+2. **Title plates.** The page title at 128px, set line by line on a block of the third stripe's color, with a one-line sub plate in the second stripe's color under it, top left. Detail titles do the same at 64px over the picture.
+3. **Outlined ovals.** 240 by 80px, 2px outline, 24px label, never filled. Hover fills white. A 112 by 32px mini oval next to the wordmark links back to the parent section on detail views.
+4. **Header pills.** The wordmark on the left; on the right an outlined pill, a white filled "Tickets" pill (16px, 34px tall), a round theme button and a three-line menu icon. No text navigation in the header.
+5. **Big link rows.** 64px labels with a small note and an arrow between 2px hairlines, at the foot of every page.
+6. **The home hero.** A full-bleed dark photograph, the wordmark drawn as a hairline outline across it, the H1 on the left, status plates and an oval on the right, and three color cells along the bottom.
+7. **Plates.** Dates and status in 24px on blocks of the stripe colors, stacked with no gap; white uppercase tags on pictures.
 
 ## Components
 
-- **Header:** the filled wordmark (28px tall), four links in 17px, a round outlined theme button, and a small oval "Tickets". Below 900px the links and the oval move into the full-screen menu behind a "Menu" button. A hairline appears under the header after scrolling.
-- **Menu:** a full-screen `<dialog>` painted with the stripes, big link rows with arrows, an oval and an "open today" plate at the bottom.
-- **Hero:** the outlined wordmark, the H1 and one line under it across two stripes, plates and an oval in the third stripe, and a row of three link cells along the bottom edge (one per stripe, each with an arrow).
-- **Exhibition card (`.xcard`):** one stripe wide. A square-cornered picture with a category tag (top left) and two date plates (bottom left), then a centered H3 and one line.
-- **Event row (`.erow`):** three cells after a hairline: when (H3 date and a small line), picture, what (H3 title, small line, one plate). On phones: when, what, then the picture.
-- **Plans:** three centered columns with the name, a giant price, a small period line, a list between hairlines and an oval. The recommended plan has a lemon plate above it and the filled oval.
-- **Forms:** labels above pill fields with a 1.5px white outline and a transparent fill; the focus ring is a 3px lemon outline. Errors are lemon plates that float in the gap under the field, so nothing moves while the visitor clicks. Success replaces the form with an outlined rounded box.
-- **FAQ:** rows between hairlines, 28px questions, a plus that turns into a cross.
-- **Footer:** a hairline, then three stripe columns (wordmark and address, two link lists), then the legal line.
+- **Header:** absolute over the page (it scrolls away), 80px tall. Detail views start their picture below it, so the stripes show behind the header.
+- **Menu:** a `<dialog>` with a near-black panel over the right two stripes (full screen on phones): 48px link rows with 2px hairlines on the right and an underlined "Type to search" field under them that narrows the rows; in the middle a row of language links and a colors button, a building picture, an oval and three ticks.
+- **Page head:** title plates top left across the stripes, then a 48px lede in the two right stripes, optionally with filter pills under it.
+- **Exhibition card (`.xcard`):** a square-cornered picture with a tag top left and date plates bottom left; on home a centered 48px title, in listings a left-aligned 24px title (48px on the wide card, with the location on the right).
+- **Event row, home (`.erow`):** when (48px, two lines), picture inset by the gutter, what (48px title and a sub), after a 2px hairline.
+- **Agenda, listing (`.agenda`):** filters in the left stripe as rows with 2px rules (disclosure rows that open into pills, a checkbox); day labels at 48px; compact rows with a 150px picture, a 24px title, time and kind lines and an arrow.
+- **Detail:** picture header with title plates, the left stripe with 48px dates, a facts list and an oval, and the reading surface on the right with a picture strip, a quote, link rows and related events.
+- **Plans:** benefits as a dotted list in the left stripe; outlined plan boxes with name and price at 48px, a small line and an arrow.
+- **Forms:** labels above underlined fields (2px), no boxes; errors are tag-colored plates that float under the field, so nothing moves while the visitor clicks. Success replaces the form with an outlined rectangle.
+- **Carousel:** three cards per screen, each card on its stripe color, arrows over the pictures. **Perks:** photographs with a color title plate and one small line.
+- **Footer:** "Stay in the loop" row (title, three ticks, an oval that opens the newsletter dialog), the big link rows for the view, supporters set as type, the legal line.
 
 ## Do and don't
 
-- Do let type sit on the stripes. Don't put content in white or tinted boxes.
-- Do snap every row to the three stripes. Don't use a centered 1200px container or a two-column layout that ignores the stripe edges.
-- Do use plates for dates and status. Don't use colored text or badges with rounded corners.
-- Do keep everything white on the stripes. Don't add gray text in the day theme, gradients inside elements, shadows, blur or glass.
-- Do keep pictures square-cornered. Don't round them or add frames.
-- Don't use emoji, icon fonts, filled icon sets or more than one font family.
+- Do give each page its own trio. Don't reuse one trio for every page or add a fourth stripe.
+- Do put page titles on plates at the top left. Don't center inner page titles; centered giant titles belong to home sections.
+- Do use outlined ovals for actions and pills for the header and filters. Don't fill an oval or round a picture.
+- Do set long text on the white reading surface. Don't put short facts, cards or lists in boxes.
+- Do keep everything white on the stripes. Don't add gray text on color, shadows, blur or glass.
+- Don't use emoji, icon fonts, filled icon sets or more than one font family. Icons are 2px line drawings with square ends; the big arrows in link rows, plans and carousels are heavier (3 to 3.5px).
 
 ## Voice
 

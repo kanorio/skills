@@ -20,6 +20,13 @@
   font-weight: 300 900;
   font-display: swap;
 }
+/* Archivo pinned at its widest (wdth 125), weights 700 to 900: display lines only */
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("fonts/archivo-expanded-latin-wght.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
 
 /* ---------- Tokens: dark is the default, regardless of the system setting ---------- */
 :root {
@@ -40,17 +47,19 @@
   --danger: oklch(73% 0.14 15);
   --invert: oklch(100% 0 0);           /* white pills */
   --invert-text: oklch(0% 0 0);
+  --new: oklch(66% 0.16 255);          /* the dot on a new episode */
   --shadow-card: 0 8px 24px oklch(0% 0 0 / 0.5);
   --shadow-overlay: 0 16px 48px oklch(0% 0 0 / 0.6);
   --tint-mix: 80%;                     /* how much of the artwork color a tinted header takes */
   --tint-mix-2: 42%;
   --tint-mix-3: 26%;
   --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo Expanded", "Figtree", ui-sans-serif, system-ui, sans-serif;
   --r-pill: 999px;
   --r-card: 8px;
   --r-media: 6px;
-  --r-panel: 10px;
-  --r-block: 16px;
+  --r-panel: 8px;
+  --r-block: 24px;
   --dur-fast: 120ms;
   --dur-base: 220ms;
   --dur-slow: 420ms;
@@ -74,6 +83,7 @@
   --danger: oklch(52% 0.19 20);
   --invert: oklch(18.5% 0 0);
   --invert-text: oklch(100% 0 0);
+  --new: oklch(52% 0.19 258);
   --shadow-card: 0 8px 24px oklch(0% 0 0 / 0.16);
   --shadow-overlay: 0 16px 48px oklch(0% 0 0 / 0.22);
   --tint-mix: 34%;
@@ -105,9 +115,13 @@ p { text-wrap: pretty; }
 html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [data-follow], html:not(.js) [data-copy] { display: none !important; }
 
 /* ---------- Type ---------- */
-.display { font-size: clamp(3rem, 1.3rem + 5.6vw, 6.5rem); font-weight: 900; letter-spacing: -0.05em; line-height: 0.9; }
-.h1 { font-size: clamp(2.25rem, 1rem + 4.4vw, 5.5rem); font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
-.h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.display { font-family: var(--font-display); font-size: clamp(2.75rem, 0.5rem + 8.4vw, 8rem); font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
+/* Page titles step down with their length, as the reference does: up to 14 characters, 15 to 24 (.m), 25 to 40 (.s), longer (.xs) */
+.h1 { font-size: clamp(2.5rem, 1rem + 5.4vw, 6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.h1.m { font-size: clamp(2.25rem, 1rem + 3.6vw, 4.5rem); }
+.h1.s { font-size: clamp(2rem, 1rem + 2.2vw, 3rem); }
+.h1.xs { font-size: 2rem; letter-spacing: -0.01em; line-height: 1.1; }
+.h2, .sub-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 .h3 { font-size: 1rem; font-weight: 700; }
 .eyebrow { font-size: 0.875rem; font-weight: 700; }
 .lead { max-width: 58ch; font-size: 1.125rem; color: var(--text-muted); }
@@ -121,6 +135,9 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .btn.outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .btn.outline:hover { box-shadow: inset 0 0 0 1px var(--text); }
 .btn.small { min-height: 44px; padding: 0 22px; font-size: 0.875rem; }
+/* Small pills (Follow, prompts) are 32px tall; the hit area still reaches 44px */
+.btn.xs { position: relative; min-height: 32px; padding: 0 16px; font-size: 0.875rem; }
+.btn.xs::after, .chip::after { content: ""; position: absolute; inset: -6px 0; }
 .btn[disabled] { opacity: 0.6; transform: none; cursor: progress; }
 .round, .fab, .play-sm { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 50%; }
 .round { background: var(--surface-3); color: var(--text); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
@@ -128,7 +145,16 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .round.ghost { background: transparent; color: var(--text-muted); }
 .round.ghost:hover { color: var(--text); background: transparent; }
 .round[aria-pressed="true"] { color: var(--link); }
-[data-follow][aria-pressed="true"] .icon { fill: currentColor; }
+.shuffle { position: relative; }
+.shuffle[aria-pressed="true"]::after { content: ""; position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.more { position: relative; }
+.more-menu { position: absolute; z-index: 30; left: 0; top: calc(100% + 4px); display: grid; min-width: 200px; padding: 4px; border-radius: 4px; background: var(--surface-3); box-shadow: var(--shadow-overlay); }
+.more-menu button, .more-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 2px; background: none; font-size: 0.875rem; font-weight: 600; text-align: start; white-space: nowrap; }
+.more-menu button:hover, .more-menu a:hover { background: var(--surface-4); }
+/* Save: a plus in a circle that turns into a green check */
+.save .icon { width: 30px; height: 30px; }
+.save .icon + .icon, .save[aria-pressed="true"] .icon:first-child { display: none; }
+.save[aria-pressed="true"] .icon + .icon { display: block; color: var(--accent); }
 .fab { background: var(--accent); color: var(--accent-text); box-shadow: 0 8px 8px oklch(0% 0 0 / 0.3); transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), opacity var(--dur-base) var(--ease); }
 .fab:hover { background: var(--accent-hover); transform: scale(1.06); }
 .fab.big { width: 56px; height: 56px; }
@@ -137,7 +163,7 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .fab[data-play]::before, .play-sm::before { content: ""; width: 36%; height: 38%; background: currentColor; clip-path: polygon(22% 4%, 96% 50%, 22% 96%); }
 .fab[data-play].is-playing::before, .play-sm.is-playing::before { width: 30%; clip-path: none; background: linear-gradient(90deg, currentColor 0 34%, transparent 34% 66%, currentColor 66%); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font-size: 0.875rem; font-weight: 600; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease); }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font-size: 0.875rem; font-weight: 400; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease); }
 .chip:hover { background: var(--surface-4); }
 .chip[aria-pressed="true"], .chip[aria-current="page"] { background: var(--text); color: var(--surface); }
 .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--surface-3); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
@@ -184,11 +210,15 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .side-list a:hover { background: var(--surface-2); }
 .side-list a[aria-current="page"] { background: var(--surface-3); }
 .side-list img { width: 48px; height: 48px; border-radius: 4px; }
-.side-list strong { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.side-list img.person { border-radius: 50%; }
+.side-list strong { display: block; overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
 .side-list small { display: block; overflow: hidden; color: var(--text-muted); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
 .side-card { display: grid; justify-items: start; gap: 6px; margin: 8px; padding: 18px 20px; border-radius: var(--r-card); background: var(--surface-2); }
 .side-card p { font-size: 0.875rem; }
 .side-card .btn { margin-top: 10px; }
+.side-foot { display: grid; justify-items: start; gap: 16px; margin-top: auto; padding: 24px 16px 8px; }
+.side-foot p { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-muted); font-size: 0.6875rem; }
+.side-foot p a:hover { color: var(--text); text-decoration: underline; }
 
 /* ---------- Sections ---------- */
 .wrap { padding-inline: var(--gutter); }
@@ -214,7 +244,7 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .cover { position: relative; margin-bottom: 6px; }
 .cover img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-media); box-shadow: var(--shadow-card); }
 .card.person .cover img { border-radius: 50%; }
-.card-link { display: block; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.card-link { display: block; overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
 .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .card-link:focus-visible { outline: none; }
 .card:has(.card-link:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
@@ -229,23 +259,24 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .shortcut { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; height: 64px; overflow: hidden; border-radius: var(--r-media); background: color-mix(in oklch, var(--text) 8%, transparent); transition: background-color var(--dur-base) var(--ease); }
 .shortcut:hover, .shortcut:focus-within { background: color-mix(in oklch, var(--text) 16%, transparent); }
 .shortcut img { width: 64px; height: 64px; flex: none; box-shadow: 0 8px 24px oklch(0% 0 0 / 0.4); }
-.shortcut .card-link { padding-right: 64px; font-size: 1rem; }
+.shortcut .card-link { padding-right: 64px; font-size: 1rem; font-weight: 700; }
 .shortcut .fab { position: absolute; z-index: 1; right: 10px; width: 40px; height: 40px; opacity: 0; }
 .shortcut:hover .fab, .shortcut:focus-within .fab, .shortcut .fab.is-playing { opacity: 1; }
 
 /* Browse tiles: a color block with a tilted cover in the corner */
-.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.tile { position: relative; display: block; aspect-ratio: 1.3; overflow: hidden; padding: 16px; border-radius: var(--r-card); background: var(--tint); color: oklch(100% 0 0); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.tile img { position: absolute; right: -12%; bottom: -8%; width: 46%; border-radius: 4px; box-shadow: 0 4px 12px oklch(0% 0 0 / 0.35); transform: rotate(25deg); transition: transform var(--dur-base) var(--ease); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 20px 16px; }
+.tile { position: relative; display: block; aspect-ratio: 1.7; overflow: hidden; padding: 16px; border-radius: var(--r-card); background: var(--tint); color: oklch(100% 0 0); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.tile img { position: absolute; right: -6%; bottom: -8%; width: 42%; border-radius: 4px; box-shadow: 0 4px 12px oklch(0% 0 0 / 0.35); transform: rotate(25deg); transition: transform var(--dur-base) var(--ease); }
 .tile:hover img { transform: rotate(25deg) scale(1.06); }
 .tile[aria-current="page"] { outline: 3px solid var(--text); outline-offset: -3px; }
 
 /* ---------- Home ---------- */
 .home-top { background: linear-gradient(180deg, color-mix(in oklch, var(--wash) var(--tint-mix-2), var(--surface)) 0, var(--surface) 100%); transition: --wash 700ms var(--ease); }
-.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: 32px; padding-block: 56px 36px; }
-.hero .lead { margin-block: 20px 28px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); align-items: center; gap: 32px; padding-block: 32px 28px; }
+.hero .h1 { margin-top: 8px; }
+.hero .lead { margin-block: 14px 22px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-art { position: relative; justify-self: center; width: min(100%, 380px); }
+.hero-art { position: relative; justify-self: center; width: min(100%, 290px); }
 .disc { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow-overlay); }
 .np { position: absolute; left: -28px; bottom: 8%; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: min(330px, 96%); padding: 10px 10px 10px 10px; border-radius: var(--r-panel); background: color-mix(in oklch, var(--surface) 86%, transparent); box-shadow: var(--shadow-overlay); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .np img { width: 48px; height: 48px; border-radius: 4px; }
@@ -265,6 +296,25 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .page-top .art { width: clamp(140px, 17vw, 232px); flex: none; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-media); box-shadow: var(--shadow-overlay); }
 .page-top .h1 { margin-block: 6px 14px; }
 .page-top .eyebrow { font-weight: 600; }
+.page-top .sub-title { margin-top: -4px; }
+.page-top .sub-title a:hover { text-decoration: underline; }
+/* Browse page: a tall band in the page's tint, the title at its foot */
+.genre-top { display: grid; align-content: end; min-height: clamp(220px, 26vw, 320px); padding: 32px var(--gutter) 24px; }
+.genre-top .lead { margin-top: 12px; color: var(--text); }
+/* Artist page: a full-bleed picture with the name over it */
+.artist-top { position: relative; display: grid; align-items: end; min-height: clamp(300px, 32vw, 440px); overflow: hidden; color: oklch(100% 0 0); }
+.artist-top > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.artist-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, oklch(0% 0 0 / 0.55)); }
+.artist-name { position: relative; z-index: 1; padding: 0 var(--gutter) 28px; }
+.artist-name .h1 { margin-block: 4px 10px; }
+.artist-badge { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600; }
+.artist-badge .icon { width: 24px; height: 24px; color: var(--new); }
+.about-card { position: relative; display: grid; align-items: end; max-width: 760px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-card); color: oklch(100% 0 0); }
+.about-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-base) var(--ease); }
+.about-card:hover img { transform: scale(1.02); }
+.about-card span { position: relative; display: grid; gap: 6px; max-width: 60ch; padding: 32px; background: linear-gradient(180deg, transparent, oklch(0% 0 0 / 0.72)); }
+.about-card b { font-size: 1.25rem; }
+.about-col { display: grid; align-content: start; gap: 14px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 0.875rem; }
 .meta b, .meta a { font-weight: 700; }
 .meta a:hover { text-decoration: underline; }
@@ -273,6 +323,9 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 24px var(--gutter); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 32px; }
 .box { display: grid; gap: 12px; padding: 20px; border-radius: var(--r-panel); background: var(--surface-2); }
+.ep-meta { color: var(--text-muted); font-size: 0.875rem; }
+.ep-meta .sep::before { content: "\2022"; padding-inline: 6px; }
+.ep-head { display: grid; gap: 16px; }
 
 /* Episode rows */
 .ep-list { margin: 0; padding: 0; list-style: none; }
@@ -284,10 +337,13 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .ep h3 { font-size: 1rem; font-weight: 700; }
 .ep h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .ep h3 a:hover { text-decoration: underline; }
-.ep .desc { display: -webkit-box; margin-block: 4px 12px; overflow: hidden; color: var(--text-muted); font-size: 0.875rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ep-foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--text-muted); font-size: 0.875rem; }
-.ep-foot .left { display: inline-flex; align-items: center; gap: 8px; }
-.ep-foot .left i { display: block; width: 72px; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text) var(--p), var(--surface-4) var(--p)); }
+.ep .desc { display: -webkit-box; margin-block: 4px 10px; overflow: hidden; color: var(--text-muted); font-size: 0.875rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ep-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--text-muted); font-size: 0.875rem; }
+.ep-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; margin-left: -10px; }
+.ep-foot .round { width: 44px; height: 44px; }
+.new-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--new); vertical-align: 0.1em; }
+.ep-date .left { display: inline-flex; align-items: center; gap: 8px; }
+.ep-date .left i { display: block; width: 72px; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text) var(--p), var(--surface-4) var(--p)); }
 .ep.is-current h3 a { color: var(--link); }
 .ep.mini { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 10px 0; }
 .ep.mini > img { width: 56px; height: 56px; border-radius: 4px; }
@@ -307,13 +363,15 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .track.is-current .t-btn::before { display: block; clip-path: none; background: linear-gradient(var(--link), var(--link)) 0 100% / 3px 60%, linear-gradient(var(--link), var(--link)) 50% 100% / 3px 100%, linear-gradient(var(--link), var(--link)) 100% 100% / 3px 40%; background-repeat: no-repeat; animation: eq 0.9s ease-in-out infinite alternate; }
 .track.is-current:hover .t-btn::before { animation: none; background: linear-gradient(90deg, var(--text) 0 34%, transparent 34% 66%, var(--text) 66%); }
 .t-main { display: grid; min-width: 0; }
-.t-title { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.t-title { overflow: hidden; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
 .t-by { color: var(--text-muted); font-size: 0.875rem; }
 .track.is-current .t-title { color: var(--link); }
+.track.has-art { grid-template-columns: 40px 40px minmax(0, 1fr) 64px; }
+.track.has-art > img { width: 40px; height: 40px; border-radius: 4px; }
 .t-dur { justify-self: end; color: var(--text-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 
 /* Episode player card and chapters */
-.player-card { display: grid; gap: 14px; padding: 20px; border-radius: var(--r-panel); background: var(--surface-2); }
+.player-card { display: grid; gap: 14px; }
 .pc-row { display: flex; align-items: center; gap: 12px; }
 .pc-time { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .speed { min-width: 64px; }
@@ -323,7 +381,7 @@ html:not(.js) .needs-js, html:not(.js) [data-play]:not(.t-btn), html:not(.js) [d
 .chapters time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .chapters [aria-current="true"] { color: var(--link); }
 .prose { display: grid; gap: 14px; max-width: 70ch; color: var(--text-muted); }
-.prose h2 { margin-top: 12px; color: var(--text); font-size: 1.25rem; font-weight: 800; }
+.prose h2 { margin-top: 12px; color: var(--text); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 .prose strong { color: var(--text); }
 .prose ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; }
 details.transcript { padding: 16px 20px; border-radius: var(--r-panel); background: var(--surface-2); }
@@ -341,7 +399,7 @@ details.transcript p { margin-top: 12px; color: var(--text-muted); }
 .seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--text); }
 
 /* ---------- Events ---------- */
-.month { margin-block: 28px 8px; font-size: 1.25rem; font-weight: 800; }
+.month { margin-block: 28px 8px; font-size: 1.25rem; font-weight: 700; }
 .events { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .event { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 12px; border-radius: var(--r-card); }
 .event:hover { background: var(--surface-2); }
@@ -358,19 +416,23 @@ details.transcript p { margin-top: 12px; color: var(--text-muted); }
 .perks .icon { width: 36px; height: 36px; margin-bottom: 10px; color: var(--link); }
 .perks h3 { margin-bottom: 4px; }
 .perks p { color: var(--text-muted); font-size: 0.875rem; }
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
-.plan { display: flex; flex-direction: column; gap: 16px; overflow: hidden; border-radius: var(--r-panel); background: var(--surface-2); }
-.plan-top { display: grid; gap: 2px; padding: 20px 24px; background: var(--plan); color: oklch(0% 0 0); }
-.plan-top .h2 { font-size: 1.75rem; }
-.plan-top b { font-size: 1.0625rem; }
-.plan ul { display: grid; gap: 10px; margin: 0; padding: 0 24px; list-style: none; }
-.plan li { display: flex; gap: 10px; font-size: 0.9375rem; }
-.plan li .icon { width: 20px; height: 20px; color: var(--text); }
-.plan .btn { margin: auto 24px 0; background: var(--plan); color: oklch(0% 0 0); }
-.plan .fine { padding: 0 24px 22px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr)); align-items: start; gap: 16px; }
+/* Plan cards: a dark card, the plan's color on its tag, name and button */
+.plan { --plan-ink: var(--plan); position: relative; display: flex; flex-direction: column; gap: 14px; padding: 40px 20px 20px; border-radius: var(--r-panel); background: var(--surface-2); }
+:root[data-theme="light"] .plan { --plan-ink: color-mix(in oklch, var(--plan) 50%, oklch(20% 0 0)); }
+.plan-tag { position: absolute; left: 0; top: 0; padding: 4px 10px; border-radius: var(--r-panel) 0 4px 0; background: var(--plan); color: oklch(0% 0 0); font-size: 0.875rem; font-weight: 700; }
+.plan-brand { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 700; }
+.plan-brand svg { width: 20px; height: 20px; }
+.plan h3 { color: var(--plan-ink); font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.plan-price b { display: block; font-weight: 700; }
+.plan-price span { color: var(--text-muted); font-size: 0.875rem; }
+.plan hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border); }
+.plan ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; font-size: 0.9375rem; }
+.plan .btn { width: 100%; margin-top: 8px; background: var(--plan); color: oklch(0% 0 0); }
+.plan .fine { text-align: center; }
 .blocks { display: grid; gap: 16px; }
 .block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; min-height: 300px; padding: clamp(24px, 4vw, 48px); border-radius: var(--r-block); background: var(--block); color: oklch(100% 0 0); }
-.block h2 { margin-block: 6px 12px; font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; }
+.block h2 { margin-block: 6px 12px; font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
 .block .stack { position: relative; height: 220px; }
 .block .stack img { position: absolute; width: 150px; border-radius: var(--r-media); box-shadow: 0 16px 32px oklch(0% 0 0 / 0.35); }
 .block .stack img:nth-child(1) { left: 8%; top: 18px; transform: rotate(-10deg); }
@@ -423,6 +485,14 @@ legend { margin-bottom: 8px; padding: 0; }
 .success p { color: var(--text-muted); }
 .mini-form { display: flex; align-items: flex-start; gap: 8px; }
 .mini-form .field { flex: 1; padding-bottom: 22px; }
+.signup { display: grid; justify-items: center; gap: 20px; max-width: 480px; margin-inline: auto; padding-block: 48px 56px; text-align: center; }
+.signup-mark { display: grid; place-items: center; width: 48px; height: 48px; }
+.signup-mark .brand-mark { width: 40px; height: 40px; }
+.signup .form { grid-template-columns: minmax(0, 1fr); width: 100%; text-align: start; }
+.signup .form > .btn { justify-self: stretch; }
+.signup .choices { grid-template-columns: minmax(0, 1fr); }
+.signup .note, .signup .success, .signup .box { width: 100%; text-align: start; }
+.signup-alt { color: var(--text-muted); }
 .steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; color: var(--text-muted); font-size: 0.9375rem; counter-increment: step; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-3); color: var(--text); font-weight: 800; }
@@ -435,18 +505,24 @@ legend { margin-bottom: 8px; padding: 0; }
 .wide-art { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-panel); }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .value { padding: 24px; border-radius: var(--r-panel); background: var(--tint); color: oklch(100% 0 0); }
-.value h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 800; }
+.value h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 700; }
 .legal { display: grid; gap: 40px; max-width: 760px; }
 .notfound { display: grid; justify-items: start; gap: 20px; padding-block: 96px 120px; }
 .notfound .display { color: var(--surface-4); }
 
 /* ---------- Promo band, footer ---------- */
-.promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 32px var(--gutter) 0; padding: 16px 16px 16px 24px; border-radius: var(--r-card); background: linear-gradient(90deg, oklch(50% 0.21 342), oklch(52% 0.17 262)); color: oklch(100% 0 0); }
+.promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 32px var(--gutter) 0; padding: 12px 12px 12px 20px; border-radius: 4px; background: linear-gradient(90deg, oklch(52% 0.2 340), oklch(66% 0.14 255)); color: oklch(100% 0 0); }
 .promo b { display: block; font-size: 0.875rem; }
 .promo p { font-size: 1rem; }
 .promo .btn { background: oklch(100% 0 0); color: oklch(0% 0 0); }
+@media (min-width: 960px) {
+  .promo { position: fixed; z-index: 44; left: 8px; right: 8px; bottom: 8px; margin: 0; min-height: 64px; }
+  body:has(.promo:not([hidden])) { padding-bottom: 80px; }
+  body.has-player .promo { display: none; }
+}
 .site-footer { padding: 48px var(--gutter) 32px; }
-.foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 32px; }
+.foot-cols { padding-top: 32px; border-top: 1px solid var(--border); }
+.foot-cols { display: grid; margin-top: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 32px; }
 .foot-cols h2 { margin-bottom: 12px; font-size: 1rem; font-weight: 700; }
 .foot-cols ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .foot-cols a { color: var(--text-muted); }
@@ -454,6 +530,46 @@ legend { margin-bottom: 8px; padding: 0; }
 .socials { display: flex; gap: 12px; }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.875rem; }
 .foot-base a:hover { color: var(--text); text-decoration: underline; }
+
+/* ---------- Site shell: membership, about, contact and legal read like the marketing site ----------
+   A plain black header with the wordmark, bold links and a green pill; no library or search; full-width
+   content on a centered measure; section titles centered; a black footer with small capital headings. */
+[data-shell="site"] { --header-h: 72px; }
+[data-shell="site"] .side, [data-shell="site"] .home-btn, [data-shell="site"] .search, [data-shell="site"] .search-btn, [data-shell="site"] .promo, [data-shell="site"] .tabbar,
+[data-shell="bare"] .site-header, [data-shell="bare"] .side, [data-shell="bare"] .promo, [data-shell="bare"] .site-footer, [data-shell="bare"] .tabbar { display: none; }
+[data-shell="site"] .shell, [data-shell="bare"] .shell { display: block; padding: 0; }
+[data-shell="site"] .panel, [data-shell="bare"] .panel { border-radius: 0; }
+[data-shell="bare"] .panel { min-height: 100vh; min-height: 100dvh; }
+[data-shell="site"] .nav { margin-left: auto; }
+[data-shell="site"] .nav a { color: var(--text); }
+[data-shell="site"] .nav a:hover, [data-shell="site"] .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+[data-shell="site"] .header-join { display: inline-flex; background: var(--accent); color: var(--accent-text); }
+[data-shell="site"] .wrap { padding-inline: max(var(--gutter), calc((100% - 1180px) / 2)); }
+[data-shell="site"] .site-footer { padding-inline: max(var(--gutter), calc((100% - 1180px) / 2)); background: var(--bg); }
+[data-shell="site"] .foot-cols { border-top: 0; }
+[data-shell="site"] .foot-cols h2 { color: var(--text-muted); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-shell="site"] .foot-cols a { color: var(--text); font-weight: 700; }
+.site-hero { position: relative; overflow: hidden; background: var(--bg); }
+.site-hero-in { position: relative; display: grid; align-items: center; min-height: clamp(520px, 44vw, 660px); padding-block: 64px; }
+.site-hero-copy { position: relative; z-index: 1; max-width: 780px; }
+.site-hero-copy .lead { margin-block: 22px 28px; color: var(--text); }
+.site-hero-copy .fine { max-width: 46ch; margin-top: 18px; }
+.site-hero-art { position: absolute; top: 50%; right: -7%; width: min(50vw, 700px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; transform: translateY(-50%); }
+.site-sec { padding-block: 72px; }
+.center { text-align: center; }
+.center .actions { justify-content: center; }
+.site-title { margin-bottom: 14px; font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.site-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 700; }
+.site-label svg { width: 22px; height: 22px; }
+.center .lead { margin-inline: auto; }
+.center .perks { max-width: 1080px; margin: 40px auto 36px; text-align: start; }
+.center .billing { margin: 8px 0 28px; }
+.center .plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 320px)); justify-content: center; text-align: start; }
+.center .faq { margin-inline: auto; text-align: start; }
+/* A light band inside a dark page, the way the company pages alternate */
+.band-light { --surface: oklch(100% 0 0); --surface-2: oklch(96.5% 0 0); --surface-3: oklch(92.5% 0 0); --surface-4: oklch(87% 0 0); --text: oklch(18.5% 0 0); --text-muted: oklch(45% 0 0); --border: oklch(90% 0 0); --border-strong: oklch(60% 0 0); --link: oklch(50% 0.15 150); --danger: oklch(52% 0.19 20); --invert: oklch(18.5% 0 0); --invert-text: oklch(100% 0 0); color-scheme: light; background: var(--surface); color: var(--text); }
+:root[data-theme="light"] .band-light { background: oklch(96.5% 0 0); }
+.site-band { padding-block: 64px; }
 
 /* ---------- Player bar, tab bar, menu sheet, toast ---------- */
 .player { position: fixed; z-index: 45; inset: auto 8px 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 16px; height: 72px; padding: 0 16px 0 8px; border-radius: var(--r-panel); background: var(--bg); box-shadow: 0 0 0 1px var(--border), var(--shadow-overlay); animation: rise var(--dur-slow) var(--ease) both; }
@@ -476,7 +592,7 @@ body.has-player { padding-bottom: 88px; }
 .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
 .sheet nav { display: grid; gap: 4px; }
 .sheet nav a { padding: 10px 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
-.sheet nav a[aria-current="page"] { color: var(--link); }
+.sheet nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .sheet nav a.minor { font-size: 1.125rem; font-weight: 600; color: var(--text-muted); }
 .toast:empty { display: none; }
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 104px; padding: 12px 18px; border-radius: var(--r-card); background: var(--invert); color: var(--invert-text); font-size: 0.9375rem; font-weight: 600; box-shadow: var(--shadow-overlay); transform: translateX(-50%); animation: rise var(--dur-base) var(--ease) both; }
@@ -496,7 +612,6 @@ body.has-player { padding-bottom: 88px; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1279px) {
   .rail { grid-auto-columns: calc((100% - 3 * 4px) / 4); }
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .two, .form-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1180px) and (min-width: 960px) {
@@ -518,8 +633,12 @@ body.has-player { padding-bottom: 88px; }
   .pl-center { order: 2; }
   .pl-right { order: 3; }
   .toast { bottom: 156px; }
+  html[data-shell="site"] body, html[data-shell="bare"] body { padding-bottom: 0; }
+  html[data-shell="site"] body.has-player, html[data-shell="bare"] body.has-player { padding-bottom: 76px; }
+  [data-shell="site"] .player, [data-shell="bare"] .player { bottom: 8px; }
+  [data-shell="site"] #theme-toggle { margin-left: auto; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
-  .hero-art { width: min(100%, 320px); justify-self: start; }
+  .hero-art { width: min(100%, 300px); justify-self: start; }
   .np { left: auto; right: -8px; }
   .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rail { grid-auto-columns: calc((100% - 2 * 4px) / 3.2); }
@@ -552,6 +671,14 @@ body.has-player { padding-bottom: 88px; }
   .block .stack { height: 180px; }
   .block .stack img { width: 120px; }
   .track, .tracks-head { padding-inline: 4px; gap: 10px; grid-template-columns: 32px minmax(0, 1fr) 48px; }
+  .track.has-art { grid-template-columns: 32px 40px minmax(0, 1fr) 48px; }
+  .genre-top { min-height: 200px; }
+  .about-card span { padding: 20px; }
+  .site-hero-in { min-height: 0; padding-block: 0 48px; text-align: center; }
+  .site-hero-art { position: relative; top: auto; right: auto; display: block; width: 88vw; margin: -12vw auto 4px; transform: none; }
+  .site-hero-copy .actions { flex-direction: column; align-items: center; }
+  .site-hero-copy .fine { margin-inline: auto; }
+  .site-sec { padding-block: 48px; }
   .t-btn { width: 32px; }
 }
 @media (max-width: 600px) {
@@ -581,11 +708,15 @@ body.has-player { padding-bottom: 88px; }
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><text x="12.5" y="15.2" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none">15</text></symbol>
   <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/><text x="11.5" y="15.2" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none">15</text></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6.5h3.2c2.3 0 3.6 1.2 4.6 3.1l2.4 4.8c1 1.9 2.3 3.1 4.6 3.1H21M3 17.5h3.2c1.6 0 2.7-.6 3.6-1.6M14.2 8.1c.9-1 2-1.6 3.6-1.6H21M18 14.5l3 3-3 3M18 3.5l3 3-3 3"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.6 12.2 3 3 5.8-6" style="stroke:oklch(100% 0 0)"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" stroke-width="1.6"/></symbol>
+  <symbol id="i-added" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="m8 12.3 2.7 2.7L16 9.6" style="stroke:var(--accent-text)"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -622,11 +753,13 @@ body.has-player { padding-bottom: 88px; }
       <li data-kind="podcast"><a href="#/show"><img src="images/field-static.svg" width="48" height="48" alt=""><span><strong>Field Static</strong><small>Podcast · Teodor Malin</small></span></a></li>
       <li data-kind="podcast"><a href="#/show"><img src="images/low-orbit.svg" width="48" height="48" alt=""><span><strong>Low Orbit</strong><small>Podcast · Cass Oduya</small></span></a></li>
       <li data-kind="podcast"><a href="#/show"><img src="images/pantry-tapes.svg" width="48" height="48" alt=""><span><strong>Pantry Tapes</strong><small>Podcast · Guest hosts</small></span></a></li>
+      <li data-kind="record"><a href="#/artist"><img class="person" src="images/artist-ines.svg" width="48" height="48" alt=""><span><strong>Ines Calloway</strong><small>Artist</small></span></a></li>
       <li data-kind="record"><a href="#/release"><img src="images/weather-for-two.svg" width="48" height="48" alt=""><span><strong>Weather for Two</strong><small>Album · Ines Calloway</small></span></a></li>
       <li data-kind="record"><a href="#/release"><img src="images/glasshouse-summer.svg" width="48" height="48" alt=""><span><strong>Glasshouse Summer</strong><small>EP · The Marrow Pines</small></span></a></li>
       <li data-kind="record"><a href="#/release"><img src="images/ferry-lights.svg" width="48" height="48" alt=""><span><strong>Ferry Lights</strong><small>Single · Tavi Rourke</small></span></a></li>
     </ul>
-    <div class="side-card"><b>Hear every episode a week early</b><p>Members get ad-free feeds and a live session every month.</p><a class="btn light small" href="#/members">See membership</a></div>
+    <div class="side-card"><b>Hear every episode a week early</b><p>Members get ad-free feeds and a live session every month.</p><a class="btn light xs" href="#/members">See membership</a></div>
+    <div class="side-foot"><p><a href="#/legal">Privacy</a><a href="#/legal?at=terms">Terms</a><a href="#/about">About</a><a href="#/contact">Contact</a></p><a class="btn outline xs" href="#/contact"><svg class="icon sm" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a></div>
   </div>
 </aside>
 
@@ -639,7 +772,7 @@ body.has-player { padding-bottom: 88px; }
     <div class="wrap hero">
       <div>
         <p class="eyebrow muted">Podcasts and records, made independently</p>
-        <h1 class="display">Made for listening closely.</h1>
+        <h1 class="h1 m">Made for listening closely.</h1>
         <p class="lead">Driftwire is a small audio studio by the river. We make five podcasts, put out records by artists we love and host a live session every month. Everything is free to hear; members hear it first.</p>
         <div class="actions"><a class="btn" href="#/show">Start listening</a><a class="btn outline" href="#/members">See membership</a></div>
       </div>
@@ -679,7 +812,7 @@ body.has-player { padding-bottom: 88px; }
       <div>
         <p class="eyebrow">Album · Out April 2</p>
         <h3 class="h1"><a href="#/release">Weather for Two</a></h3>
-        <p class="meta"><img src="images/artist-ines.svg" width="24" height="24" alt=""><b>Ines Calloway</b><span class="sep"></span>10 songs, 38 min</p>
+        <p class="meta"><img src="images/artist-ines.svg" width="24" height="24" alt=""><a href="#/artist">Ines Calloway</a><span class="sep"></span>10 songs, 38 min</p>
         <ol class="tracks">
           <li class="track"><button class="t-btn" type="button" data-play="wft" data-track="1" aria-label="Play Low Pressure"><span class="t-num">1</span></button><span class="t-main"><span class="t-title">Low Pressure</span></span><span class="t-dur">3:42</span></li>
           <li class="track"><button class="t-btn" type="button" data-play="wft" data-track="2" aria-label="Play Paper Boats"><span class="t-num">2</span></button><span class="t-main"><span class="t-title">Paper Boats</span></span><span class="t-dur">4:05</span></li>
@@ -694,7 +827,7 @@ body.has-player { padding-bottom: 88px; }
     <div class="sec-head"><h2 class="h2" id="h-people"><a href="#/about?at=people">Hosts and artists</a></h2><a class="all" href="#/about?at=people">Show all</a></div>
     <div class="rail">
       <article class="card person"><div class="cover"><img src="images/host-wren.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Wren Albescu</a><p>Host, Second Chorus</p></article>
-      <article class="card person"><div class="cover"><img src="images/artist-ines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">Ines Calloway</a><p>Artist</p></article>
+      <article class="card person"><div class="cover"><img src="images/artist-ines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/artist">Ines Calloway</a><p>Artist</p></article>
       <article class="card person"><div class="cover"><img src="images/host-priya.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Priya Venn</a><p>Host, Lamplight</p></article>
       <article class="card person"><div class="cover"><img src="images/artist-pines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">The Marrow Pines</a><p>Artist</p></article>
       <article class="card person"><div class="cover"><img src="images/artist-tavi.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">Tavi Rourke</a><p>Artist</p></article>
@@ -712,12 +845,14 @@ body.has-player { padding-bottom: 88px; }
 </div>
 
 <!-- ============ LIBRARY ============ -->
-<div data-view="library">
-  <section class="wrap page-head">
+<div data-view="library" style="--tint:oklch(52% 0.11 175)">
+  <section class="tinted genre-top">
     <h1 class="h1">Browse</h1>
     <p class="lead">Every show, record and live session we have made. Pick a mood, filter by kind, or search.</p>
   </section>
-  <section class="wrap" aria-label="Moods">
+  <div class="after-tint">
+  <section class="wrap sec" aria-labelledby="h-moods">
+    <div class="sec-head"><h2 class="h2" id="h-moods">Browse all</h2></div>
     <div class="search lib-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="lib-q">Search the library</label><input id="lib-q" type="search" placeholder="Search shows and records" autocomplete="off" enterkeyhint="search"></div>
     <div class="tiles">
       <a class="tile" href="#/library?topic=music" style="--tint:oklch(50% 0.2 355)">Music<img src="images/second-chorus.svg" width="300" height="300" alt=""></a>
@@ -748,6 +883,7 @@ body.has-player { padding-bottom: 88px; }
     </div>
     <div class="empty" data-empty="lib" hidden><p>Nothing matches yet. Try another word or mood.</p><button class="btn outline small" type="button" data-clear>Clear filters</button></div>
   </section>
+  </div>
 </div>
 <!-- ============ SHOW ============ -->
 <div data-view="show" style="--tint:oklch(52% 0.19 355)">
@@ -764,24 +900,25 @@ body.has-player { padding-bottom: 88px; }
   <div class="after-tint">
     <div class="action-row">
       <button class="fab big" type="button" data-play="sc48" aria-label="Play the latest episode"></button>
-      <button class="btn outline small" type="button" data-follow="second-chorus" data-on="Following" data-off="Follow" aria-pressed="false">Follow</button>
-      <button class="round ghost" type="button" data-copy="https://driftwire.example/feeds/second-chorus.xml" aria-label="Copy the RSS feed link"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg></button>
+      <button class="btn outline xs" type="button" data-follow="second-chorus" data-on="Following" data-off="Follow" aria-pressed="false">Follow</button>
+      <button class="round ghost" type="button" data-copy="https://driftwire.example/feeds/second-chorus.xml" data-copied="Feed link copied" aria-label="Copy the RSS feed link"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg></button>
+      <div class="more needs-js"><button class="round ghost" type="button" data-more aria-expanded="false" aria-label="More options for Second Chorus"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button><div class="more-menu" hidden><button type="button" data-copy="https://driftwire.example/shows/second-chorus">Copy link</button><a href="#/about?at=people">Meet the host</a></div></div>
     </div>
     <div class="wrap two">
       <section aria-labelledby="h-eps">
         <div class="toolbar"><h2 class="h2" id="h-eps">All episodes</h2><div class="chips" role="group" aria-label="Order"><button class="chip" type="button" data-ep-sort="new" aria-pressed="true">Newest</button><button class="chip" type="button" data-ep-sort="old" aria-pressed="false">Oldest</button></div></div>
         <ol class="ep-list" data-eps>
-          <li class="ep" data-key="sc48"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">The bridge that almost wasn't</a></h3><p class="desc">Ines Calloway nearly cut the bridge from Paper Boats. She plays the demo without it, the four rewrites, and the night it finally made sense.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc48" aria-label="Play The bridge that almost wasn't"></button><span>Mar 12 · 52 min</span></div></div></li>
-          <li class="ep" data-key="sc47"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Writing in a second language</a></h3><p class="desc">Three songwriters on finding rhymes in a language they learned as adults, and the words they still can't sing.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc47" aria-label="Play Writing in a second language"></button><span>Mar 5 · 47 min</span></div></div></li>
-          <li class="ep" data-key="sc46"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Why the chorus comes back</a></h3><p class="desc">A short history of repetition, and why your ear waits for the hook even when you know it is coming.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc46" aria-label="Play Why the chorus comes back"></button><span>Feb 26 · 39 min</span></div></div></li>
-          <li class="ep" data-key="sc45"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Ten drafts of one verse</a></h3><p class="desc">We read every draft of a single verse in order, from the voice memo to the version on the record.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc45" aria-label="Play Ten drafts of one verse"></button><span class="left"><i style="--p:68%"></i>18 min left</span><span>Feb 19</span></div></div></li>
-          <li class="ep" data-key="sc44"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">The song she wrote on a night bus</a></h3><p class="desc">Forty minutes between two cities, a phone with four percent battery, and the song that paid her rent for a year.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc44" aria-label="Play The song she wrote on a night bus"></button><span>Feb 12 · 44 min</span></div></div></li>
-          <li class="ep" data-key="sc43"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Silence as an instrument</a></h3><p class="desc">Where the band stops playing, and why the gaps are often the part you remember.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc43" aria-label="Play Silence as an instrument"></button><span>Feb 5 · 41 min</span></div></div></li>
-          <li class="ep extra" data-key="sc42"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Co-writing with a stranger</a></h3><p class="desc">Two writers who had never met get one afternoon and one piano. We left the tape running.</p><div class="ep-foot"><button class="play-sm" type="button" data-play="sc42" aria-label="Play Co-writing with a stranger"></button><span>Jan 29 · 55 min</span></div></div></li>
+          <li class="ep" data-key="sc48"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><span class="new-dot" role="img" aria-label="New"></span><a href="#/episode">The bridge that almost wasn't</a></h3><p class="desc">Ines Calloway nearly cut the bridge from Paper Boats. She plays the demo without it, the four rewrites, and the night it finally made sense.</p><p class="ep-date"><span>Mar 12 · 52 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc48" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save The bridge that almost wasn't" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc48" aria-label="Play The bridge that almost wasn't"></button></div></div></li>
+          <li class="ep" data-key="sc47"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Writing in a second language</a></h3><p class="desc">Three songwriters on finding rhymes in a language they learned as adults, and the words they still can't sing.</p><p class="ep-date"><span>Mar 5 · 47 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc47" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save Writing in a second language" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc47" aria-label="Play Writing in a second language"></button></div></div></li>
+          <li class="ep" data-key="sc46"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Why the chorus comes back</a></h3><p class="desc">A short history of repetition, and why your ear waits for the hook even when you know it is coming.</p><p class="ep-date"><span>Feb 26 · 39 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc46" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save Why the chorus comes back" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc46" aria-label="Play Why the chorus comes back"></button></div></div></li>
+          <li class="ep" data-key="sc45"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Ten drafts of one verse</a></h3><p class="desc">We read every draft of a single verse in order, from the voice memo to the version on the record.</p><p class="ep-date"><span>Feb 19</span><span class="left"><i style="--p:68%"></i>18 min left</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc45" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save Ten drafts of one verse" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc45" aria-label="Play Ten drafts of one verse"></button></div></div></li>
+          <li class="ep" data-key="sc44"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">The song she wrote on a night bus</a></h3><p class="desc">Forty minutes between two cities, a phone with four percent battery, and the song that paid her rent for a year.</p><p class="ep-date"><span>Feb 12 · 44 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc44" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save The song she wrote on a night bus" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc44" aria-label="Play The song she wrote on a night bus"></button></div></div></li>
+          <li class="ep" data-key="sc43"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Silence as an instrument</a></h3><p class="desc">Where the band stops playing, and why the gaps are often the part you remember.</p><p class="ep-date"><span>Feb 5 · 41 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc43" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save Silence as an instrument" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc43" aria-label="Play Silence as an instrument"></button></div></div></li>
+          <li class="ep extra" data-key="sc42"><img src="images/second-chorus.svg" width="112" height="112" alt=""><div><h3><a href="#/episode">Co-writing with a stranger</a></h3><p class="desc">Two writers who had never met get one afternoon and one piano. We left the tape running.</p><p class="ep-date"><span>Jan 29 · 55 min</span></p><div class="ep-foot"><button class="round ghost save" type="button" data-follow="sc42" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save Co-writing with a stranger" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button><button class="play-sm" type="button" data-play="sc42" aria-label="Play Co-writing with a stranger"></button></div></div></li>
         </ol>
         <p class="needs-js" style="margin-top:16px"><button class="btn outline small" type="button" data-more-eps>Show more episodes</button></p>
       </section>
-      <aside class="box" aria-labelledby="h-about-show">
+      <aside class="about-col" aria-labelledby="h-about-show">
         <h2 class="h2" id="h-about-show">About</h2>
         <p class="muted">Every Friday a songwriter takes apart one of their songs, line by line: the demo, the drafts and the lines that got cut. Hosted by Wren Albescu, recorded in Room 4.</p>
         <div class="chips"><a class="chip" href="#/library?topic=music">Music</a><a class="chip" href="#/library?topic=interviews">Interviews</a></div>
@@ -803,25 +940,32 @@ body.has-player { padding-bottom: 88px; }
       <img class="art" src="images/second-chorus.svg" width="300" height="300" alt="Cover art for Second Chorus">
       <div>
         <p class="eyebrow">Podcast episode</p>
-        <h1 class="h1">The bridge that almost wasn't</h1>
-        <p class="meta"><a href="#/show">Second Chorus</a><span class="sep"></span>Ep. 48<span class="sep"></span><time datetime="2027-03-12">Mar 12, 2027</time><span class="sep"></span>52 min</p>
+        <h1 class="h1 s">The bridge that almost wasn't</h1>
+        <p class="sub-title"><a href="#/show">Second Chorus</a></p>
       </div>
     </div>
   </section>
   <div class="after-tint">
-    <div class="wrap two" style="padding-block:28px">
+    <div class="wrap two" style="padding-block:24px 28px">
       <div style="display:grid;gap:32px">
+        <div class="ep-head">
+        <p class="ep-meta">Ep. 48<span class="sep"></span><time datetime="2027-03-12">Mar 12, 2027</time><span class="sep"></span>52 min</p>
         <div class="player-card needs-js">
           <div class="pc-row">
             <button class="fab big" type="button" data-play="sc48" aria-label="Play this episode"></button>
+            <button class="round ghost save" type="button" data-follow="sc48" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save this episode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button>
+            <div class="more needs-js"><button class="round ghost" type="button" data-more aria-expanded="false" aria-label="More options for this episode"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button><div class="more-menu" hidden><button type="button" data-copy="https://driftwire.example/shows/second-chorus/48">Copy link</button><a href="#/show">Go to the show</a></div></div>
             <button class="round ghost" type="button" data-ep-seek="-15" aria-label="Back 15 seconds"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
             <button class="round ghost" type="button" data-ep-seek="15" aria-label="Forward 15 seconds"><svg class="icon" aria-hidden="true"><use href="#i-fwd"/></svg></button>
             <button class="chip speed" type="button" data-speed><span class="sr-only">Playback speed </span><span data-speed-val>1×</span></button>
-            <button class="round ghost" type="button" data-follow="sc48" data-toast-on="Saved to your episodes" data-toast-off="Removed from your episodes" aria-label="Save this episode" aria-pressed="false" style="margin-inline-start:auto"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
           <div class="pc-time"><span data-ep-now>0:00</span><input class="seek" type="range" min="0" max="3138" value="0" step="1" data-ep-range aria-label="Position in this episode"><span>52:18</span></div>
         </div>
-        <p class="lead" style="color:var(--text)">Ines Calloway nearly cut the bridge from Paper Boats. She plays us the demo without it, the four rewrites, and the night it finally made sense on stage.</p>
+        </div>
+        <section aria-labelledby="h-desc">
+          <h2 class="h2" id="h-desc" style="margin-bottom:12px">Episode description</h2>
+          <p class="muted">Ines Calloway nearly cut the bridge from Paper Boats. She plays us the demo without it, the four rewrites, and the night it finally made sense on stage.</p>
+        </section>
         <section aria-labelledby="h-chapters">
           <h2 class="h2" id="h-chapters" style="margin-bottom:12px">Chapters</h2>
           <ol class="chapters">
@@ -860,16 +1004,18 @@ body.has-player { padding-bottom: 88px; }
       <img class="art" src="images/weather-for-two.svg" width="300" height="300" alt="Cover art for Weather for Two: a sun behind a rain cloud">
       <div>
         <p class="eyebrow">Album</p>
-        <h1 class="h1">Weather for Two</h1>
-        <p class="meta"><img src="images/artist-ines.svg" width="24" height="24" alt=""><b>Ines Calloway</b><span class="sep"></span>2027<span class="sep"></span>10 songs, 38 min 11 sec</p>
+        <h1 class="h1 m">Weather for Two</h1>
+        <p class="meta"><img src="images/artist-ines.svg" width="24" height="24" alt=""><a href="#/artist">Ines Calloway</a><span class="sep"></span>2027<span class="sep"></span>10 songs, 38 min 11 sec</p>
       </div>
     </div>
   </section>
   <div class="after-tint">
     <div class="action-row">
       <button class="fab big" type="button" data-play="wft" aria-label="Play Weather for Two"></button>
-      <button class="round ghost" type="button" data-follow="weather-for-two" data-toast-on="Saved to your library" aria-label="Save Weather for Two" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <button class="round ghost shuffle" type="button" data-shuffle aria-pressed="false" aria-label="Shuffle Weather for Two"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button class="round ghost save" type="button" data-follow="weather-for-two" data-toast-on="Saved to your library" aria-label="Save Weather for Two" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><svg class="icon" aria-hidden="true"><use href="#i-added"/></svg></button>
       <a class="btn outline small" href="#buy">Pre-order the vinyl</a>
+      <div class="more needs-js"><button class="round ghost" type="button" data-more aria-expanded="false" aria-label="More options for Weather for Two"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button><div class="more-menu" hidden><button type="button" data-copy="https://driftwire.example/records/weather-for-two">Copy link</button><a href="#/artist">Go to the artist</a></div></div>
     </div>
     <div class="wrap">
       <div class="tracks-head" aria-hidden="true"><span style="text-align:end">#</span><span>Title</span><svg class="icon sm"><use href="#i-clock"/></svg></div>
@@ -907,6 +1053,58 @@ body.has-player { padding-bottom: 88px; }
     </section>
   </div>
 </div>
+<!-- ============ ARTIST ============ -->
+<div data-view="artist" style="--tint:oklch(42% 0.1 252)">
+  <section class="artist-top">
+    <img src="images/ines-stage.svg" width="1600" height="640" alt="">
+    <div class="artist-name">
+      <p class="artist-badge"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg>Driftwire Records artist</p>
+      <h1 class="h1">Ines Calloway</h1>
+      <p>4 releases · 18 songs · New album out April 2</p>
+    </div>
+  </section>
+  <div class="after-tint">
+    <div class="action-row">
+      <button class="fab big" type="button" data-play="wft" aria-label="Play Ines Calloway"></button>
+      <button class="round ghost shuffle" type="button" data-shuffle aria-pressed="false" aria-label="Shuffle Ines Calloway"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button class="btn outline xs" type="button" data-follow="ines-calloway" data-on="Following" data-off="Follow" aria-pressed="false">Follow</button>
+      <div class="more needs-js"><button class="round ghost" type="button" data-more aria-expanded="false" aria-label="More options for Ines Calloway"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button><div class="more-menu" hidden><button type="button" data-copy="https://driftwire.example/artists/ines-calloway">Copy link</button><a href="#/contact?topic=press">Contact the label</a></div></div>
+    </div>
+    <section class="wrap" aria-labelledby="h-popular">
+      <h2 class="h2" id="h-popular" style="margin-bottom:12px">Popular</h2>
+      <ol class="tracks">
+        <li class="track has-art"><button class="t-btn" type="button" data-play="wft" data-track="2" aria-label="Play Paper Boats"><span class="t-num">1</span></button><img src="images/weather-for-two.svg" width="40" height="40" alt=""><span class="t-main"><span class="t-title">Paper Boats</span><span class="t-by">Weather for Two</span></span><span class="t-dur">4:05</span></li>
+        <li class="track has-art"><button class="t-btn" type="button" data-play="wft" data-track="1" aria-label="Play Low Pressure"><span class="t-num">2</span></button><img src="images/weather-for-two.svg" width="40" height="40" alt=""><span class="t-main"><span class="t-title">Low Pressure</span><span class="t-by">Weather for Two</span></span><span class="t-dur">3:42</span></li>
+        <li class="track has-art"><button class="t-btn" type="button" data-play="wft" data-track="5" aria-label="Play Northbound"><span class="t-num">3</span></button><img src="images/weather-for-two.svg" width="40" height="40" alt=""><span class="t-main"><span class="t-title">Northbound</span><span class="t-by">Weather for Two</span></span><span class="t-dur">4:30</span></li>
+        <li class="track has-art"><button class="t-btn" type="button" data-play="wft" data-track="3" aria-label="Play Weather for Two"><span class="t-num">4</span></button><img src="images/weather-for-two.svg" width="40" height="40" alt=""><span class="t-main"><span class="t-title">Weather for Two</span><span class="t-by">Weather for Two</span></span><span class="t-dur">3:58</span></li>
+        <li class="track has-art"><button class="t-btn" type="button" data-play="wft" data-track="8" aria-label="Play Ferry at Six"><span class="t-num">5</span></button><img src="images/weather-for-two.svg" width="40" height="40" alt=""><span class="t-main"><span class="t-title">Ferry at Six</span><span class="t-by">Weather for Two</span></span><span class="t-dur">4:12</span></li>
+      </ol>
+    </section>
+    <section class="wrap sec" aria-labelledby="h-disco" style="padding-top:32px">
+      <div class="sec-head"><h2 class="h2" id="h-disco">Discography</h2><a class="all" href="#/library?kind=record">Show all</a></div>
+      <div class="chips" role="group" aria-label="Show releases" style="margin-block:8px 12px"><button class="chip" type="button" data-disco="all" aria-pressed="true">Popular releases</button><button class="chip" type="button" data-disco="album" aria-pressed="false">Albums</button><button class="chip" type="button" data-disco="single" aria-pressed="false">Singles and EPs</button></div>
+      <div class="rail" data-disco-list>
+        <article class="card" data-type="album"><div class="cover"><img src="images/weather-for-two.svg" width="300" height="300" alt=""><button class="fab" type="button" data-play="wft" aria-label="Play Weather for Two"></button></div><a class="card-link" href="#/release">Weather for Two</a><p>2027 · Album</p></article>
+        <article class="card" data-type="single"><div class="cover"><img src="images/paper-boats.svg" width="300" height="300" alt=""><button class="fab" type="button" data-play="pb" aria-label="Play Paper Boats"></button></div><a class="card-link" href="#/release">Paper Boats</a><p>2026 · Single</p></article>
+        <article class="card" data-type="single"><div class="cover"><img src="images/salt-window.svg" width="300" height="300" alt=""><button class="fab" type="button" data-play="sw" aria-label="Play Salt on the Window"></button></div><a class="card-link" href="#/release">Salt on the Window</a><p>2025 · Single</p></article>
+        <article class="card" data-type="album"><div class="cover"><img src="images/live-room.svg" width="300" height="300" alt=""><button class="fab" type="button" data-play="r4i" aria-label="Play Ines Calloway in Room 4"></button></div><a class="card-link" href="#/live">Ines Calloway in Room 4</a><p>2025 · Live album</p></article>
+      </div>
+    </section>
+    <section class="wrap sec" aria-labelledby="h-about-artist">
+      <h2 class="h2" id="h-about-artist" style="margin-bottom:12px">About</h2>
+      <a class="about-card" href="#/about?at=people"><img src="images/ines-stage.svg" width="1600" height="640" alt=""><span><b>Ines Calloway</b>Ines writes small songs about weather, ferries and people leaving. She recorded her first album in Room 4 with Teodor Malin over one winter.</span></a>
+    </section>
+    <section class="wrap sec" aria-labelledby="h-also">
+      <div class="sec-head"><h2 class="h2" id="h-also">Also on Driftwire Records</h2><a class="all" href="#/about?at=people">Show all</a></div>
+      <div class="rail">
+        <article class="card person"><div class="cover"><img src="images/artist-pines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">The Marrow Pines</a><p>Artist</p></article>
+        <article class="card person"><div class="cover"><img src="images/artist-tavi.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">Tavi Rourke</a><p>Artist</p></article>
+        <article class="card person"><div class="cover"><img src="images/host-teodor.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Teodor Malin</a><p>Producer</p></article>
+        <article class="card person"><div class="cover"><img src="images/host-wren.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Wren Albescu</a><p>Host, Second Chorus</p></article>
+      </div>
+    </section>
+  </div>
+</div>
 <!-- ============ LIVE ============ -->
 <div data-view="live">
   <section class="wrap page-head">
@@ -938,33 +1136,46 @@ body.has-player { padding-bottom: 88px; }
 
 <!-- ============ MEMBERS ============ -->
 <div data-view="members">
-  <section class="wrap page-head" style="padding-top:64px">
-    <p class="eyebrow muted">Driftwire Members</p>
-    <h1 class="display" style="margin-top:12px">Hear it first.</h1>
-    <p class="lead">Every episode a week early and without ads, a live session each month and presale codes for our shows. Cancel anytime.</p>
-    <div class="actions" style="margin-top:28px"><a class="btn" href="#/join?plan=member">Become a member</a><a class="btn outline" href="#plans">Compare plans</a></div>
+  <section class="site-hero" aria-labelledby="h-members">
+    <img class="site-hero-art" src="images/members-room.svg" width="900" height="900" alt="Illustration: a host at a microphone in front of a window over the city at night">
+    <div class="wrap site-hero-in">
+      <div class="site-hero-copy">
+        <p class="eyebrow muted">Driftwire Members</p>
+        <h1 class="display" id="h-members" style="margin-top:12px">Hear it first.</h1>
+        <p class="lead">Every episode a week early and without ads, a live session each month and presale codes for our shows.</p>
+        <div class="actions"><a class="btn" href="#/join?plan=member">Become a member</a><a class="btn outline" href="#plans">Compare plans</a></div>
+        <p class="fine">Member is $5 a month or $50 a year. Cancel from any member email.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap site-sec center" aria-labelledby="h-perks">
+    <p class="site-label"><svg aria-hidden="true"><use href="#mark"/></svg>Driftwire Members</p>
+    <h2 class="site-title" id="h-perks">Everything we make, a week early</h2>
     <div class="perks">
       <div><svg class="icon" aria-hidden="true"><use href="#i-noads"/></svg><h2 class="h3">No ads</h2><p>Private feeds for every show, in the podcast app you already use.</p></div>
       <div><svg class="icon" aria-hidden="true"><use href="#i-fast"/></svg><h2 class="h3">A week early</h2><p>New episodes reach members seven days before everyone else.</p></div>
       <div><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><h2 class="h3">Room 4 Sessions</h2><p>A short live set every month, the night it is recorded.</p></div>
       <div><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg><h2 class="h3">Presale codes</h2><p>Tickets for tapings and shows before they go on sale.</p></div>
     </div>
+    <div class="actions"><a class="btn" href="#/join?plan=member">Become a member</a><a class="btn outline" href="#plans">Compare plans</a></div>
   </section>
-  <section class="wrap sec" id="plans" aria-labelledby="h-plans">
-    <div class="toolbar"><h2 class="h2" id="h-plans">Pick your plan</h2><div class="billing" role="group" aria-label="Billing period"><button type="button" data-billing="month" aria-pressed="true">Monthly</button><button type="button" data-billing="year" aria-pressed="false">Yearly, 2 months free</button></div></div>
+  <section class="wrap site-sec center" id="plans" aria-labelledby="h-plans" style="padding-top:24px">
+    <h2 class="site-title" id="h-plans">Pick your plan</h2>
+    <p class="lead">Listen free, or join to hear everything first. Change plans whenever you like.</p>
+    <div class="billing" role="group" aria-label="Billing period" style="margin-top:24px"><button type="button" data-billing="month" aria-pressed="true">Monthly</button><button type="button" data-billing="year" aria-pressed="false">Yearly, 2 months free</button></div>
     <div class="plans">
-      <article class="plan" style="--plan:oklch(90% 0.02 260)"><div class="plan-top"><h3 class="h2">Listener</h3><b>Free</b></div><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Every show, in any podcast app</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>The monthly letter</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Room 4 Sessions a month later</li></ul><a class="btn" href="#/join?plan=listener">Join free</a><p class="fine">No card needed.</p></article>
-      <article class="plan" style="--plan:oklch(82% 0.11 350)"><div class="plan-top"><h3 class="h2">Member</h3><b data-price data-month="$5 a month" data-year="$50 a year">$5 a month</b></div><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ad-free feeds for every show</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Episodes a week early</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Room 4 Sessions the same night</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Everything in Listener</li></ul><a class="btn" href="#/join?plan=member">Become a member</a><p class="fine">Cancel from any member email.</p></article>
-      <article class="plan" style="--plan:oklch(82% 0.1 235)"><div class="plan-top"><h3 class="h2">Patron</h3><b data-price data-month="$12 a month" data-year="$120 a year">$12 a month</b></div><ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Presale codes for every show</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your name in the credits once a season</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>15% off vinyl</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Everything in Member</li></ul><a class="btn" href="#/join?plan=patron">Become a patron</a><p class="fine">Cancel from any member email.</p></article>
+      <article class="plan" style="--plan:oklch(84% 0.09 300)"><p class="plan-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Driftwire</p><h3>Listener</h3><p class="plan-price"><b>Free</b><span>No card needed</span></p><hr><ul><li>Every show, in any podcast app</li><li>The monthly letter</li><li>Room 4 Sessions a month later</li></ul><a class="btn" href="#/join?plan=listener">Join free</a><p class="fine">Upgrade whenever you like.</p></article>
+      <article class="plan" style="--plan:oklch(78% 0.21 148)"><span class="plan-tag">Cancel anytime</span><p class="plan-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Driftwire</p><h3>Member</h3><p class="plan-price"><b data-price data-month="$5 a month" data-year="$50 a year">$5 a month</b><span>Monthly or yearly</span></p><hr><ul><li>Ad-free feeds for every show</li><li>Episodes a week early</li><li>Room 4 Sessions the same night</li><li>Everything in Listener</li></ul><a class="btn" href="#/join?plan=member">Become a member</a><p class="fine">Cancel from any member email.</p></article>
+      <article class="plan" style="--plan:oklch(80% 0.12 45)"><span class="plan-tag">Presale codes</span><p class="plan-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Driftwire</p><h3>Patron</h3><p class="plan-price"><b data-price data-month="$12 a month" data-year="$120 a year">$12 a month</b><span>Monthly or yearly</span></p><hr><ul><li>Presale codes for every show</li><li>Your name in the credits once a season</li><li>15% off vinyl</li><li>Everything in Member</li></ul><a class="btn" href="#/join?plan=patron">Become a patron</a><p class="fine">Cancel from any member email.</p></article>
     </div>
-    <p class="fine" style="margin-top:16px">Prices in US dollars. Taxes may apply where you live.</p>
+    <p class="fine" style="margin-top:20px">Prices in US dollars. Taxes may apply where you live.</p>
   </section>
-  <section class="wrap sec blocks" aria-label="Member extras">
+  <section class="wrap blocks" aria-label="Member extras">
     <div class="block" style="--block:oklch(50% 0.2 264)"><div class="stack" aria-hidden="true"><img src="images/live-room.svg" width="300" height="300" alt=""><img src="images/glasshouse-summer.svg" width="300" height="300" alt=""><img src="images/ferry-lights.svg" width="300" height="300" alt=""></div><div><p class="eyebrow">For members</p><h2>Room 4 Sessions, the night they're recorded</h2><p>Once a month an artist plays a short set in our studio. Members hear it that night; everyone else a month later.</p></div></div>
     <div class="block" style="--block:oklch(55% 0.2 38)"><div class="stack" aria-hidden="true"><img src="images/lamplight.svg" width="300" height="300" alt=""><img src="images/second-chorus.svg" width="300" height="300" alt=""><img src="images/low-orbit.svg" width="300" height="300" alt=""></div><div><p class="eyebrow">For patrons</p><h2>Your name in the credits</h2><p>Each season, the host thanks our patrons by name at the end of one episode of the show they pick.</p></div></div>
   </section>
-  <section class="wrap sec" id="faq" aria-labelledby="h-faq">
-    <h2 class="h2" id="h-faq" style="margin-bottom:16px">Questions</h2>
+  <section class="wrap site-sec center" id="faq" aria-labelledby="h-faq">
+    <h2 class="site-title" id="h-faq">Questions</h2>
     <div class="faq">
       <details><summary>How do I listen to the ad-free feeds?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>After you join we email you a private link for each show. Open it on your phone and it adds the feed to the podcast app you already use.</p></details>
       <details><summary>Can I switch plans later?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes. Switch or cancel from the link at the bottom of any member email. Changes start with your next billing date.</p></details>
@@ -975,14 +1186,11 @@ body.has-player { padding-bottom: 88px; }
 
 <!-- ============ JOIN ============ -->
 <div data-view="join">
-  <section class="wrap page-head">
-    <h1 class="h1">Join for free</h1>
-    <p class="lead">It is free to join. Pick a plan now and change it whenever you like.</p>
-  </section>
-  <section class="wrap sec form-grid" aria-label="Sign up">
-    <div>
-      <p class="note" data-rsvp hidden></p>
-      <form class="form" data-form="join" novalidate style="margin-top:20px">
+  <section class="wrap signup" aria-label="Sign up">
+    <a class="signup-mark" href="#/" aria-label="Driftwire home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg></a>
+    <h1 class="h1 s">Sign up to start listening</h1>
+    <p class="note" data-rsvp hidden></p>
+      <form class="form" data-form="join" novalidate>
         <div class="field"><label for="j-name">Your name</label><input class="input" id="j-name" name="name" type="text" autocomplete="name" required aria-describedby="j-name-err"><span class="error" id="j-name-err"></span></div>
         <div class="field"><label for="j-email">Email</label><input class="input" id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="j-email-err"><span class="error" id="j-email-err"></span></div>
         <fieldset><legend>Plan</legend><div class="choices">
@@ -999,11 +1207,11 @@ body.has-player { padding-bottom: 88px; }
         <button class="btn" type="submit">Join Driftwire</button>
       </form>
       <div class="success" data-success="join" hidden role="status"><span class="fab" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><h2 class="h2">You're in.</h2><p>Check your inbox for a link to your feeds. It can take a minute to arrive.</p><p style="margin-top:16px"><a class="btn outline small" href="#/">Back to listening</a></p></div></div>
-    </div>
-    <aside class="box" aria-labelledby="h-next">
+    <p class="signup-alt">Already a member? <a class="link" href="#/contact?topic=other">Find your feeds</a></p>
+    <div class="box" aria-labelledby="h-next">
       <h2 class="h3" id="h-next">What happens next</h2>
       <ol class="steps"><li>We email you a link to your private feeds.</li><li>Open it on your phone to add the feeds to your podcast app.</li><li>Change or cancel your plan from any member email.</li></ol>
-    </aside>
+    </div>
   </section>
 </div>
 
@@ -1011,11 +1219,11 @@ body.has-player { padding-bottom: 88px; }
 <div data-view="about">
   <section class="wrap page-head">
     <p class="eyebrow muted">About</p>
-    <h1 class="h1" style="margin-top:8px">A small studio by the river</h1>
+    <h1 class="h1 s" style="margin-top:8px">A small studio by the river</h1>
     <p class="lead">Driftwire is nine people, two rooms and a lot of microphones in Bristol. We make podcasts we would listen to and put out records by artists we have worked with for years.</p>
   </section>
   <section class="wrap sec"><img class="wide-art" src="images/studio.svg" width="800" height="450" alt="Illustration of the studio: two speakers, a microphone on an arm and a window over the river"></section>
-  <section class="wrap sec two">
+  <section class="wrap two band-light site-band">
     <div class="prose">
       <h2>How we work</h2>
       <p>Every show starts as a conversation in Room 4. We record more than we need, edit slowly and publish on the same day every week, so you always know when the next one lands.</p>
@@ -1035,7 +1243,7 @@ body.has-player { padding-bottom: 88px; }
       <article class="card person"><div class="cover"><img src="images/host-priya.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Priya Venn</a><p>Host, Lamplight</p></article>
       <article class="card person"><div class="cover"><img src="images/host-teodor.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Teodor Malin</a><p>Host, Field Static; producer</p></article>
       <article class="card person"><div class="cover"><img src="images/host-cass.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/show">Cass Oduya</a><p>Host, Low Orbit</p></article>
-      <article class="card person"><div class="cover"><img src="images/artist-ines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">Ines Calloway</a><p>Artist</p></article>
+      <article class="card person"><div class="cover"><img src="images/artist-ines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/artist">Ines Calloway</a><p>Artist</p></article>
       <article class="card person"><div class="cover"><img src="images/artist-pines.svg" width="200" height="200" alt=""></div><a class="card-link" href="#/release">The Marrow Pines</a><p>Artist</p></article>
     </div>
   </section>
@@ -1047,7 +1255,7 @@ body.has-player { padding-bottom: 88px; }
     <h1 class="h1">Get in touch</h1>
     <p class="lead">Pitch a show, book a live taping or ask about an order. We reply within three working days.</p>
   </section>
-  <section class="wrap sec form-grid" aria-label="Contact form">
+  <section class="wrap form-grid band-light site-band" aria-label="Contact form">
     <div>
       <form class="form" data-form="contact" novalidate>
         <div class="field"><label for="c-name">Your name</label><input class="input" id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err"><span class="error" id="c-name-err"></span></div>
@@ -1067,18 +1275,18 @@ body.has-player { padding-bottom: 88px; }
 
 <!-- ============ LEGAL ============ -->
 <div data-view="legal">
-  <section class="wrap page-head"><h1 class="h1">Privacy and terms</h1><p class="lead">Last updated March 1, 2027. Plain words, short sections.</p></section>
-  <section class="wrap sec legal">
+  <section class="wrap page-head"><h1 class="h1 m">Privacy and terms</h1><p class="lead">Last updated March 1, 2027. Plain words, short sections.</p></section>
+  <section class="wrap band-light site-band" aria-label="Privacy and terms"><div class="legal">
     <div class="prose" id="privacy"><h2>Privacy</h2><p>We collect your name and email when you join or write to us, and your plan if you pay. We count listens per episode without tying them to you. We do not sell or share your details with advertisers.</p><p>Payments are handled by our payment provider; we never see your card number. Ask us to delete your data at any time from the contact page.</p></div>
     <div class="prose" id="terms"><h2>Terms</h2><p>Our shows and records are for personal listening. Membership renews each month or year until you cancel, and you keep access until the end of the period you paid for.</p><p>Private feeds are for one person. If a feed is shared publicly we will replace it and send you the new link.</p></div>
-  </section>
+  </div></section>
 </div>
 
 <!-- ============ 404 ============ -->
 <div data-view="404">
   <section class="wrap notfound">
     <p class="display" aria-hidden="true">404</p>
-    <h1 class="h1">This page went quiet.</h1>
+    <h1 class="h1 m">This page went quiet.</h1>
     <p class="lead">The link may be old or the page has moved. Try the home page, or browse everything we make.</p>
     <div class="actions"><a class="btn" href="#/">Go home</a><a class="btn outline" href="#/library">Browse</a></div>
   </section>
@@ -1139,6 +1347,8 @@ body.has-player { padding-bottom: 88px; }
     "host-teodor": "images/host-teodor.svg",
     "host-wren": "images/host-wren.svg",
     "lamplight": "images/lamplight.svg",
+    "paper-boats": "images/paper-boats.svg",
+    "salt-window": "images/salt-window.svg",
     "live-room": "images/live-room.svg",
     "low-orbit": "images/low-orbit.svg",
     "pantry-tapes": "images/pantry-tapes.svg",
@@ -1150,8 +1360,10 @@ body.has-player { padding-bottom: 88px; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  // A script error must never blank the page: without the js class every view shows as plain content.
+  try {
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- Storage (sandbox-safe) ---------- */
@@ -1162,7 +1374,7 @@ body.has-player { padding-bottom: 88px; }
   };
 
   /* ---------- Toast ---------- */
-  const toastEl = $("#toast");
+  const toastEl = one("#toast");
   let toastTimer;
   function toast(text) {
     clearTimeout(toastTimer);
@@ -1172,11 +1384,11 @@ body.has-player { padding-bottom: 88px; }
   }
 
   /* ---------- Theme: dark by default regardless of the system setting; light behind the toggle ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   function syncTheme() {
     const dark = root.dataset.theme !== "light";
     themeButton.setAttribute("aria-label", dark ? "Switch to light colors" : "Switch to dark colors");
-    $("use", themeButton).setAttribute("href", dark ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", dark ? "#i-sun" : "#i-moon");
   }
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   root.dataset.theme = store.get("driftwire-theme") === "light" ? "light" : "dark";
@@ -1188,10 +1400,12 @@ body.has-player { padding-bottom: 88px; }
   });
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
-  const parentOf = { show: "library", episode: "library", release: "library", join: "members" };
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const parentOf = { show: "library", episode: "library", release: "library", artist: "library", join: "members" };
+  // Membership and company pages use the marketing-site shell; sign-up has no header at all.
+  const shellOf = { members: "site", about: "site", contact: "site", legal: "site", join: "bare" };
   const homeTitle = document.title;
-  const promo = $(".promo");
+  const promo = one(".promo");
   let current = null;
   function parse(hash) {
     if (!hash || !hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
@@ -1203,10 +1417,12 @@ body.has-player { padding-bottom: 88px; }
     if (current) current.classList.remove("is-active");
     current = views.get(name);
     current.classList.add("is-active");
-    document.title = name === "home" ? homeTitle : `${$("h1", current).textContent.replace(/\.$/, "")} · Driftwire`;
-    promo.hidden = name === "members" || name === "join";
+    document.title = name === "home" ? homeTitle : `${one("h1", current).textContent.replace(/\.$/, "")} · Driftwire`;
+    root.dataset.shell = shellOf[name] || "app";
+    promo.hidden = root.dataset.shell !== "app";
+    closeMenus();
     const section = parentOf[name] || name;
-    $$(".nav a, .tabbar a, .sheet nav a").forEach((a) => {
+    all(".nav a, .tabbar a, .sheet nav a").forEach((a) => {
       const href = a.getAttribute("href");
       if (parse(href).view === section && !href.includes("?")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -1247,13 +1463,13 @@ body.has-player { padding-bottom: 88px; }
   }
 
   /* ---------- Menu sheet (below 960px) ---------- */
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
 
   /* ---------- Home: the top wash takes the color of the shortcut under the pointer ---------- */
-  const homeTop = $("#home-top");
-  $$("[data-tint]").forEach((el) => {
+  const homeTop = one("#home-top");
+  all("[data-tint]").forEach((el) => {
     const tint = () => homeTop.style.setProperty("--wash", el.dataset.tint);
     el.addEventListener("pointerenter", tint);
     el.addEventListener("focusin", tint);
@@ -1261,19 +1477,19 @@ body.has-player { padding-bottom: 88px; }
 
   /* ---------- Library sidebar chips ---------- */
   let sideKind = "";
-  $$("[data-side]").forEach((chip) => chip.addEventListener("click", () => {
+  all("[data-side]").forEach((chip) => chip.addEventListener("click", () => {
     sideKind = sideKind === chip.dataset.side ? "" : chip.dataset.side;
-    $$("[data-side]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.side === sideKind)));
-    $$(".side-list li").forEach((li) => { li.hidden = Boolean(sideKind) && li.dataset.kind !== sideKind; });
+    all("[data-side]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.side === sideKind)));
+    all(".side-list li").forEach((li) => { li.hidden = Boolean(sideKind) && li.dataset.kind !== sideKind; });
   }));
 
   /* ---------- Search and the browse page: kind chips, mood tiles, text search, sort ---------- */
-  const headerSearch = $("#q");
-  const pageSearch = $("#lib-q");
+  const headerSearch = one("#q");
+  const pageSearch = one("#lib-q");
   const library = (() => {
-    const grid = $("[data-lib]");
+    const grid = one("[data-lib]");
     const cards = [...grid.children];
-    const tiles = $$("[data-view='library'] .tile");
+    const tiles = all("[data-view='library'] .tile");
     const topicOf = (tile) => new URLSearchParams(tile.getAttribute("href").split("?")[1]).get("topic");
     const topicNames = Object.fromEntries(tiles.map((tile) => [topicOf(tile), tile.firstChild.textContent.trim()]));
     let kind = "all", topic = "";
@@ -1287,19 +1503,19 @@ body.has-player { padding-bottom: 88px; }
         card.hidden = !match;
         if (match) shown += 1;
       });
-      $$("[data-kind-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.kindFilter === kind)));
+      all("[data-kind-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.kindFilter === kind)));
       tiles.forEach((tile) => { if (topic && topicOf(tile) === topic) tile.setAttribute("aria-current", "page"); else tile.removeAttribute("aria-current"); });
       const label = `${shown} ${shown === 1 ? "result" : "results"}`;
-      $("[data-lib-count]").textContent = `${label}${topic ? ` in ${topicNames[topic]}` : ""}${term ? ` for "${pageSearch.value.trim()}"` : ""}`;
-      $("[data-empty='lib']").hidden = shown > 0;
+      one("[data-lib-count]").textContent = `${label}${topic ? ` in ${topicNames[topic]}` : ""}${term ? ` for "${pageSearch.value.trim()}"` : ""}`;
+      one("[data-empty='lib']").hidden = shown > 0;
     }
-    $$("[data-kind-filter]").forEach((chip) => chip.addEventListener("click", () => { kind = chip.dataset.kindFilter; render(); }));
-    $("#lib-sort").addEventListener("change", (event) => {
+    all("[data-kind-filter]").forEach((chip) => chip.addEventListener("click", () => { kind = chip.dataset.kindFilter; render(); }));
+    one("#lib-sort").addEventListener("change", (event) => {
       const az = event.target.value === "az";
-      const title = (card) => $(".card-link", card).textContent;
+      const title = (card) => one(".card-link", card).textContent;
       cards.slice().sort((a, b) => (az ? title(a).localeCompare(title(b)) : b.dataset.date.localeCompare(a.dataset.date))).forEach((card) => grid.append(card));
     });
-    $("[data-clear]").addEventListener("click", () => { kind = "all"; topic = ""; pageSearch.value = headerSearch.value = ""; render(); });
+    one("[data-clear]").addEventListener("click", () => { kind = "all"; topic = ""; pageSearch.value = headerSearch.value = ""; render(); });
     return {
       render,
       apply(params) {
@@ -1326,7 +1542,7 @@ body.has-player { padding-bottom: 88px; }
   let follows;
   try { follows = new Set(JSON.parse(store.get(FOLLOW_KEY) || "[]")); } catch { follows = new Set(); }
   function renderFollows() {
-    $$("[data-follow]").forEach((button) => {
+    all("[data-follow]").forEach((button) => {
       const on = follows.has(button.dataset.follow);
       button.setAttribute("aria-pressed", String(on));
       if (button.dataset.on) button.textContent = on ? button.dataset.on : button.dataset.off;
@@ -1344,11 +1560,32 @@ body.has-player { padding-bottom: 88px; }
   });
   renderFollows();
 
-  /* ---------- Copy a feed link (clipboard can be blocked in a sandbox) ---------- */
+  /* ---------- "More" menus: copy a link, go to a related page ---------- */
+  function closeMenus() {
+    all("[data-more][aria-expanded='true']").forEach((button) => { button.setAttribute("aria-expanded", "false"); button.nextElementSibling.hidden = true; });
+  }
+  document.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-more]");
+    if (toggle) {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      closeMenus();
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.nextElementSibling.hidden = !open;
+      if (open) one("button, a", toggle.nextElementSibling).focus();
+      return;
+    }
+    if (!event.target.closest(".more-menu") || event.target.closest(".more-menu button, .more-menu a")) closeMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    const open = one("[data-more][aria-expanded='true']");
+    if (event.key === "Escape" && open) { closeMenus(); open.focus(); }
+  });
+
+  /* ---------- Copy a link (clipboard can be blocked in a sandbox) ---------- */
   document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-copy]");
     if (!button) return;
-    try { await navigator.clipboard.writeText(button.dataset.copy); toast("Feed link copied"); } catch { toast(`Feed link: ${button.dataset.copy}`); }
+    try { await navigator.clipboard.writeText(button.dataset.copy); toast(button.dataset.copied || "Link copied"); } catch { toast(`Link: ${button.dataset.copy}`); }
   });
 
   /* ---------- Player. The clock is simulated: with real files, drive the same UI from an <audio> element's events ---------- */
@@ -1367,17 +1604,20 @@ body.has-player { padding-bottom: 88px; }
     r4: ["The Marrow Pines in Room 4", "Room 4 Sessions", "live-room", 1460],
     gs: ["Glasshouse Summer", "The Marrow Pines", "glasshouse-summer", 214],
     fl: ["Ferry Lights", "Tavi Rourke", "ferry-lights", 247],
+    pb: ["Paper Boats", "Ines Calloway", "paper-boats", 245],
+    sw: ["Salt on the Window", "Ines Calloway", "salt-window", 201],
+    r4i: ["Ines Calloway in Room 4", "Room 4 Sessions", "live-room", 1320],
     wft: [null, "Ines Calloway", "weather-for-two", 0], // an album: titles and lengths come from the track list
   };
-  const albumRows = $$("#wft-tracks .track");
-  const player = $("#player");
-  const ui = { title: $("#pl-title"), sub: $("#pl-sub"), cover: $("#pl-cover"), now: $("#pl-now"), total: $("#pl-total"), range: $("#pl-range"), toggle: $("#pl-toggle") };
-  const epRange = $("[data-ep-range]");
-  const epNow = $("[data-ep-now]");
-  const npBar = $("[data-np-bar]");
-  const chapters = $$("[data-chapter]");
+  const albumRows = all("#wft-tracks .track");
+  const player = one("#player");
+  const ui = { title: one("#pl-title"), sub: one("#pl-sub"), cover: one("#pl-cover"), now: one("#pl-now"), total: one("#pl-total"), range: one("#pl-range"), toggle: one("#pl-toggle") };
+  const epRange = one("[data-ep-range]");
+  const epNow = one("[data-ep-now]");
+  const npBar = one("[data-np-bar]");
+  const chapters = all("[data-chapter]");
   const speeds = [1, 1.25, 1.5, 2];
-  const state = { key: null, track: 0, duration: 0, position: 0, playing: false, speed: 1 };
+  const state = { key: null, track: 0, duration: 0, position: 0, playing: false, speed: 1, shuffle: false };
   let clock = null;
   const format = (seconds) => {
     const s = Math.max(0, Math.round(seconds));
@@ -1391,8 +1631,8 @@ body.has-player { padding-bottom: 88px; }
     Object.assign(state, { key, track, position: 0 });
     if (key === "wft") {
       const row = albumRows[track];
-      ui.title.textContent = $(".t-title", row).textContent;
-      state.duration = toSeconds($(".t-dur", row).textContent);
+      ui.title.textContent = one(".t-title", row).textContent;
+      state.duration = toSeconds(one(".t-dur", row).textContent);
     } else {
       ui.title.textContent = item[0];
       state.duration = item[3];
@@ -1413,7 +1653,12 @@ body.has-player { padding-bottom: 88px; }
   function tick() {
     state.position += 0.25 * state.speed;
     if (state.position >= state.duration) {
-      if (state.key === "wft" && state.track < albumRows.length - 1) { load("wft", state.track + 1); render(); return; }
+      if (state.key === "wft" && (state.shuffle || state.track < albumRows.length - 1)) {
+        const next = state.shuffle ? (state.track + 1 + Math.floor(Math.random() * (albumRows.length - 1))) % albumRows.length : state.track + 1;
+        load("wft", next);
+        render();
+        return;
+      }
       state.position = state.duration;
       setPlaying(false);
       return;
@@ -1437,18 +1682,18 @@ body.has-player { padding-bottom: 88px; }
     }
   }
   function render() {
-    $$("[data-play]").forEach((button) => {
+    all("[data-play]").forEach((button) => {
       const on = state.playing && button.dataset.play === state.key && (!button.dataset.track || Number(button.dataset.track) - 1 === state.track);
       button.classList.toggle("is-playing", on);
       button.setAttribute("aria-pressed", String(on));
-      const label = $("[data-label]", button);
+      const label = one("[data-label]", button);
       if (label) label.textContent = on ? "Pause" : "Play";
     });
-    $$(".track").forEach((row) => {
-      const button = $("[data-play]", row);
+    all(".track").forEach((row) => {
+      const button = one("[data-play]", row);
       row.classList.toggle("is-current", button.dataset.play === state.key && Number(button.dataset.track) - 1 === state.track);
     });
-    $$(".ep[data-key]").forEach((row) => row.classList.toggle("is-current", row.dataset.key === state.key));
+    all(".ep[data-key]").forEach((row) => row.classList.toggle("is-current", row.dataset.key === state.key));
     ui.toggle.setAttribute("aria-label", state.playing ? "Pause" : "Play");
     ui.toggle.classList.toggle("is-playing", state.playing);
     renderTime();
@@ -1469,19 +1714,24 @@ body.has-player { padding-bottom: 88px; }
   });
   ui.toggle.addEventListener("click", () => setPlaying(!state.playing));
   ui.range.addEventListener("input", () => seek(Number(ui.range.value)));
-  $$("[data-seek]").forEach((button) => button.addEventListener("click", () => seek(state.position + Number(button.dataset.seek))));
-  $$("[data-ep-seek]").forEach((button) => button.addEventListener("click", () => { ensureEpisode(); seek(state.position + Number(button.dataset.epSeek)); }));
+  all("[data-seek]").forEach((button) => button.addEventListener("click", () => seek(state.position + Number(button.dataset.seek))));
+  all("[data-ep-seek]").forEach((button) => button.addEventListener("click", () => { ensureEpisode(); seek(state.position + Number(button.dataset.epSeek)); }));
   epRange.addEventListener("input", () => { ensureEpisode(); seek(Number(epRange.value)); });
   chapters.forEach((button) => button.addEventListener("click", () => {
     if (state.key !== "sc48") load("sc48");
     seek(Number(button.dataset.chapter));
     setPlaying(true);
   }));
-  $$("[data-speed]").forEach((button) => button.addEventListener("click", () => {
-    state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
-    $$("[data-speed-val]").forEach((value) => { value.textContent = `${state.speed}×`; });
+  all("[data-shuffle]").forEach((button) => button.addEventListener("click", () => {
+    state.shuffle = !state.shuffle;
+    all("[data-shuffle]").forEach((b) => b.setAttribute("aria-pressed", String(state.shuffle)));
+    toast(state.shuffle ? "Shuffle on" : "Shuffle off");
   }));
-  $("#pl-close").addEventListener("click", () => {
+  all("[data-speed]").forEach((button) => button.addEventListener("click", () => {
+    state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
+    all("[data-speed-val]").forEach((value) => { value.textContent = `${state.speed}×`; });
+  }));
+  one("#pl-close").addEventListener("click", () => {
     setPlaying(false);
     state.key = null;
     player.hidden = true;
@@ -1490,49 +1740,55 @@ body.has-player { padding-bottom: 88px; }
   });
 
   /* ---------- Show page: newest or oldest first, and "Show more" ---------- */
-  const episodeList = $("[data-eps]");
+  const episodeList = one("[data-eps]");
   const episodeRows = [...episodeList.children];
   const extraRows = episodeRows.filter((row) => row.classList.contains("extra"));
-  const moreButton = $("[data-more-eps]");
+  const moreButton = one("[data-more-eps]");
   const revealAll = () => { extraRows.forEach((row) => { row.hidden = false; }); moreButton.parentElement.hidden = true; };
   extraRows.forEach((row) => { row.hidden = true; });
   moreButton.addEventListener("click", revealAll);
-  $$("[data-ep-sort]").forEach((chip) => chip.addEventListener("click", () => {
-    $$("[data-ep-sort]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+  all("[data-ep-sort]").forEach((chip) => chip.addEventListener("click", () => {
+    all("[data-ep-sort]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
     revealAll();
     (chip.dataset.epSort === "old" ? episodeRows.slice().reverse() : episodeRows).forEach((row) => episodeList.append(row));
+  }));
+
+  /* ---------- Artist: discography chips ---------- */
+  all("[data-disco]").forEach((chip) => chip.addEventListener("click", () => {
+    all("[data-disco]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    all("[data-disco-list] > .card").forEach((card) => { card.hidden = chip.dataset.disco !== "all" && card.dataset.type !== chip.dataset.disco; });
   }));
 
   /* ---------- Live: filter by kind of event, hide empty months ---------- */
   function filterLive(type) {
     const active = ["all", "taping", "concert", "online"].includes(type) ? type : "all";
-    $$("[data-live-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.liveFilter === active)));
-    $$("[data-months] .events").forEach((list) => {
+    all("[data-live-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.liveFilter === active)));
+    all("[data-months] .events").forEach((list) => {
       let shown = 0;
-      $$(".event", list).forEach((row) => { const match = active === "all" || row.dataset.type === active; row.hidden = !match; if (match) shown += 1; });
+      all(".event", list).forEach((row) => { const match = active === "all" || row.dataset.type === active; row.hidden = !match; if (match) shown += 1; });
       list.hidden = shown === 0;
       list.previousElementSibling.hidden = shown === 0;
     });
   }
-  $$("[data-live-filter]").forEach((chip) => chip.addEventListener("click", () => filterLive(chip.dataset.liveFilter)));
+  all("[data-live-filter]").forEach((chip) => chip.addEventListener("click", () => filterLive(chip.dataset.liveFilter)));
 
   /* ---------- Members: monthly or yearly prices ---------- */
-  $$("[data-billing]").forEach((button) => button.addEventListener("click", () => {
+  all("[data-billing]").forEach((button) => button.addEventListener("click", () => {
     const yearly = button.dataset.billing === "year";
-    $$("[data-billing]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    $$("[data-price]").forEach((price) => { price.textContent = yearly ? price.dataset.year : price.dataset.month; });
+    all("[data-billing]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    all("[data-price]").forEach((price) => { price.textContent = yearly ? price.dataset.year : price.dataset.month; });
   }));
 
   /* ---------- Join: plan and event from the URL (#/join?plan=member&event=chorus-live) ---------- */
   function prefillJoin(params) {
     const plan = params.get("plan");
-    const radio = plan && $(`input[name="plan"][value="${CSS.escape(plan)}"]`);
+    const radio = plan && one(`input[name="plan"][value="${CSS.escape(plan)}"]`);
     if (radio) radio.checked = true;
     const event = params.get("event");
-    const row = event && $(`[data-event="${CSS.escape(event)}"]`);
-    const note = $("[data-rsvp]");
+    const row = event && one(`[data-event="${CSS.escape(event)}"]`);
+    const note = one("[data-rsvp]");
     note.hidden = !row;
-    if (row) note.textContent = `You're signing up for ${$("h3, h4", row).textContent}. We'll email your RSVP or presale code.`;
+    if (row) note.textContent = `You're signing up for ${one("h3, h4", row).textContent}. We'll email your RSVP or presale code.`;
   }
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
@@ -1543,7 +1799,7 @@ body.has-player { padding-bottom: 88px; }
     const error = document.getElementById(field.getAttribute("aria-describedby"));
     if (!error) return true;
     let problem = "";
-    if (field.matches("fieldset")) problem = $("input:checked", field) ? "" : "Choose at least one.";
+    if (field.matches("fieldset")) problem = one("input:checked", field) ? "" : "Choose at least one.";
     else {
       const key = Object.keys(messages).find((k) => field.validity[k]);
       if (key) problem = field.type === "checkbox" ? "Please tick this box to continue." : field.tagName === "SELECT" ? "Please choose one." : messages[key];
@@ -1552,17 +1808,17 @@ body.has-player { padding-bottom: 88px; }
     field.setAttribute("aria-invalid", String(Boolean(problem)));
     return !problem;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
     fields.forEach((field) => field.addEventListener(field.matches("fieldset, [type=checkbox], select") ? "change" : "blur", () => checkField(field)));
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.textContent;
     button.addEventListener("click", (event) => {
       event.preventDefault();
       if (!fields.map(checkField).every(Boolean)) {
         const first = fields.find((f) => f.getAttribute("aria-invalid") === "true");
-        (first?.matches("fieldset") ? $("input", first) : first)?.focus();
+        (first?.matches("fieldset") ? one("input", first) : first)?.focus();
         return;
       }
       button.disabled = true;
@@ -1580,6 +1836,10 @@ body.has-player { padding-bottom: 88px; }
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
   render();
+  } catch (error) {
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

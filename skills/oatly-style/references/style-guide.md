@@ -1,6 +1,6 @@
 # Style guide: Oatly style
 
-The look in one sentence: a site laid on grid paper inside a thin-lined window, built from bordered tiles with colored category stickers, shouted in hand-cut condensed capitals and annotated with marker doodles.
+The look in one sentence: a browser-window bar floating over open white pages, heavy condensed capitals over typewriter text, a home page that is a framed canvas of hard-shadowed tiles on grid paper, and black ink stickers, pointing hands and pink marker notes for jokes.
 
 ## Tokens
 
@@ -8,76 +8,78 @@ All values live as CSS custom properties on `:root` in `assets/template.html`, a
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--mat` / `--grid` | warm cream / soft tan lines | near-black / faint warm lines | the grid paper outside the window and in tile zones |
-| `--bg` | paper white with a cream cast | warm near-black | the inside of the window |
-| `--surface` / `--surface-2` | white / pale cream | one and two steps lighter | caption strips, inputs, cards / hover |
-| `--text` / `--text-muted` | ink / warm gray | paper / light warm gray | everything readable / leads and metadata |
-| `--line` | ink | paper | every frame line, tile border and drawing stroke |
-| `--line-soft` | light tan | dark tan | dividers inside lists only |
-| `--accent` / `--accent-text` | ink / paper | paper / ink | primary buttons, the ticker, pressed chips |
-| `--tag-*` | six pastel stickers | the same pastels | category tags, stickers, swatches; text on them is always `--tag-text` (dark) |
-| `--panel-*` | seven bright flat fills | seven deep fills | the media area of tiles, the poster, art panels |
-| `--panel-ink` / `--panel-ink-text` | ink / paper | paper / ink | type tiles (one giant phrase, no drawing) |
-| `--focus` / `--danger` | blue / red | lighter blue / lighter red | focus rings / form errors |
+| `--bg` / `--surface` | white | warm near-black | every open page, caption strips, buttons, inputs |
+| `--cream` | white with a cream cast | one step lighter than the page | inside the home window |
+| `--mat` / `--grid` | near-white / faint gray-green lines | near-black / faint lines | the 12px grid paper outside the home window; team zones |
+| `--surface-2` | light gray | dark gray | hover and the current tab |
+| `--studio` | light warm gray | dark warm gray | the backdrop behind recipe and journal pictures |
+| `--text` / `--text-muted` / `--line` | black / gray / black | paper / light gray / paper | type and every 1px line |
+| `--accent` / `--accent-text` | black / white | paper / black | solid buttons, topic blocks, the jump blocks, ink tags |
+| `--tag-*` | gray, pink, orange, blue, lilac, green | the same | category tags, the current menu item tint, the hands, the pink band; text on them is `--tag-text` |
+| `--panel-deep` | deep green | deeper green | the home hero and photo-like promo tiles, with white type |
+| `--panel-*` | seven bright flat fills | seven deep fills | tile media and the colors drawings are filled with |
+| `--scribble` | pink marker | lighter pink | long-read stamps, hollow numbers, outlined "bubble" words |
 
-Tags are stickers: the same light pastel in both themes, so they pop on dark panels. Panels change with the theme because drawings on them use `currentColor`.
+One category, one tag color, everywhere: products gray, recipes pink, stories orange, planet lilac, other blue. The same color tints the current link in the menu row and the current filter tab.
 
 ## Typography
 
-- Two families. **Bahiana** (display, one weight) for every headline, number, price and handwritten note. **Archivo** (variable weight and width) for body text, labels and controls.
-- Display text is always uppercase (set with CSS, written in normal case), line-height 0.82 to 0.9, letter-spacing 0.01em, and thickened with `-webkit-text-stroke: 0.025em currentColor` so the hand-cut letters read heavy. That stroke is part of the face; keep it.
-- Sizes: display 72 to 216px (once per page, the home poster), H1 60 to 152px, H2 44 to 92px, H3 30 to 44px. These sizes look enormous in pixels but the face is narrow, so a headline still fits in half the width.
-- Labels: Archivo at `font-stretch: 85%`, weight 650, uppercase, 0.05em tracking, 12 to 14px. Used for nav, tile titles, tags, buttons, field labels and the path in the window bar.
-- Body: Archivo 17px, line-height 1.55. Leads are 17 to 21px. Never set paragraphs in the display face.
-- Headlines are short claims with a period: "Fermented slowly. Eaten fast." Prices in the display face: "$9".
+- Three families with fixed jobs. **Anton** (display, one weight) for headlines, prices and big numbers. **Chivo Mono** for everything else: body, the menu row, breadcrumbs, captions, tags, buttons, labels, fields, and the recipe title. **Instrument Serif** only on long reads (the plan and report view): titles, section heads, big numerals and the interrupting sentence.
+- Display headlines are uppercase at 0.96 to 1 line height with no extra tracking: the face's capitals are 0.86em tall, so tighter leading makes lines touch. Every line keeps a thin visible gap. Sizes at 1440px: page shouts (home hero, FAQ, about) about 160px, page titles 96 to 124px, section heads ("...Orders") about 80px, card titles 28 to 44px. Product titles and in-page subheads ("Crunchy all the way through.") stay in mixed case at 80px and 28 to 40px.
+- Chivo Mono runs at 16px for body and 17px for leads, 14px for the menu row and buttons, 13px for captions, tags and breadcrumbs. Labels are uppercase with no extra tracking; weight stays 400 except prices, quantities and bold lead-ins.
+- The recipe title is the one big headline in Chivo Mono: uppercase, about 64px, regular weight, centered.
+- Headlines are short claims: "Fermented slowly. Eaten fast." Section heads start with an ellipsis when they finish a sentence above them ("Most days, people write to us about..." then "...Orders").
 
 ## Spacing, layout and radius
 
-- The window: the page sits on grid paper (16px squares), inset 22px on desktop, 12px on tablets and 0 on phones. The frame is 1.5px ink lines; its width caps at 1680px so wide screens show more paper.
-- Inside, content runs edge to edge in full-width bands separated by 1.5px lines. Side padding is 16 to 40px. There is no centered narrow column except for legal prose (68 characters).
-- Tile zones put the grid paper back behind a 12-column bento grid (6 columns on tablets, 2 on phones) with 14 to 26px gaps and rows of 128 to 166px.
-- Radius: 0 for tiles, panels and frames; 2px for buttons, inputs and tags. Only stickers and avatars are round.
-- Vertical rhythm comes from the bands, not from big empty margins: 28 to 64px of padding per band.
+- Open pages: white, full width, side padding 16 to 64px. Sections are separated by space, not by boxes; long text sits in columns of 40 to 60 characters, accordions in a 760px column.
+- The window bar floats 21px from the top and sides (12px on tablets, flush on phones), sticks while you scroll, and carries a 2px hard shadow.
+- The home view is the only framed page: grid paper outside (12px squares), a 1px window frame inset 21px, the bar inside the frame, a hero tile that fills the first screen, then a 4-column bento on cream (2 columns on phones) with 37px gaps and square rows.
+- The footer is a full-width table of link cells (back-to-top cell, halves, quarters) above a row of small icon cells. No wordmark.
+- Radius is 0 everywhere, with two exceptions: the dashed note box (16px) and the one black "Show more" pill on the home canvas. Stickers, avatars and the circled step numbers are round.
 
 ## Surfaces and depth
 
-- Everything is flat. A tile is a 1.5px ink border, a flat panel color and a white caption strip.
-- Depth is a hard offset shadow: `4px 4px 0` in the line color, shown when a tile is hovered, a pack option is chosen, or an index card is pinned. Overlays use `8px 8px 0`.
-- No gradients, blur, glass or soft shadows. The only translucency is the jar glass in drawings and the tape strips.
+- Flat. Lines are 1px. Depth is a hard offset shadow in the line color: 2px on every tile, the window bar, outlined buttons and the summary box; 4px when a tile is hovered.
+- Textures are print-like and visible at a glance: a mottled gray paper on the FAQ, contact and long-read pages, a black mottled grain over the whole about page, a pink grain band on shop and product pages. No gradients, blur or glass.
 
 ## Signature elements
 
 Keep at least four on every page.
 
-1. **The window.** Grid paper outside, a thin-lined frame, and a sticky bar of square cells: the brand mark, a path cell ("Jarful / Shop / Loud Dill Spears"), the theme toggle, the basket with a sticker count. Under it a row of evenly spaced uppercase links. A mat of grid paper covers the inset above the bar, so content scrolls under the frame's edge.
-2. **Bento tiles with category stickers.** A bordered tile, a flat colored media area with one drawing (or one giant phrase), and a caption strip: an uppercase title on the left, a colored tag on the right. The whole tile is one link and lifts with a hard shadow on hover.
-3. **Hand-cut giant type.** Condensed capitals at poster size, used for headlines, numbers, prices, the footer wordmark and the type tiles.
-4. **Marker doodles and annotations.** Drawings with one marker line, plus scribbles laid over the layout: a wavy underline under one word, a hand-drawn ring around the current nav item and step numbers, curved arrows with a handwritten note, a scalloped sticker ("21 days in the crock").
-5. **Ruled cells.** Steps, stats, contact details, the footer and the timeline are tables of equal cells divided by the same 1.5px lines as the frame.
-6. **Small props.** Tape strips on a pinned note, a rotated index card in page heads, a hatch-filled spacer tile, an ink ticker strip.
+1. **The browser bar.** A home cell, a breadcrumb path cell ("> Shop > Loud Dill Spears") sized to its text, empty space, then square icon cells (contact, basket with count, theme, a triangle that hides the menu row). Under it five evenly spaced uppercase links; the current one sits on a block tinted with its category color.
+2. **The framed home canvas.** Grid paper, a 1px window, a full-width hero tile with white display type over a deep picture, and a bento of 1px tiles with a 2px hard shadow, a white caption strip (title left, colored tag right), dot-pattern filler tiles and one centered mission statement with an outlined button.
+3. **Heavy condensed capitals over typewriter text.** Anton shouts, Chivo Mono talks. Never swap them.
+4. **Cut-outs on white.** Products stand alone on the page with no card, panel or border, a small centered name and price under each.
+5. **Black and outlined blocks.** Solid black square blocks for big choices (FAQ jumps, contact topics), outlined buttons with a hard shadow for secondary actions, solid black for the main one.
+6. **Stickers, hands and lettering.** A black scalloped sticker with white display text on a product or a plan, a cut-out pointing hand with a white edge beside the choices, hand-lettered marker words in the first cell of the shop, and on long reads a pink hand-drawn ring stamp and hollow pink numbers.
+7. **The black about page.** One mottled black page from the head to the links: a centered white display line with tossed white-line drawings, drop-cap paragraphs joined by thin connector lines, one big white ink drawing, and a scattered collage of pictures with small captions.
 
 ## Components
 
-- **Window bar:** 52px cells. Cells are square except the path cell, which takes the rest. On screens under 860px the link row hides and a menu cell opens a full-window sheet with giant links, each with its tag.
-- **Poster:** the home hero. A full-width panel, a display headline with one underlined word, one lead sentence, a large drawing, a sticker, a handwritten note with an arrow, and a caption strip linking to the newest thing with its tag.
-- **Ticker:** an ink strip of short promises in labels, separated by four-point stars, scrolling slowly; it pauses on hover and stops with reduced motion.
-- **Tile kinds:** drawing tile, type tile (ink panel, one phrase), quote tile (cream panel, a short quote in the display face), form tile (newsletter), manifesto (a pinned paper note with uppercase text and one button), hatch spacer.
-- **Product tile:** drawing on a panel (4:5), caption with name and price, then a foot with the category tag and an ink "Add" button.
-- **Page head:** a giant H1 with a lead, and an optional index card (rotated 1.5 degrees, hard shadow, a tag and one sentence).
-- **Toolbar:** filter chips (outlined, a small swatch of the category color; pressed chips are ink) and a count.
-- **Rows:** FAQ and product details as full-width ruled rows with a plus that turns into a cross.
-- **Forms:** uppercase labels above 48px fields with a 1.5px ink border; errors under the field; a green success sticker replaces the form.
-- **Footer:** the brand name as a giant wordmark, a grid of link cells with a back-to-top cell, and one line of small print.
+- **Window bar:** cells 44px; the menu row 46px links with a 4px inset tint block. Under 860px the menu row and the home cell hide and a menu cell opens on the left.
+- **Menu sheet:** full window, white, small uppercase links in rows, sub-links indented with ">", the current one tinted, a row of icon cells at the bottom.
+- **Hero tile:** deep panel, a large drawing, a small brand stamp top left, the display headline bottom left in white, a caption strip with the newest thing and its tag. The whole tile is one link.
+- **Tile kinds:** picture tile, type tile (black panel, words in white label boxes), letter tile (newsletter), mission statement (no frame), dot filler.
+- **Tabs:** centered plain uppercase words; the pressed one sits on a tinted block.
+- **Cut-out product:** drawing, name, price, a small outlined "Add" button.
+- **Product page:** mixed-case title, lead, price, pack options as small outlined squares (the chosen one has a 2px line), version thumbnails (the current one on gray, others get a dashed outline on hover), quantity stepper, black button; the big drawing on the right with a black sticker. Then two columns of subheads and text with a dashed note box, the accordion, related cut-outs and the pink band.
+- **About:** everything on black grain; white 1px connector lines run between blocks; pictures in the collage keep their own light backdrops with black lines.
+- **Journal:** a lead story (big picture, display title, excerpt and date to the right) and a 4-column grid of stories with an image, a display title, two lines of text and a "Category · date" line; black "View more" button.
+- **Recipe:** split head (centered tags, mono title, date, skill and serving facts, chips; picture on the studio backdrop), "All you need" with amounts and checkboxes, a "How it goes" list with circled numbers and small subheads, one sentence highlighted in ink, "More from" thumbnails.
+- **Rows:** questions in 14px mono between 1px rules, a bold plus that turns into a cross.
+- **Forms:** uppercase labels above 48px fields with a 1px line; errors under the field in reserved space; a green success box with a hard shadow replaces the form.
+- **Footer:** link cells and icon cells, one line of small print.
 
 ## Do and don't
 
-- Do give every content category one tag color and keep it everywhere (tile, chip swatch, menu). Don't use tag colors decoratively.
-- Do put one drawing or one phrase in a tile. Don't crowd a tile with text; the title lives in the caption.
-- Do keep lines at 1.5px and corners square. Don't round tiles or add soft shadows.
-- Do annotate: one underline, ring, arrow or sticker per screen. Don't scatter doodles everywhere.
-- Do write headlines in the display face and everything else in Archivo. Don't set body text or long labels in the display face.
-- Don't add photos to the tile grid unless the user supplies them, and don't add gradients, glass, emoji or icon fonts.
+- Do keep the frame and grid paper on the home view only. Don't frame open pages or put product cut-outs in boxes.
+- Do use the hard 2px shadow on tiles, the bar and outlined buttons. Don't add soft shadows or round corners beyond the two exceptions.
+- Do give every category one tag color and use it on tags, tabs and the menu row. Don't use tag colors for decoration.
+- Do set prices, big numbers and headlines in Anton and everything else in Chivo Mono; keep Instrument Serif for long reads.
+- Do joke with one sticker, hand or marker note per screen. Don't scatter them, and don't put marker notes on shop pages.
+- Don't add a ticker, a giant footer wordmark, gradients, emoji or icon fonts.
 
 ## Voice
 
-Loud, honest and specific, with a dry sense of humor. Short sentences. Say what is in the product and what it is not ("Nothing else in the jar."). Admit small flaws ("Day 9 smells terrible."). First person plural, talking to one reader. No em dashes, no hype words ("revolutionary", "premium", "artisanal"), no exclamation marks in headlines, no lorem ipsum.
+Loud, honest and specific, with a dry sense of humor. Short sentences, first person plural, talking to one reader. Say what is in the product and what it is not ("There is none."). Admit small flaws ("Day 9 smells terrible."). Let the interface joke a little, in your own words ("More, please", "Older stories"). No em dashes, no hype words ("revolutionary", "premium", "artisanal"), no exclamation marks in headlines except on stickers and buttons, no lorem ipsum.

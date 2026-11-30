@@ -19,7 +19,9 @@ Motion in this style is slow, smooth and quiet: things settle into place as you 
 | `.tile-img`, `.chapter-img`, `.p-hero-img` | settle from 94 percent and 32px lower to full size, tied to scroll (`animation-timeline: view()`) | scrolling into view; only where supported and when motion is allowed |
 | Gallery | cards scroll with snap; the current dot stretches into a bar that fills over six seconds while playing (`@keyframes progress`) | dots, arrow keys, the play button, autoplay |
 | Closer look and color pictures | cross-fade (`@keyframes fade`) | a pill or a swatch |
-| Cards (store, perks) | grow 1 percent with a soft shadow | hover |
+| Cards (shelves, store grid) | grow 1 percent and lift to a wider shadow | hover |
+| Shelves | the paddles scroll one card with a smooth glide and dim at either end | paddles |
+| Desktop flyout | drops 8px and fades in while the page behind blurs | hover or focus on a nav link |
 | Outline buttons | fill blue | hover |
 | FAQ and closer-look icons | the plus turns 45 degrees into a cross | opening |
 | Bag count | pops once (`@keyframes pop`) | adding to the bag |
@@ -27,7 +29,7 @@ Motion in this style is slow, smooth and quiet: things settle into place as you 
 
 Entrance effects use `@keyframes`, not transitions: a class added during the first load does not start a transition, but it does start an animation.
 
-No parallax backgrounds, no auto-playing video, no count-up numbers, no confetti, no bounce, no text that moves on hover.
+No parallax backgrounds, no count-up numbers, no confetti, no bounce, no text that moves on hover. Video only plays muted, always with a visible pause button, and never under reduced motion; the template ships none.
 
 ## Fallbacks
 

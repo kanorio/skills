@@ -1,6 +1,6 @@
 # Images
 
-The project art is the whole palette of this style. One picture per project (a game, a world, a piece of work, a group) is reused everywhere it appears: the wall, tiles, the project page, event cards, posts, the parent band. It must work cropped square (a 144px tile), wide (16:9) and dimmed under the wall's veil.
+The project art is the whole palette of this style. One picture per project (a game, a world, a piece of work, a group) is reused everywhere it appears: the wall, tiles, the project page, event cards, posts, the parent band. It must work cropped square (a 144px tile), wide (16:9, the results grid and the project page), round (a badge row) and dimmed under the wall's veil.
 
 ## One visual language
 
@@ -14,7 +14,7 @@ Pick one and keep it for every project:
 
 - Keep the subject inside the central square of a 16:9 frame: tiles crop to the middle, the project page shows the whole frame.
 - Use a different sky color for neighbors on a shelf, so a row reads as a strip of distinct worlds.
-- Mostly mid tones with one bright accent per picture. The wall darkens everything to 60%, so very dark pictures disappear there: keep at least half of the set mid to light.
+- Mostly mid tones with one bright accent per picture. The wall keeps the tiles bright on a near-black ground and only darkens the edges, so very dark pictures disappear there: keep at least half of the set mid to light.
 - No text in the picture: the title is set in HTML under the tile.
 
 ## Slots and ratios
@@ -23,10 +23,12 @@ Pick one and keep it for every project:
 |---|---|---|---|
 | Project art | 16:9 source, 640×360 for SVG, at least 1280×720 for photos | `images/<project-id>.(svg\|webp)` | one file per project; the tile's `img` in `#grid` is the source every copy reads |
 | Wall tile | cropped to 1:1 | `.wall-grid img` | decorative copies, `alt=""`; twelve in the markup, 63 after the script |
-| Tile | cropped to 1:1 | `.tile img` | shelves, the grid, More like this |
+| Tile | cropped to 1:1 in shelves, 16:9 in the grid | `.tile img` | shelves and More like this are square; the filtered showcase grid is wide |
+| Badge | cropped to a circle | `.badge-list img` | the project art again, a different `object-position` per badge, or a real badge icon |
 | Project media | 16:9 | `#p-img` | gets a real `alt` from `PROJECTS` |
 | Event and post pictures | 16:9 | `.event img`, `.post-card img`, `#post-img` | borrow project art or use the event's own picture |
 | Band stack | cropped to 1:1 | `.stack img` | three pictures, tilted |
+| Shop items | 1:1, drawn on a pale square | `<symbol id="p-…" viewBox="0 0 120 120">` in the sprite, used in `.thumb` and `.stand` | flat drawings with three tones each, one main hue per item, centered with air around; product photos on a plain light background work too |
 | Mark and social image | 1:1 / 1200×630 | `illustrations/mark.svg`, `illustrations/og.svg` | the mark is a small isometric cube with a sprout; redraw it for the user's brand |
 
 Every `img` has `width` and `height`. Copies next to their own title have `alt=""`; the project page's main picture gets a one-line description.

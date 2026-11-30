@@ -6,9 +6,9 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Dark by default: black frame, near-black rounded panels, the header on the frame. The light theme is complete behind the toggle.
 - [ ] At least six signature elements are on the home page: the app shell with the library sidebar, cover cards with the rising green play button, the shortcut grid with the home wash, browse tiles with tilted covers, a release card or tinted page top, a track or episode list, round people portraits, the gradient band.
-- [ ] Green appears only on play buttons, the main action, checked choices and "now playing" text; every other button is a white or outlined pill or a round grey button.
+- [ ] Green appears only on play buttons, the main action, checked choices and "now playing" text; every other button is a white or outlined pill or a round grey button, and plan buttons take their plan's color.
 - [ ] Every control is a pill or a circle; covers are 6px squares, people are circles.
-- [ ] One display headline or H1 per view, heavy (900) and tightly tracked; section titles stay at 24px.
+- [ ] One display headline or H1 per view; page titles are 800 and step down with their length (`.m`, `.s`, `.xs`); section titles stay at 24px/700; card, track and chip labels are regular weight.
 - [ ] Tinted page tops and tiles use the tint of their own cover.
 - [ ] Copy is plain and warm, with no hype words, exclamation marks, emoji or lorem ipsum.
 

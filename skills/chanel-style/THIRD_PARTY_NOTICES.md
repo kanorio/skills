@@ -4,8 +4,8 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Josefin Sans**: Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master)
-- **Schibsted Grotesk**: Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+- **Inter**: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- **Montserrat**: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

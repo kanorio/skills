@@ -4,8 +4,9 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Archivo**: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) (https://github.com/Omnibus-Type/Archivo)
-- **Bahiana**: Copyright 2016 The Bahiana Project Authors (omnibus.type@gmail.com) (https://github.com/Omnibus-Type/Bahiana)
+- **Anton**: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
+- **Chivo Mono**: Copyright 2018 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo) (https://github.com/Omnibus-Type/Chivo)
+- **Instrument Serif**: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) (https://github.com/Instrument/instrument-serif)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

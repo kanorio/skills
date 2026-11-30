@@ -4,8 +4,8 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Bodoni Moda**: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
-- **Jost**: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+- **Figtree**: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+- **Newsreader**: Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

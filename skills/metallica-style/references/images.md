@@ -1,12 +1,13 @@
 # Images
 
-This style looks like it was printed: black ink, paper, one red, and dots. Photos of a live show are the natural fit, but the template proves the look with drawings only, so it never depends on images the user does not have.
+Pictures carry the volume in this style: every page opens on a full-bleed picture, cards are mostly picture, and the type stays modest. Color live photos lit red or amber by the stage are the natural fit, with black and white for portraits of the band; the template proves the look with drawings only, so it never depends on images the user does not have.
 
 ## The image language
 
-- **Monochrome halftone.** Light is drawn as dots on black: bigger dots where it is brighter, on a hexagonal grid. Shapes on top are flat black silhouettes or white line work, never shaded.
-- **One red detail per image.** A rose window center, a record label, a play mark, sparks. Never more than one red element, never red as a background.
-- **Geometry over illustration.** Arches, circles, beams, bars, grids, sprocket holes. No hand-drawn wobble, no gradients inside shapes (a soft beam fading out is the one exception).
+- **Big, dark, high contrast.** Picture heads carry a dark veil (the CSS adds it), so a white title reads anywhere on them. Live pictures are lit red or amber (`.tint-red`, `.tint-amber` turn the template's monochrome art into stage light); portraits stay black and white. The light sits in the middle or upper half.
+- **Monochrome halftone for the template's art.** Light is drawn as dots on black: bigger dots where it is brighter, on a hexagonal grid. Shapes on top are flat black silhouettes or white line work, never shaded.
+- **One red detail per drawing.** A rose window center, a record label, a play mark, sparks.
+- **Record covers may carry one strong color.** A release is allowed a flat red, paper or single bright field (the `.cv` covers in the template); everything else stays black and white.
 - **No faces.** People are backlit silhouettes: a head, shoulders, at most a guitar or a cap.
 - **No text inside images.** Titles, prices and names stay in HTML.
 
@@ -14,16 +15,17 @@ This style looks like it was printed: black ink, paper, one red, and dots. Photo
 
 | Role | Ratio | Template file | Notes |
 |---|---|---|---|
-| Hero stage | 16:10, cropped by `background-size: cover` | `illustrations/stage.svg` | Keep the light source in the left 60%; the right third and the bottom stay dark for the headline and the wedge. The art's own background is a little lighter than the stage black so the wedge edge shows. |
-| Album or release cover | 1:1 | `cover.svg` | White line work over halftone, one red center. |
-| News and video | 3:2 | `news-*.svg` | Black background, one subject centered. Cut diagonally at the bottom by CSS. |
-| Product | 1:1 | `p-*.svg` | Flat product on a light stone backdrop with a soft floor shadow; the same backdrop in both themes, like studio photography. |
+| Picture head and home slides | full width, cropped by `background-size: cover` | `stage.svg`, `band.svg`, `news-*.svg`, `cover.svg` through `art-*` classes | Keep the subject in the middle; the title sits centered (bottom right on home slides). |
+| Album or release cover | 1:1 | `cover.svg`, or a `.cv` cover drawn from the mark | White line work over halftone with one red center, or one flat color. |
+| News and video cards | 16:9 | `news-*.svg` through `art-*` classes | Black background, one subject centered. |
+| Product | 1:1 | `p-*.svg` | Flat product on a light gray backdrop with a soft floor shadow; the same backdrop in both themes, like studio photography. |
+| Category tile | 1:1 | `p-*.svg` | The product art with a dark fade at the bottom for the label. |
 | Member portrait | 4:5 | `member-*.svg` | Backlit silhouette, the light from a different side for each person. |
 | Wide band or venue | 16:7 | `band.svg` | Figures in a row against two light sources. |
-| Grain | 320px tile | `grain.svg` | SVG `feTurbulence` noise turned into sparse black specks; the page sets its opacity and inverts it in dark mode. |
+| Grain | 320px tile | `grain.svg` | SVG `feTurbulence` noise turned into sparse black specks; the page sets its opacity, and `.grain` inverts it for light specks on dark cards. |
 | Favicon and Open Graph | 32px and 1200 by 630 | `mark.svg`, `og.svg` | Export the Open Graph image as PNG for production; social networks do not render SVG. |
 
-Every `<img>` has `alt` (empty when a card title already says it), `width` and `height`. On a real site with photos, add `loading="lazy"` and `decoding="async"` to images below the first screen.
+Decorative card pictures (news, videos, picture heads) are CSS backgrounds set by `art-*` classes, so `scripts/inline.mjs` embeds each file once however many cards use it. Add a class next to the others (`.art-name { --art: url("illustrations/name.svg"); }`) for new art. Pictures that are content (record covers, products, member portraits, the photo grid) stay `<img>` with `alt`, `width` and `height`, or get `role="img"` and an `aria-label` when they use a class. On a real site with photos, add `loading="lazy"` and `decoding="async"` to images below the first screen.
 
 ## Making new art without an image tool
 
@@ -52,13 +54,14 @@ For small surfaces (a card corner, a badge) use the CSS halftone instead: the `.
 
 ## With an image tool
 
-Ask for: "monochrome halftone print, black background, large dots for highlights, a single [subject] as a flat black silhouette lit from behind, one small red accent, no text, no faces, high contrast, screen-printed tour poster look". Generate square or 3:2, then check that the subject sits where the layout needs it (left in the hero).
+Ask for: "monochrome halftone print, black background, large dots for highlights, a single [subject] as a flat black silhouette lit from behind, one small red accent, no text, no faces, high contrast, screen-printed tour poster look". Generate wide for picture heads and square for covers, then check that the subject sits in the middle, away from the edges the cuts take.
 
 ## Photos
 
 When the user supplies photos (live shows, the band, products):
 
-- Convert them to black and white with strong contrast (`filter: grayscale(1) contrast(1.15)` or in an editor), and keep product photos on one plain backdrop.
-- Crop live photos to the slot ratios above and keep the brightest area away from where the headline sits.
-- Keep the diagonal frames: news images use `clip-path` on `.media`, the hero keeps the wedge.
+- Live pictures keep their red and amber stage light; portraits of the band go black and white with strong contrast (`filter: grayscale(1) contrast(1.15)` or in an editor). The CSS veil darkens picture heads further for the title.
+- Products: one plain light backdrop and the same square crop for every product.
+- Record covers keep their real colors.
+- Crop live photos so the brightest area is away from the bottom edge, where the cut takes a bite.
 - Never hot-link stock photos or images from other sites, and never use photos of real performers the user has no rights to.

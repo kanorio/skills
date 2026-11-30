@@ -1,49 +1,52 @@
-# Drawings and images
+# Pictures and drawings
 
-This style draws first. Every tile, panel and empty state in the template is an inline SVG drawing in one marker line on a flat color. Photos are allowed when the user supplies them, and then they follow the rules at the end of this file.
+A real site in this style runs on photographs, and the home canvas most of all: every tile there should be a photo, with drawings only as the odd joke tile. The photos are flash-lit drinks and dishes on flat backdrops, products cut out on white, and candid campaign shots. Black ink illustrations (pointing hands, little characters, a sticker, a doodled object in a dashed box) are the jokes on top. The template ships marker drawings in every picture slot as stand-ins, so the layout reads before the user's photos arrive.
 
-## The drawing language
+## The photographic language
 
-- **Line:** one marker weight, round caps and joins. In the sprite the width is `var(--dw, 3.2)` in a 200 by 200 viewBox, so it renders about 3px in a tile. Big panels set `--dw` lower (1.7 to 2.4) on the host element so the line stays near 4 to 5px on screen.
-- **Color:** lines use `currentColor`, so they turn from ink to paper in dark mode. Fills come only from tokens: `var(--panel-*)` for food and objects, `var(--bg)` for paper parts (labels, lids, plates), `var(--glass)` for glass. Never hard-code a color in a drawing.
-- **Subject:** one object per drawing, drawn like a confident doodle: slightly wobbly outlines, a few texture marks (dots on a pickle, grill lines on toast, tally marks on a crock), and at most one small companion object beside it (a garlic bulb, a chili, a dill sprig).
-- **No:** gradients, hatching inside objects, shading, outlines in a second color, text or numbers inside drawings, faces with features, and anything that looks like a real product or logo.
-- **Scribbles** are a separate kit: `#s-under` (wavy underline), `#s-ring` (hand-drawn ring), `#s-arrow` (curved arrow), `#s-burst` (scalloped sticker), `#s-star` (four-point star). They sit over the layout, not inside drawings.
+- **Ink:** extra illustrations are black (or white on the about page) hand-drawn lines with little or no fill; the line wobbles, the fills stay flat and few. Hand lettering is single-stroke marker capitals, drawn as SVG paths, never a rotated font.
+- **Products:** cut out on pure white or transparent, shot straight on, no props, no shadow box. They stand on the page with nothing around them.
+- **Food and drink:** one subject on a flat light-gray or colored backdrop, hard flash or bright window light, a little grain, square or 4:3, the subject filling two thirds of the frame.
+- **Campaign and stories:** direct flash, real people mid-action, slightly odd framing, saturated color. Never moody, never stock lifestyle.
+- **Hero tile:** a dark, busy photo that can carry white display type over its lower left; keep the subject to the right.
+- One grade for the whole site. No filters, no gradients over photos, no rounded corners.
 
 ## Slots and ratios
 
-| Role | Slot | Ratio or size | Notes |
+| Role | Slot | Ratio | Notes |
 |---|---|---|---|
-| Home poster | `.poster-art` | right half of the poster, about 1:1 | The hero product, biggest drawing on the site. One sticker and one note beside it. |
-| Bento tile | `.tile-media` | fills the tile (wide 2:1 to tall 3:4) | The drawing is absolutely centered at 82% and scales to fit. |
-| Product tile | `.product-tile .tile-media` | 4:5 | One product per tile, same drawing style for every product. |
-| Product page | `.product-art` | left half, 1:1 to 4:5 | Same drawing as the tile, bigger, with a sticker and a note. |
-| Article | `.post-art` | full width, about 3:1 | The finished dish or the subject, with two notes and arrows. |
-| Basket line | `.line-art` | 76px square | The product's tile drawing at thumbnail size. |
-| People | team tiles | tile | Bust doodles without facial features; vary hair, glasses, cap, scarf. |
+| Home hero | `.hero-media` | fills the first screen | Dark picture, subject right, type left. The drawing stand-in sits on `--panel-deep` with grain. |
+| Bento tile | `.tile-media` | the tile's shape (1:1, 1:2, 2:1, 2:2) | Photos fill the slot (`object-fit: cover`). Stand-ins: a drawing on a flat panel color. |
+| Cut-out product | `.cutout-art`, `.pdp-art`, `.version` | 1:1 | Cut-out photo or drawing on the page color, nothing behind it. |
+| Journal and recipe | `.story-art`, `.recipe-photo`, `.mini .story-art` | 4:3, 5:6, 1:1 | Food on the studio backdrop (`.panel-studio`) or a flat panel. |
+| Promo tile | `.promo .art` | 2:1 | Dark photo with white display type over it. |
+| Basket line | `.line-art` | 76px square | The product cut-out on the studio backdrop. |
+| Ink illustrations | `.band-art`, `.note-box svg`, `.tossed`, `.hand` | free | Black line art; the template's hand is `#d-hand`. |
+| People | `.collage .shot` | 4:5 | The user's portraits; stand-ins are bust doodles without faces. |
 | Favicon and Open Graph | `assets/illustrations/` | 40px mark; 1200 by 630 | See below. |
 
-## Making a new drawing
+## Using photos
 
-1. Pick the object and its one companion. Sketch it in eight to fifteen strokes.
-2. Add a `<symbol id="d-name" viewBox="0 0 200 200">` to the sprite. Put all strokes in one `<g>` with the inline style copied from an existing symbol (`fill:none;stroke:currentColor;stroke-width:var(--dw,3.2);…`).
-3. Draw back to front: glass or body, contents, the paper label, the lid, then the companion. Give filled shapes `style="fill:var(--panel-…)"` or `var(--bg)`.
-4. Reuse the shared parts when they fit: `#p-jar` (tall jar), `#p-squat` (swing-top jar), `#p-bottle` (sauce bottle), `#p-label` (paper label).
-5. Use it with `<svg viewBox="0 0 200 200" role="img" aria-label="…"><use href="#d-name"/></svg>`, or `aria-hidden="true"` when the tile title already says what it is.
-6. Check it on every panel color it will sit on, in light and dark, and at 76px for basket thumbnails.
+Replace a stand-in `<svg>` with `<img src="images/name.webp" alt="…" width="…" height="…" decoding="async">` inside the same slot, and add `img { width: 100%; height: 100%; object-fit: cover; }` for that slot (`object-fit: contain` for cut-outs). Every image has `alt`, `width` and `height`; add `loading="lazy"` below the first screen only on a deployed site. Keep photos in `images/` and reference them with full paths so `scripts/inline.mjs` can embed them.
 
-An image-generation tool can help sketch a subject: ask for "a simple black marker doodle of <object> on a plain white background, one line weight, round line ends, no shading, no text", then trace it into a few SVG strokes so it follows the theme. A raster drawing cannot change color with the theme.
+## Generating pictures
 
-## When the user supplies photos
+When the user has no photos and an image tool is available:
 
-Use one photographic language across the site:
+> Bright direct-flash photograph of [subject] on a flat [light gray / pastel] backdrop, slightly from above, hard shadow, a little film grain, saturated but natural color, no text, no logos, no people facing the camera.
 
-- Bright, direct flash or hard window light; objects shot from slightly above on a flat colored backdrop that matches a panel color; a little grain is fine; no moody low-key shots, no stock lifestyle scenes.
-- Crop to the slot's ratio and put the photo inside the tile's media area, under the same 1.5px border and caption strip. Keep doodle annotations (a ring, an arrow, a sticker) over at most one photo per screen.
-- Every image has `alt`, `width` and `height`, plus `loading="lazy"` and `decoding="async"` below the first screen. Prefer WebP or AVIF.
-- With no photos and no drawing tool, keep the template's drawings or use a type tile with one phrase. Never hot-link stock photos or other sites' images.
+For cut-outs: "[product] standing upright, straight-on product shot, isolated on pure white, soft even light, no shadow, no text". Generate at twice the slot size, crop to the ratio, and check the set side by side: same light, same grade.
+
+## The drawing stand-ins
+
+- One marker line with round caps; in the sprite the width is `var(--dw, 3.2)` in a 200 by 200 viewBox. Big slots set `--dw` lower (1.7 to 2.6) on the host.
+- Lines use `currentColor`, so they flip in dark mode; fills come only from tokens (`var(--panel-*)`, `var(--bg)`, `var(--glass)`).
+- One object per drawing, at most one small companion. No text inside drawings, no faces with features, nothing that looks like a real product or logo.
+- To add one, put a `<symbol id="d-name" viewBox="0 0 200 200">` in the sprite, copy the inline style from an existing symbol, draw back to front, and reuse `#p-jar`, `#p-squat`, `#p-bottle`, `#p-label` where they fit.
+
+Never hotlink stock photos, and never use photographs, logos or artwork from a real brand unless the user supplies them with permission.
 
 ## Favicon and Open Graph
 
-- The favicon (`assets/illustrations/mark.svg`) is the brand mark: a solid ink jar with a paper wave. Replace it with the user's mark in the same solid, one-color way.
-- The Open Graph image (`assets/illustrations/og.svg`, 1200 by 630) is a grid-paper sheet, a framed green panel, the headline in the display face, the hero drawing and the sticker. Export it as PNG for production; social networks do not render SVG, and the fonts must be outlined or embedded.
+- The favicon (`assets/illustrations/mark.svg`) is the brand mark in one solid color. Replace it with the user's mark the same way.
+- The Open Graph image (`assets/illustrations/og.svg`, 1200 by 630) repeats the home canvas: grid paper, the window, the hero with white display type, the caption strip and its tag. Export it as PNG for production with the fonts outlined.

@@ -5,6 +5,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 ## SIL Open Font License 1.1
 
 - **Inter**: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- **Newsreader**: Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -10,19 +10,19 @@
 <meta property="og:description" content="A game-making club for ages 9 to 16. Book a free taster session.">
 <meta property="og:image" content="illustrations/og.svg">
 <link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("bb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bb-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}(function(){var v=location.hash.replace(/^#\/?/,"").split("?")[0];if(v==="")document.documentElement.classList.add("on-wall");if(v==="login")document.documentElement.classList.add("dark-page")})()</script>
 <style>
 @font-face{font-family:"Lexend";src:url(fonts/lexend-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Unbounded";src:url(fonts/unbounded-latin-wght.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
-/* ---------- Tokens: light first; the wall and its cards stay dark in both themes ---------- */
+/* ---------- Tokens: light first; the wall, its card and the header on it stay dark in both themes ---------- */
 :root{
   --bg:oklch(100% 0 0);--bar:oklch(97.6% .003 265);--surface:oklch(96.2% .004 265);--surface-2:oklch(92.4% .006 265);
-  --text:oklch(23% .012 265);--muted:oklch(48% .014 265);--border:oklch(88.5% .007 265);
+  --text:oklch(25.5% .011 265);--muted:oklch(45% .02 270);--border:oklch(88.5% .007 265);
   --accent:oklch(55% .235 268);--accent-hover:oklch(50% .23 268);--accent-text:oklch(100% 0 0);--link:oklch(50% .22 268);
-  --ink:oklch(23% .012 265);--ink-text:oklch(100% 0 0);
+  --ink:oklch(27.5% .013 270);--ink-text:oklch(100% 0 0);
   --card:oklch(100% 0 0);--card-line:oklch(84% .008 265);--field:oklch(100% 0 0);
-  --wall:oklch(14.5% .01 265);--on-wall:oklch(97% 0 0);
+  --wall:oklch(10% .006 265);--on-wall:oklch(97% 0 0);
   --good:oklch(52% .15 150);--bad:oklch(53% .2 25);
   --shadow-card:0 1px 2px oklch(20% .02 265 / .08),0 8px 20px oklch(20% .02 265 / .1);
   --shadow-overlay:0 24px 64px oklch(8% .02 265 / .5);
@@ -34,7 +34,7 @@
   --wrap:1240px;--gut:24px;
   color-scheme:light
 }
-[data-theme=dark]{
+[data-theme=dark],.on-wall .bar,.dark-page .bar,.dark-page .foot,.hero,.gift{
   --bg:oklch(17% .008 265);--bar:oklch(20.5% .009 265);--surface:oklch(22.5% .009 265);--surface-2:oklch(28.5% .011 265);
   --text:oklch(95.5% .004 265);--muted:oklch(73% .012 265);--border:oklch(32% .011 265);
   --accent:oklch(56% .23 268);--accent-hover:oklch(61% .21 268);--link:oklch(75% .14 268);
@@ -43,11 +43,13 @@
   --shadow-card:0 1px 2px oklch(0% 0 0 / .4),0 10px 24px oklch(0% 0 0 / .4);
   color-scheme:dark
 }
+/* On the wall the card and its fields are dark and see-through, whatever the theme */
+.hero{--card:oklch(19.5% .009 265 / .92);--card-line:oklch(90% .03 275 / .3);--field:oklch(90% .03 275 / .07);--surface-2:oklch(90% .03 275 / .14)}
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg{display:block;max-width:100%}
 img{height:auto}
@@ -70,28 +72,33 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .js [data-view]:not(.is-active){display:none}
 html:not(.js) .js-only{display:none}
 
-/* ---------- Header: one bar, the search in the middle, two buttons at the end ---------- */
-.bar{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:1px solid var(--border)}
-.bar-in{display:flex;align-items:center;gap:16px;height:60px;padding:0 20px}
+/* ---------- Header: one compact bar, the search in the middle, two small buttons at the end ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--text);border-bottom:1px solid var(--border)}
+.bar-in{display:flex;align-items:center;gap:14px;height:48px;padding:0 20px}
+/* On home the bar sits on the art: no fill, no edge, dark colors, and it scrolls away. Log in keeps a solid dark bar */
+.on-wall .bar{position:absolute;left:0;right:0;background:none;border-color:transparent}
 .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .brand svg{width:30px;height:30px}
 .nav{display:flex;gap:2px}
-.nav a{position:relative;display:block;padding:10px 14px;border-radius:var(--r-control);font-weight:500;white-space:nowrap}
+.nav a{position:relative;display:block;padding:6px 14px;border-radius:var(--r-control);font-weight:500;white-space:nowrap}
 .nav a:hover{background:var(--surface-2)}
-.nav a[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:3px;background:var(--accent)}
-.search{position:relative;flex:1;max-width:440px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--surface-2);border:1px solid transparent;border-radius:var(--r-control);color:var(--muted)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:var(--accent)}
+.search{position:relative;flex:1;max-width:440px;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;background:color-mix(in oklch,var(--text) 5%,transparent);border:1px solid color-mix(in oklch,var(--text) 13%,transparent);border-radius:var(--r-control);color:var(--muted)}
 .search:focus-within{border-color:var(--accent);background:var(--bg)}
 .search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;color:var(--text)}
 .search input::placeholder{color:var(--muted)}
 .bar-end{margin-left:auto;display:flex;align-items:center;gap:8px}
-.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:var(--r-control);background:none}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-control);background:none}
 .icon-btn:hover{background:var(--surface-2)}
 .search-link{display:none}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:var(--r-control);font-weight:600;line-height:1.2;white-space:nowrap;transition:background-color var(--fast),border-color var(--fast),color var(--fast),transform var(--fast)}
 .btn:active{transform:scale(.98)}
-.btn-sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn-sm{min-height:36px;padding:0 14px;font-size:15px}
+.bar .btn-sm{min-height:34px;padding:0 12px}
+.bar .btn-line{color:var(--muted);border-color:var(--muted)}
+.btn-lg{min-height:52px;font-size:17px}
 .btn-blue{background:var(--accent);color:var(--accent-text)}
 .btn-blue:hover{background:var(--accent-hover)}
 .btn-ink{background:var(--ink);color:var(--ink-text)}
@@ -106,22 +113,26 @@ html:not(.js) .js-only{display:none}
 /* ---------- The wall: a tilted grid of project art, dimmed, with loose outline squares ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--wall);color:var(--on-wall);padding:36px var(--gut) 40px}
 .wall{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.wall::after{content:"";position:absolute;inset:0;background:radial-gradient(56% 60% at 50% 46%,oklch(14.5% .01 265 / .5),oklch(14.5% .01 265 / .86))}
+.wall::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(oklch(8% .005 265 / .8),oklch(8% .005 265 / .5) 90px,transparent 34%),radial-gradient(44% 22% at 50% 14%,oklch(8% .005 265 / .5),transparent),radial-gradient(78% 82% at 50% 46%,transparent 42%,oklch(8% .005 265 / .92))}
 .wall-grid{position:absolute;left:50%;top:50%;width:2100px;display:grid;grid-template-columns:repeat(9,1fr);gap:30px;transform:translate(-50%,-50%) rotate(-12deg);animation:drift 70s linear infinite alternate}
-.wall-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;filter:brightness(.6) saturate(1.15)}
-.sq{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border:2px solid oklch(100% 0 0 / .2);border-radius:8px;transform:rotate(var(--r));z-index:1}
-.sq.blue{border-color:color-mix(in oklch,var(--accent) 70%,transparent)}
+.wall-grid img{position:relative;z-index:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;filter:brightness(.9) saturate(1.1)}
+/* Thin colored outlines tucked behind about every third tile, turned a little further, so only their corners show in the gaps */
+.sq{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border:1px solid var(--sq);border-radius:12px;transform:rotate(var(--r));pointer-events:none}
+.sq.blue{--sq:oklch(62% .2 265 / .55)}.sq.red{--sq:oklch(62% .2 22 / .55)}.sq.orange{--sq:oklch(74% .15 62 / .5)}.sq.teal{--sq:oklch(74% .12 200 / .5)}.sq.pink{--sq:oklch(68% .2 350 / .55)}
+.hero-title,.hero-sub{text-shadow:0 2px 18px oklch(0% 0 0 / .55)}
 @keyframes drift{to{translate:-150px -70px}}
 .hero-in{position:relative;display:grid;justify-items:center;gap:14px;text-align:center}
-.hero-title{font:700 clamp(28px,3vw,42px)/1.12 var(--display);letter-spacing:-.025em;max-width:30ch}
-[data-view=login] .hero{min-height:calc(100svh - 61px);display:grid;align-content:center}
+.hero-title{font:600 clamp(28px,3.1vw,44px)/1.1 var(--display);letter-spacing:-.015em;max-width:30ch}
+[data-view=login] .hero{min-height:calc(100svh - 49px);display:grid;align-content:center}
+.dark-page .foot{margin-top:0}
+.on-wall .hero{padding-top:84px}
 .hero-sub{max-width:56ch;color:oklch(100% 0 0 / .8)}
 
 /* ---------- The card on the wall ---------- */
-.card{width:min(100%,468px);margin-top:4px;text-align:left;background:var(--card);color:var(--text);border-radius:var(--r-panel);padding:22px 26px 20px;box-shadow:var(--shadow-overlay);animation:rise var(--slow) var(--ease) both}
-[data-theme=dark] .card{border:1px solid var(--card-line)}
+.card{width:min(100%,520px);margin-top:4px;text-align:left;background:var(--card);color:var(--text);border-radius:10px;padding:24px 28px 22px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:var(--shadow-overlay);animation:rise var(--slow) var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.card-title{font:800 17px/1.25 var(--body);text-transform:uppercase;letter-spacing:.01em;text-align:center;margin-bottom:14px}
+.card-title{font:700 20px/1.3 var(--body);text-transform:uppercase;text-align:center;margin-bottom:14px}
+.login-title{font:800 clamp(24px,2.3vw,32px)/1.3 var(--body);letter-spacing:-.01em;text-align:center;margin-bottom:16px}
 .field{position:relative;display:grid;gap:6px;padding-bottom:20px}
 .field>label,.field>legend,.label{font-size:13.5px;font-weight:500;padding:0}
 .field>legend{float:left;width:100%}
@@ -151,6 +162,11 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .go{width:100%;min-height:46px;border:0;border-radius:var(--r-control);background:var(--surface-2);color:var(--muted);font-weight:600;transition:background-color var(--base),color var(--base)}
 .go.ready{background:var(--accent);color:var(--accent-text)}
 .go.ready:hover{background:var(--accent-hover)}
+/* On the dark card the button is see-through white until the form is complete, then solid white */
+.hero .go{background:oklch(97% 0 0 / .4);color:oklch(22% .01 265 / .7)}
+.hero .go.ready{background:oklch(98.5% 0 0);color:oklch(22% .012 265)}
+.hero .go.ready:hover{background:oklch(90% .005 265)}
+.code-btn{margin-top:10px}
 .card-foot{margin-top:14px;text-align:center;font-size:14px}
 .done{display:grid;justify-items:center;gap:10px;text-align:center;padding:10px 0 4px}
 .done:focus{outline:none}
@@ -161,7 +177,7 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 
 /* ---------- Outlined badges under the card ---------- */
 .ways{position:relative;display:grid;justify-items:center;gap:14px;margin-top:26px;text-align:center}
-.caps{font:800 18px/1.2 var(--body);text-transform:uppercase;letter-spacing:.015em}
+.caps{font:700 20px/1.2 var(--body);text-transform:uppercase;letter-spacing:-.01em}
 .badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .badges li{display:flex;align-items:center;gap:10px;min-width:176px;padding:9px 18px 9px 14px;border:1px solid oklch(100% 0 0 / .62);border-radius:var(--r-control);background:oklch(10% .01 265 / .72);text-align:left;line-height:1.15}
 .badges .ic{width:26px;height:26px}
@@ -172,7 +188,7 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .section{padding:44px 0}
 .section+.section{padding-top:8px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.head h2{display:flex;align-items:center;gap:6px;font:700 21px/1.25 var(--body)}
+.head h2{display:flex;align-items:center;gap:6px;font:700 20px/1.3 var(--body);letter-spacing:-.01em}
 .see-all{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-weight:500;white-space:nowrap}
 .see-all:hover{text-decoration:underline}
 .see-all .ic{width:18px;height:18px}
@@ -181,39 +197,39 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .tip{display:none;position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);width:max-content;max-width:230px;padding:8px 10px;border-radius:var(--r-control);background:var(--ink);color:var(--ink-text);font:400 13px/1.4 var(--body);text-align:left;z-index:5}
 .info:hover .tip,.info:focus-visible .tip{display:block}
 .shelf+.shelf{margin-top:30px}
-.track{position:relative}
-.row{display:grid;grid-auto-flow:column;grid-auto-columns:162px;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 6px}
+.track{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}
+.row{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:156px;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 6px}
 .row::-webkit-scrollbar{display:none}
-.arrow{position:absolute;top:4px;z-index:2;width:40px;height:162px;display:grid;place-items:center;border:0;border-radius:var(--r-media);background:color-mix(in oklch,var(--bg) 82%,transparent);color:var(--text);opacity:0;transition:opacity var(--base)}
-.arrow.prev{left:-6px}
-.arrow.next{right:-6px}
-.track:hover .arrow,.arrow:focus-visible{opacity:1}
-.arrow:disabled{display:none}
+/* Pale full-height bars at both ends of a row, always there; the one with nowhere to go fades */
+.arrow{display:grid;place-items:center;width:30px;padding:0;border:0;border-radius:4px;background:var(--surface);color:var(--text);transition:background-color var(--fast),opacity var(--fast)}
+.arrow:hover{background:var(--surface-2)}
+.arrow:disabled{opacity:.35;cursor:default;background:var(--surface)}
 .tile{display:grid;align-content:start;gap:6px;min-width:0;scroll-snap-align:start}
 .tile a{display:grid;gap:8px}
 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-media);background:var(--surface-2);transition:transform var(--base) var(--ease),box-shadow var(--base)}
 .tile a:hover img,.tile a:focus-visible img{transform:translateY(-3px);box-shadow:var(--shadow-card)}
-.tile h3{font:600 15.5px/1.3 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.tile h3{font:700 15px/1.3 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .stats{display:flex;gap:12px;font-size:13px;color:var(--muted);white-space:nowrap}
-.more .row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 .stats span{display:inline-flex;align-items:center;gap:4px}
 .stats .ic{width:15px;height:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:26px 16px}
+/* Search and filter results: wide 16:9 thumbnails, five to a row; shelves keep the squares */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:26px 16px}
+.grid .tile img{aspect-ratio:16/9}
 
 /* ---------- Page heads, filters, pill selects ---------- */
 .page{padding:32px 0 24px}
-.page-title{font:700 clamp(28px,3vw,36px)/1.15 var(--display);letter-spacing:-.025em}
+.page-title{font:800 clamp(24px,2.3vw,32px)/1.3 var(--body);letter-spacing:-.01em}
 .lede{max-width:64ch;margin-top:10px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 28px}
-.pill{appearance:none;height:40px;padding:0 40px 0 18px;border:0;border-radius:var(--r-pill);background:var(--surface-2) var(--chev) no-repeat right 14px center/16px;font-weight:600;cursor:pointer}
+.pill{appearance:none;height:36px;padding:0 38px 0 16px;border:0;border-radius:var(--r-pill);background:var(--surface) var(--chev) no-repeat right 12px center/16px;color:var(--muted);font-weight:700;cursor:pointer}
 .pill.ink{background-color:var(--ink);color:var(--ink-text)}
-.find{position:relative;display:flex;align-items:center;gap:8px;height:40px;flex:1;min-width:200px;max-width:340px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r-pill);color:var(--muted)}
+.find{position:relative;display:flex;align-items:center;gap:8px;height:36px;flex:1;min-width:200px;max-width:340px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r-pill);color:var(--muted)}
 .find:focus-within{border-color:var(--accent)}
 .find input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;color:var(--text)}
 .count{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:16px;color:var(--muted)}
 .empty{padding:48px 0;text-align:center;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
-.chip{min-height:40px;padding:0 18px;border:0;border-radius:var(--r-pill);background:var(--surface-2);font-weight:600}
+.chip{min-height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-weight:700}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--ink-text)}
 
 /* ---------- Project page: art and a side column with the big play button ---------- */
@@ -227,7 +243,7 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .meter{width:min(70vw,280px);height:6px;border-radius:6px;background:oklch(100% 0 0 / .2);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--accent);transition:width 1.4s linear}
 .side{display:flex;flex-direction:column;gap:6px}
-.side h1{font:700 clamp(26px,2.6vw,32px)/1.15 var(--body);letter-spacing:-.01em}
+.side h1{font:800 clamp(24px,2.3vw,32px)/1.3 var(--body);letter-spacing:-.01em}
 .by{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .by a{color:var(--link);font-weight:500}
 .by .ic{width:16px;height:16px;color:var(--accent)}
@@ -252,12 +268,20 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .age{display:inline-flex;gap:10px;margin-top:18px;padding:12px 16px;border-radius:var(--r-control);background:var(--surface)}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px 0;margin:26px 0;padding:16px 0;border-block:1px solid var(--border);text-align:center}
 .strip div{display:grid;gap:6px;min-width:0;padding:0 8px}
-.strip dt{font-size:13px;color:var(--muted)}
-.strip dd{font-weight:600;overflow-wrap:anywhere}
+.strip dt{font-size:12.5px;font-weight:500;color:var(--muted)}
+.strip dd{font-size:14px;overflow-wrap:anywhere}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 16px;border-radius:var(--r-card);background:var(--surface)}
 .log li>*,.desks dd{overflow-wrap:anywhere}
 .log b{font-weight:600}
+.see-more{margin:12px 0 30px}
+.badge-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.badge-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 22px;align-items:center;padding:16px;border-radius:4px;background:var(--surface)}
+.badge-list img{grid-row:span 2;width:96px;height:96px;border-radius:50%;object-fit:cover}
+.badge-list b{display:block;font-weight:600}
+.badge-list p{color:var(--muted);font-size:15px}
+.badge-list dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.badge-list dt{font-size:13.5px;color:var(--muted)}
 
 /* ---------- Event cards with the date chip ---------- */
 .events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -266,13 +290,13 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .event img{width:100%;height:100%;object-fit:cover}
 .date{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:var(--r-pill);background:oklch(100% 0 0 / .94);color:oklch(20% .01 265);font-size:12.5px;font-weight:600}
 .event-body{flex:1;display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px}
-.event h3{font:700 16px/1.25 var(--body);text-transform:uppercase;letter-spacing:.01em}
+.event h3{font:700 15px/1.25 var(--body);text-transform:uppercase;letter-spacing:.01em}
 .event p{margin-bottom:12px;font-size:14px;color:var(--muted)}
 .event .btn{margin-top:auto}
 
 /* ---------- Bands, cards, steps, people ---------- */
 .band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;overflow:hidden;padding:40px;border-radius:var(--r-panel);background:var(--surface)}
-.band h2{font:700 clamp(22px,2.4vw,30px)/1.2 var(--display);letter-spacing:-.02em}
+.band h2{font:600 clamp(22px,2.4vw,30px)/1.2 var(--display);letter-spacing:-.015em}
 .band p{margin:12px 0 20px;color:var(--muted);max-width:52ch}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .stack{position:relative;height:230px}
@@ -287,13 +311,13 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .tilt{width:46px;height:46px;display:grid;place-items:center;border-radius:11px;background:var(--accent);color:var(--accent-text);transform:rotate(-9deg)}
 .tilt .ic{transform:rotate(9deg)}
 .faq{max-width:820px}
-.faq details{border-bottom:1px solid var(--border)}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;cursor:pointer;list-style:none}
+.faq details{margin-bottom:12px;border:1px solid var(--border);border-radius:var(--r-control)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary .ic{transition:transform var(--base) var(--ease)}
 .faq details[open] summary .ic{transform:rotate(180deg)}
-.faq details p{padding:0 0 18px;color:var(--muted);max-width:70ch}
-.statement{font:600 clamp(24px,3vw,40px)/1.22 var(--display);letter-spacing:-.025em;max-width:26ch;margin-top:20px}
+.faq details p{padding:0 16px 16px;color:var(--muted);max-width:76ch}
+.statement{font:600 clamp(24px,3vw,40px)/1.2 var(--display);letter-spacing:-.015em;max-width:26ch;margin-top:20px}
 .statement em{font-style:normal;color:var(--link)}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .steps li{padding:24px;border-radius:var(--r-card);background:var(--surface)}
@@ -321,22 +345,100 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 .post-card h2{font:700 18px/1.3 var(--body)}
 .post-card p{color:var(--muted);font-size:15px}
 .article{max-width:740px;margin:0 auto;padding:32px var(--gut) 24px}
-.article h1{font:700 clamp(26px,3.4vw,40px)/1.18 var(--display);letter-spacing:-.025em;margin:12px 0 14px}
+.article h1{font:800 clamp(26px,3vw,36px)/1.25 var(--body);letter-spacing:-.01em;margin:12px 0 14px}
 .article .lead-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-media);margin:22px 0 26px}
 .prose p{margin:0 0 18px;font-size:17px;line-height:1.7}
 .prose h2{font:700 21px/1.3 var(--body);margin:30px 0 10px}
 .prose ul{padding-left:20px;margin:0 0 18px}
 .prose li{margin-bottom:6px}
 
+/* ---------- Membership: a display headline on a faint line grid, plan cards, pack rows, a dark gift band ---------- */
+.promo{position:relative;isolation:isolate;padding:64px var(--gut) 44px;text-align:center;--grid:color-mix(in oklch,var(--text) 8%,transparent)}
+.promo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:radial-gradient(46% 72% at 50% 46%,#000 20%,transparent);mask-image:radial-gradient(46% 72% at 50% 46%,#000 20%,transparent)}
+.promo-title{max-width:15ch;margin:0 auto;font:600 clamp(32px,3.9vw,54px)/1.1 var(--display);letter-spacing:-.015em}
+.promo p{max-width:54ch;margin:16px auto 0;color:var(--muted)}
+.head .ic{width:22px;height:22px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:var(--r-card);background:var(--surface)}
+.dots{display:none;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--surface-2);transition:background-color var(--fast)}
+.dots i.on{background:var(--text)}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan h3{font:600 16px/1.3 var(--body)}
+.price{font-weight:700;white-space:nowrap}
+.price s,.amt s,.kv s{margin-right:6px;color:var(--muted);font-weight:500}
+.perks{flex:1;list-style:none;margin:0;padding:0;display:grid;align-content:start;gap:10px;font-size:14px;color:var(--muted)}
+.perks li{display:flex;gap:10px}
+.perks .ic{width:18px;height:18px;margin-top:1px;color:var(--text)}
+.sub-title{font:700 24px/1.3 var(--body);margin-bottom:6px}
+.packs{list-style:none;margin:18px 0 0;padding:6px 20px;border:1px solid var(--border);border-radius:var(--r-panel)}
+.packs li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:64px;padding:6px 0}
+.amt{display:flex;align-items:center;gap:8px;min-width:230px}
+.amt .ic{width:24px;height:24px;stroke-width:2.2}
+.amt b{font-size:24px;font-weight:700}
+.amt s{font-size:18px}
+.more-tag{padding:3px 10px;border-radius:var(--r-pill);background:var(--surface);font-size:12.5px;font-weight:600}
+.packs .btn{margin-left:auto;min-width:160px}
+.gift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px;border-radius:16px;background:var(--bg);color:var(--text)}
+.gift h2{font:600 clamp(24px,2.6vw,36px)/1.15 var(--display);letter-spacing:-.015em}
+.gift .intro{margin:12px 0 22px;color:var(--muted);max-width:46ch}
+.redeem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;max-width:440px}
+.redeem .go{width:auto;min-height:44px;margin-top:27px;padding:0 22px}
+.gcards{position:relative;height:250px}
+.gcard{position:absolute;display:grid;align-content:space-between;width:230px;aspect-ratio:1.58;padding:12px 16px 14px;border:1px solid var(--border);border-radius:12px;background:oklch(23% .012 265);color:oklch(98% 0 0);box-shadow:var(--shadow-card);overflow:hidden}
+.gcard::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:var(--accent)}
+.gcard svg{position:relative;width:30px;height:30px}
+.gcard b{justify-self:end;font:700 26px/1 var(--display)}
+.gcard:nth-child(1){left:0;top:62px;transform:rotate(-12deg)}
+.gcard:nth-child(2){left:24%;top:14px;transform:rotate(5deg);z-index:1}
+.gcard:nth-child(3){left:46%;top:80px;transform:rotate(-3deg)}
+
+/* ---------- Shop: a search row, text filters, suggestion chips, items on pale squares ---------- */
+.shop-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px}
+.tools .find{flex:1 1 320px;max-width:none;border-radius:var(--r-control);background:color-mix(in oklch,var(--text) 5%,transparent)}
+.tools .input{width:auto;min-width:190px;height:36px}
+.drops{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-bottom:6px}
+.drop{appearance:none;height:40px;padding:0 22px 0 0;border:0;background:transparent var(--chev) no-repeat right center/14px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.sugg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 20px}
+.sugg::-webkit-scrollbar{display:none}
+.sugg .chip{flex:none;min-height:32px;font-weight:500;color:var(--text)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:24px 16px}
+.item{display:grid;align-content:start;gap:4px;min-width:0;scroll-snap-align:start}
+.item a{display:grid;gap:8px}
+.thumb{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-media);background:var(--bar)}
+.thumb svg{width:74%;height:74%;transition:transform var(--base) var(--ease)}
+.item a:hover svg,.item a:focus-visible svg{transform:translateY(-4px) scale(1.03)}
+.item h3{font:500 15px/1.3 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .by{font-size:13.5px;color:var(--muted)}
+.cost{font-weight:600}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding-top:28px}
+.stand{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-media);background:var(--bar)}
+.stand svg{width:66%;height:66%}
+.flag{position:absolute;left:0;bottom:14px;padding:2px 16px 2px 8px;background:var(--good);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.fav-row{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 6px;border:0;border-radius:var(--r-control);background:none;font-size:15px}
+.fav-row[aria-pressed=true]{color:var(--accent)}
+.fav-row[aria-pressed=true] .ic{fill:currentColor}
+.item-side h1{font:800 clamp(24px,2.3vw,32px)/1.3 var(--body);letter-spacing:-.01em}
+.item-side>.by{margin:2px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.kv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px 16px}
+.kv dt{color:var(--muted)}
+.kv dd{overflow-wrap:anywhere}
+.big{font-size:20px;font-weight:700}
+.buy{display:grid;gap:10px;margin:16px 0 20px 148px}
+
 /* ---------- 404, footer, toast ---------- */
-.lost{position:relative;display:grid;justify-items:center;gap:14px;padding:96px var(--gut) 72px;text-align:center;overflow:hidden}
-.lost .num{font:800 clamp(72px,12vw,140px)/1 var(--display);letter-spacing:-.04em;transform:rotate(-6deg)}
-.lost .sq{border-color:color-mix(in oklch,var(--text) 18%,transparent)}
-.foot{margin-top:56px;padding:34px var(--gut) 40px;border-top:1px solid var(--border);background:var(--bar)}
-.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px}
-.foot nav a{padding:6px 0;font-weight:500}
+/* A plain error: an outlined warning sign, a small title, the code, two small buttons */
+.lost{display:grid;justify-items:center;gap:6px;padding:128px var(--gut) 150px;text-align:center}
+.lost .warn{width:44px;height:44px;stroke-width:1.6;margin-bottom:8px}
+.lost h1{font:600 20px/1.4 var(--body)}
+.lost .muted{font-size:14px}
+.lost .actions{margin-top:14px;justify-content:center}
+.foot{margin-top:72px;padding:22px var(--gut) 34px;background:var(--bg)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px}
+.foot nav a{padding:8px 0;font-size:14px;font-weight:500;color:var(--muted)}
 .foot nav a:hover{text-decoration:underline}
-.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:1080px;margin:24px auto 0;padding-top:22px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;max-width:1080px;margin:18px auto 0;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:var(--r-control);background:var(--ink);color:var(--ink-text);font-weight:500;transform:translateX(-50%);box-shadow:var(--shadow-overlay);animation:rise var(--base) var(--ease)}
 .toast:empty{display:none}
 
@@ -345,7 +447,11 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 @media (max-width:1024px){.events,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:940px){.brand span{display:none}}
 @media (max-width:860px){
-  .proj-top,.band,.split{grid-template-columns:1fr}
+  .proj-top,.band,.split,.item-top,.gift{grid-template-columns:1fr}
+  .plans{position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(250px,80%);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .plans::-webkit-scrollbar{display:none}
+  .plan{scroll-snap-align:start}
+  .dots{display:flex}
   .cards,.steps{grid-template-columns:1fr}
   .play{min-height:58px}
   .stack{height:200px}
@@ -363,11 +469,33 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   .badges{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .badges li{min-width:0;padding:8px 10px}
   .badges b{font-size:15px}
-  .row{grid-auto-columns:144px;gap:12px}
+  .row{grid-auto-columns:96px;gap:10px}
+  .row .tile h3{font-size:13px}
+  .row .stats{gap:6px;font-size:11px}
+  .row .stats .ic{width:13px;height:13px}
+  .row .stats .w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .stats{gap:8px;font-size:12.5px}
-  .head h2{font-size:19px}
+  .head h2{font-size:17px}
   .arrow{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .track{display:block}
+  .on-wall .hero{padding-top:118px}
+  .card-title{font-size:17px}
+  .grid,.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .packs{padding:4px 14px}
+  .amt{min-width:0}
+  .amt b{font-size:20px}
+  .packs .btn{min-width:112px}
+  .kv{grid-template-columns:104px minmax(0,1fr)}
+  .buy{margin-left:0}
+  .badge-list li{grid-template-columns:64px minmax(0,1fr);gap:2px 14px;padding:12px}
+  .badge-list img{grid-row:auto;width:64px;height:64px}
+  .badge-list dl{grid-column:1/-1}
+  .gift{padding:26px 18px}
+  .redeem{grid-template-columns:1fr}
+  .redeem .go{width:100%;margin-top:0}
+  .gcards{height:200px}
+  .gcard{width:160px}
+  .tools .input{flex:1}
   .events,.posts,.people{grid-template-columns:1fr}
   .band{padding:26px 20px}
   .log li{grid-template-columns:1fr;gap:2px}
@@ -376,6 +504,12 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   .foot-base{justify-content:center;text-align:center}
 }
 @media (max-width:520px){.brand span{display:none}}
+@media (pointer:coarse){
+  .btn-sm,.bar .btn-sm{min-height:44px}
+  .icon-btn{width:44px;height:44px}
+  .pill,.find,.drop{height:44px}
+  .chip,.sugg .chip{min-height:44px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}
 }
@@ -407,6 +541,22 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5v2.2a2.3 2.3 0 0 0 0 4.6v2.2A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5v-2.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M15 7.6v1.6M15 11.2v1.6M15 14.8v1.6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.1 7.1a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8C11 4.5 6 3.5 6 6.5S10 8 12 8c2 0 6 .5 6-1.5S13 4.5 12 8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <!-- Shop items: flat block drawings on a 120 square, three tones each -->
+  <symbol id="p-kit" viewBox="0 0 120 120"><path d="M60 20 102 41 60 62 18 41z" fill="#9db4ff"/><path d="M18 41 60 62v40L18 81z" fill="#3d5cff"/><path d="M102 41 60 62v40l42-21z" fill="#2338c9"/><path d="M39 30.5 81 51.5v9L39 39.5z" fill="#fff" opacity=".85"/><path d="M27 61l22 11v10L27 71z" fill="#fff" opacity=".9"/></symbol>
+  <symbol id="p-hoodie" viewBox="0 0 120 120"><path d="M42 24c5-4 11-6 18-6s13 2 18 6l20 12 10 30-14 4-6-16v52H32V54l-6 16-14-4 10-30z" fill="#36a46a"/><path d="M44 24c2 12 8 18 16 18s14-6 16-18c-5-3-10-4-16-4s-11 1-16 4z" fill="#1f7a4b"/><path d="M54 42v16M66 42v16" stroke="#e8f5ec" stroke-width="2.5" stroke-linecap="round"/><rect x="42" y="80" width="36" height="16" rx="4" fill="#2b8a57"/></symbol>
+  <symbol id="p-tee" viewBox="0 0 120 120"><path d="M44 20h32l26 14-8 20-12-6v54H38V48l-12 6-8-20z" fill="#e8534a"/><path d="M48 20c2 8 7 12 12 12s10-4 12-12z" fill="#b9332b"/><rect x="49" y="58" width="22" height="22" rx="5" fill="#fff" transform="rotate(-9 60 69)"/><path d="M60 63l7 3.5-7 3.5-7-3.5z" fill="#e8534a"/></symbol>
+  <symbol id="p-cap" viewBox="0 0 120 120"><path d="M20 76c0-28 18-46 40-46s40 18 40 46z" fill="#f2b632"/><path d="M60 30v46M40 37c6 10 8 25 8 39M80 37c-6 10-8 25-8 39" stroke="#d99a12" stroke-width="2.5" fill="none"/><path d="M58 76h52c0 10-12 16-28 16H58z" fill="#c98a0c"/><circle cx="60" cy="30" r="5" fill="#d99a12"/></symbol>
+  <symbol id="p-pin" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" rx="18" fill="#c3cad6" transform="rotate(-9 60 60)"/><rect x="29" y="29" width="62" height="62" rx="13" fill="#2338c9" transform="rotate(-9 60 60)"/><path d="M60 40 78 50 60 60 42 50z" fill="#9db4ff"/><path d="M42 50l18 10v20L42 70z" fill="#3d5cff"/><path d="M78 50 60 60v20l18-10z" fill="#18268f"/></symbol>
+  <symbol id="p-stickers" viewBox="0 0 120 120"><path d="M22 14h62l14 14v78H22z" fill="#fff" stroke="#d6dae2" stroke-width="2"/><path d="M84 14v14h14z" fill="#e3e6ec"/><circle cx="44" cy="40" r="13" fill="#3d5cff"/><rect x="62" y="30" width="22" height="22" rx="5" fill="#36c46e" transform="rotate(12 73 41)"/><path d="M44 62 58 88H30z" fill="#f2b632"/><circle cx="74" cy="78" r="12" fill="#e8534a"/></symbol>
+  <symbol id="p-card" viewBox="0 0 120 120"><g transform="rotate(-12 60 60)"><rect x="14" y="30" width="92" height="60" rx="8" fill="#1d1f26"/><path d="M22 30h76a8 8 0 0 1 8 8v8H14v-8a8 8 0 0 1 8-8z" fill="#3d5cff"/><path d="M30 58l10 5-10 5-10-5z" fill="#9db4ff"/><path d="M20 63l10 5v10l-10-5z" fill="#3d5cff"/><path d="M40 63l-10 5v10l10-5z" fill="#2338c9"/><rect x="50" y="60" width="44" height="7" rx="2" fill="#fff"/><rect x="50" y="72" width="26" height="5" rx="2" fill="#8a8f99"/></g></symbol>
+  <symbol id="p-notebook" viewBox="0 0 120 120"><rect x="28" y="14" width="66" height="92" rx="6" fill="#2338c9"/><rect x="36" y="14" width="58" height="92" rx="4" fill="#3d5cff"/><g fill="#d6dae2"><circle cx="32" cy="26" r="3"/><circle cx="32" cy="40" r="3"/><circle cx="32" cy="54" r="3"/><circle cx="32" cy="68" r="3"/><circle cx="32" cy="82" r="3"/><circle cx="32" cy="96" r="3"/></g><rect x="49" y="36" width="32" height="32" rx="6" fill="#fff" transform="rotate(-9 65 52)"/><path d="M65 43l9 4.5-9 4.5-9-4.5z" fill="#3d5cff"/><path d="M56 47.5l9 4.5v9l-9-4.5z" fill="#2338c9"/></symbol>
+  <symbol id="p-sleeve" viewBox="0 0 120 120"><rect x="12" y="30" width="96" height="66" rx="10" fill="#5d6370"/><path d="M12 43h96" stroke="#7a808e" stroke-width="3"/><rect x="86" y="36" width="14" height="8" rx="2" fill="#c9ced8"/><rect x="24" y="60" width="24" height="24" rx="5" fill="#f2b632" transform="rotate(-9 36 72)"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 120 120"><path d="M84 48h8a14 14 0 0 1 0 28h-8" fill="none" stroke="#c9ced8" stroke-width="8"/><path d="M26 34h60v56a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#fff" stroke="#d6dae2" stroke-width="2"/><ellipse cx="56" cy="34" rx="30" ry="6" fill="#e3e6ec"/><rect x="42" y="56" width="28" height="28" rx="6" fill="#3d5cff" transform="rotate(-9 56 70)"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -416,8 +566,8 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     <nav class="nav" aria-label="Main">
       <a href="#/showcase">Showcase</a>
       <a href="#/events">Events</a>
-      <a href="#/parents">Parents</a>
-      <a href="#/news">News</a>
+      <a href="#/shop">Shop</a>
+      <a href="#/membership">Membership</a>
     </nav>
     <form class="search" role="search" data-search>
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -442,8 +592,7 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
       <div class="wall-grid">
         <img src="images/lantern-drift.svg" alt="" width="640" height="360"><img src="images/molten-run.svg" alt="" width="640" height="360"><img src="images/sky-orchard.svg" alt="" width="640" height="360"><img src="images/glasshouse-after-dark.svg" alt="" width="640" height="360"><img src="images/reef-rangers.svg" alt="" width="640" height="360"><img src="images/tower-tumble.svg" alt="" width="640" height="360"><img src="images/snowbound-post.svg" alt="" width="640" height="360"><img src="images/ferry-rush.svg" alt="" width="640" height="360"><img src="images/carousel-town.svg" alt="" width="640" height="360"><img src="images/moonbase-picnic.svg" alt="" width="640" height="360"><img src="images/kite-meadow.svg" alt="" width="640" height="360"><img src="images/clockwork-canyon.svg" alt="" width="640" height="360">
       </div>
-      <i class="sq" style="--x:7%;--y:14%;--s:150px;--r:18deg"></i><i class="sq blue" style="--x:22%;--y:62%;--s:110px;--r:-8deg"></i><i class="sq" style="--x:74%;--y:8%;--s:190px;--r:24deg"></i><i class="sq" style="--x:83%;--y:58%;--s:130px;--r:12deg"></i><i class="sq blue" style="--x:63%;--y:78%;--s:90px;--r:30deg"></i><i class="sq" style="--x:-2%;--y:80%;--s:170px;--r:-16deg"></i>
-    </div>
+          </div>
     <div class="hero-in">
       <h1 class="hero-title" id="home-title">Make the game you wish existed.</h1>
       <p class="hero-sub">Bramble Builders is a game-making club for ages 9 to 16. Online on weeknights, in the studio on Saturdays, and the first session is free.</p>
@@ -545,18 +694,18 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
       <h2 class="sr-only">All projects</h2>
       <p class="count js-only"><span id="count" aria-live="polite">12 projects</span><a class="link" href="#/showcase">Clear filters</a></p>
       <div class="grid" id="grid">
-        <article class="tile" data-id="lantern-drift" data-genre="adventure" data-likes="94" data-plays="1840" data-maker="@quillfox" data-shelves="fresh picks"><a href="#/project?id=lantern-drift"><img src="images/lantern-drift.svg" alt="" width="640" height="360"><h3>Lantern Drift</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>94%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.8K plays</span></p></article>
-        <article class="tile" data-id="molten-run" data-genre="platformer" data-likes="88" data-plays="2310" data-maker="@jumpkit" data-shelves="fresh jam"><a href="#/project?id=molten-run"><img src="images/molten-run.svg" alt="" width="640" height="360"><h3>Molten Run</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>88%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>2.3K plays</span></p></article>
-        <article class="tile" data-id="glasshouse-after-dark" data-genre="adventure" data-likes="95" data-plays="1410" data-maker="@ottermoss" data-shelves="fresh picks"><a href="#/project?id=glasshouse-after-dark"><img src="images/glasshouse-after-dark.svg" alt="" width="640" height="360"><h3>Glasshouse After Dark</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>95%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.4K plays</span></p></article>
-        <article class="tile" data-id="sky-orchard" data-genre="building" data-likes="91" data-plays="1520" data-maker="@nori_builds" data-shelves="fresh picks"><a href="#/project?id=sky-orchard"><img src="images/sky-orchard.svg" alt="" width="640" height="360"><h3>Sky Orchard</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>91%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.5K plays</span></p></article>
-        <article class="tile" data-id="reef-rangers" data-genre="adventure" data-likes="93" data-plays="1260" data-maker="@marrowlight" data-shelves="fresh jam"><a href="#/project?id=reef-rangers"><img src="images/reef-rangers.svg" alt="" width="640" height="360"><h3>Reef Rangers</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>93%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.3K plays</span></p></article>
-        <article class="tile" data-id="snowbound-post" data-genre="puzzle" data-likes="96" data-plays="980" data-maker="@tinwhistle" data-shelves="fresh picks"><a href="#/project?id=snowbound-post"><img src="images/snowbound-post.svg" alt="" width="640" height="360"><h3>Snowbound Post</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>96%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>980 plays</span></p></article>
-        <article class="tile" data-id="carousel-town" data-genre="building" data-likes="92" data-plays="1130" data-maker="@pebblewick" data-shelves="fresh picks"><a href="#/project?id=carousel-town"><img src="images/carousel-town.svg" alt="" width="640" height="360"><h3>Carousel Town</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>92%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.1K plays</span></p></article>
-        <article class="tile" data-id="ferry-rush" data-genre="racing" data-likes="86" data-plays="1180" data-maker="@harbourkid" data-shelves="fresh jam"><a href="#/project?id=ferry-rush"><img src="images/ferry-rush.svg" alt="" width="640" height="360"><h3>Ferry Rush</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>86%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.2K plays</span></p></article>
-        <article class="tile" data-id="moonbase-picnic" data-genre="party" data-likes="89" data-plays="1690" data-maker="@starpip" data-shelves="jam"><a href="#/project?id=moonbase-picnic"><img src="images/moonbase-picnic.svg" alt="" width="640" height="360"><h3>Moonbase Picnic</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>89%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.7K plays</span></p></article>
-        <article class="tile" data-id="tower-tumble" data-genre="party" data-likes="85" data-plays="2050" data-maker="@jumpkit" data-shelves="jam"><a href="#/project?id=tower-tumble"><img src="images/tower-tumble.svg" alt="" width="640" height="360"><h3>Tower Tumble</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>85%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>2.1K plays</span></p></article>
-        <article class="tile" data-id="kite-meadow" data-genre="racing" data-likes="87" data-plays="760" data-maker="@fennelfly" data-shelves="jam"><a href="#/project?id=kite-meadow"><img src="images/kite-meadow.svg" alt="" width="640" height="360"><h3>Kite Meadow</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>87%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>760 plays</span></p></article>
-        <article class="tile" data-id="clockwork-canyon" data-genre="puzzle" data-likes="90" data-plays="870" data-maker="@gearling" data-shelves="picks"><a href="#/project?id=clockwork-canyon"><img src="images/clockwork-canyon.svg" alt="" width="640" height="360"><h3>Clockwork Canyon</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>90%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>870 plays</span></p></article>
+        <article class="tile" data-id="lantern-drift" data-genre="adventure" data-likes="94" data-plays="1840" data-maker="@quillfox" data-shelves="fresh picks"><a href="#/project?id=lantern-drift"><img src="images/lantern-drift.svg" alt="" width="640" height="360"><h3>Lantern Drift</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>94%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.8K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="molten-run" data-genre="platformer" data-likes="88" data-plays="2310" data-maker="@jumpkit" data-shelves="fresh jam"><a href="#/project?id=molten-run"><img src="images/molten-run.svg" alt="" width="640" height="360"><h3>Molten Run</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>88%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>2.3K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="glasshouse-after-dark" data-genre="adventure" data-likes="95" data-plays="1410" data-maker="@ottermoss" data-shelves="fresh picks"><a href="#/project?id=glasshouse-after-dark"><img src="images/glasshouse-after-dark.svg" alt="" width="640" height="360"><h3>Glasshouse After Dark</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>95%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.4K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="sky-orchard" data-genre="building" data-likes="91" data-plays="1520" data-maker="@nori_builds" data-shelves="fresh picks"><a href="#/project?id=sky-orchard"><img src="images/sky-orchard.svg" alt="" width="640" height="360"><h3>Sky Orchard</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>91%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.5K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="reef-rangers" data-genre="adventure" data-likes="93" data-plays="1260" data-maker="@marrowlight" data-shelves="fresh jam"><a href="#/project?id=reef-rangers"><img src="images/reef-rangers.svg" alt="" width="640" height="360"><h3>Reef Rangers</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>93%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.3K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="snowbound-post" data-genre="puzzle" data-likes="96" data-plays="980" data-maker="@tinwhistle" data-shelves="fresh picks"><a href="#/project?id=snowbound-post"><img src="images/snowbound-post.svg" alt="" width="640" height="360"><h3>Snowbound Post</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>96%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>980<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="carousel-town" data-genre="building" data-likes="92" data-plays="1130" data-maker="@pebblewick" data-shelves="fresh picks"><a href="#/project?id=carousel-town"><img src="images/carousel-town.svg" alt="" width="640" height="360"><h3>Carousel Town</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>92%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.1K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="ferry-rush" data-genre="racing" data-likes="86" data-plays="1180" data-maker="@harbourkid" data-shelves="fresh jam"><a href="#/project?id=ferry-rush"><img src="images/ferry-rush.svg" alt="" width="640" height="360"><h3>Ferry Rush</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>86%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.2K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="moonbase-picnic" data-genre="party" data-likes="89" data-plays="1690" data-maker="@starpip" data-shelves="jam"><a href="#/project?id=moonbase-picnic"><img src="images/moonbase-picnic.svg" alt="" width="640" height="360"><h3>Moonbase Picnic</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>89%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>1.7K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="tower-tumble" data-genre="party" data-likes="85" data-plays="2050" data-maker="@jumpkit" data-shelves="jam"><a href="#/project?id=tower-tumble"><img src="images/tower-tumble.svg" alt="" width="640" height="360"><h3>Tower Tumble</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>85%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>2.1K<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="kite-meadow" data-genre="racing" data-likes="87" data-plays="760" data-maker="@fennelfly" data-shelves="jam"><a href="#/project?id=kite-meadow"><img src="images/kite-meadow.svg" alt="" width="640" height="360"><h3>Kite Meadow</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>87%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>760<span class="w"> plays</span></span></p></article>
+        <article class="tile" data-id="clockwork-canyon" data-genre="puzzle" data-likes="90" data-plays="870" data-maker="@gearling" data-shelves="picks"><a href="#/project?id=clockwork-canyon"><img src="images/clockwork-canyon.svg" alt="" width="640" height="360"><h3>Clockwork Canyon</h3></a><p class="stats"><span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>90%</span><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>870<span class="w"> plays</span></span></p></article>
       </div>
       <p class="empty" id="empty" hidden>Nothing matches yet. Try another genre, or <a class="link" href="#/showcase">clear the filters</a>.</p>
     </div>
@@ -589,12 +738,18 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     <button role="tab" type="button" id="tab-credits" aria-controls="t-credits" aria-selected="false" tabindex="-1">Credits</button>
   </div>
   <section class="panel" role="tabpanel" id="t-about" aria-labelledby="tab-about">
+    <div class="js-only"><h2>Events</h2><div class="events" id="p-events"></div><a class="btn btn-soft btn-block see-more" href="#/events">See more</a></div>
     <h2>Description</h2>
     <p id="p-desc">Guide a paper boat down a river at night and light every lantern before dawn. Gentle, quiet, and surprisingly hard on the last bend.</p>
     <p class="age"><b>Ages 9 and up</b><span class="muted">Suitable for everyone</span></p>
     <dl class="strip" id="p-strip">
       <div><dt>Plays</dt><dd>1,840</dd></div><div><dt>Favorites</dt><dd>312</dd></div><div><dt>Genre</dt><dd>Adventure</dd></div><div><dt>Made in</dt><dd>6 weeks</dd></div><div><dt>Team</dt><dd>3 members</dd></div><div><dt>Updated</dt><dd>Nov 18, 2026</dd></div>
     </dl>
+    <h2>Badges</h2>
+    <ul class="badge-list" id="p-badges">
+      <li><img src="images/lantern-drift.svg" alt="" width="96" height="96"><div><b>Every lantern lit</b><p>Light all forty lanterns before dawn.</p></div><dl><div><dt>Rarity</dt><dd>4.2% (Hard)</dd></div><div><dt>Won yesterday</dt><dd>12</dd></div><div><dt>Won ever</dt><dd>77</dd></div></dl></li>
+      <li><img src="images/lantern-drift.svg" alt="" width="96" height="96" style="object-position:28% 50%"><div><b>The last bend</b><p>Reach the jetty without touching the bank.</p></div><dl><div><dt>Rarity</dt><dd>11.8% (Tricky)</dd></div><div><dt>Won yesterday</dt><dd>31</dd></div><div><dt>Won ever</dt><dd>217</dd></div></dl></li>
+    </ul>
   </section>
   <section class="panel" role="tabpanel" id="t-updates" aria-labelledby="tab-updates" hidden>
     <h2>Updates</h2>
@@ -743,6 +898,112 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   </div>
 </div>
 
+<!-- ================= MEMBERSHIP ================= -->
+<div data-view="membership">
+  <section class="promo" aria-labelledby="promo-title">
+    <h1 class="promo-title" id="promo-title">Make more games, every week</h1>
+    <p>Pick a membership, or top up with session packs for camps and jams. One in four places is funded, and a funded place costs nothing.</p>
+  </section>
+  <div class="wrap narrow">
+    <section class="section" aria-labelledby="plans-title">
+      <div class="head"><h2 id="plans-title"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Ways to join</h2><a class="link" href="#/parents">How membership works</a></div>
+      <div class="plans">
+        <article class="plan"><div class="plan-top"><h3>Taster</h3><p class="price">Free</p></div><ul class="perks"><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>One 90-minute session</li><li><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg>A laptop to borrow</li><li><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>Any age group, online or in the studio</li></ul><a class="btn btn-blue btn-block" href="#/?at=join">Book a taster</a></article>
+        <article class="plan"><div class="plan-top"><h3>Term</h3><p class="price"><s>$96</s>$84</p></div><ul class="perks"><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Twelve weekly sessions</li><li><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Two session credits for jams</li><li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>A page in the showcase</li></ul><button class="btn btn-soft btn-block" type="button" data-add="Term membership">$84 per term</button></article>
+        <article class="plan"><div class="plan-top"><h3>Year</h3><p class="price"><s>$288</s>$228</p></div><ul class="perks"><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Three terms, thirty-six sessions</li><li><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg>Camp week included</li><li><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>A club hoodie</li></ul><button class="btn btn-soft btn-block" type="button" data-add="Year membership">$228 per year</button></article>
+      </div>
+      <div class="dots js-only" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </section>
+    <section class="section" aria-labelledby="packs-title">
+      <h2 class="sub-title" id="packs-title">Session packs</h2>
+      <p class="muted">For camps, jams and drop-in Saturdays. Credits last a year and siblings can share them.</p>
+      <ul class="packs">
+        <li><span class="amt"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><b>40</b><s>34</s></span><span class="more-tag">+6 free</span><button class="btn btn-soft" type="button" data-add="40 session credits">$280.00</button></li>
+        <li><span class="amt"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><b>20</b><s>17</s></span><span class="more-tag">+3 free</span><button class="btn btn-soft" type="button" data-add="20 session credits">$150.00</button></li>
+        <li><span class="amt"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><b>10</b><s>9</s></span><span class="more-tag">+1 free</span><button class="btn btn-soft" type="button" data-add="10 session credits">$80.00</button></li>
+        <li><span class="amt"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><b>5</b></span><button class="btn btn-soft" type="button" data-add="5 session credits">$42.00</button></li>
+        <li><span class="amt"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><b>1</b></span><button class="btn btn-soft" type="button" data-add="1 session credit">$9.00</button></li>
+      </ul>
+    </section>
+    <section class="section faq" aria-labelledby="mfaq-title">
+      <h2 class="sub-title" id="mfaq-title">Questions</h2>
+      <details><summary>What is a session credit?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>One credit is one place at a jam, a lab or a drop-in Saturday. Camp week takes five.</p></details>
+      <details><summary>Can I pause a membership?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Yes, for a term at a time. Tell us before the term starts and nothing is charged.</p></details>
+      <details><summary>Do credits expire?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Credits last twelve months from the day you buy them.</p></details>
+      <details><summary>How do funded places work?<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Write us a short note. There is no form about income, and nobody else is told.</p></details>
+    </section>
+    <section class="section" id="gift" aria-labelledby="gift-title">
+      <div class="gift">
+        <div>
+          <h2 id="gift-title">Give a term of making</h2>
+          <p class="intro">Printed or by email, any amount from $10. Gift cards work for memberships, packs and the shop, and they never expire.</p>
+          <form class="redeem" data-form="redeem" novalidate>
+            <div class="field"><label for="g-code">Have a code?</label><input class="input" id="g-code" name="code" required minlength="8" maxlength="19" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX" aria-describedby="e-gcode"><p class="err" id="e-gcode" aria-live="polite"></p></div>
+            <button class="go" type="submit" data-busy="Checking…">Redeem</button>
+          </form>
+          <div class="done" data-success="redeem" tabindex="-1" hidden>
+            <span class="tick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h3>Code added</h3>
+            <p class="muted">Code <b data-echo="code">your code</b> is on your account. Use it at checkout.</p>
+            <div class="done-actions"><button class="btn btn-soft btn-sm" type="button" data-reset>Redeem another</button></div>
+          </div>
+        </div>
+        <div class="gcards" aria-hidden="true"><span class="gcard"><svg><use href="#i-mark"/></svg><b>$25</b></span><span class="gcard"><svg><use href="#i-mark"/></svg><b>$50</b></span><span class="gcard"><svg><use href="#i-mark"/></svg><b>$10</b></span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= SHOP ================= -->
+<div data-view="shop" class="wrap">
+  <div class="page">
+    <div class="shop-head"><h1 class="page-title">Club shop</h1><a class="btn btn-blue btn-sm" href="#/membership">Buy session packs</a></div>
+    <div class="tools" id="shop-find">
+      <label class="find"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the shop</span><input type="search" id="s-q" placeholder="Search the shop" autocomplete="off"></label>
+      <select class="input" id="s-cat" aria-label="Category"><option value="">All categories</option><option value="kits">Kits</option><option value="clothing">Clothing</option><option value="stickers">Stickers and pins</option><option value="gifts">Gifts</option></select>
+    </div>
+    <div class="drops js-only">
+      <select class="drop" id="s-maker" aria-label="Made by"><option value="">All makers</option><option value="club">The club</option><option value="members">Member art</option></select>
+      <select class="drop" id="s-price" aria-label="Price"><option value="">Any price</option><option value="low">Under $10</option><option value="mid">$10 to $25</option><option value="high">Over $25</option></select>
+      <select class="drop" id="s-sort" aria-label="Sort"><option value="">Sort by relevance</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      <span class="muted" id="s-count" aria-live="polite">10 items</span>
+    </div>
+    <div class="sugg js-only" role="group" aria-label="Popular searches"><button class="chip" type="button">hoodie</button><button class="chip" type="button">stickers</button><button class="chip" type="button">kit</button><button class="chip" type="button">gift card</button><button class="chip" type="button">notebook</button><button class="chip" type="button">cap</button><button class="chip" type="button">pin</button><button class="chip" type="button">mug</button></div>
+    <h2 class="sr-only">Items</h2>
+    <div class="items" id="items">
+      <article class="item" data-id="starter-kit" data-cat="kits" data-price="24"><a href="#/item?id=starter-kit"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-kit"/></svg></span><h3>Starter build kit</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$24.00</p></article>
+      <article class="item" data-id="club-hoodie" data-cat="clothing" data-price="38"><a href="#/item?id=club-hoodie"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-hoodie"/></svg></span><h3>Club hoodie</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$38.00</p></article>
+      <article class="item" data-id="sticker-sheet" data-cat="stickers" data-price="4"><a href="#/item?id=sticker-sheet"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-stickers"/></svg></span><h3>Block sticker sheet</h3></a><p class="by">By @pebblewick</p><p class="cost">$4.00</p></article>
+      <article class="item" data-id="jam-tee" data-cat="clothing" data-price="18"><a href="#/item?id=jam-tee"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-tee"/></svg></span><h3>Autumn Jam tee</h3></a><p class="by">By @lunabug</p><p class="cost">$18.00</p></article>
+      <article class="item" data-id="block-pin" data-cat="stickers" data-price="6"><a href="#/item?id=block-pin"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-pin"/></svg></span><h3>Tilted block pin</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$6.00</p></article>
+      <article class="item" data-id="gift-card" data-cat="gifts" data-price="25"><a href="#/item?id=gift-card"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-card"/></svg></span><h3>Gift card</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$25.00</p></article>
+      <article class="item" data-id="studio-cap" data-cat="clothing" data-price="16"><a href="#/item?id=studio-cap"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-cap"/></svg></span><h3>Studio cap</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$16.00</p></article>
+      <article class="item" data-id="level-notebook" data-cat="kits" data-price="9"><a href="#/item?id=level-notebook"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-notebook"/></svg></span><h3>Level design notebook</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$9.00</p></article>
+      <article class="item" data-id="laptop-sleeve" data-cat="kits" data-price="22"><a href="#/item?id=laptop-sleeve"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-sleeve"/></svg></span><h3>Laptop sleeve</h3></a><p class="by">By Bramble Builders<svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></p><p class="cost">$22.00</p></article>
+      <article class="item" data-id="playtest-mug" data-cat="gifts" data-price="12"><a href="#/item?id=playtest-mug"><span class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#p-mug"/></svg></span><h3>Playtest mug</h3></a><p class="by">By @crumbcake</p><p class="cost">$12.00</p></article>
+    </div>
+    <p class="empty" id="items-empty" hidden>Nothing in the shop matches. <a class="link" href="#/shop">Show everything</a>.</p>
+  </div>
+</div>
+
+<!-- ================= ITEM ================= -->
+<article data-view="item" class="wrap narrow">
+  <div class="item-top">
+    <div>
+      <div class="stand"><svg viewBox="0 0 120 120" aria-hidden="true"><use id="it-art" href="#p-kit"/></svg><span class="flag" id="it-flag">Members' pick</span></div>
+      <button class="fav-row" type="button" id="it-fav" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span id="it-favs">412</span><span class="sr-only">favorites</span></button>
+    </div>
+    <div class="item-side">
+      <h1 id="it-title">Starter build kit</h1>
+      <p class="by">By <a class="link" id="it-by" href="#/about">Bramble Builders</a><svg class="ic" id="it-seal" aria-hidden="true"><use href="#i-seal"/></svg></p>
+      <dl class="kv"><dt>Price</dt><dd><s id="it-was">$30.00</s><span class="big" id="it-price">$24.00</span></dd></dl>
+      <div class="buy"><button class="btn btn-blue btn-lg" type="button" data-add data-now>Buy</button><button class="btn btn-ink btn-lg" type="button" data-add>Add to basket</button></div>
+      <dl class="kv" id="it-kv"><dt>Type</dt><dd>Kit</dd><dt>Inside</dt><dd>40 level cards, a sketch pad and a tile stencil</dd><dt>Ages</dt><dd>9 and up</dd><dt>Ships</dt><dd>In 2 to 4 working days</dd><dt>Description</dt><dd>Everything a first game needs before the laptop opens: plan the levels on cards, sketch the map, then build it in the session.</dd></dl>
+    </div>
+  </div>
+  <div class="section js-only" id="it-more"></div>
+</article>
+
 <!-- ================= LOG IN ================= -->
 <div data-view="login">
   <section class="hero" aria-labelledby="login-title">
@@ -750,10 +1011,11 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     <div class="hero-in">
       <div class="card">
         <form data-form="login" novalidate>
-          <h1 class="card-title" id="login-title">Log in</h1>
+          <h1 class="login-title" id="login-title">Log in to Bramble Builders</h1>
           <div class="field"><label for="l-user">Nickname or email</label><input class="input" id="l-user" name="nickname" required autocomplete="username" aria-describedby="e-luser"><p class="err" id="e-luser" aria-live="polite"></p></div>
           <div class="field"><label for="l-pass">Password</label><div class="pw"><input class="input" id="l-pass" name="password" type="password" required minlength="8" autocomplete="current-password" aria-describedby="e-lpass"><button type="button" data-reveal="l-pass" aria-pressed="false" aria-label="Show password"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button></div><p class="err" id="e-lpass" aria-live="polite"></p></div>
           <button class="go" type="submit" data-busy="Logging in…">Log in</button>
+          <button class="btn btn-soft btn-block code-btn" type="button" data-code>Email me a one-time code</button>
           <p class="card-foot"><a class="link" href="#/contact?topic=account">Forgot your password?</a></p>
           <p class="card-foot muted">New here? <a class="link" href="#/?at=join">Book a free taster</a></p>
         </form>
@@ -783,18 +1045,17 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
 
 <!-- ================= 404 ================= -->
 <div data-view="404" class="lost">
-  <i class="sq" style="--x:12%;--y:18%;--s:120px;--r:16deg"></i><i class="sq" style="--x:76%;--y:30%;--s:160px;--r:-10deg"></i>
-  <p class="num" aria-hidden="true">404</p>
-  <h1 class="page-title">This level does not exist yet.</h1>
-  <p class="muted">The link may be old, or the page has moved.</p>
-  <div class="actions"><a class="btn btn-blue" href="#/">Back to home</a><a class="btn btn-soft" href="#/showcase">See the showcase</a></div>
+  <svg class="ic warn" aria-hidden="true"><use href="#i-warn"/></svg>
+  <h1>This level does not exist yet</h1>
+  <p class="muted">404 · The link may be old, or the page has moved.</p>
+  <div class="actions"><a class="btn btn-ink btn-sm" href="#/showcase">Showcase</a><a class="btn btn-soft btn-sm" href="#/">Home</a></div>
 </div>
 
 </main>
 
 <footer class="foot">
   <nav aria-label="Footer">
-    <a href="#/about">About</a><a href="#/events">Events</a><a href="#/parents">Parents</a><a href="#/news">News</a><a href="#/contact">Contact</a><a href="#/legal">Privacy and rules</a><a href="#/login">Log in</a>
+    <a href="#/about">About</a><a href="#/parents">Parents</a><a href="#/news">News</a><a href="#/membership?at=gift">Gift a term</a><a href="#/contact">Contact</a><a href="#/legal">Privacy and rules</a><a href="#/login">Log in</a>
   </nav>
   <div class="foot-base"><span>© 2026 Bramble Builders, a not-for-profit game-making club for young people.</span><span>4 Mill Yard, Wexcombe</span></div>
 </footer>
@@ -812,8 +1073,9 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (s, scope = document) => scope.querySelector(s);
-  const $$ = (s, scope = document) => [...scope.querySelectorAll(s)];
+  try {
+  const one = (s, scope = document) => scope.querySelector(s);
+  const all = (s, scope = document) => [...scope.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const smooth = () => (reduced.matches ? "auto" : "smooth");
 
@@ -827,7 +1089,7 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   const saveSet = (k, set) => store.set(k, JSON.stringify([...set]));
 
   /* ---------- Toast ---------- */
-  const toastEl = $("#toast");
+  const toastEl = one("#toast");
   let toastTimer;
   function toast(text) {
     clearTimeout(toastTimer);
@@ -837,12 +1099,12 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   }
 
   /* ---------- Theme: light first, follows the system until the visitor chooses ---------- */
-  const themeBtn = $("#theme-toggle");
+  const themeBtn = one("#theme-toggle");
   const system = matchMedia("(prefers-color-scheme: dark)");
   function syncTheme() {
     const dark = root.dataset.theme === "dark";
     themeBtn.setAttribute("aria-label", dark ? "Switch to light colors" : "Switch to dark colors");
-    $("use", themeBtn).setAttribute("href", dark ? "#i-sun" : "#i-moon");
+    one("use", themeBtn).setAttribute("href", dark ? "#i-sun" : "#i-moon");
   }
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
@@ -875,27 +1137,40 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     jam: ["Made at the Autumn Jam", "Started in one weekend, in teams of two or three."],
     picks: ["Mentor picks", "Chosen by mentors for a clever idea, finished well."],
   };
+  const BADGES = {
+    "lantern-drift": [["Every lantern lit", "Light all forty lanterns before dawn.", "4.2% (Hard)", 12, 77], ["The last bend", "Reach the jetty without touching the bank.", "11.8% (Tricky)", 31, 217]],
+    "molten-run": [["Checkpoint seven", "Get past the rude jump without a restart.", "9.5% (Tricky)", 40, 219], ["Floor is lava", "Finish without touching the floor once.", "1.1% (Very hard)", 3, 25]],
+    "glasshouse-after-dark": [["Pot mover", "Catch whoever keeps moving the pots.", "18% (Fair)", 22, 254], ["Lights out", "Finish with the glow plants only.", "3.6% (Hard)", 5, 51]],
+    "sky-orchard": [["First harvest", "Pick fruit from your first three trees.", "62% (Easy)", 48, 942], ["Island trader", "Trade with every island nearby.", "14% (Tricky)", 15, 213]],
+    "reef-rangers": [["Fish finder", "Guide ten lost fish home.", "41% (Fair)", 26, 517], ["Whole reef", "Find every fish in the field guide.", "6.3% (Hard)", 7, 79]],
+    "snowbound-post": [["First delivery", "Deliver a letter to every house on the square.", "55% (Easy)", 21, 539], ["Night route", "Finish a round after dark.", "12% (Tricky)", 9, 118]],
+    "carousel-town": [["Busy square", "Get fifty visitors into the square at once.", "21% (Fair)", 18, 237], ["Bakery queue", "Make the bakery the busiest stop.", "8.8% (Tricky)", 6, 99]],
+    "ferry-rush": [["On time", "Land every passenger before the bell.", "33% (Fair)", 29, 389], ["Rush hour", "Survive rush hour mode with no late arrivals.", "2.4% (Very hard)", 2, 28]],
+    "moonbase-picnic": [["Sandwich keeper", "Keep every sandwich on the moon for a round.", "27% (Fair)", 44, 456], ["Full blanket", "Win a round with four players.", "15% (Tricky)", 23, 254]],
+    "tower-tumble": [["Steady hands", "Stack twenty blocks without a wobble.", "19% (Fair)", 37, 390], ["Last one standing", "Win five rounds in a row.", "3.1% (Hard)", 6, 64]],
+    "kite-meadow": [["Through the rings", "Fly through every ring on one lap.", "24% (Fair)", 11, 182], ["Wind reader", "Win a race after the wind turns twice.", "7.7% (Tricky)", 3, 59]],
+    "clockwork-canyon": [["River opened", "Open a path for the river in room one.", "70% (Easy)", 19, 609], ["Room forty", "Solve all forty rooms.", "2.9% (Very hard)", 1, 25]],
+  };
   const GENRES = { adventure: "Adventure", platformer: "Platformer", puzzle: "Puzzle", building: "Building", party: "Party", racing: "Racing" };
-  const tiles = $$("#grid .tile");
+  const tiles = all("#grid .tile");
   const byId = Object.fromEntries(tiles.map((t) => [t.dataset.id, t]));
-  const nameOf = (id) => $("h3", byId[id]).textContent;
-  const artOf = (id) => $("img", byId[id]).getAttribute("src");
+  const nameOf = (id) => one("h3", byId[id]).textContent;
+  const artOf = (id) => one("img", byId[id]).getAttribute("src");
 
   /* ---------- Shelves: a heading with an info tip, See all, and a sideways row with arrow buttons ---------- */
-  const shelfTpl = $("#shelf-tpl");
-  function makeShelf(title, tip, ids, href) {
+  const shelfTpl = one("#shelf-tpl");
+  function makeShelf(title, tip, ids, href, source = byId) {
     const node = shelfTpl.content.firstElementChild.cloneNode(true);
-    $("h2 > span", node).textContent = title;
-    if (tip) $(".tip", node).textContent = tip; else $(".info", node).remove();
-    const all = $(".see-all", node);
+    one("h2 > span", node).textContent = title;
+    if (tip) one(".tip", node).textContent = tip; else one(".info", node).remove();
+    const all = one(".see-all", node);
     if (href) all.setAttribute("href", href); else all.remove();
-    const row = $(".row", node);
-    ids.forEach((id) => { if (!byId[id]) return; const tile = byId[id].cloneNode(true); tile.hidden = false; row.append(tile); });
-    const prev = $(".prev", node), next = $(".next", node);
+    const row = one(".row", node);
+    ids.forEach((id) => { if (!source[id]) return; const tile = source[id].cloneNode(true); tile.hidden = false; row.append(tile); });
+    const prev = one(".prev", node), next = one(".next", node);
     const sync = () => {
       prev.disabled = row.scrollLeft < 4;
       next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      node.classList.toggle("more", !next.disabled);
     };
     prev.addEventListener("click", () => row.scrollBy({ left: -row.clientWidth * 0.85, behavior: smooth() }));
     next.addEventListener("click", () => row.scrollBy({ left: row.clientWidth * 0.85, behavior: smooth() }));
@@ -905,12 +1180,12 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   }
   const shelfIds = (key) => tiles.filter((t) => t.dataset.shelves.split(" ").includes(key)).map((t) => t.dataset.id);
   const shelfFor = (key) => makeShelf(SHELVES[key][0], SHELVES[key][1], shelfIds(key), `#/showcase?shelf=${key}`);
-  $("#home-shelves").append(shelfFor("fresh"), shelfFor("jam"));
-  $("#shelves").append(...Object.keys(SHELVES).map(shelfFor));
+  one("#home-shelves").append(shelfFor("fresh"), shelfFor("jam"));
+  one("#shelves").append(...Object.keys(SHELVES).map(shelfFor));
 
   /* ---------- The wall: fill the tilted grid from the project art; the log-in page gets a copy ---------- */
-  const homeWall = $("[data-view=home] .wall");
-  const wallGrid = $(".wall-grid", homeWall);
+  const homeWall = one("[data-view=home] .wall");
+  const wallGrid = one(".wall-grid", homeWall);
   const ids = Object.keys(byId);
   for (let i = wallGrid.children.length; i < 63; i++) {
     const img = new Image(640, 360);
@@ -918,10 +1193,18 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     img.src = artOf(ids[(i * 5 + Math.floor(i / 9)) % ids.length]);
     wallGrid.append(img);
   }
-  $("[data-view=login] .wall").replaceWith(homeWall.cloneNode(true));
+  /* Outlines behind about every third tile, centered on it, a little bigger and turned 12 to 33 degrees further */
+  const SQ = ["red", "blue", "orange", "teal", "pink"], tile = (2100 - 8 * 30) / 9, step = tile + 30;
+  for (let i = 1; i < 63; i += 3) {
+    const sq = document.createElement("i"), size = tile + 8, nudge = ((i * 7) % 5 - 2) * 5;
+    sq.className = `sq ${SQ[Math.floor(i / 3) % SQ.length]}`;
+    sq.style.cssText = `--x:${(i % 9) * step - 4 + nudge}px;--y:${Math.floor(i / 9) * step - 4 - nudge}px;--s:${size}px;--r:${12 + (i * 11) % 22}deg`;
+    wallGrid.append(sq);
+  }
+  one("[data-view=login] .wall").replaceWith(homeWall.cloneNode(true));
 
   /* ---------- Showcase: genre, sort and search; a shelf link shows that shelf as a grid ---------- */
-  const fGenre = $("#f-genre"), fSort = $("#f-sort"), fQ = $("#f-q");
+  const fGenre = one("#f-genre"), fSort = one("#f-sort"), fQ = one("#f-q");
   let shelfKey = "";
   function applyFilters(params) {
     if (params) {
@@ -932,8 +1215,8 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     }
     const genre = fGenre.value, sort = fSort.value, q = fQ.value.trim().toLowerCase();
     const filtering = Boolean(genre || sort || q || shelfKey);
-    $("#shelves").hidden = filtering;
-    $("#results").hidden = !filtering;
+    one("#shelves").hidden = filtering;
+    one("#results").hidden = !filtering;
     const shown = tiles.filter((t) => {
       const ok = (!genre || t.dataset.genre === genre) && (!shelfKey || t.dataset.shelves.split(" ").includes(shelfKey)) &&
         (!q || `${nameOf(t.dataset.id)} ${t.dataset.maker}`.toLowerCase().includes(q));
@@ -942,77 +1225,88 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     });
     const key = sort === "plays" ? (t) => -t.dataset.plays : sort === "az" ? null : (t) => -t.dataset.likes;
     const sorted = [...tiles].sort(key ? (a, b) => key(a) - key(b) : (a, b) => nameOf(a.dataset.id).localeCompare(nameOf(b.dataset.id)));
-    $("#grid").append(...sorted);
-    $("#count").textContent = `${shown.length} ${shown.length === 1 ? "project" : "projects"}${shelfKey ? ` in ${SHELVES[shelfKey][0]}` : ""}${q ? ` matching "${fQ.value.trim()}"` : ""}`;
-    $("#empty").hidden = shown.length > 0;
+    one("#grid").append(...sorted);
+    one("#count").textContent = `${shown.length} ${shown.length === 1 ? "project" : "projects"}${shelfKey ? ` in ${SHELVES[shelfKey][0]}` : ""}${q ? ` matching "${fQ.value.trim()}"` : ""}`;
+    one("#empty").hidden = shown.length > 0;
   }
   [fGenre, fSort].forEach((el) => el.addEventListener("change", () => applyFilters()));
   fQ.addEventListener("input", () => applyFilters());
-  $("[data-search] button").addEventListener("click", (e) => {
+  one("[data-search] button").addEventListener("click", (e) => {
     e.preventDefault();
-    const q = $("[data-search] input").value.trim();
+    const q = one("[data-search] input").value.trim();
     go(q ? `#/showcase?q=${encodeURIComponent(q)}` : "#/showcase");
   });
-  $("[data-search]").addEventListener("submit", (e) => e.preventDefault());
+  one("[data-search]").addEventListener("submit", (e) => e.preventDefault());
 
   /* ---------- Project page ---------- */
   const favs = readSet("bb-favs");
   const votes = (() => { try { return JSON.parse(store.get("bb-votes")) || {}; } catch { return {}; } })();
   let projectId = "lantern-drift";
   function syncVotes() {
-    const fav = $("#fav");
+    const fav = one("#fav");
     fav.setAttribute("aria-pressed", String(favs.has(projectId)));
-    $("span", fav).textContent = favs.has(projectId) ? "Favorited" : "Favorite";
-    $$("[data-vote]").forEach((b) => b.setAttribute("aria-pressed", String(votes[projectId] === b.dataset.vote)));
+    one("span", fav).textContent = favs.has(projectId) ? "Favorited" : "Favorite";
+    all("[data-vote]").forEach((b) => b.setAttribute("aria-pressed", String(votes[projectId] === b.dataset.vote)));
   }
   function renderProject(id) {
     if (!PROJECTS[id] || !byId[id]) id = "lantern-drift";
     projectId = id;
     const p = PROJECTS[id], t = byId[id], name = nameOf(id), likes = Number(t.dataset.likes);
     stopStage();
-    Object.assign($("#p-img"), { src: artOf(id), alt: p.alt });
-    $("#p-title").textContent = name;
-    $("#play").setAttribute("aria-label", `Play ${name}`);
-    $("#p-by").textContent = t.dataset.maker;
-    $("#p-by").setAttribute("href", `#/showcase?q=${encodeURIComponent(t.dataset.maker)}`);
-    $("#p-team").textContent = `· ${p.team}`;
-    $("#p-age").textContent = `${p.age} and up`;
-    $(".age b").textContent = `Ages ${p.age} and up`;
-    $(".age span").textContent = p.age < 12 ? "Suitable for everyone" : "Mild peril, nothing graphic";
-    $("#p-up").textContent = `${likes}%`;
-    $("#p-down").textContent = `${100 - likes}%`;
-    $("#p-ratio").style.setProperty("--v", `${likes}%`);
-    $("#p-desc").textContent = p.desc;
+    Object.assign(one("#p-img"), { src: artOf(id), alt: p.alt });
+    one("#p-title").textContent = name;
+    one("#play").setAttribute("aria-label", `Play ${name}`);
+    one("#p-by").textContent = t.dataset.maker;
+    one("#p-by").setAttribute("href", `#/showcase?q=${encodeURIComponent(t.dataset.maker)}`);
+    one("#p-team").textContent = `· ${p.team}`;
+    one("#p-age").textContent = `${p.age} and up`;
+    one(".age b").textContent = `Ages ${p.age} and up`;
+    one(".age span").textContent = p.age < 12 ? "Suitable for everyone" : "Mild peril, nothing graphic";
+    one("#p-up").textContent = `${likes}%`;
+    one("#p-down").textContent = `${100 - likes}%`;
+    one("#p-ratio").style.setProperty("--v", `${likes}%`);
+    one("#p-desc").textContent = p.desc;
     const facts = [["Plays", Number(t.dataset.plays).toLocaleString("en-US")], ["Favorites", p.favs], ["Genre", GENRES[t.dataset.genre]], ["Made in", p.made], ["Team", `${p.credits.length} ${p.credits.length === 1 ? "member" : "members"}`], ["Updated", p.updated]];
-    $("#p-strip").replaceChildren(...facts.map(([k, v]) => { const d = document.createElement("div"); d.innerHTML = "<dt></dt><dd></dd>"; d.firstChild.textContent = k; d.lastChild.textContent = v; return d; }));
+    one("#p-strip").replaceChildren(...facts.map(([k, v]) => { const d = document.createElement("div"); d.innerHTML = "<dt></dt><dd></dd>"; d.firstChild.textContent = k; d.lastChild.textContent = v; return d; }));
     const list = (rows) => rows.map(([a, b]) => { const li = document.createElement("li"); li.innerHTML = "<b></b><span></span>"; li.firstChild.textContent = a; li.lastChild.textContent = b; return li; });
-    $("#p-log").replaceChildren(...list(p.log));
-    $("#p-credits").replaceChildren(...list(p.credits));
-    selectTab($("#tab-about"), false);
+    one("#p-log").replaceChildren(...list(p.log));
+    one("#p-credits").replaceChildren(...list(p.credits));
+    one("#p-badges").replaceChildren(...(BADGES[id] || []).map(([badge, text, rarity, day, ever], i) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<img alt="" width="96" height="96"><div><b></b><p></p></div><dl><div><dt>Rarity</dt><dd></dd></div><div><dt>Won yesterday</dt><dd></dd></div><div><dt>Won ever</dt><dd></dd></div></dl>';
+      const img = one("img", li);
+      img.src = artOf(id);
+      if (i) img.style.objectPosition = "28% 50%";
+      one("b", li).textContent = badge;
+      one("p", li).textContent = text;
+      all("dd", li).forEach((dd, k) => { dd.textContent = [rarity, day, ever.toLocaleString("en-US")][k]; });
+      return li;
+    }));
+    selectTab(one("#tab-about"), false);
     const same = ids.filter((x) => x !== id && byId[x].dataset.genre === t.dataset.genre);
-    $("#more").replaceChildren(makeShelf("More like this", "", [...same, ...ids.filter((x) => x !== id && !same.includes(x))].slice(0, 9), null));
+    one("#more").replaceChildren(makeShelf("More like this", "", [...same, ...ids.filter((x) => x !== id && !same.includes(x))].slice(0, 9), null));
     syncVotes();
     return name;
   }
-  $("#fav").addEventListener("click", () => {
+  one("#fav").addEventListener("click", () => {
     if (favs.has(projectId)) favs.delete(projectId); else favs.add(projectId);
     saveSet("bb-favs", favs);
     syncVotes();
     toast(favs.has(projectId) ? "Added to your favorites on this device." : "Removed from your favorites.");
   });
-  $$("[data-vote]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-vote]").forEach((b) => b.addEventListener("click", () => {
     votes[projectId] = votes[projectId] === b.dataset.vote ? undefined : b.dataset.vote;
     store.set("bb-votes", JSON.stringify(votes));
     syncVotes();
     if (votes[projectId]) toast("Thanks, your vote is in.");
   }));
-  const tabs = $$("[role=tab]");
+  const tabs = all("[role=tab]");
   function selectTab(tab, focus = true) {
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute("aria-selected", String(on));
       t.tabIndex = on ? 0 : -1;
-      $(`#${t.getAttribute("aria-controls")}`).hidden = !on;
+      one(`#${t.getAttribute("aria-controls")}`).hidden = !on;
     });
     if (focus) tab.focus();
   }
@@ -1025,37 +1319,38 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   });
 
   /* The play button: a short loading state, then a running clock. Swap the stage for the real build (an iframe or canvas). */
-  const stage = $("#stage");
+  const stage = one("#stage");
   let stageTimer, clock;
-  function stopStage() { clearTimeout(stageTimer); clearInterval(clock); stage.hidden = true; $("#stage-bar").style.width = "0"; }
-  $("#play").addEventListener("click", () => {
+  function stopStage() { clearTimeout(stageTimer); clearInterval(clock); stage.hidden = true; one("#stage-bar").style.width = "0"; }
+  one("#play").addEventListener("click", () => {
     stopStage();
     const name = nameOf(projectId);
-    $("#stage-title").textContent = `Loading ${name}`;
-    $("#stage-note").textContent = "Getting the build ready";
+    one("#stage-title").textContent = `Loading ${name}`;
+    one("#stage-note").textContent = "Getting the build ready";
     stage.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => { $("#stage-bar").style.width = "100%"; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { one("#stage-bar").style.width = "100%"; }));
     stageTimer = setTimeout(() => {
       let s = 0;
-      $("#stage-title").textContent = `Playing ${name}`;
-      const tick = () => { $("#stage-note").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} played`; s += 1; };
+      one("#stage-title").textContent = `Playing ${name}`;
+      const tick = () => { one("#stage-note").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} played`; s += 1; };
       tick();
       clock = setInterval(tick, 1000);
     }, reduced.matches ? 300 : 1500);
-    $("#stage-exit").focus({ preventScroll: true });
+    one("#stage-exit").focus({ preventScroll: true });
   });
-  $("#stage-exit").addEventListener("click", () => { stopStage(); $("#play").focus(); });
+  one("#stage-exit").addEventListener("click", () => { stopStage(); one("#play").focus(); });
 
   /* ---------- Events: kind chips, reminders kept on this device, and the next three on the home page ---------- */
   const reminders = readSet("bb-reminders");
   function syncReminders() {
-    $$("[data-remind]").forEach((b) => {
+    all("[data-remind]").forEach((b) => {
       const on = reminders.has(b.dataset.remind);
       b.setAttribute("aria-pressed", String(on));
       b.textContent = on ? "Reminder set" : "Remind me";
     });
   }
-  $("#home-events").append(...$$("#event-list .event").slice(0, 3).map((e) => e.cloneNode(true)));
+  one("#home-events").append(...all("#event-list .event").slice(0, 3).map((e) => e.cloneNode(true)));
+  one("#p-events").append(...all("#event-list .event").slice(0, 3).map((e) => e.cloneNode(true)));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-remind]");
     if (!b) return;
@@ -1066,14 +1361,14 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     toast(reminders.has(id) ? "Reminder set. We will nudge you the day before." : "Reminder removed.");
   });
   syncReminders();
-  $$("#ev-filter .chip").forEach((chip) => chip.addEventListener("click", () => {
-    $$("#ev-filter .chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-    const shown = $$("#event-list .event").filter((ev) => { const ok = !chip.dataset.kind || ev.dataset.kind === chip.dataset.kind; ev.hidden = !ok; return ok; });
-    $("#ev-empty").hidden = shown.length > 0;
+  all("#ev-filter .chip").forEach((chip) => chip.addEventListener("click", () => {
+    all("#ev-filter .chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    const shown = all("#event-list .event").filter((ev) => { const ok = !chip.dataset.kind || ev.dataset.kind === chip.dataset.kind; ev.hidden = !ok; return ok; });
+    one("#ev-empty").hidden = shown.length > 0;
   }));
 
   /* ---------- News posts: the first post is the static article; the rest come from POSTS ---------- */
-  const firstPost = { title: $("#post-title").textContent, tag: $("#post-tag").textContent, date: $("#post-date").textContent, iso: $("#post-date").getAttribute("datetime"), art: "moonbase-picnic", body: $("#post-body").innerHTML };
+  const firstPost = { title: one("#post-title").textContent, tag: one("#post-tag").textContent, date: one("#post-date").textContent, iso: one("#post-date").getAttribute("datetime"), art: "moonbase-picnic", body: one("#post-body").innerHTML };
   const POSTS = {
     "autumn-jam": firstPost,
     "studio-hours": { title: "Saturday studio opens an hour earlier", tag: "Studio", date: "Oct 21, 2026", iso: "2026-10-21", art: "snowbound-post", body: ["From December, the studio opens at 09:00 on Saturdays. The first hour is quiet building time: no lesson, no plan, just a table, a laptop and a mentor if you get stuck.", "Sessions still start at 10:00. Members who come early should bring a snack; the kitchen opens at 10:30."] },
@@ -1083,20 +1378,115 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   };
   function renderPost(id) {
     const post = POSTS[id] || firstPost;
-    $("#post-title").textContent = post.title;
-    $("#post-tag").textContent = post.tag;
-    $("#post-date").textContent = post.date;
-    $("#post-date").setAttribute("datetime", post.iso);
-    $("#post-img").src = artOf(post.art);
-    if (Array.isArray(post.body)) $("#post-body").replaceChildren(...post.body.map((text) => { const p = document.createElement("p"); p.textContent = text; return p; }));
-    else $("#post-body").innerHTML = post.body;
+    one("#post-title").textContent = post.title;
+    one("#post-tag").textContent = post.tag;
+    one("#post-date").textContent = post.date;
+    one("#post-date").setAttribute("datetime", post.iso);
+    one("#post-img").src = artOf(post.art);
+    if (Array.isArray(post.body)) one("#post-body").replaceChildren(...post.body.map((text) => { const p = document.createElement("p"); p.textContent = text; return p; }));
+    else one("#post-body").innerHTML = post.body;
     return post.title;
   }
 
+  /* ---------- Shop. The item tiles hold each item's name, art, category and price; ITEMS adds what the item page shows ---------- */
+  const ITEMS = {
+    "starter-kit": { type: "Kit", was: 30, favs: 412, flag: "Members' pick", words: "box cards stencil", facts: [["Inside", "40 level cards, a sketch pad and a tile stencil"], ["Ages", "9 and up"], ["Ships", "In 2 to 4 working days"]], desc: "Everything a first game needs before the laptop opens: plan the levels on cards, sketch the map, then build it in the session." },
+    "club-hoodie": { type: "Clothing", favs: 268, words: "jumper sweatshirt", facts: [["Sizes", "Youth S to adult L"], ["Made from", "Organic cotton"], ["Ships", "In 3 to 5 working days"]], desc: "A heavy green hoodie with a pocket big enough for a sketch pad." },
+    "sticker-sheet": { type: "Stickers", favs: 193, flag: "Member art", words: "decals", facts: [["Size", "A5 sheet, 14 stickers"], ["Finish", "Matte and waterproof"], ["Ships", "In 2 to 4 working days"]], desc: "Fourteen block stickers drawn by a club member. Half of every sale goes to funded places." },
+    "jam-tee": { type: "Clothing", favs: 120, flag: "Member art", words: "t-shirt shirt", facts: [["Sizes", "Youth S to adult XL"], ["Made from", "Organic cotton"], ["Ships", "In 3 to 5 working days"]], desc: "The Autumn Jam shirt, drawn by the team that won the vote. Printed once a year." },
+    "block-pin": { type: "Pin", favs: 88, words: "badge enamel", facts: [["Size", "25 mm"], ["Back", "Two rubber clutches"], ["Ships", "In 2 to 4 working days"]], desc: "A tilted blue block in hard enamel. Every member gets one after their first finished game." },
+    "gift-card": { type: "Gift card", favs: 154, words: "voucher present", facts: [["Amounts", "$10 to $200"], ["Delivery", "By email, or printed in a card"], ["Works for", "Membership, packs and the shop"]], desc: "Give a term, a pack or a hoodie. The card never expires and can be split across orders." },
+    "studio-cap": { type: "Clothing", favs: 61, words: "hat", facts: [["Size", "One size, adjustable"], ["Made from", "Recycled polyester"], ["Ships", "In 3 to 5 working days"]], desc: "A yellow six-panel cap, the one mentors wear on camp week so children can find them." },
+    "level-notebook": { type: "Kit", favs: 143, words: "notepad paper grid", facts: [["Pages", "96, square grid"], ["Size", "A5"], ["Ships", "In 2 to 4 working days"]], desc: "Square grid paper for drawing levels tile by tile, with a page of planning prompts at the front." },
+    "laptop-sleeve": { type: "Kit", favs: 77, words: "case bag", facts: [["Fits", "Laptops up to 14 inches"], ["Made from", "Recycled felt"], ["Ships", "In 3 to 5 working days"]], desc: "A padded grey sleeve with a zip pocket for a charger and a mouse." },
+    "playtest-mug": { type: "Gift", favs: 52, flag: "Member art", words: "cup", facts: [["Holds", "330 ml"], ["Care", "Dishwasher safe"], ["Ships", "In 3 to 5 working days"]], desc: "For grown-ups who playtest at the kitchen table. Drawn by a member who does a lot of playtesting." },
+  };
+  const items = all("#items .item");
+  const itemById = Object.fromEntries(items.map((t) => [t.dataset.id, t]));
+  const itemOrder = new Map(items.map((t, i) => [t, i]));
+  const itemName = (id) => one("h3", itemById[id]).textContent;
+  const money = (n) => `$${Number(n).toFixed(2)}`;
+  const sQ = one("#s-q"), sCat = one("#s-cat"), sMaker = one("#s-maker"), sPrice = one("#s-price"), sSort = one("#s-sort");
+  function applyShop(params) {
+    if (params) {
+      sQ.value = params.get("q") || "";
+      sCat.value = one(`#s-cat option[value="${CSS.escape(params.get("cat") || "")}"]`) ? params.get("cat") || "" : "";
+    }
+    const q = sQ.value.trim().toLowerCase(), cat = sCat.value, maker = sMaker.value, price = sPrice.value, sort = sSort.value;
+    const shown = items.filter((t) => {
+      const p = Number(t.dataset.price), it = ITEMS[t.dataset.id];
+      const member = Boolean(it.flag === "Member art");
+      const ok = (!cat || t.dataset.cat === cat) && (!maker || (maker === "members") === member) &&
+        (!price || (price === "low" ? p < 10 : price === "mid" ? p >= 10 && p <= 25 : p > 25)) &&
+        (!q || `${itemName(t.dataset.id)} ${t.dataset.cat} ${it.type} ${it.words}`.toLowerCase().includes(q));
+      t.hidden = !ok;
+      return ok;
+    });
+    const key = sort === "low" ? (t) => Number(t.dataset.price) : sort === "high" ? (t) => -t.dataset.price : (t) => itemOrder.get(t);
+    one("#items").append(...[...items].sort((a, b) => key(a) - key(b)));
+    one("#s-count").textContent = `${shown.length} ${shown.length === 1 ? "item" : "items"}`;
+    one("#items-empty").hidden = shown.length > 0;
+  }
+  [sCat, sMaker, sPrice, sSort].forEach((el) => el.addEventListener("change", () => applyShop()));
+  sQ.addEventListener("input", () => applyShop());
+  all(".sugg .chip").forEach((chip) => chip.addEventListener("click", () => { sQ.value = chip.textContent; applyShop(); }));
+
+  const itemFavs = readSet("bb-item-favs");
+  let itemId = "starter-kit";
+  function syncItemFav() {
+    const on = itemFavs.has(itemId);
+    one("#it-fav").setAttribute("aria-pressed", String(on));
+    one("#it-favs").textContent = (ITEMS[itemId].favs + (on ? 1 : 0)).toLocaleString("en-US");
+  }
+  function renderItem(id) {
+    if (!ITEMS[id] || !itemById[id]) id = "starter-kit";
+    itemId = id;
+    const it = ITEMS[id], t = itemById[id], name = itemName(id), maker = one(".by", t).textContent.replace(/^By\s*/, "").trim();
+    one("#it-art").setAttribute("href", one("use", t).getAttribute("href"));
+    one("#it-title").textContent = name;
+    one("#it-by").textContent = maker;
+    one("#it-by").setAttribute("href", maker.startsWith("@") ? `#/showcase?q=${encodeURIComponent(maker)}` : "#/about");
+    one("#it-seal").toggleAttribute("hidden", maker.startsWith("@"));
+    one("#it-flag").textContent = it.flag || "";
+    one("#it-flag").hidden = !it.flag;
+    one("#it-price").textContent = money(t.dataset.price);
+    one("#it-was").textContent = it.was ? money(it.was) : "";
+    one("#it-was").hidden = !it.was;
+    const rows = [["Type", it.type], ...it.facts, ["Description", it.desc]];
+    one("#it-kv").replaceChildren(...rows.flatMap(([k, v]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
+    const same = Object.keys(itemById).filter((x) => x !== id && itemById[x].dataset.cat === t.dataset.cat);
+    one("#it-more").replaceChildren(makeShelf("Recommended", "", [...same, ...Object.keys(itemById).filter((x) => x !== id && !same.includes(x))].slice(0, 8), null, itemById));
+    syncItemFav();
+    return name;
+  }
+  one("#it-fav").addEventListener("click", () => {
+    if (itemFavs.has(itemId)) itemFavs.delete(itemId); else itemFavs.add(itemId);
+    saveSet("bb-item-favs", itemFavs);
+    syncItemFav();
+  });
+
+  /* Membership plans swipe on phones; the dots follow the scroll */
+  const plans = one(".plans"), planDots = all(".dots i");
+  plans.addEventListener("scroll", () => {
+    const at = Math.round((plans.scrollLeft / Math.max(1, plans.scrollWidth - plans.clientWidth)) * (planDots.length - 1));
+    planDots.forEach((d, k) => d.classList.toggle("on", k === at));
+  }, { passive: true });
+
+  /* ---------- Basket: plans, packs and items are kept on this device; checkout needs a real shop behind it ---------- */
+  const basket = readSet("bb-basket");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-add]");
+    if (!b) return;
+    const label = b.dataset.add || one("#it-title").textContent;
+    basket.add(label);
+    saveSet("bb-basket", basket);
+    toast(b.hasAttribute("data-now") ? `${label} is in your basket. Checkout opens once payments are set up.` : `Added to your basket: ${label}.`);
+  });
+
   /* ---------- Router: #/view?param=value; views show one at a time once JavaScript runs ---------- */
-  const views = new Map($$("[data-view]").map((v) => [v.dataset.view, v]));
-  const TITLES = { showcase: "Showcase", events: "Events", parents: "For parents", news: "News", about: "About", contact: "Contact", login: "Log in", legal: "Privacy and club rules", 404: "Page not found" };
-  const parentOf = { project: "showcase", post: "news" };
+  const views = new Map(all("[data-view]").map((v) => [v.dataset.view, v]));
+  const TITLES = { showcase: "Showcase", events: "Events", membership: "Membership", shop: "Club shop", parents: "For parents", news: "News", about: "About", contact: "Contact", login: "Log in", legal: "Privacy and club rules", 404: "Page not found" };
+  const parentOf = { project: "showcase", post: "news", item: "shop" };
   const parse = (hash) => { const [path, query = ""] = (hash || "").replace(/^#\/?/, "").split("?"); return { name: path || "home", params: new URLSearchParams(query) }; };
   let current;
   function show({ name, params }, { scroll = true } = {}) {
@@ -1105,17 +1495,21 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
     current?.classList.remove("is-active");
     current = views.get(name);
     current.classList.add("is-active");
+    root.classList.toggle("on-wall", name === "home");
+    root.classList.toggle("dark-page", name === "login");
     let title = TITLES[name];
     if (name === "showcase") applyFilters(params);
     if (name === "project") title = renderProject(params.get("id"));
     if (name === "post") title = renderPost(params.get("id"));
-    if (name === "contact" && params.get("topic")) $("#c-topic").value = $(`#c-topic option[value="${CSS.escape(params.get("topic"))}"]`) ? params.get("topic") : "";
+    if (name === "shop") applyShop(params);
+    if (name === "item") title = renderItem(params.get("id"));
+    if (name === "contact" && params.get("topic")) one("#c-topic").value = one(`#c-topic option[value="${CSS.escape(params.get("topic"))}"]`) ? params.get("topic") : "";
     document.title = title ? `${title} · Bramble Builders` : "Bramble Builders · A game-making club for ages 9 to 16";
     const section = parentOf[name] || name;
-    $$(".nav a").forEach((a) => { if (parse(a.getAttribute("href")).name === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    all(".nav a").forEach((a) => { if (parse(a.getAttribute("href")).name === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const at = params.get("at");
     const target = at && current.querySelector(`#${CSS.escape(at)}`);
-    if (target) requestAnimationFrame(() => { target.scrollIntoView({ block: "center" }); (target.matches("input, select") ? target : $("select, input", target))?.focus({ preventScroll: true }); });
+    if (target) requestAnimationFrame(() => { target.scrollIntoView({ block: "center" }); (target.matches("input, select") ? target : one("select, input", target))?.focus({ preventScroll: true }); });
     else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
   }
   function go(hash) {
@@ -1141,25 +1535,26 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   const MESSAGES = { valueMissing: "Please fill this in.", typeMismatch: "Enter a valid email address.", tooShort: "Please write a little more." };
   function problemOf(field) {
     if (field.matches("fieldset")) {
-      const selects = $$("select", field);
+      const selects = all("select", field);
       if (selects.length) return selects.every((s) => s.value) ? "" : "Pick a day, a time and a place.";
-      return $("input:checked", field) ? "" : "Choose one to continue.";
+      return one("input:checked", field) ? "" : "Choose one to continue.";
     }
     const key = Object.keys(MESSAGES).find((k) => field.validity[k]);
     if (!key) return "";
     if (field.tagName === "SELECT") return "Please choose one.";
     if (field.matches("[autocomplete$=password]") && key === "tooShort") return "Use at least 8 characters.";
+    if (field.name === "code" && key === "tooShort") return "Codes have at least 8 characters.";
     return MESSAGES[key];
   }
   function check(field) {
     const problem = problemOf(field);
-    $(`#${field.getAttribute("aria-describedby")}`).textContent = problem;
+    one(`#${field.getAttribute("aria-describedby")}`).textContent = problem;
     field.setAttribute("aria-invalid", String(Boolean(problem)));
     return !problem;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("input[aria-describedby], select[aria-describedby], textarea[aria-describedby], fieldset[aria-describedby]", form);
-    const button = $("[type=submit]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input[aria-describedby], select[aria-describedby], textarea[aria-describedby], fieldset[aria-describedby]", form);
+    const button = one("[type=submit]", form);
     const label = button.textContent;
     /* A grey button turns blue once every field is complete; a button that starts blue stays blue */
     const gated = !button.classList.contains("ready");
@@ -1175,14 +1570,14 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
       e.preventDefault();
       if (!fields.map(check).every(Boolean)) {
         const first = fields.find((f) => f.getAttribute("aria-invalid") === "true");
-        (first.matches("fieldset") ? $("select, input", first) : first).focus();
+        (first.matches("fieldset") ? one("select, input", first) : first).focus();
         return;
       }
       button.disabled = true;
       button.textContent = button.dataset.busy || "Sending…";
       setTimeout(() => {
-        const success = $(`[data-success="${form.dataset.form}"]`, form.parentElement);
-        $$("[data-echo]", success).forEach((el) => { const v = form.elements[el.dataset.echo]?.value.trim(); if (v) el.textContent = v; });
+        const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+        all("[data-echo]", success).forEach((el) => { const v = form.elements[el.dataset.echo]?.value.trim(); if (v) el.textContent = v; });
         form.hidden = true;
         button.disabled = false;
         button.textContent = label;
@@ -1194,24 +1589,36 @@ select.input,.trio select{appearance:none;background:var(--field) var(--chev) no
   document.addEventListener("click", (e) => {
     const reset = e.target.closest("[data-reset]");
     if (!reset) return;
-    const success = reset.closest("[data-success]"), form = $("form", success.parentElement);
+    const success = reset.closest("[data-success]"), form = one("form", success.parentElement);
     form.reset();
-    $$("[aria-invalid]", form).forEach((f) => f.removeAttribute("aria-invalid"));
-    $$(".err", form).forEach((el) => { el.textContent = ""; });
+    all("[aria-invalid]", form).forEach((f) => f.removeAttribute("aria-invalid"));
+    all(".err", form).forEach((el) => { el.textContent = ""; });
     form.dispatchEvent(new Event("input"));
     success.hidden = true;
     form.hidden = false;
-    $("select, input", form).focus();
+    one("select, input", form).focus();
   });
-  $$("[data-reveal]").forEach((b) => b.addEventListener("click", () => {
-    const input = $(`#${b.dataset.reveal}`), show = input.type === "password";
+  all("[data-reveal]").forEach((b) => b.addEventListener("click", () => {
+    const input = one(`#${b.dataset.reveal}`), show = input.type === "password";
     input.type = show ? "text" : "password";
     b.setAttribute("aria-pressed", String(show));
     b.setAttribute("aria-label", show ? "Hide password" : "Show password");
   }));
 
+  /* The log-in card's second way in: a one-time code to the account's email (front-end only) */
+  one("[data-code]").addEventListener("click", () => {
+    const user = one("#l-user");
+    if (!check(user)) { user.focus(); return; }
+    toast("If that account exists, a one-time code is on its way to its email.");
+  });
+
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  } catch (err) {
+    /* A script error must never blank the page: drop the js class so every view shows one after another */
+    root.classList.remove("js", "on-wall", "dark-page");
+    console.error(err);
+  }
 })();
 </script>
 </body>

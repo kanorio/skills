@@ -1,6 +1,6 @@
 # Pictures and images
 
-Two kinds of picture carry this style, and they never mix: **films** (atmospheric campaign stills, full-bleed, with mood and light) and **products** (one object, alone, on the pearl stage). The interface around them is black, white and pearl, so the pictures supply all the colour.
+Two kinds of picture carry this style: **films** (atmospheric campaign stills, full-bleed or inset, with mood and light) and **products** (one object, alone, on the grey stage). They keep their own places, except that a list may give one whole row to a film. The interface around them is greys and one warm beige, so the pictures supply the colour.
 
 ## The photographic language
 
@@ -11,7 +11,7 @@ Two kinds of picture carry this style, and they never mix: **films** (atmospheri
 - **People:** when the user has real campaign photographs, use them. Otherwise keep figures out of frame: stands, cloth, rooms and objects tell the story.
 
 **Products**
-- One piece, front view, centred, filling about 70% of the 4:5 frame, on a **transparent background** with a soft floor shadow, so the pearl stage shows through in both themes.
+- One piece, front view, centred, on a **transparent background** with a soft floor shadow, so the grey stage shows through in both themes. The stage is 2:3; the template keeps 4:5 pictures and contains them with padding.
 - Same camera height and scale for every piece of one kind; garments as if on an invisible form.
 - Never: props, hands, hangers, models, text, logos or watermarks on product pictures.
 
@@ -19,15 +19,16 @@ Two kinds of picture carry this style, and they never mix: **films** (atmospheri
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Hero film stills | 16:9 on desktop, cropped to a tall frame on phones | 2400 x 1350 | `.film.hero .frame` | Keep the subject between 40% and 70% of the width, and set `--fx` on the still to its centre so phones crop to it. |
-| Diptych film stills | 4:5 | 1200 x 1500 | `.diptych .film.tall .frame` | One garment per film. |
-| Wide film stills | 21:9, 4:5 on phones | 2400 x 1030 | `.film.wide .frame` | Subject in the middle third. |
-| Film page stills | 16:9, 4:5 on phones | 2400 x 1350 | `.film.screen .frame` | Add `data-cap` with the chapter name. |
-| Product | 4:5, transparent | 1600 x 2000 | `.stage img` | WebP or PNG with alpha. |
-| Film cards | 3:2 crop of any still | the same files | `.card figure` | |
-| Savoir-faire, ateliers | 4:5 | 1200 x 1500 | `.split figure`, `.cards figure` | |
-| Maison | 3:2 | 2400 x 1600 | the full-width figure | A facade, a salon or the atelier. |
-| Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | Pearl, the wordmark and one line. Export as PNG for production. |
+| Threshold halves | tall half of the screen (about 3:4), stacked on phones | 1600 x 2000 or a 16:9 still with `--fx` | `.split .half .frame` | One subject per half; the middle stays quiet for the wordmark. |
+| Full-bleed film | 16:9, 4:5 on phones | 2400 x 1350 | `.film.bleed .frame` | Keep the subject between 40% and 70% of the width and set `--fx` so phones crop to it. Leave the foot calm for the words. |
+| Film pair | 4:5 | 1200 x 1500 | `.pair .film.r45 .frame` | One garment per film. |
+| Inset wide film | 21:9, 4:5 on phones | 2400 x 1030 | `.film.boxed.r219 .frame` | Subject in the middle third. |
+| Film page stills | 16:9, 4:5 on phones | 2400 x 1350 | `.film.boxed.r169 .frame` | Add `data-cap` with the chapter name. |
+| Product | 2:3 stage, picture 4:5 transparent | 1600 x 2000 | `.stage img`, `.on-stage img` | WebP or PNG with alpha. |
+| Picture cards, film cards | 4:5 and 3:4 crops of any still | the same files | `.lab img`, `.card img` | Leave the foot calm for the label. |
+| Looks, behind the scenes | 2:3 | 1000 x 1500 | `.looks figure`, `.trio figure` | Looks may be products on the stage or photographs. |
+| Boutiques | square crop | 600 x 600 | `.store img` | The front or the room of each address. |
+| Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | Pale grey, the wordmark and one line. Export as PNG for production. |
 
 Every `<img>` has `alt`, `width` and `height`. Alt text says what is in the picture ("A long ivory wrap coat with a tie belt"). Extra stills inside a film use `alt=""`; the first still describes the film. Do not add `loading="lazy"` or `decoding="async"` in a single-file delivery (full-page captures skip lazy pictures); on a deployed site, lazy-load pictures below the first screen. Export WebP or AVIF under 300 KB each.
 
@@ -47,11 +48,11 @@ Remove the background of product pictures (keep the floor shadow soft) and expor
 
 ## Without an image tool
 
-Keep the template's stand-ins, or make new ones in the same way: a few soft shapes, gradients for light and cloth, one subject, the pearl palette, saved as files in `images/` and referenced with `<img>` so they can be swapped later. List every placeholder, slot by slot, in your reply.
+Keep the template's stand-ins, or make new ones in the same way: a few soft shapes, gradients for light and cloth, one subject, a pale grey and ivory palette, saved as files in `images/` and referenced with `<img>` so they can be swapped later. List every placeholder, slot by slot, in your reply.
 
 Never hotlink stock photos, and never use photographs, logos, monograms, patterns or packaging from a real fashion house, photographer or brand unless the user supplies them with permission.
 
 ## Wordmark and favicon
 
-- The wordmark is live text: the brand name in the serif, uppercase, weight 500, letter-spacing 0.22em (`.brand`). If the brand has a real logo, put its SVG inside `.brand` at about 24px tall and keep it centred.
-- Do not invent a monogram or an interlocking-initials mark for the user. The favicon (`illustrations/mark.svg`) is a pearl square with a thin play circle; replace it with the user's own mark when they have one.
+- The wordmark is live text: the brand name in the serif, mixed case, weight 400, no added letter-spacing (`.brand`, 30px; large in the middle of the threshold as `.split-mark`). If the brand has a real logo, put its SVG inside `.brand` at about 26px tall and keep it centred.
+- Do not invent a monogram or an interlocking-initials mark for the user, and do not borrow emblems (stars, insects, crests) from real houses. The small ornament above quiet lines is an original laurel sprig (`#i-sprig`). The favicon (`illustrations/mark.svg`) is a pale square with a thin play circle; replace it with the user's own mark when they have one.

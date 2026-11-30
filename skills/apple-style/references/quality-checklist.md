@@ -4,12 +4,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The interface is white, greys and black with one blue for everything interactive; no brand colors, gradients or colored sections. The "New" label is the only other color.
+- [ ] The interface (nav, buttons, links, tabs, footer) is white, greys and black with one blue for everything interactive. Color appears only in product pictures, pale shelf-card tints, plan prices and the "New" label.
 - [ ] The home page alternates full-bleed tiles (grey, white, black) with 12px gaps, one product per tile, then a 2-up grid.
 - [ ] Each tile has the name, one line, two pill buttons and the product picture, centered.
-- [ ] At least six signature elements are present: tiles, product-only pictures, one blue, the glass nav, the product sub-nav, chapters, the price capsule, the highlights gallery, compare columns, footnotes and the quiet footer.
-- [ ] Headlines are Inter 600 with negative tracking, short, and end with a full stop; body is 17px; nav, footnotes and footer are 12px grey.
-- [ ] Two-tone headlines appear at most once per screen.
+- [ ] At least six signature elements are present: tiles, product-only pictures, one blue, the glass nav with flyouts, the category page (title, icon row, hero cards, lineup, index), shelves with paddles, the product sub-nav, chapters, the price capsule, the highlights gallery, compare columns, footnotes and the quiet footer.
+- [ ] Category and store pages open with an 80px left-aligned title and a row of small product pictures; store shelves sit on a grey page with white cards that rest on a soft shadow.
+- [ ] Headlines are Inter 600 with slight tracking (no tighter than -0.015em, 0 at 40px and below), short, and end with a full stop; body is 17px; nav, tabs, footnotes and footer are 12px.
+- [ ] Two-tone headers are used for page intros, store shelves and buy steps, not for product-page section headers.
 - [ ] Every claim with a number has a footnote, and every footnote number links to its note.
 - [ ] Copy is calm and concrete, with no hype words, exclamation marks, emoji or lorem ipsum.
 
@@ -34,7 +35,9 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every nav, menu, tile, card, footer and button link reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] Search filters its quick links; the phone menu closes on a link, Escape, the close button and the backdrop.
-- [ ] Store filters follow `?cat=`, sorting works and the empty message shows when nothing matches.
+- [ ] Store filters follow `?cat=` (with `&at=all-products`), sorting works and the empty message shows when nothing matches; lineup tabs filter the lineup.
+- [ ] On phones the footer columns fold into an accordion, the product hero is centered and the sub-nav chevron opens its links.
+- [ ] Shelf paddles scroll one card and dim at the ends; desktop flyouts open on hover and focus, blur the page and close after a choice.
 - [ ] Compare pickers swap models, keep rows aligned and drop to two columns on phones.
 - [ ] The buy page follows `?p=`, swatches swap the picture, engraving shows on the picture and validates, cover changes the total, and Add to Bag updates the bag count.
 - [ ] The bag changes quantities, removes lines, shows the empty state, and checkout is connected to a real provider or clearly not offered.

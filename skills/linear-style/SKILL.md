@@ -1,12 +1,12 @@
 ---
 name: linear-style
-description: A near-black canvas lit by a soft violet glow, crisp headlines that fade from white to gray, hairline borders, monospace labels and keyboard chips, with the product's own interface rendered in HTML as the hero. Precise, quiet and fast-feeling, made for software. Builds marketing sites for SaaS, developer tools, AI products and startups, with a centered hero over a live product window, a bento grid of feature tiles with small interface vignettes, numbered steps with a code block, numbers, a large quote, a changelog, pricing with a comparison table, sign-up and contact forms, legal pages and a 404, dark by default with a complete light theme. Use it when the user asks for a dark, modern, sleek or minimal website for a software product, an app launch, a waitlist, a changelog or a pricing page. Without a project it delivers one self-contained HTML file; inside the user's project it builds the same design in the project's own stack.
+description: A near-black canvas in neutral grays, medium-weight headlines set left in two short lines, pill buttons, hairline columns and the product's own interface drawn in HTML on a softly lit floor, with thin line-art figures and the odd pastel or lime quote card. Precise, quiet and fast-feeling, made for software. Builds marketing sites for SaaS, developer tools, AI products and startups: a home page with the product window, feature sections with interface vignettes and a changelog timeline, a feature page, pricing in hairline columns with a comparison table, customer stories, a changelog, a journal with articles, about and careers, contact sales, sign-up, legal pages and a 404, dark by default with a complete light theme. Use it when the user asks for a dark, modern, sleek or minimal website for a software product, an app launch, a changelog or a pricing page. Without a project it delivers one self-contained HTML file; inside the user's project it builds the same design in the project's own stack.
 license: MIT-0
 ---
 
 # Linear style
 
-A site in this style feels like a well-made tool at night: a dark, calm canvas, one soft glow where the eye should go, and the product itself doing the talking. Every edge is a hairline, every label is precise, and nothing moves without a reason.
+A site in this style feels like a well-made tool at night: a near-black, almost colorless canvas, calm medium-weight headlines, and the product itself resting on a pool of soft light. Columns are drawn with hairlines instead of boxes, buttons are quiet pills, and color appears only where it means something.
 
 <!-- generated:inspiration:start -->
 The look of this style takes inspiration from the Linear website. Kanorio is not affiliated with, sponsored or endorsed by Linear; the name only describes the style. The code, copy, fonts and illustrations in this skill are original, and the sample site is a fictional brand.
@@ -14,7 +14,7 @@ The look of this style takes inspiration from the Linear website. Kanorio is not
 
 ## Start here
 
-Start from `assets/template.html`. It is the complete engine and the visual blueprint: tokens for the dark default and the light theme, Inter and JetBrains Mono, a blurred sticky header with a mobile sheet, the hero with its glow, grid and product window, bento tiles, steps with tabbed code, numbers, a large quote, a changelog teaser, FAQ, a closing call to action, eight views behind a small hash router, a pricing switch, sign-up and contact forms with validation and success states, and a theme toggle.
+Start from `assets/template.html`. It is the complete engine and the visual blueprint: tokens for the dark default and the light theme, Inter and JetBrains Mono, a blurred header with a full-screen mobile menu, the product window on its lit floor, line-art figures, three feature sections with interface vignettes, a changelog timeline, tinted quote cards, fourteen views behind a small hash router (home, a feature page, pricing, customers and a story, changelog, journal and an article, about, contact, sign-up, legal and 404), a billing switch, filter tabs, search fields, forms with validation and success states, and a theme toggle.
 
 Replace the content and data, delete what you do not need, and keep the machinery. Do not re-derive the CSS or the JavaScript. Open the template in a browser while you work; a live preview is also at https://kanorio.com/skills/linear-style.
 
@@ -23,11 +23,11 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/template.html`: the source page, filled with a fictional sample product (an AI support inbox) that you replace.
 - `assets/fonts/`: Inter and JetBrains Mono, variable weight, SIL Open Font License.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/style-guide.md`: tokens, measured type scale, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
 - `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
-- `references/images.md`: how to build product visuals in HTML, and the rules for screenshots and photos.
+- `references/images.md`: how to build the product window, vignettes and line art, and the rules for tiles and photos.
 - `references/quality-checklist.md`: the pre-delivery checklist.
 - `references/web-standards.md`: structure, accessibility, performance and sandbox rules shared by every Kanorio style.
 - `references/kanorio.md`: what to do when the site needs a real backend.
@@ -36,32 +36,32 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the product story.** Name, what it does and for whom, the one outcome it promises, three to five capabilities with how each works, the objects the product deals with (tickets, deploys, invoices, documents), plans with real limits, four FAQ answers, and up to three numbers and one quote the user can stand behind. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the product story.** Name, what it does and for whom, the one outcome it promises, three capabilities with how each works, the objects the product deals with (tickets, deploys, invoices, documents), plans with real limits, recent releases, and the numbers, customers and quotes the user can stand behind. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 8. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the sections and pages as components and real routes in its stack. Tokens go into its styling system, repeated content into typed data, and the fonts come from `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: dark by default, one glow per screen, gradient headlines, hairline borders with a top highlight, the product shown as real interface, monospace only for labels, data and code.
+3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: dark by default, left-aligned medium headlines in two lines (540 with -0.03em at 40px and up), plain-colored headings, pill buttons, hairline columns instead of cards, the product shown as real interface on the lit floor, monospace only for labels, dates, tags and IDs.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the product, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
-5. **Rebuild the product window and the bento vignettes in the product's own vocabulary**: its objects, states, people, numbers and timestamps. A generic "Item one" list, lorem rows or a photo of a laptop is a failed output. Keep it HTML and SVG, not screenshots, so it stays sharp and follows the theme.
-6. **Build from the template.** Edit the copy in each view, the `titles` map in the script, the head metadata and Open Graph tags, and the brand mark in the sprite. Delete unused views together with their nav and footer links.
-7. **Wire every interaction.** Mobile menu, theme toggle, code tabs and copy button, pricing switch, FAQ, and every form with inline errors and a success state. Every link reaches a view, a section ID or a real page.
+5. **Rebuild the product window and the vignettes in the product's own vocabulary**: its objects, states, people, IDs and timestamps. A generic "Item one" list, lorem rows or a photo of a laptop is a failed output. Keep it HTML and SVG, not screenshots, so it stays sharp and follows the theme. Use the line-art symbols for ideas the interface cannot show.
+6. **Build from the template.** Edit the copy in each view, the `titles` map in the script, the head metadata and Open Graph tags, and the brand mark in the sprite. Delete unused views together with their nav, menu and footer links.
+7. **Wire every interaction.** Mobile menu, theme toggle and the footer theme switch, billing switches, filter tabs, search fields, "Load more", disclosures, and every form with inline errors and a success state. Every link reaches a view, a section ID or a real page.
 8. **Make one file** (no project): `node scripts/inline.mjs index.html site.html` embeds the fonts and images, so the page runs from disk and inside `<iframe sandbox="allow-scripts">`.
 9. **Validate.** `node scripts/validate.mjs site.html` must print `ok`. Use `--deployed` for a site that keeps its files beside the page and posts forms to a real endpoint.
-10. **Review in a browser** at 1440, 1024, 768 and 390 px wide, in dark and light: the glow sits behind the headline and the window, headlines wrap well, the product window collapses cleanly, nothing scrolls sideways. Fix, look again, then walk `references/quality-checklist.md`.
+10. **Review in a browser** at 1440, 1024, 768 and 390 px wide, in dark and light: headlines break into two even lines, the window sits on its lit floor and crops cleanly on phones, hairline columns stack, the header never wraps, nothing scrolls sideways. Fix, look again, then walk `references/quality-checklist.md`.
 
 ## Adapting to a real brief
 
-- **Counts flex.** Bento: five tiles (two wide, three narrow) or four (all wide); keep the grid at six columns. Steps: three. Numbers: three, or drop the section. Plans: two or three, with one `.featured`; a fourth tier goes in a sentence under the table. FAQ: three to six.
-- **Real facts only.** Customer names, logos, quotes, numbers, prices, uptime and security claims that the brief does not give are drafted as clearly plausible placeholders and listed in your reply for the user to confirm. Never invent certifications (SOC 2, ISO 27001, HIPAA), compliance badges, uptime guarantees, awards or customer counts. The footer status line stays only if the user has a status page.
-- **Other kinds of product.** A developer API: the window shows requests, keys and logs, the steps show the real CLI or SDK, and the changelog matters more than the quote. An AI product: the window shows the input, the model's output and a confidence or source panel. A finance or analytics tool: the window shows a table and a chart drawn from data arrays. A waitlist before launch: keep home, signup and the legal views; the window can show a designed preview labeled as a preview.
-- **People.** Initials avatars only, unless the user supplies real photos.
-- **Other languages.** For Chinese, Japanese or Korean, keep Inter for Latin text, add an open CJK font such as Noto Sans, drop the display size by about 15 percent, and remove negative letter-spacing and gradient clipping from CJK headlines if the glyphs look thin.
+- **Counts flex.** Figures: three. Feature sections on home: two to four, each with its own vignette. Timeline: four releases. Quote cards: one wide and one narrow, or drop them. Plans: two to four columns, with one featured by its primary pill. Customer and journal grids: multiples of three. Principles: four to eight.
+- **Real facts only.** Customer names, quotes, numbers, prices, uptime and security claims that the brief does not give are drafted as clearly plausible placeholders and listed in your reply for the user to confirm. Never invent certifications (SOC 2, ISO 27001, HIPAA), compliance badges, uptime guarantees, awards or customer counts. Customers appear as type, never as fake logos.
+- **Other kinds of product.** A developer API: the window shows requests, keys and logs, one feature section holds a code panel in the same frame, and the changelog matters more than the quotes. An AI product: the window shows the input, the model's output and the agent panel with its sources. A finance or analytics tool: the window shows a table and a chart drawn from data arrays. A waitlist before launch: home, journal and sign-up, with a window labeled as a preview.
+- **People.** Initials only, unless the user supplies real photos; show supplied photos in black and white.
+- **Other languages.** For Chinese, Japanese or Korean, keep Inter for Latin text, add an open CJK font such as Noto Sans, drop the display and section sizes by about 15 percent, set headlines at 500 to 600, and remove negative letter-spacing from CJK text.
 
 ## Replace checklist
 
 Sample identity that must not survive in a finished page; the validator fails while any of it remains:
 
-`Hexlane`, `Hexlane Inc.`, `hexlane connect`, `hello@hexlane.example`, `hexlane-theme`, `Northwind`, `tallyhq`, `FERROUS`, `Kestrel Labs`, `Openfield`, `Monograph`, `Lena Ruiz`, `Tomás Ortega`, `Kenji Sato`, `Ada Brennan`, `Maya Patel`, `Ines Navarro`, `Agents 2.0`.
+`Hexlane`, `Hexlane Inc.`, `hello@hexlane.example`, `hexlane-theme`, `Northwind`, `northwind.example`, `tallyhq`, `FERROUS`, `Kestrel Labs`, `Openfield`, `Monograph`, `Lena Ruiz`, `Tomás Ortega`, `Kenji Sato`, `Ada Brennan`, `Maya Patel`, `Ines Navarro`, `Priya Raman`, `Jonas Albers`, `Sofia Lund`, `Omar Haddad`, `Agents 2.0`, `SUP-2418`.
 
-Also replace the page title, description and Open Graph tags, the two files in assets/illustrations, the brand mark symbol in the sprite, the numbers and their captions, the footer status line, and the text of the privacy and terms views.
+Also replace the page title, description and Open Graph tags, the two files in assets/illustrations, the brand mark symbol in the sprite, every number and its caption, the customer counts, the principles, the open roles, and the text of the privacy and terms views.
 
 <!-- generated:mixing:start -->
 ## Mixing with other styles
@@ -79,10 +79,10 @@ Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tok
 ## Constraints
 
 - Single-file output: no frameworks, CDNs, remote fonts, remote images or network calls. Fonts and images are embedded by `scripts/inline.mjs`.
-- Inside a sandboxed iframe: no `fetch`, storage only through the template's `store` wrapper, routing that works from state when the frame refuses URL changes, clipboard calls inside `try`/`catch`, and no `alert`, `confirm`, `prompt`, `window.open` or top navigation. A deployed site or a framework project may post forms with `fetch`.
-- Content is visible without JavaScript. Reveals and the window tilt start only after the script adds the `js` class, with a timed fallback, and `prefers-reduced-motion` removes movement and the blinking caret.
-- Icons are inline SVG with round caps and a 1.6 stroke. No emoji, no icon fonts.
-- No real brands, logos or people unless the user supplies them; invented customers are set as type, never as fake logos.
+- Inside a sandboxed iframe: no `fetch`, storage only through the template's `store` wrapper, routing that works from state when the frame refuses URL changes, and no `alert`, `confirm`, `prompt`, `window.open` or top navigation. Forms run from the submit button's click. A deployed site or a framework project may post forms with `fetch`.
+- Content is visible without JavaScript. Reveals start only after the script adds the `js` class, with a timed fallback; a script error removes the class; `prefers-reduced-motion` removes movement and the blinking caret.
+- Icons are inline SVG with round caps and a 1.6 stroke; line art uses 1px strokes. No emoji, no icon fonts.
+- No real brands, logos or people unless the user supplies them.
 - Dark theme by default, regardless of the system setting; a complete light theme behind the toggle.
 - English copy unless the user asks for another language.
 

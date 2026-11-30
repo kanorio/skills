@@ -5,25 +5,25 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The home page opens on the poster, and the poster is the loudest thing on the screen.
-- [ ] Every page head has the serif headline in green and the stem rule with its bloom.
-- [ ] Each screen has one to three cut-outs, tilted, at an edge, never used as icons.
-- [ ] Uppercase appears only in small labels, nav, buttons and footer headings.
-- [ ] Primary buttons are espresso (cream in dark) and square; nothing green or marigold is a button.
-- [ ] Paper grain covers the page, bands, header and sheet; cards are smooth paper.
-- [ ] No emoji, gradients outside the poster, glass effects, neon or decorative crowd photos.
+- [ ] Every inner page opens with a gradient panel: cream h1, the eight-color rule, a lead, jump-to links where the page has sections, the grass edge and the corner flower. The stem rule appears only on home and 404.
+- [ ] Each two-column section has one illustration beside its title; illustrations never sit inside running text.
+- [ ] h1 and h2 are serif Title Case without a period; every smaller title, label, menu item and button is wide uppercase Archivo; body copy is the blue-teal ink.
+- [ ] Buttons are square: espresso (cream in dark), a 2px green outline, or the grey sold-out state; nothing marigold or teal is a button.
+- [ ] The page, the bands and the cards are flat color; texture appears only inside the illustrations.
+- [ ] No emoji or neon; gradients only in the poster, the page panels and the artist tiles.
 - [ ] Copy is plain and specific, free of hype words, exclamation marks, em dashes and lorem ipsum.
 
 ## Poster, cut-outs and images
 
-- [ ] The poster is HTML text: one ribbon and one headliner per day, rows getting smaller, no name split across lines.
+- [ ] The poster is HTML text: one ribbon and one headliner per day on one line, rows getting smaller and running edge to edge, no name split across lines.
 - [ ] At 390px wide the smallest poster row is still readable, and the full lineup is also listed as text on the lineup page.
-- [ ] Every cut-out has the paper edge and shadow, and decorative ones are `aria-hidden`.
-- [ ] The scene band looks right in both themes (day hills, then moonlit hills).
+- [ ] Every illustration is an object made of plants with shading and texture, no outline, paper edge or shadow; decorative ones are `aria-hidden`.
+- [ ] The panel frames, the landscape cards and the footer fade look right in both themes.
 - [ ] Every raster image has `alt`, `width` and `height`.
 
 ## Motion
 
-- [ ] Stems grow and blooms open once; cut-outs settle once; reveals rise once.
+- [ ] The stem and the panel rules grow once, blooms open once, cut-outs settle once, reveals rise once.
 - [ ] Only the stars loop, and they stop with reduced motion.
 - [ ] With reduced motion, everything appears complete and still.
 - [ ] Content is visible with JavaScript turned off.
@@ -31,10 +31,10 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Completeness and interactions
 
 - [ ] Every nav, footer, card and arrow link reaches a view, a section or a real page; the 404 view catches the rest.
-- [ ] The mobile menu opens, traps focus in the dialog, and closes with Escape, the close button and a link.
+- [ ] Search opens from the header and the mobile menu, lists pages and artists, and Enter goes to the first result; dropdowns open on hover and keyboard focus; the full-screen mobile menu opens, its groups expand, and it closes with Escape, the close button and a link.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] Day tabs work with clicks and arrow keys; stage chips filter; stars, the counter, "Only my plan" and Clear all work and survive a reload.
-- [ ] The payment switch updates every price and its line; `?pass=` highlights the right ticket and preselects the form.
+- [ ] Artist search, letters, A–Z and By day work together and show the empty message; Artists and Schedule tabs work with arrow keys; `?pass=` outlines the right pass card and preselects the form; Expand all sections opens and closes every row in its section.
 - [ ] Every form shows an error under each invalid field, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">`.
 - [ ] Document titles change per view.
 
@@ -42,7 +42,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
 - [ ] No horizontal scrolling at any width; the map and tables scroll inside their own frame.
-- [ ] The hero stacks with the poster below the copy; cards stack to one column; day tabs fit on one line.
+- [ ] The hero stacks with the poster below the copy; panels drop their frame and fold the jump list into a button; cards stack to one column; day tabs fit on one line; the header never wraps.
 - [ ] Touch targets are at least 44px.
 
 ## Accessibility

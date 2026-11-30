@@ -4,13 +4,13 @@ Walk this list before you hand the site over. Fix what fails, then look again at
 
 ## Visual
 
-- [ ] The home page opens on the dark wall: tilted square art, the veil, six outline squares, the headline in the wide display face, one centered card, the caps heading and outlined badges.
-- [ ] The wall stays dark in both themes; the rest of the page is plain white or near-black.
-- [ ] One blue, used for the main action in each group (Join, Play, Save a spot, a ready form button). Blue text uses `--link`.
-- [ ] The display face appears only in headlines 22px and larger; buttons, nav, tiles and paragraphs use the body face.
+- [ ] The home page opens on the dark wall: tilted bright square art on near-black, a veil only at the edges, thin colored outlines peeking out from behind the tiles, the header sitting on the art with no bar, the headline in the wide display face, one dark centered card, the caps heading and outlined badges.
+- [ ] The wall, its card and the header on it stay dark in both themes; the rest of the page is plain white or near-black, with a compact pale header.
+- [ ] One blue, used for the main action in each group (Join, Play, Buy, Save a spot, the first plan, a ready form button on the page). On the wall the ready button is white. Blue text uses `--link`.
+- [ ] Page titles are Lexend 800 at 24 to 32px with -0.01em tracking; the log-in page has a solid dark header and footer; the display face appears only in marketing headlines 22px and larger (hero, membership, gift band, bands, the about statement).
 - [ ] Card titles and event titles are uppercase; everything else is sentence case.
-- [ ] Tiles are square with an 8px radius, title underneath, stats line under the title.
-- [ ] Radius stays in the scale: 8px controls and tiles, 10px cards, 12px the wall card and bands; pills only for filter selects, chips and the date chip.
+- [ ] Shelf tiles are square with an 8px radius, title underneath, stats line under the title; the results grid is 16:9.
+- [ ] Radius stays in the scale: 8px controls, tiles and FAQ boxes, 10px cards and the wall card, 12px bands and panels; pills only for filter selects, chips, the date chip and count tags. Cards on the page have no shadow.
 
 ## Images
 
@@ -30,11 +30,13 @@ Walk this list before you hand the site over. Fix what fails, then look again at
 
 - [ ] Every link reaches a view, a section ID or a real page. No `href="#"`.
 - [ ] The header search opens the showcase filtered; the genre, sort and search filters work together, show a count and an empty state, and "See all" shows that shelf as a grid.
-- [ ] Shelf arrows scroll the row and hide at each end; the last tile fades out when there is more.
+- [ ] Pale arrow bars sit at both ends of every shelf, scroll the row and fade at each end; the last tile is cut by the edge.
+- [ ] The shop's search, category, maker, price and sort work together with a count and an empty state; suggestion chips fill the search; each item opens its page with Buy, Add to basket and a Recommended shelf.
+- [ ] Membership shows the plan cards (first button blue), the pack rows and the boxed FAQ; the gift band's code field validates and shows a success box.
 - [ ] Play shows the stage (or the real build); Exit returns focus to Play.
 - [ ] Tabs switch with clicks and with the arrow keys.
 - [ ] Favorite, votes and reminders toggle and say so in a toast.
-- [ ] Every form shows errors under the right field without moving the button, a busy label, then a success box; the booking card's button turns blue only when the form is complete; Enter submits.
+- [ ] Every form shows errors under the right field without moving the button, a busy label, then a success box; the booking card's button turns white only when the form is complete; Enter submits.
 - [ ] The theme toggle switches every surface, and the icon follows.
 - [ ] No sample names are left (run `node scripts/validate.mjs <file>`).
 
@@ -42,7 +44,7 @@ Walk this list before you hand the site over. Fix what fails, then look again at
 
 - [ ] The header stays on one line at 1440, 1024 and 768; on phones the links sit on a second row.
 - [ ] Nothing scrolls sideways at 390 (`document.documentElement.scrollWidth <= innerWidth`, checked without mobile emulation).
-- [ ] On phones the card fills the width, badges sit two by two, shelves show about two and a half tiles, event cards and posts stack.
+- [ ] On phones the card fills the width, badges sit two by two, shelves show about two and a half tiles and lose their arrow bars, results and shop items sit two across, plans, event cards and posts stack.
 
 ## Accessibility
 

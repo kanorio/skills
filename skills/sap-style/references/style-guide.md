@@ -1,6 +1,6 @@
 # Style guide: SAP style
 
-The look in one sentence: a white canvas under a violet-to-blue gradient hero, a white product card floating in a frosted bezel with small panels and avatars overlapping its edges, glossy four-point stars as the only ornament, rounded media frames with floating interface snippets, a ruled story list, and blue text links that end in a chevron.
+The look in one sentence: a cool white enterprise site with a light grey header, a periwinkle-to-violet home band with a centered headline and a wide product window, inner pages that open on solid color bands (blue, deep blue, teal, mango, night or pale cyan) with a framed photo, grey cards with big medium-weight titles, underlined tabs, hairline FAQs, accent-colored figures and blue chevron links.
 
 ## Tokens
 
@@ -8,81 +8,89 @@ Every color is one custom property on `:root` written as `light-dark(<light>, <d
 
 | Token | Light (default) | Dark | Use |
 |---|---|---|---|
-| `--bg` | white | deep indigo-navy | the page, fields |
-| `--layer` / `--layer-2` | lavender-grey / one step deeper | a step above the page / one more | stat tiles, value cards, FAQ rows, the aside, the footer / hover, the pill track |
-| `--card` | white | a step above the layer | cards, product cards, floating panels, plans, form cards |
-| `--text` / `--text-2` | deep slate / muted slate | near-white / muted lavender | headlines and body / captions, descriptions, card text |
-| `--border` / `--border-2` | pale lavender / mid grey | dark indigo / mid indigo | card outlines and rules / field outlines |
-| `--accent` / `--accent-hover` / `--accent-text` | blue / deeper blue / white | light blue / lighter blue / deep navy | primary buttons, the floating contact button, the story rule, focus rings |
-| `--link` | blue | light blue | chevron links, current tab, check marks |
-| `--tint` / `--tint-text` | pale violet / deep violet | deep violet / pale violet | chips, the current nav item, icon tiles, the date tile, the page-head wash |
-| `--g-blue`, `--g-indigo`, `--g-violet` and `--grad` | bright | deeper | the hero band and gradient blocks only |
-| `--num` | violet to blue | light violet to light blue | gradient text on big figures |
-| `--danger` / `--success` / `--warn` | red / green / amber | lighter versions | form errors / success, "Renewed" chips / "Due" chips |
-| `.t1` to `.t4` (`--s1` to `--s3`) | lilac, sky and mint, peach and violet, deep violet-blue | the same hues, dimmed | the soft-focus scenes behind media and cards |
+| `--bg` | white | blue-grey black | the page, fields |
+| `--layer` / `--layer-2` | cool grey / one step deeper | one and two steps above the page | header bar, function cards, feedback strip / news cards, footer |
+| `--card` | white | a step above the page | outlined cards, product windows, panels |
+| `--ink` / `--text` / `--text-2` | near-black / dark slate / muted slate | near-white / light grey / muted grey | headings / body / captions and meta |
+| `--border` / `--border-2` / `--line` | pale grey / mid grey / slate | dark slate / mid slate / light grey | hairlines and card outlines / field outlines / the outline of secondary buttons |
+| `--accent` / `--accent-hover` | blue / deeper blue | brighter blue / lighter | primary buttons, active tab rules, the floating button, feedback buttons |
+| `--link` / `--link-2` | blue / deep blue | light blue | chevron links and highlighted words / secondary button labels, chips |
+| `--tint` / `--tint-2` | pale cyan / pale blue | dark blue-grey | pale bands, callouts / chips, icon tiles, tab panels |
+| `--lav` and `--violet` | lavender and violet | dim lavender and light violet | the assistant only: the ask band, prompt buttons, the assistant's icons |
+| `--b-blue`, `--b-deep`, `--b-teal`, `--b-mango`, `--b-night`, `--b-slate`, `--b-mint` | solid hues | slightly darker | inner page bands, banners, next-step cards |
+| `--f-mango`, `--f-violet`, `--f-magenta` | strong hues | light versions | big figures, one hue per page |
+| `--grad` | periwinkle, violet, lilac | the same, darker | the home band only |
+| `--soft` | pale blue into pale lavender | dim | panels behind product interfaces, the soft banner |
 
-Two families of color do two jobs. Blue is for action: buttons, links, the active rule. Violet into blue is for atmosphere: the gradient band, the stars, the scenes and the figures. Never set body text in violet, and never make a button violet.
+Blue is for action and for links. Each inner page takes one band color and repeats it in its figures and banner (the platform page is mango: mango band, mango banner, mango figures). Violet belongs to the assistant. Green, amber and red appear only in status chips and form states.
 
 ## Typography
 
 - **Radio Canada** (variable, 300 to 700), a humanist sans, for everything. No second family.
-- Display: weight 600, 38 to 60px, line-height 1.08, letter-spacing -0.015em, white on the gradient. Once per site, in the home hero.
-- H1: 600, 34 to 50px. H2: 500, 26 to 36px, the workhorse for section heads. H3: 600 at 19px.
-- Body 16px at 400, line-height 1.55. Leads are 17 to 21px in `--text-2`. Labels, links, buttons and chips are 600.
-- Long reading (`.prose`) is 17px with line-height 1.65 and a 44rem measure.
-- Headlines are sentence case, plain promises without a full stop: "One workspace for every request, contract and invoice".
+- Headings are near-black in the light theme while body text stays dark slate. They use weight 560 (the measured weight is a medium; Radio Canada at 500 reads lighter, so headings sit slightly heavier), normal letter-spacing, line-height 1.1.
+- Home headline (`.display`): 28 to 56px, centered, white on the band. Once per site. On phones the home band turns light lavender with dark type, and a question field with one prompt button replaces the button.
+- Section headlines on the home page (`.hx`): 30 to 40px, left-aligned, often with one or two words in blue (`.hl`).
+- Inner page H1 on a band: 24 to 36px. It is small on purpose; the band, not the type, carries the weight.
+- H2: 26 to 32px. Card titles (`.h-card`): 24 to 32px on grey cards, 17px bold on tiles and outlined cards. H3: 20px.
+- Story section labels (`.hxx`): 40 to 64px, the largest type after the home headline.
+- Body 16px at line-height 1.5; leads 18 to 20px. Eyebrows are 12px, weight 500, uppercase, 3% tracking; the story eyebrow is 14px bold with 2px tracking.
+- Sentence case everywhere; headlines are plain promises without a full stop.
 
-## Layout, spacing and radius
+## Layout and spacing
 
-- Page width 1240px with 16 to 40px gutters; a 16 to 32px gap between columns.
-- Section heads (`.sh`): H2 with a one-line muted intro on the left, an optional chevron link on the right edge. Content follows full width.
-- Wide two-column splits carry most sections: story list 5 to frame 7, frame 7 to links 5, text 1 to art 1.1. Feature cards run two per row.
-- Section padding 64 to 120px; page heads get a soft violet wash that fades into the page.
-- Radius grows with size: 8px controls and buttons, 16px cards and media, 20px product panels and form cards, 28px gradient blocks, full pills for chips, tabs and filters, circles for avatars.
+- Page width 1280px with 16 to 40px gutters; 16 to 32px gaps.
+- The header is a 60px grey bar that scrolls away. On inner views a white sub-navigation sticks to the top instead: a small breadcrumb above the bold page name, a divider, underlined in-page links, and one blue button on the right. On phones it shrinks to the page name with the current section under it and a chevron that opens the links as a list.
+- Sections are separated by 56 to 104px of white space. Home sections open with a big left-aligned headline and one line; inner sections with an H2.
+- Grids: four grey function cards, two outlined feature boxes stacked, three tiles, a news grid of three with one tall dark card, four story cards, two featured cards, three figures.
+- Radius: 4px fields, chips and prompt buttons, 8px buttons and the floating button, 12px cards, media and banners, 16px product panels and the ask band, full round only for the search field and avatars. Bands, the header and the footer are square and full width.
 
 ## Surfaces and depth
 
-- Cards are white with a pale border; linked cards lift 3px with a soft violet shadow on hover.
-- Floating panels (`.ui`, `.ui-t`, `.mini`, `.note`, `.logo-chip`) are the only things with a deep shadow (`--shadow-float`), always over a gradient or a scene so they read as product screens.
-- The hero and the gradient blocks (`.cta`) are the only saturated surfaces; everything else is white or a faint lavender layer.
+- Most surfaces are flat: grey cards without borders, tiles without any card, plans and FAQs separated by hairlines.
+- Outlined white cards with a whisper of shadow are for lists people scan: story cards, event cards.
+- Only product windows and the small interface panels on frames have a deep shadow.
+- Saturated color comes in blocks: the home band, inner page bands, banners, the dark news card and the next-step cards.
 
 ## Signature elements
 
-Keep at least four on the home page.
+Keep at least four on the home page and the band, sub-navigation and tabs on every inner page.
 
-1. **The gradient hero band.** Full width, violet at the upper right melting into indigo and blue at the lower left (`--grad`), white display headline, a lead, a white button and a white outline button.
-2. **The floating product card.** A white app window in a translucent frosted bezel (`.ui` with `::before`): an icon rail with the active item in gradient, a title bar, a chat request bubble, the assistant's answer, a result card with chips and a small outline button, and an input with a gradient send key. A notification panel (`.note`) and an avatar (`.av-float`) overlap two corners; a star sits off the third.
-3. **Glossy four-point stars.** A lilac-to-violet star with a white highlight and soft drop shadow (`#star`), plus a thin white outline sparkle (`.spark`). One or two per view, never in a row, drifting slowly.
-4. **Media frames with floating snippets.** Rounded scenes (`.scene.t1` to `.t4`) with one small white interface panel (`.mini`) centred or pinned, instead of a busy screenshot. With real photos, the photo fills the frame and the panel floats over it.
-5. **The ruled story switcher.** A list of results with a 3px rule down the left; the active item turns blue, opens its summary and link, and drives the big frame beside it (logo chip, figure).
-6. **Chevron links.** Blue, weight 600, a chevron drawn by CSS that nudges right on hover. Used for every "Learn more", "Read the story", "All resources".
-7. **The floating contact button.** A blue rounded button fixed at the bottom right with a chat icon and "Talk to us"; a circle on phones; hidden on the contact and sign-up views.
+1. **The home band.** Periwinkle on the left, violet in the middle, lilac on the right; a centered headline, one line, one white button, and a wide product window in a frosted bezel (an icon rail, the request and the assistant's answer, a result, a side panel with the shortlist and its approval steps), with one note and one avatar overlapping its edges.
+2. **Color bands on inner pages.** One solid hue per page, a white 36px headline, a white and a white-outline button, a framed photo with two pale cards stacked behind it. The product page carries a wide product screen instead, running off the right and bottom edges of the band. Contact and sign-up pages use the pale cyan band with dark text and no photo.
+3. **The sticky sub-navigation.** Breadcrumb, page name, underlined links to the page's sections, a blue button.
+4. **Underlined tabs.** Tabs, filters and the billing switch are text with a 3px blue rule under the chosen one, never pills.
+5. **Grey function cards.** Big medium-weight title, one line, a chevron link, and a framed scene with an interface panel at the foot.
+6. **The story carousel.** A big photo card with a dark fade on the left, a white logo chip, a 40px white headline, a blue button and a figure panel, driven by a row of logo tabs with a rule that fills while the story plays.
+7. **Accent figures.** Big numbers without a tile in the page's accent color, captions under them; on customer stories they run from violet into blue.
+8. **The assistant band.** Lavender, a question field, and three prompt buttons outlined in violet.
+9. **Page feedback and the grey footer.** "Was this page useful?" with two square blue buttons above a grey footer with contact lines, four link columns and a back-to-top arrow; a blue "Contact us" button fixed at the bottom right.
 
 ## Components
 
-- **Header:** sticky, white (frosted), 64px, hairline below. Brand, five nav links as soft pills (current one tinted), theme button, a blue text link and a small blue button. Under 1080px the links move into a left `<dialog>`; under 560px the text link hides and under 480px the button too (the dialog and the floating button carry the action). Never let it wrap.
-- **Section head:** `.sh` with H2, muted line, optional right-aligned chevron link.
-- **Feature cards:** `.cards2 > .fc`: a 2:1 scene with a mini panel, H3, one sentence, chevron link.
-- **Workspace split:** `.ws`: a deep scene holding a table-like panel (`.ui-t` rows with status chips) beside two link blocks.
-- **Stats:** tiles on `--layer` with a big gradient figure and a caption.
-- **Cards:** `.card` with a 16:9 scene on top (chip or logo chip on it), body with chip, H3, a line, a chevron link pinned to the bottom. `.card-row` is the wide version.
-- **Pills:** one rounded track (`.pills`) for tabs, filters and the billing toggle; the selected pill turns white with a blue label and a shadow.
-- **Tab panels:** text (H2, lead, check list, chevron link) beside a 4:3 scene with a mini panel and a star.
-- **Plans:** white cards; the featured one has a violet-to-blue gradient border and a "Most chosen" chip. Prices switch between monthly and yearly.
-- **FAQ:** rounded lavender rows (`<details>`), a chevron that turns.
-- **Events:** a gradient block for the flagship event with icon facts, then rows with a violet date tile, a format chip, H3, a line and a Register button.
-- **People:** avatar circles in gradient with initials (or square-cropped photos in a circle), name and role on a lavender card.
-- **Timeline:** a gradient line with ring markers above four milestones; vertical on phones.
-- **Forms:** labels above in 600; outlined 44px fields with 8px corners; a blue focus ring; errors in a reserved line under the field so nothing moves; chip radios for short choices; a green-tinted success panel replaces the form.
-- **Footer:** lavender layer, brand and one line, newsletter field and button, four link columns, a bottom rule with legal links.
+- **Header:** grey, 60px, not sticky. Brand, a Platform button that opens the four-column menu, five plain text links (the current one has a blue underline), then a text link, a search icon and the theme button. No button in the bar. Under 1080px the links move into a full-width `<dialog>` opened from a menu button at the right end of the bar: a search field, one row per link with a chevron, and a blue full-width bar for the main action at the foot. Under 560px the text link and the search icon hide.
+- **Mega menu:** a white panel under the bar with four columns; column titles bold with a chevron, links at 14px, small uppercase group labels.
+- **Buttons:** 44px, 8px corners, 16px at weight 500. Primary blue; secondary white with a slate outline and a deep blue label; on bands white with a blue label, or a white outline. Small 36px buttons on cards.
+- **Chevron links:** blue, weight 500, a CSS chevron that nudges right on hover.
+- **Feature boxes:** an outline, a blue eyebrow, a big title, a line and chevron links on the left; a pale blue-to-lavender panel holding a product table or panel on the right.
+- **Tiles:** a framed scene, a bold 17px title, a line and a link, with no card around them.
+- **News:** grey cards with an eyebrow, a 22 to 28px title, a line and a small secondary button pinned to the foot; one tall dark card with a white button and a frame at its foot.
+- **Banners:** a 12px colored strip with an eyebrow, a title, a line and one button: mango or deep blue with a white or white-outline button, mint with a secondary button, soft gradient with a frame.
+- **Plans:** three columns divided by hairlines; eyebrow, 28px name, pricing model, price, a full-width blue button, a terms link, then "How to buy" and "Included" check lists.
+- **FAQ:** hairline rows, a chevron on the left that turns down when open.
+- **Story cards:** outlined, a logo area on top, bold name, a line, "Read more". Featured stories: a big frame with a large logo chip, then the title and a link.
+- **Story page:** a full-bleed photo head with a centered eyebrow and headline, a three-photo collage, a facts row (industry, company size, region), a centered intro paragraph, three violet figures over a faint star, a video frame, and editorial rows with a 64px label on the left and subheads with text on the right; a lavender next-step band with a slate card and a deep blue card.
+- **Events:** a series block (name in 24px bold, dates in bold, a line, a link) beside outlined event cards; small outlined cards with calendar and pin lines and a "Register" chevron button. The single event page is a night zone in both themes and swaps the site header for a slim bar: the brand, the event name and one Register button.
+- **Forms:** labels above; 42px fields with 4px corners and a mid-grey outline; a blue focus ring; errors in a reserved line under the field; square-cornered option buttons; a green panel replaces the form.
+- **Footer:** grey, brand with contact lines (assistant, two phone lines, contact), four link columns with bold 14px heads, a bottom line with the copyright and, optionally, a row of small outlined line icons for the brand's channels.
 
 ## Do and don't
 
-- Do keep the gradient for the hero and one or two closing blocks. Don't paint section backgrounds, cards or buttons with it.
-- Do let product panels tell the story: one clear task, real-sounding numbers, status chips. Don't paste full dense screenshots or fake dashboards with twenty widgets.
-- Do round everything by size. Don't mix square corners in.
-- Do keep stars rare and glossy. Don't scatter sparkles, confetti, blobs or isometric 3D scenes.
-- Don't use emoji, icon fonts, stock "handshake" photos or logos of real companies.
+- Do give every inner page its own band hue and reuse it in that page's figures and banner. Keep the saturated gradient for the home band.
+- Do let product panels tell one task with real-sounding numbers. Don't paste dense dashboards.
+- Do keep cards flat and grey, and outline only the cards in scannable lists.
+- Do use underlined tabs and select menus for filters.
+- Do keep stars rare and pale: one behind a set of figures or half off the edge of a section.
+- Don't use emoji, icon fonts, stock handshake photos or logos of real companies.
 
 ## Voice
 

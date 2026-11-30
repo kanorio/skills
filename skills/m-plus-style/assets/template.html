@@ -22,45 +22,59 @@
   font-display: swap;
 }
 
-/* ---------- Stripe colors are registered so a theme change fades instead of jumping ---------- */
-@property --s1 { syntax: "<color>"; inherits: true; initial-value: oklch(57% 0.19 32); }
-@property --s2 { syntax: "<color>"; inherits: true; initial-value: oklch(57% 0.2 2); }
-@property --s3 { syntax: "<color>"; inherits: true; initial-value: oklch(55.5% 0.135 248); }
+/* ---------- Stripe colors are registered so a page or theme change fades instead of jumping ---------- */
+@property --s1 { syntax: "<color>"; inherits: true; initial-value: oklch(58% 0.175 42); }
+@property --s2 { syntax: "<color>"; inherits: true; initial-value: oklch(58.5% 0.2 5); }
+@property --s3 { syntax: "<color>"; inherits: true; initial-value: oklch(56% 0.13 242); }
 
 /* ---------- Tokens: day (light) ---------- */
 :root {
   color-scheme: light;
-  --s1: oklch(57% 0.19 32);        /* vermilion: left stripe */
-  --s2: oklch(57% 0.2 2);          /* rose: middle stripe */
-  --s3: oklch(55.5% 0.135 248);    /* cobalt: right stripe */
+  /* The palette: nine stripe colors at the same lightness, so white text passes 4.5:1 on every one */
+  --c-orange: oklch(58% 0.175 42);
+  --c-pink: oklch(58.5% 0.2 5);
+  --c-blue: oklch(56% 0.13 242);
+  --c-lilac: oklch(57.5% 0.115 318);
+  --c-green: oklch(54.5% 0.14 150);
+  --c-teal: oklch(54.5% 0.095 190);
+  --c-peri: oklch(57.5% 0.14 282);
+  --c-ochre: oklch(57% 0.115 70);
+  --c-magenta: oklch(57.5% 0.2 340);
+  /* Each view picks three (see "Palettes per view"); these are the home trio */
+  --s1: var(--c-orange);
+  --s2: var(--c-pink);
+  --s3: var(--c-blue);
   --bg: var(--s2);
-  --surface: oklch(21% 0.025 285); /* ink: plates, the menu panel, option lists */
   --text: oklch(100% 0 0);
-  --text-muted: oklch(100% 0 0);   /* no gray text on mid-tone stripes: hierarchy comes from size */
-  --border: oklch(100% 0 0);
+  --border: var(--text);
   --accent: oklch(100% 0 0);
-  --accent-text: oklch(21% 0.025 285);
-  --plate: oklch(21% 0.025 285);
-  --plate-text: oklch(100% 0 0);
-  --signal: oklch(89% 0.165 96);
-  --signal-text: oklch(21% 0.025 285);
+  --accent-text: oklch(20% 0.02 285);
+  --tag: oklch(100% 0 0);
+  --tag-text: oklch(20% 0.02 285);
+  --paper: oklch(100% 0 0);          /* the reading surface for long text */
+  --ink: oklch(20% 0.02 285);
+  --night: oklch(13% 0.005 285);     /* the menu panel */
+  --deep: oklch(40% 0.075 228);      /* the article head band */
+  --shade: oklch(12% 0.01 285 / 0.5);
   --focus: oklch(89% 0.165 96);
   --stripes: linear-gradient(90deg, var(--s1) 0 33.333%, var(--s2) 33.333% 66.667%, var(--s3) 66.667% 100%);
 
   --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(3.25rem, 1rem + 7.4vw, 8.5rem);
-  --fs-h1: clamp(2.375rem, 1.1rem + 3.6vw, 4.5rem);
-  --fs-h2: clamp(1.875rem, 1rem + 2.4vw, 3.25rem);
-  --fs-h3: clamp(1.5rem, 1.05rem + 1.3vw, 2.25rem);
-  --fs-body: 1.0625rem;
+  --fs-display: clamp(3.25rem, 0.75rem + 8.1vw, 8rem);
+  --fs-h1: clamp(2.25rem, 1rem + 3.4vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1rem + 2.25vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1rem + 0.56vw, 1.5rem);
+  --fs-plate: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
+  --fs-read: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
+  --fs-tag: 0.6875rem;
 
   --r-control: 50%;
   --r-pill: 999px;
   --r-card: 0px;
   --r-media: 0px;
-  --line: 1.5px;
-  --hair: 1px;
+  --line: 2px;
 
   --dur-fast: 160ms;
   --dur-base: 280ms;
@@ -68,47 +82,52 @@
   --dur-draw: 1800ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --cell: clamp(16px, 2.6vw, 40px);
-  --header-h: 76px;
-  transition: --s1 var(--dur-slow) var(--ease), --s2 var(--dur-slow) var(--ease), --s3 var(--dur-slow) var(--ease);
+  --cell: clamp(16px, 2.8vw, 40px);
+  --header-h: 80px;
 }
+:root.ready { transition: --s1 var(--dur-slow) var(--ease), --s2 var(--dur-slow) var(--ease), --s3 var(--dur-slow) var(--ease); }
 
 /* ---------- Tokens: night (dark), from the system setting or the toggle ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --s1: oklch(34% 0.12 32);
-    --s2: oklch(32% 0.115 358);
-    --s3: oklch(32% 0.085 248);
-    --surface: oklch(15% 0.02 285);
+    --c-orange: oklch(35% 0.11 42); --c-pink: oklch(33% 0.12 5); --c-blue: oklch(33% 0.085 242);
+    --c-lilac: oklch(33% 0.08 318); --c-green: oklch(33% 0.08 150); --c-teal: oklch(33% 0.06 190);
+    --c-peri: oklch(33% 0.1 282); --c-ochre: oklch(35% 0.07 70); --c-magenta: oklch(33% 0.12 340);
     --text: oklch(97% 0.006 70);
-    --text-muted: oklch(84% 0.012 70);
-    --border: oklch(84% 0.012 70);
-    --accent: oklch(97% 0.006 70);
-    --accent-text: oklch(15% 0.02 285);
-    --plate: oklch(15% 0.02 285);
-    --plate-text: oklch(97% 0.006 70);
+    --accent: oklch(97% 0.006 70); --accent-text: oklch(15% 0.02 285);
+    --tag: oklch(97% 0.006 70); --tag-text: oklch(15% 0.02 285);
+    --paper: oklch(19% 0.012 285); --ink: oklch(94% 0.006 70);
+    --night: oklch(10% 0.005 285); --deep: oklch(25% 0.05 228); --shade: oklch(8% 0.01 285 / 0.62);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --s1: oklch(34% 0.12 32);
-  --s2: oklch(32% 0.115 358);
-  --s3: oklch(32% 0.085 248);
-  --surface: oklch(15% 0.02 285);
+  --c-orange: oklch(35% 0.11 42); --c-pink: oklch(33% 0.12 5); --c-blue: oklch(33% 0.085 242);
+  --c-lilac: oklch(33% 0.08 318); --c-green: oklch(33% 0.08 150); --c-teal: oklch(33% 0.06 190);
+  --c-peri: oklch(33% 0.1 282); --c-ochre: oklch(35% 0.07 70); --c-magenta: oklch(33% 0.12 340);
   --text: oklch(97% 0.006 70);
-  --text-muted: oklch(84% 0.012 70);
-  --border: oklch(84% 0.012 70);
-  --accent: oklch(97% 0.006 70);
-  --accent-text: oklch(15% 0.02 285);
-  --plate: oklch(15% 0.02 285);
-  --plate-text: oklch(97% 0.006 70);
+  --accent: oklch(97% 0.006 70); --accent-text: oklch(15% 0.02 285);
+  --tag: oklch(97% 0.006 70); --tag-text: oklch(15% 0.02 285);
+  --paper: oklch(19% 0.012 285); --ink: oklch(94% 0.006 70);
+  --night: oklch(10% 0.005 285); --deep: oklch(25% 0.05 228); --shade: oklch(8% 0.01 285 / 0.62);
 }
+
+/* ---------- Palettes per view: every page gets its own three stripes ---------- */
+:root[data-page="exhibitions"], :root[data-page="exhibition"] { --s1: var(--c-blue); --s2: var(--c-pink); --s3: var(--c-lilac); }
+:root[data-page="whats-on"] { --s1: var(--c-blue); --s2: var(--c-teal); --s3: var(--c-peri); }
+:root[data-page="magazine"], :root[data-page="article"] { --s1: var(--c-pink); --s2: var(--c-orange); --s3: var(--c-peri); }
+:root[data-page="visit"], :root[data-page="tickets"] { --s1: var(--c-lilac); --s2: var(--c-blue); --s3: var(--c-teal); }
+:root[data-page="membership"], :root[data-page="join"] { --s1: var(--c-blue); --s2: var(--c-magenta); --s3: var(--c-lilac); }
+:root[data-page="about"] { --s1: var(--c-blue); --s2: var(--c-green); --s3: var(--c-teal); }
+:root[data-page="faq"] { --s1: var(--c-pink); --s2: var(--c-peri); --s3: var(--c-lilac); }
+:root[data-page="contact"] { --s1: var(--c-lilac); --s2: var(--c-teal); --s3: var(--c-peri); }
+:root[data-page="privacy"], :root[data-page="terms"] { --s1: var(--c-green); --s2: var(--c-ochre); --s3: var(--c-blue); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
 body {
   margin: 0;
   min-block-size: 100vh;
@@ -117,8 +136,8 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-body);
-  font-weight: 400;
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -128,323 +147,478 @@ a { color: inherit; }
 p { margin: 0 0 1em; }
 h1, h2, h3, h4 { margin: 0; font-weight: 400; line-height: 1.05; text-wrap: balance; }
 p, li { text-wrap: pretty; }
-ul { margin: 0; padding: 0; list-style: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--plate); color: var(--plate-text); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--accent); color: var(--accent-text); }
 .skip:focus { top: 12px; }
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.icon { inline-size: 22px; block-size: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.icon-lg { inline-size: clamp(28px, 3vw, 44px); block-size: clamp(28px, 3vw, 44px); stroke-width: 1.25; }
+.icon { inline-size: 22px; block-size: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.icon-lg { inline-size: clamp(28px, 3vw, 44px); block-size: clamp(28px, 3vw, 44px); stroke-width: 3.5; }
 
 /* ---------- Type ---------- */
-.display { font-size: var(--fs-display); letter-spacing: -0.045em; line-height: 0.92; }
-.h1 { font-size: var(--fs-h1); letter-spacing: -0.03em; line-height: 1.02; }
-.h2 { font-size: var(--fs-h2); letter-spacing: -0.025em; line-height: 1.05; }
-.h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.1; }
-.lead { font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem); line-height: 1.4; max-width: 34em; }
+.display, .h1, .h2, .h3, .bigrow .label, .menu-links a, .perk-title, .ddates, .cta-cells a { font-weight: 400; }
+.display { font-size: var(--fs-display); letter-spacing: -0.04em; line-height: 0.94; }
+.h1 { font-size: var(--fs-h1); letter-spacing: -0.03em; line-height: 1.12; }
+.h2 { font-size: var(--fs-h2); letter-spacing: -0.021em; line-height: 1.02; }
+.h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.33; }
+.lede { font-size: var(--fs-h2); font-weight: 400; letter-spacing: -0.021em; line-height: 1.02; max-width: 18em; }
 .small { font-size: var(--fs-small); font-weight: 500; }
-.kicker { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0.01em; margin: 0 0 14px; }
+.sub { margin: 10px 0 0; font-size: var(--fs-body); font-weight: 500; }
+.text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ---------- The stripe grid: every layout snaps to the three background stripes ---------- */
 .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tri > * { padding-inline: var(--cell); min-inline-size: 0; }
 .span-2 { grid-column: span 2; }
 .span-3 { grid-column: 1 / -1; }
-.col-2 { grid-column: 2; }
-.col-3 { grid-column: 3; }
-.rule { block-size: var(--hair); background: var(--border); margin-inline: var(--cell); border: 0; }
+.col-2 { grid-column: 2 / span 1; }
+.col-2.span-2 { grid-column: 2 / span 2; }
+.rule { block-size: var(--line); background: var(--border); margin: 0 var(--cell); border: 0; }
+/* On phones the stripes become bands: every cell keeps the color of the stripe it sits on at desktop width */
+.tri > :nth-child(3n+1) { --cell-bg: var(--s1); }
+.tri > :nth-child(3n+2) { --cell-bg: var(--s2); }
+.tri > :nth-child(3n) { --cell-bg: var(--s3); }
+.tri > .span-2:nth-child(3n+1) + * { --cell-bg: var(--s3); }
 @media (max-width: 760px) {
+  body { background-image: none; }
   .tri { grid-template-columns: minmax(0, 1fr); }
-  .span-2, .col-2, .col-3 { grid-column: auto; }
+  .span-2, .span-3, .col-2, .col-2.span-2 { grid-column: auto; }
+  .tri > * { background: var(--cell-bg); padding-block: 28px; }
+  .tri > .flush, .tri > .media-cell { padding-block: 0; }
 }
 
-/* ---------- Plates: text set on solid blocks, the style's labels ---------- */
-.plate {
-  display: inline-block; padding: 0.12em 0.45em 0.16em; background: var(--plate); color: var(--plate-text);
-  font-size: var(--fs-small); font-weight: 500; line-height: 1.45; letter-spacing: 0.005em; text-decoration: none;
-}
-.plate.signal { background: var(--signal); color: var(--signal-text); }
-.plate.s1 { background: var(--s1); color: oklch(100% 0 0); }
-.plate.s2 { background: var(--s2); color: oklch(100% 0 0); }
-.plate.s3 { background: var(--s3); color: oklch(100% 0 0); }
-.plate.big { font-size: clamp(0.9375rem, 0.7rem + 0.55vw, 1.25rem); font-weight: 400; }
-.plates { display: flex; flex-direction: column; align-items: flex-start; }
+/* ---------- Plates: text set on solid blocks ---------- */
+.tag { display: inline-block; padding: 6px 10px 4px; background: var(--tag); color: var(--tag-text); font-size: var(--fs-tag); font-weight: 500; letter-spacing: 0.045em; line-height: 1.3; text-transform: uppercase; }
+.dp { display: inline-block; padding: 1px 8px 1px 7px; color: oklch(100% 0 0); font-size: var(--fs-plate); font-weight: 400; line-height: 1.33; }
+.p1 { background: var(--s1); } .p2 { background: var(--s2); } .p3 { background: var(--s3); }
+.dps { display: flex; flex-direction: column; align-items: flex-start; margin: 0; }
+/* Title plates: a big title set line by line on a block of another stripe color */
+.page-title { font-size: var(--fs-display); letter-spacing: -0.04em; line-height: 1.22; max-inline-size: 7.6em; }
+.page-title span, .page-sub span, .dtitle span, .dsub span { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.page-title span { background: var(--s3); padding: 0 0.12em 0.02em; }
+.page-sub { margin: 0; font-size: clamp(1.25rem, 0.75rem + 1.2vw, 2rem); font-weight: 400; line-height: 1.5; }
+.page-sub span { background: var(--s2); padding: 4px 14px 6px; }
 
-/* ---------- Oval buttons (signature) and pills ---------- */
+/* ---------- Ovals (the main buttons) and pills ---------- */
 .oval {
-  position: relative; display: inline-grid; place-items: center; min-inline-size: 13.5rem; min-block-size: 4.25rem; padding: 0 2.25rem;
-  border: var(--line) solid var(--text); border-radius: var(--r-control); background: transparent; color: var(--text);
-  font: inherit; font-size: 1.125rem; font-weight: 400; text-decoration: none; text-align: center; cursor: pointer;
+  position: relative; display: inline-grid; place-items: center; min-inline-size: min(15rem, 100%); min-block-size: 5rem; padding: 0 2rem;
+  border: var(--line) solid currentColor; border-radius: var(--r-control); background: transparent; color: inherit;
+  font: inherit; font-size: var(--fs-plate); font-weight: 400; text-decoration: none; text-align: center; cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.oval:hover { background: var(--accent); color: var(--accent-text); }
+.oval:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.paper .oval:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .oval:active { transform: scale(0.98); }
-.oval.solid { background: var(--accent); color: var(--accent-text); }
-.oval.solid:hover { background: transparent; color: var(--text); }
-.oval.small { min-inline-size: 8.25rem; min-block-size: 2.875rem; padding: 0 1.4rem; font-size: 1rem; }
+.oval.mini { min-inline-size: 7rem; min-block-size: 2rem; padding: 0 14px; border-width: 1.5px; font-size: var(--fs-small); font-weight: 500; }
+.oval.mini::after, .pill::after, .round-btn::after { content: ""; position: absolute; inset: -6px -2px; }
 .oval[disabled] { opacity: 0.7; cursor: progress; }
 .center { text-align: center; }
 .center-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; padding-inline: var(--cell); }
 .pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 44px; padding: 0 18px;
-  border: var(--line) solid var(--text); border-radius: var(--r-pill); background: transparent; color: var(--text);
-  font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; text-decoration: none;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 34px; padding: 0 20px;
+  border: 1px solid currentColor; border-radius: var(--r-pill); background: transparent; color: inherit;
+  font: inherit; font-size: var(--fs-body); font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.pill:hover, .pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
-.arrow-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.arrow-link .icon { transition: transform var(--dur-base) var(--ease); }
-.arrow-link:hover .icon { transform: translateX(6px); }
-.text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pill:hover, .pill[aria-pressed="true"], .pill.fill { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.pill.fill:hover { background: transparent; color: var(--text); border-color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 40; background: var(--bg); background-image: var(--stripes); }
-.site-header::after { content: ""; position: absolute; inset: auto var(--cell) 0; block-size: var(--hair); background: var(--border); opacity: 0; transition: opacity var(--dur-base) var(--ease); }
-.site-header.is-scrolled::after { opacity: 1; }
-.header-inner { display: flex; align-items: center; gap: 28px; min-block-size: var(--header-h); padding-inline: var(--cell); }
+/* ---------- Header: wordmark, two pills, theme and menu. It sits on the page, never on a bar ---------- */
+.site-header { position: absolute; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 16px; min-block-size: var(--header-h); padding-inline: var(--cell); }
 .brand { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
-.brand-mark { block-size: 28px; inline-size: auto; aspect-ratio: 1320 / 420; fill: currentColor; stroke: none; }
-.nav { display: flex; gap: 4px; margin-inline-start: auto; }
-.nav a { padding: 8px 12px; text-decoration: none; font-size: 1.0625rem; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-.nav a:hover, .nav a[aria-current="page"] { text-decoration-line: underline; }
-.header-actions { display: flex; align-items: center; gap: 10px; }
-.round-btn { inline-size: 44px; block-size: 44px; display: inline-grid; place-items: center; border-radius: 50%; border: var(--line) solid var(--text); background: transparent; color: var(--text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.brand-mark { block-size: 30px; inline-size: auto; aspect-ratio: 1320 / 420; fill: currentColor; stroke: none; }
+.header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.round-btn { position: relative; inline-size: 34px; block-size: 34px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--text); background: transparent; color: var(--text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
 .round-btn:hover { background: var(--accent); color: var(--accent-text); }
-.round-btn .icon { inline-size: 20px; block-size: 20px; }
-.menu-btn { display: none; align-items: center; gap: 10px; min-block-size: 44px; padding: 0 4px 0 8px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.0625rem; cursor: pointer; }
-@media (max-width: 900px) {
-  .nav, .header-actions .oval { display: none; }
-  .menu-btn { display: inline-flex; }
-  .header-actions { margin-inline-start: auto; }
-}
+.round-btn .icon { inline-size: 18px; block-size: 18px; }
+.menu-btn { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; margin-inline-end: -8px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.menu-btn .icon { inline-size: 30px; block-size: 30px; }
+.crumb { position: absolute; z-index: 41; top: calc((var(--header-h) - 2rem) / 2); left: calc(var(--cell) + 124px); color: var(--text); }
+@media (max-width: 560px) { .header-actions .pill:not(.fill), .crumb { display: none; } }
 
-/* Full-screen menu: the stripes again, with big link rows */
-.menu { inline-size: 100%; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: var(--bg); background-image: var(--stripes); color: var(--text); overscroll-behavior: contain; }
-.menu::backdrop { background: oklch(15% 0.02 285 / 0.5); }
-.menu-top { display: flex; align-items: center; justify-content: space-between; min-block-size: var(--header-h); padding-inline: var(--cell); }
-.menu-links { padding: 24px var(--cell) 40px; }
-.menu-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: var(--hair) solid var(--border); font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); letter-spacing: -0.025em; line-height: 1.05; text-decoration: none; }
-.menu-links a:last-of-type { border-bottom: var(--hair) solid var(--border); }
-.menu-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 0 var(--cell) 32px; }
+/* Menu: a black panel over two stripes, big link rows on the right */
+.menu { inline-size: 100%; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: transparent; color: oklch(100% 0 0); overscroll-behavior: contain; }
+.menu::backdrop { background: oklch(8% 0.01 285 / 0.62); }
+.menu-panel { display: grid; grid-template-columns: 1fr 1fr; margin-inline-start: 33.333%; min-block-size: 100%; background: var(--night); --border: oklch(100% 0 0); --accent: oklch(100% 0 0); --accent-text: oklch(13% 0.005 285); }
+.menu-mid { padding: 26px var(--cell) 40px; }
+.menu-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-block-size: 44px; margin-bottom: 14px; font-size: var(--fs-body); }
+.menu-tools a { text-decoration: none; }
+.menu-tools a[aria-current] { color: var(--focus); }
+.menu-tools .round-btn { margin-inline-start: auto; border-color: currentColor; color: inherit; }
+.menu-search { display: flex; align-items: center; gap: 14px; margin-top: 28px; border-bottom: var(--line) solid var(--border); }
+.menu-search .icon { inline-size: 26px; block-size: 26px; }
+.menu-search input { flex: 1; min-inline-size: 0; min-block-size: 56px; border: 0; background: transparent; color: inherit; font: inherit; font-size: var(--fs-h3); font-weight: 400; }
+.menu-search input::placeholder { color: inherit; opacity: 0.7; }
+.menu-search input:focus { outline: none; }
+.menu-search:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; }
+.menu-mid img { aspect-ratio: 3 / 2; object-fit: cover; inline-size: 100%; }
+.menu-mid .small { margin: 10px 0 32px; }
+.menu-mid .oval { margin: 0 auto 32px; display: grid; inline-size: fit-content; }
+.menu-right { padding: 18px var(--cell) 40px; }
+.menu-close { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin: 0 -8px 20px auto; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.menu-close .icon { inline-size: 32px; block-size: 32px; }
+.menu-links a { display: block; padding: 16px 0 14px; border-top: var(--line) solid var(--border); font-size: var(--fs-h2); letter-spacing: -0.021em; line-height: 1.05; text-decoration: none; }
+.menu-links a:last-child { border-bottom: var(--line) solid var(--border); }
+.menu-links a:hover, .menu-links a[aria-current="page"] { color: var(--focus); }
+@media (max-width: 900px) {
+  .menu-panel { grid-template-columns: 1fr; margin-inline-start: 0; }
+  .menu-right { order: -1; }
+  .menu-mid { padding-top: 8px; }
+}
 
 /* ---------- Views ---------- */
 .js [data-view]:not(.is-active) { display: none; }
+[data-view] { position: relative; }
 main { min-block-size: 70vh; }
-.section { padding-block: clamp(80px, 11vw, 168px); }
-.section-tight { padding-block: clamp(56px, 7vw, 104px); }
-.giant-head { text-align: center; padding-inline: var(--cell); margin-bottom: clamp(40px, 5vw, 72px); }
-.giant-head .sub { margin: 14px 0 0; font-size: var(--fs-small); font-weight: 500; }
+.section { padding-block: clamp(72px, 9vw, 140px); }
+.section-tight { padding-block: clamp(48px, 6vw, 88px); }
+.giant-head { text-align: center; padding-inline: var(--cell); margin-bottom: clamp(36px, 4.5vw, 64px); }
+.giant-head .sub { margin-top: 12px; }
+.section > .rule:first-child { margin-bottom: clamp(56px, 6vw, 88px); }
 
-/* ---------- Hero with the outlined logotype (signature) ---------- */
-.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-block-size: calc(100svh - var(--header-h)); }
-.logotype { position: absolute; inset: 8px var(--cell) auto; inline-size: calc(100% - 2 * var(--cell)); block-size: auto; aspect-ratio: 1320 / 420; fill: none; stroke: currentColor; stroke-width: 1.25; pointer-events: none; }
-/* The hero copy draws its outline each time the home view appears (a keyframe animation, so it also runs on first load) */
+/* ---------- Page head: the title on plates, a big lede in the two right stripes ---------- */
+.page-head { padding-block: calc(var(--header-h) + clamp(20px, 3vw, 56px)) clamp(64px, 8vw, 120px); row-gap: clamp(32px, 6vw, 100px); align-items: start; }
+.page-head > .span-3 { padding-inline: var(--cell); }
+.page-head .chips { margin-top: 32px; }
+@media (max-width: 760px) {
+  .page-head { padding-block: 0; row-gap: 0; }
+  .page-head > .span-3 { padding-top: calc(var(--header-h) + 8px); }
+}
+
+/* ---------- Home hero: a full-bleed photograph, the outlined wordmark over it, three color cells below ---------- */
+.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-block-size: 100svh; color: oklch(100% 0 0); isolation: isolate; }
+.hero-img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade); }
+.logotype { position: absolute; inset: 50% var(--cell) auto; translate: 0 -55%; inline-size: calc(100% - 2 * var(--cell)); block-size: auto; aspect-ratio: 1320 / 420; fill: none; stroke: currentColor; stroke-width: 1.25; opacity: 0.6; pointer-events: none; }
+/* The outline draws itself each time the home view appears (keyframes, so it also runs on first load) */
 .js .logotype.draw path { stroke-dasharray: 1; animation: draw-line var(--dur-draw) var(--ease) 150ms both; }
 @keyframes draw-line { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
-.hero-body { position: relative; align-self: end; align-items: end; padding-block: clamp(140px, 22vw, 330px) clamp(40px, 6vw, 88px); }
-.hero h1 { max-width: 13em; }
-.hero-sub { margin: 20px 0 0; max-width: 30em; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); }
+.hero-body { position: relative; align-self: center; align-items: center; padding-block: calc(var(--header-h) + 40px) 40px; row-gap: 28px; }
+.hero h1 { max-width: 12em; }
+.hero .sub { max-width: 30em; }
 .hero-side { display: grid; justify-items: start; gap: 28px; }
-.cta-cells { position: relative; }
-.cta-cells a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 76px; padding-block: 16px; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); letter-spacing: -0.015em; text-decoration: none; box-shadow: inset 0 var(--hair) 0 var(--border); transition: background-color var(--dur-base) var(--ease); }
-.cta-cells a:hover { background: oklch(15% 0.02 285 / 0.18); }
-.cta-cells a .icon { transition: transform var(--dur-base) var(--ease); }
-.cta-cells a:hover .icon { transform: translateX(6px); }
-/* Portrait screens: the hero shrinks to the logotype plus the copy instead of a full screen */
-@media (orientation: portrait), (max-width: 760px) {
-  .hero { min-block-size: 0; }
-  .hero-body { padding-block: calc((100vw - 2 * var(--cell)) * 0.318 + clamp(36px, 6vw, 64px)) clamp(40px, 6vw, 64px); }
-}
+.hero-side .oval { justify-self: center; }
+.cta-cells a { display: flex; align-items: center; min-block-size: 56px; font-size: var(--fs-h3); letter-spacing: -0.01em; text-decoration: none; background: var(--cell-bg); }
+.cta-cells a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 @media (max-width: 760px) {
-  .logotype { inset-block-start: 12px; }
-  .hero-body { gap: 28px; }
-  .cta-cells a { min-block-size: 64px; }
+  .hero-body { align-self: end; padding-block-end: 32px; }
+  .hero-body > * { background: none !important; padding-block: 0; }
+  .logotype { translate: 0 -120%; }
+  .cta-cells a { padding-block: 0; }
 }
 
-/* ---------- Exhibition cards: one per stripe ---------- */
+/* ---------- Exhibition cards ---------- */
 .cards { row-gap: 56px; }
 .xcard { display: flex; flex-direction: column; text-decoration: none; padding-inline: 0 !important; }
-.media { position: relative; overflow: hidden; background: var(--surface); }
-.media img { inline-size: 100%; transition: transform var(--dur-slow) var(--ease); }
-.xcard:hover .media img, .erow:hover .media img { transform: scale(1.035); }
-.media .tag { position: absolute; top: 16px; left: 16px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
-.media .dates { position: absolute; left: 16px; bottom: 16px; }
+.media { position: relative; overflow: hidden; background: var(--ink); }
+.media img { inline-size: 100%; aspect-ratio: 12 / 7; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
+a:hover > .media img, a:hover .media img { transform: scale(1.035); }
+.media .tag { position: absolute; top: 16px; left: 16px; }
+.media .dps { position: absolute; left: 16px; bottom: 16px; }
 .xcard-body { padding: 28px var(--cell) 0; text-align: center; }
-.xcard-body p { margin: 12px auto 0; max-width: 22em; }
-.xcard:hover .h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
-
-/* ---------- Event rows: when | picture | what, across the three stripes ---------- */
-.rows { border-bottom: var(--hair) solid transparent; }
-.erow { position: relative; align-items: start; padding-block: clamp(24px, 3vw, 40px); text-decoration: none; }
-.erow::before { content: ""; position: absolute; inset: 0 var(--cell) auto; block-size: var(--hair); background: var(--border); }
-.erow .when .h3 { margin-bottom: 8px; }
-.erow .when p:not(.h3), .erow .what p:not(.h3) { margin: 8px 0 0; font-size: var(--fs-small); font-weight: 500; }
-.erow > .media { padding-inline: 0; margin-inline: var(--cell); }
-.erow .media img { aspect-ratio: 16 / 10; object-fit: cover; }
-.erow .what .plate { margin-top: 14px; }
-.erow:hover .what .h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.xcard-body .sub { margin-top: 14px; }
+.xcard:hover .h2, .xcard:hover .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Listing variant: a wide card over two stripes, then two per row; titles left-aligned */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; row-gap: 48px; align-content: start; padding-inline: 0 !important; }
+.grid2 .wide { grid-column: 1 / -1; }
+.grid2 .wide .media img { aspect-ratio: 16 / 9; }
+.grid2 .xcard-body { text-align: left; padding-top: 22px; }
+.grid2 .wide .xcard-body { display: flex; justify-content: space-between; align-items: start; gap: 24px; padding-top: 28px; min-block-size: clamp(150px, 17vw, 250px); }
+.grid2 .media img { aspect-ratio: 8 / 5; }
+.group { padding-block: clamp(40px, 5vw, 72px); align-items: start; }
+.group + .group { padding-top: 0; }
+.group-label .sub { margin-top: 12px; }
 @media (max-width: 760px) {
-  .erow { row-gap: 16px; }
-  .erow .media { order: 3; }
+  .grid2 { grid-template-columns: 1fr; padding-block: 0 !important; }
+  .grid2 .wide .xcard-body { display: block; }
+  .grid2 .xcard-body { padding-bottom: 8px; }
 }
 
-/* ---------- Membership band and benefit columns ---------- */
-.benefits > div { text-align: center; padding-block: 8px; }
-.benefits .h3 { margin-bottom: 12px; }
-.benefits p { max-width: 20em; margin-inline: auto; }
-@media (max-width: 760px) { .benefits { row-gap: 40px; } }
+/* ---------- Event rows on home: when | picture | what, across the stripes ---------- */
+.erow { position: relative; align-items: start; padding-block: clamp(24px, 3vw, 36px); text-decoration: none; }
+.erow::before { content: ""; position: absolute; inset: 0 var(--cell) auto; block-size: var(--line); background: var(--border); }
+.erow .media { margin-inline: var(--cell); padding: 0; }
+.erow .media img { aspect-ratio: 16 / 10; }
+.erow .what .sub { margin-top: 14px; }
+.erow:hover .what .h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 760px) {
+  .erow { padding-block: 0; }
+  .erow::before { display: none; }
+  .erow .media { margin: 0; }
+}
 
-/* ---------- Newsletter row ---------- */
-.letter { align-items: start; row-gap: 32px; }
-.ticks li { display: flex; gap: 12px; align-items: flex-start; padding-block: 6px; }
-.ticks .icon { margin-top: 2px; }
+/* ---------- Agenda (what's on): filters in the left stripe, days and compact rows on the right ---------- */
+.agenda { align-items: start; padding-bottom: clamp(64px, 8vw, 120px); }
+.filters { display: grid; }
+.frow { border-bottom: var(--line) solid var(--border); }
+.frow summary, .frow.check { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 64px; padding-block: 12px; font-size: 1.25rem; font-weight: 400; cursor: pointer; list-style: none; }
+.frow summary::-webkit-details-marker { display: none; }
+.frow summary .icon { transition: transform var(--dur-base) var(--ease); }
+.frow[open] summary .icon { transform: rotate(45deg); }
+.frow .chips { padding-bottom: 18px; }
+.frow.check { justify-content: flex-start; }
+.frow.check input { inline-size: 20px; block-size: 20px; margin: 0; accent-color: var(--accent); }
+.day { position: relative; padding-inline: 0 !important; }
+.day + .day { margin-top: clamp(40px, 5vw, 72px); }
+.day-label { position: absolute; top: 18px; left: var(--cell); max-inline-size: calc(50% - 150px - 2 * var(--cell)); }
+.srows { border-top: var(--line) solid var(--border); margin-inline: var(--cell); }
+.srow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--cell); align-items: start; padding: 16px 48px 16px 0; text-decoration: none; }
+.srows li + li .srow::before { content: ""; position: absolute; top: 0; right: 0; left: calc((100% - 48px - var(--cell)) / 2 - 150px); block-size: var(--line); background: var(--border); }
+.srow .thumb { position: relative; justify-self: end; inline-size: 150px; max-inline-size: 100%; }
+.srow .thumb img { aspect-ratio: 3 / 2; object-fit: cover; inline-size: 100%; }
+.srow .thumb .tag { position: absolute; top: 6px; left: 6px; padding: 3px 6px 2px; font-size: 0.625rem; }
+.srow-text { display: grid; gap: 2px; padding-inline-start: var(--cell); }
+.srow-text .small { font-size: var(--fs-small); }
+.srow > .icon { position: absolute; right: 0; top: 50%; translate: 0 -50%; transition: transform var(--dur-base) var(--ease); }
+.srow:hover > .icon { transform: translateX(6px); }
+.srow:hover .h3 { text-decoration: underline; text-underline-offset: 4px; }
+.empty { padding: 40px var(--cell); }
+@media (max-width: 760px) {
+  .day-label { position: static; padding: 0 0 16px var(--cell); }
+  .day-label { max-inline-size: none; }
+  .srow { grid-template-columns: 96px minmax(0, 1fr); padding-inline-end: 36px; }
+  .srows li + li .srow::before { left: 0; }
+  .srow .thumb { inline-size: 96px; }
+  .srow-text { padding-inline-start: 16px; }
+  .filters { padding-block: 8px 24px !important; }
+}
 
-/* ---------- Big link rows (signature) ---------- */
+/* ---------- Detail (exhibition or event): picture header, facts in the left stripe, reading surface on the right ---------- */
+.dhero { position: relative; padding-top: var(--header-h); }
+.dhero > img { inline-size: 100%; block-size: clamp(420px, 44vw, 660px); object-fit: cover; }
+.dhero-title { position: absolute; left: var(--cell); right: var(--cell); bottom: clamp(40px, 7vw, 110px); }
+.dtitle { font-size: var(--fs-h1); letter-spacing: -0.03em; line-height: 1.26; max-inline-size: 11em; }
+.dtitle span { background: var(--s1); padding: 0 0.22em 0.04em; }
+.dsub { margin: 0; font-size: var(--fs-body); font-weight: 500; line-height: 2; }
+.dsub span { background: var(--s3); padding: 8px 14px; }
+.detail { align-items: stretch; }
+.detail-side { padding-block: clamp(32px, 3vw, 44px) 56px; }
+.ddates { margin: 0 0 24px; font-size: var(--fs-h2); letter-spacing: -0.021em; line-height: 1.1; padding-bottom: 24px; border-bottom: var(--line) solid var(--border); }
+.facts { display: grid; margin: 0 0 40px; font-size: var(--fs-small); }
+.facts div { display: grid; grid-template-columns: 7em 1fr; gap: 12px; padding-block: 12px; border-bottom: var(--line) solid var(--border); }
+.facts dt { font-weight: 400; }
+.facts dd { margin: 0; }
+.detail-side .oval { display: grid; inline-size: fit-content; margin-inline: auto; }
+.paper { background: var(--paper) !important; color: var(--ink); --border: var(--ink); --tag: var(--ink); --tag-text: var(--paper); --accent: var(--ink); --accent-text: var(--paper); }
+.read { padding: clamp(40px, 5.5vw, 80px) clamp(20px, 8.3vw, 120px) clamp(56px, 7vw, 104px) !important; font-weight: 400; }
+.read > * { max-inline-size: 720px; }
+.read p { font-size: var(--fs-read); line-height: 1.625; margin-bottom: 1.1em; }
+.read .read-lede { font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); line-height: 1.45; }
+.read h2 { margin: clamp(48px, 5vw, 72px) 0 20px; }
+.read h3 { margin: 28px 0 6px; }
+.read figure { margin: 36px 0; }
+.read blockquote { margin: 40px 0; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.2; }
+.read figcaption, .caption { margin-top: 10px; font-size: var(--fs-small); font-weight: 400; line-height: 1.5; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; max-inline-size: none !important; margin: 40px calc(-1 * clamp(20px, 8.3vw, 120px)) 40px 0; padding-bottom: 6px; position: relative; scrollbar-width: thin; }
+.strip figure { scroll-snap-align: start; }
+.strip img { aspect-ratio: 16 / 10; object-fit: cover; inline-size: 100%; }
+.links-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: var(--line) solid var(--border); text-decoration: none; }
+.links-list a:first-child { border-top: var(--line) solid var(--border); }
+.links-list a:hover .icon { transform: translateX(6px); }
+.links-list .icon { transition: transform var(--dur-base) var(--ease); }
+.minis { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+.minis a { text-decoration: none; }
+.minis img { aspect-ratio: 4 / 3; object-fit: cover; inline-size: 100%; margin-bottom: 12px; }
+.minis .small { font-weight: 400; margin: 4px 0 0; }
+@media (max-width: 760px) {
+  .dhero > img { block-size: 300px; }
+  .dhero-title { position: relative; left: 0; right: 0; bottom: 0; margin-top: -48px; padding-inline: var(--cell); }
+  .detail-side { padding-block: 32px !important; }
+  .strip { margin-inline-end: calc(-1 * var(--cell)); }
+}
+
+/* ---------- Magazine and article ---------- */
+.mag-top { align-items: start; padding-bottom: clamp(40px, 5vw, 72px); }
+.feature { position: relative; display: block; text-decoration: none; color: oklch(100% 0 0); padding-inline: 0 !important; }
+.feature img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.feature::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, oklch(10% 0.01 285 / 0.72)); }
+.feature-text { position: absolute; z-index: 1; left: var(--cell); right: var(--cell); bottom: 28px; }
+.feature-text .small { margin: 12px 0 0; }
+.mag-list li { padding-block: 16px; border-bottom: var(--line) solid var(--border); }
+.mag-list li:first-child { padding-top: 0; }
+.mag-list a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; text-decoration: none; }
+.mag-list img { aspect-ratio: 1; object-fit: cover; }
+.mag-list .small { margin: 6px 0 0; font-weight: 400; }
+.ahead { background: var(--deep) !important; margin-top: var(--header-h); padding-block: clamp(40px, 5vw, 72px); align-items: center; row-gap: 32px; }
+.ahead > * { background: none !important; }
+.ahead-text { text-align: center; }
+.ahead-text .h1 { font-size: var(--fs-h2); margin: 28px 0; }
+.ahead figure .caption { margin-top: 12px; }
+.ahead img { aspect-ratio: 16 / 10; object-fit: cover; inline-size: 100%; }
+.reading { padding-inline: var(--cell) !important; }
+.reading > * { margin-inline-start: max(0px, calc(25% - var(--cell))); }
+@media (max-width: 760px) { .reading > * { margin-inline-start: 0; } }
+
+/* ---------- Carousel (magazine and membership perks) ---------- */
+.carousel { position: relative; }
+.track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 33.333%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track > * { scroll-snap-align: start; }
+.step { position: absolute; top: clamp(70px, 9vw, 140px); z-index: 2; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 0; background: transparent; color: oklch(100% 0 0); cursor: pointer; }
+.step .icon, .step-box .icon { inline-size: 36px; block-size: 36px; stroke-width: 3; }
+.step.prev { left: calc(33.333% - 60px); } .step.next { right: calc(33.333% - 60px); }
+.step.prev .icon { rotate: 180deg; }
+.track .xcard .media img { aspect-ratio: 4 / 3; }
+.track .xcard-body .h3 { font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem); }
+.track .xcard:nth-child(3n+1) { background: var(--s1); } .track .xcard:nth-child(3n+2) { background: var(--s2); } .track .xcard:nth-child(3n) { background: var(--s3); }
+.perks { grid-auto-columns: 22%; }
+.feature-carousel { --fh: clamp(220px, 30vw, 440px); padding-inline: 0 !important; }
+.feature-carousel .track { grid-auto-columns: 100%; }
+.feature-carousel .track .xcard { background: none; }
+.feature-carousel .media img { aspect-ratio: auto; block-size: var(--fh); }
+.feature-carousel .xcard-body { display: flex; justify-content: space-between; align-items: start; gap: 24px; text-align: left; padding-top: 22px; }
+.step-box { position: absolute; z-index: 2; right: 0; top: calc(var(--fh) - 56px); display: flex; }
+.step-box button { display: grid; place-items: center; inline-size: 64px; block-size: 56px; border: 0; background: transparent; color: oklch(100% 0 0); cursor: pointer; }
+.perk { position: relative; color: oklch(100% 0 0); }
+.perk img { aspect-ratio: 4 / 5; object-fit: cover; inline-size: 100%; }
+.perk::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, oklch(10% 0.01 285 / 0.78)); }
+.perk figcaption { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 18px; }
+.perk-title { display: inline; font-size: clamp(1.625rem, 1rem + 1.6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.32; padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.perk p { margin: 12px 0 0; font-size: var(--fs-small); }
+@media (max-width: 760px) {
+  .track { grid-auto-columns: 82%; }
+  .perks { grid-auto-columns: 62%; }
+  .step { display: none; }
+  .feature-carousel .track { grid-auto-columns: 100%; }
+}
+
+/* ---------- Collection: small objects scattered over the stripes ---------- */
+.scatter { position: relative; block-size: clamp(560px, 56vw, 800px); overflow: clip; }
+.scatter figure { position: absolute; left: var(--x); top: var(--y); inline-size: var(--w); }
+.scatter img { aspect-ratio: 1; object-fit: cover; inline-size: 100%; }
+.scatter-mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; padding: var(--cell); pointer-events: none; }
+.scatter-mid > * { pointer-events: auto; }
+@media (max-width: 760px) { .scatter figure { inline-size: calc(var(--w) * 1.9); left: min(var(--x), calc(100% - var(--w) * 1.9)); } }
+
+/* ---------- Membership: perks, then outlined plan rows ---------- */
+.bullets li { position: relative; padding: 5px 0 5px 22px; }
+.bullets li::before { content: ""; position: absolute; left: 4px; top: 0.95em; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
+.plans { display: grid; gap: 24px; align-content: start; }
+.plan { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; padding: 20px 22px 24px; border: var(--line) solid var(--border); text-decoration: none; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.plan:hover { background: var(--accent); color: var(--accent-text); }
+.plan .h2 { grid-column: 1; }
+.plan .small { grid-column: 1; margin: 12px 0 0; }
+.plan .icon { grid-column: 2; grid-row: 1 / span 2; inline-size: 44px; block-size: 44px; stroke-width: 3; transition: transform var(--dur-base) var(--ease); }
+.plan:hover .icon { transform: translateX(6px); }
+.notes { padding-bottom: clamp(40px, 5vw, 72px); }
+.notes > div { padding-block: 8px 24px; }
+.notes .h2 { margin-bottom: 18px; }
+
+/* ---------- Three columns with a picture on top (visit, tickets, about) ---------- */
+.cols3 { align-items: start; padding-bottom: clamp(56px, 7vw, 104px); }
+.cols3 > div > img:first-child { inline-size: calc(100% + 2 * var(--cell)); max-inline-size: none; margin: 0 calc(-1 * var(--cell)) clamp(28px, 3vw, 40px); aspect-ratio: 8 / 5; object-fit: cover; }
+.cols3 .h2 { margin-bottom: 10px; }
+.cols3 .sub { margin: 0 0 24px; }
+.cols3 p { max-width: 30em; }
+.cols3 .oval { display: grid; inline-size: fit-content; margin: 32px auto; }
+.prices, .hours, .ways { margin: 8px 0 0; }
+.prices li, .hours li, .ways li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: var(--line) solid var(--border); }
+.prices li:first-child, .hours li:first-child, .ways li:first-child { border-top: var(--line) solid var(--border); }
+.hours span, .ways span { text-align: end; }
+.acc details { border-bottom: var(--line) solid var(--border); }
+.acc details:first-child { border-top: var(--line) solid var(--border); }
+.acc summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 13px; cursor: pointer; list-style: none; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .icon { inline-size: 18px; block-size: 18px; transition: transform var(--dur-base) var(--ease); }
+.acc details[open] summary .icon { transform: rotate(45deg); }
+.acc details p { margin: 0 0 16px; max-width: 36em; }
+@media (max-width: 760px) { .cols3 > div { padding-top: 0 !important; } }
+
+/* ---------- Questions ---------- */
+.topics a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: var(--line) solid var(--border); text-decoration: none; }
+.topics a:first-child { border-top: var(--line) solid var(--border); }
+.topics a:hover .icon { transform: translateX(6px); }
+.topics .icon { inline-size: 18px; block-size: 18px; transition: transform var(--dur-base) var(--ease); }
+.qa + .qa { margin-top: clamp(48px, 6vw, 88px); }
+.qa .h2 { margin-bottom: 24px; }
+
+/* ---------- Forms: underlined fields, labels above, errors as plates that float under the field ---------- */
+.form { display: grid; gap: 40px; max-inline-size: 680px; }
+.field { position: relative; display: grid; gap: 4px; align-content: start; }
+.field > label, .legend { font-size: var(--fs-small); font-weight: 500; }
+.input, .select, .textarea {
+  inline-size: 100%; min-block-size: 52px; padding: 10px 0; border: 0; border-bottom: var(--line) solid currentColor; border-radius: 0;
+  background: transparent; color: inherit; font: inherit; font-size: 1.25rem; font-weight: 400;
+}
+.textarea { min-block-size: 140px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: 3px solid var(--focus); outline-offset: 4px; }
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-bottom-width: 4px; }
+.select-wrap { position: relative; }
+.select { appearance: none; padding-inline-end: 40px; cursor: pointer; }
+.select option { background: var(--night); color: oklch(100% 0 0); }
+.select-wrap .icon { position: absolute; right: 4px; top: 50%; translate: 0 -50%; pointer-events: none; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; }
+.check input { inline-size: 20px; block-size: 20px; margin: 2px 0 0; flex: none; accent-color: currentColor; }
+/* Errors float in the gap under the field, so showing or clearing one never moves the button being clicked */
+.error:empty { display: none; }
+.error { position: absolute; left: 0; top: calc(100% + 6px); z-index: 1; padding: 2px 10px 3px; background: var(--tag); color: var(--tag-text); font-size: var(--fs-small); font-weight: 500; line-height: 1.45; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+.success { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border: var(--line) solid currentColor; max-inline-size: 680px; }
+.success p { margin: 6px 0 0; }
+.steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 12px; padding-block: 14px; border-bottom: var(--line) solid var(--border); }
+.steps li:first-child { border-top: var(--line) solid var(--border); }
+.steps b { font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; }
+
+/* ---------- About ---------- */
+.wide-pic img { inline-size: 100%; aspect-ratio: 12 / 5; object-fit: cover; }
+.wide-pic .caption { padding-inline: var(--cell); }
+.story p { font-size: var(--fs-read); font-weight: 400; line-height: 1.625; max-width: 40em; }
+.people li { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding-block: 12px; border-bottom: var(--line) solid var(--border); }
+.people li:first-child { border-top: var(--line) solid var(--border); }
+.initials { inline-size: 48px; block-size: 48px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; font-size: 1rem; }
+
+/* ---------- Big link rows (end of every page) ---------- */
 .bigrows { padding-inline: var(--cell); }
-.bigrow { display: flex; align-items: center; gap: 20px; padding-block: clamp(14px, 1.6vw, 22px); border-top: var(--hair) solid var(--border); text-decoration: none; }
-.bigrow:last-child { border-bottom: var(--hair) solid var(--border); }
-.bigrow .label { font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem); letter-spacing: -0.035em; line-height: 1; }
-.bigrow .note { font-size: var(--fs-small); font-weight: 500; align-self: flex-end; padding-bottom: 0.5em; }
-.bigrow .icon-lg { margin-inline-start: auto; transition: transform var(--dur-base) var(--ease); }
+.bigrow { display: flex; align-items: center; gap: 20px; padding-block: 6px 8px; border-top: var(--line) solid var(--border); text-decoration: none; }
+.bigrow:last-child { border-bottom: var(--line) solid var(--border); }
+.bigrow .label { font-size: var(--fs-h1); letter-spacing: -0.031em; line-height: 1.12; }
+.bigrow .note { font-size: var(--fs-small); font-weight: 500; align-self: flex-end; padding-bottom: 1.1em; }
+.bigrow .icon-lg { margin-inline-start: auto; inline-size: clamp(30px, 3vw, 44px); block-size: clamp(30px, 3vw, 44px); transition: transform var(--dur-base) var(--ease); }
 .bigrow:hover .icon-lg { transform: translateX(8px); }
 @media (max-width: 760px) { .bigrow .note { display: none; } }
 
-/* ---------- Page heads ---------- */
-.page-head { padding-block: clamp(64px, 9vw, 136px) clamp(40px, 5vw, 72px); }
-.page-head .lead { margin: 22px auto 0; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-inline: var(--cell); margin-bottom: clamp(36px, 4vw, 56px); }
-.empty { text-align: center; padding: 40px var(--cell); }
+/* ---------- Footer: the newsletter row, the link rows for this page, supporters and the legal line ---------- */
+.site-footer { padding-block: clamp(56px, 7vw, 104px) 40px; }
+.letter { align-items: center; padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 88px); row-gap: 24px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; padding-block: 3px; }
+.ticks .icon { inline-size: 18px; block-size: 18px; margin-top: 3px; }
+.letter .oval { display: grid; margin-inline: auto; }
+.footer-end { display: grid; gap: 14px; padding: clamp(48px, 6vw, 80px) var(--cell) 0; }
+.names { display: flex; flex-wrap: wrap; gap: 6px 36px; margin: 0; font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.01em; }
+.legal-line { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; font-size: var(--fs-small); }
+.legal-line a { text-decoration: none; }
+.legal-line a:hover { text-decoration: underline; }
+.legal-line span:first-child { margin-inline-end: auto; }
+@media (max-width: 760px) { .site-footer { padding-top: 0; } .site-footer .rule { display: none; } }
 
-/* ---------- Detail (exhibition or event) ---------- */
-.detail-head { align-items: end; row-gap: 32px; padding-block: clamp(56px, 7vw, 104px) clamp(32px, 4vw, 56px); }
-.detail-head .plates { margin-bottom: 24px; }
-.facts { display: grid; gap: 0; margin: 0 0 28px; }
-.facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding-block: 12px; border-top: var(--hair) solid var(--border); }
-.facts div:last-child { border-bottom: var(--hair) solid var(--border); }
-.facts dt { font-size: var(--fs-small); font-weight: 500; }
-.facts dd { margin: 0; }
-@media (max-width: 1100px) and (min-width: 761px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
-.detail-hero { align-items: end; row-gap: 24px; }
-.detail-hero figure { margin: 0; }
-.caption { margin: 12px 0 0; font-size: var(--fs-small); font-weight: 500; }
-.prose-cols p { max-width: 30em; }
-.moves .media { margin-bottom: 22px; }
-.moves .h3 { margin-bottom: 10px; }
-.big-quote { margin: 0; padding-inline: var(--cell); text-align: center; }
-.big-quote blockquote { margin: 0 auto; max-width: 18em; font-size: var(--fs-h1); letter-spacing: -0.03em; line-height: 1.08; }
-.big-quote figcaption { margin-top: 24px; font-size: var(--fs-small); font-weight: 500; }
-@media (max-width: 760px) { .moves { row-gap: 48px; } }
-
-/* ---------- Visit ---------- */
-.info { row-gap: 48px; }
-.info .h3 { margin-bottom: 18px; }
-.hours li, .ways li { padding-block: 10px; border-top: var(--hair) solid var(--border); }
-.hours li:last-child, .ways li:last-child { border-bottom: var(--hair) solid var(--border); }
-.hours span, .ways span { display: block; font-size: var(--fs-small); font-weight: 500; }
-.price-table { inline-size: 100%; border-collapse: collapse; margin-bottom: 28px; }
-.price-table th, .price-table td { padding: 10px 0; border-top: var(--hair) solid var(--border); border-bottom: var(--hair) solid var(--border); text-align: left; font-weight: 400; }
-.price-table td { text-align: right; }
-.faq { padding-inline: var(--cell); max-inline-size: 1100px; margin-inline: auto; }
-.faq details { border-top: var(--hair) solid var(--border); }
-.faq details:last-child { border-bottom: var(--hair) solid var(--border); }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; cursor: pointer; list-style: none; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); letter-spacing: -0.015em; line-height: 1.2; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .icon { transition: transform var(--dur-base) var(--ease); }
-.faq details[open] summary .icon { transform: rotate(45deg); }
-.faq details p { margin: 0; padding: 0 0 24px; max-width: 46em; }
-
-/* ---------- Membership plans ---------- */
-.switch { display: inline-flex; padding: 4px; border: var(--line) solid var(--text); border-radius: var(--r-pill); }
-.switch button { min-block-size: 40px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text); font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; }
-.switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
-.plans { row-gap: 96px; }
-.plan { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.plan > .plate { position: absolute; top: -2.6em; left: 50%; translate: -50% 0; }
-.plan .amount { margin: 18px 0 0; font-size: clamp(3rem, 2rem + 3.2vw, 5.5rem); letter-spacing: -0.045em; line-height: 1; }
-.plan .per { margin: 6px 0 0; font-size: var(--fs-small); font-weight: 500; min-block-size: 1.45em; }
-.plan ul { margin: 28px 0 32px; inline-size: 100%; max-inline-size: 22em; text-align: left; }
-.plan li { display: flex; gap: 12px; padding-block: 10px; border-top: var(--hair) solid var(--border); }
-.plan li:last-child { border-bottom: var(--hair) solid var(--border); }
-.plan li .icon { margin-top: 2px; }
-.plan .oval { margin-top: auto; }
-
-/* ---------- Forms ---------- */
-.form { display: grid; gap: 36px; max-inline-size: 640px; }
-.field { position: relative; display: grid; gap: 8px; align-content: start; }
-.field > label, .legend { font-size: var(--fs-small); font-weight: 500; }
-.input, .select, .textarea {
-  inline-size: 100%; min-block-size: 54px; padding: 12px 22px; border: var(--line) solid var(--text); border-radius: var(--r-pill);
-  background: transparent; color: var(--text); font: inherit; font-size: 1.0625rem;
-  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
-}
-.textarea { min-block-size: 160px; border-radius: 28px; resize: vertical; }
-.input:focus, .select:focus, .textarea:focus { outline: none; box-shadow: 0 0 0 3px var(--focus); }
-.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--signal); border-width: 2.5px; }
-.select-wrap { position: relative; }
-.select { appearance: none; padding-inline-end: 52px; cursor: pointer; }
-.select option { background: var(--surface); color: oklch(100% 0 0); }
-.select-wrap .icon { position: absolute; right: 22px; top: 50%; translate: 0 -50%; pointer-events: none; }
-.check { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; }
-.check input { inline-size: 22px; block-size: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
-/* Errors float in the gap under the field, so showing or clearing one never moves the button being clicked */
-.error:empty { display: none; }
-.error { position: absolute; left: 0; top: calc(100% + 5px); z-index: 1; padding: 1px 10px 2px; background: var(--signal); color: var(--signal-text); font-size: var(--fs-small); font-weight: 500; line-height: 1.45; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 22px; }
-@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-.inline-form { display: grid; gap: 36px; }
-.success { display: flex; gap: 16px; align-items: flex-start; padding: 22px 26px; border: var(--line) solid var(--text); border-radius: 32px; max-inline-size: 640px; }
-.success p { margin: 6px 0 0; }
-.steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 12px; padding-block: 14px; border-top: var(--hair) solid var(--border); }
-.steps li:last-child { border-bottom: var(--hair) solid var(--border); }
-.steps b { font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
-
-/* ---------- About ---------- */
-.numbers > div { text-align: center; }
-.numbers .num { font-size: clamp(3.5rem, 2rem + 5vw, 7.5rem); letter-spacing: -0.05em; line-height: 0.95; }
-.numbers p { margin: 12px auto 0; max-width: 16em; font-size: var(--fs-small); font-weight: 500; }
-.people .erow { align-items: center; }
-.people .erow .what p { font-size: 1rem; font-weight: 400; }
-.initials { inline-size: 64px; block-size: 64px; display: grid; place-items: center; border: var(--line) solid var(--text); border-radius: 50%; font-size: 1.25rem; }
-.names { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; padding-inline: var(--cell); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); }
-@media (max-width: 760px) {
-  .numbers { row-gap: 40px; }
-  .people .erow { grid-template-columns: calc(64px + var(--cell)) minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; }
-  .people .erow > .when { grid-row: span 2; padding-inline-end: 0; }
-  .people .erow > :not(.when) { padding-inline-start: 0; }
-  .people .erow .what p { margin: 0; }
-}
+/* Newsletter dialog: the one white panel over the page */
+.letter-dialog { inline-size: min(960px, calc(100% - 32px)); max-block-size: calc(100dvh - 32px); padding: clamp(28px, 4vw, 48px); border: 0; background: var(--paper); color: var(--ink); --border: var(--ink); --tag: var(--ink); --tag-text: var(--paper); --accent: var(--ink); --accent-text: var(--paper); }
+.letter-dialog::backdrop { background: oklch(8% 0.01 285 / 0.62); }
+.letter-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+.letter-grid .h2 { margin-bottom: 20px; }
+.dialog-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.dialog-close .icon { inline-size: 26px; block-size: 26px; }
+@media (max-width: 700px) { .letter-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Legal and 404 ---------- */
-.legal { padding-block: clamp(64px, 9vw, 136px); }
-.legal h2 { font-size: 1.5rem; margin: 40px 0 12px; }
-.legal p { max-width: 38em; }
-.notfound { position: relative; padding-block: clamp(48px, 6vw, 88px) clamp(80px, 10vw, 140px); text-align: center; }
-.notfound .logotype { position: relative; inset: auto; margin: 0 auto clamp(32px, 5vw, 64px); }
-.notfound .lead { margin: 20px auto 32px; }
-
-/* ---------- Footer ---------- */
-.site-footer { padding-block: clamp(56px, 7vw, 96px) 40px; }
-.footer-grid { row-gap: 40px; padding-block-start: 40px; }
-.site-footer .rule { margin-bottom: 0; }
-.footer-grid h2 { font-size: var(--fs-small); font-weight: 500; margin-bottom: 14px; }
-.footer-grid li { padding-block: 4px; }
-.footer-grid a { text-decoration: none; }
-.footer-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.footer-brand .brand-mark { block-size: 36px; margin-bottom: 20px; }
-.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 56px; padding-inline: var(--cell); font-size: var(--fs-small); font-weight: 500; }
-.footer-legal a { text-decoration: none; }
-.footer-legal a:hover { text-decoration: underline; }
-.footer-legal span:first-child { margin-inline-end: auto; }
+.legal .read h2 { font-size: var(--fs-h3); margin: 36px 0 8px; }
+.notfound { position: relative; padding-block: calc(var(--header-h) + clamp(32px, 5vw, 72px)) clamp(80px, 10vw, 140px); text-align: center; }
+.notfound .logotype { position: relative; inset: auto; translate: none; margin: 0 auto clamp(32px, 5vw, 64px); }
+.notfound .sub { margin: 18px auto 36px; max-width: 32em; }
 
 /* ---------- Motion (only with JavaScript; reduced motion removes it) ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
 .js .reveal.is-in { opacity: 1; transform: none; }
-.js .reveal .plate { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-slow) var(--ease) 180ms; }
-.js .reveal.is-in .plate { clip-path: inset(0); }
+.js .reveal .dp { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-slow) var(--ease) 180ms; }
+.js .reveal.is-in .dp { clip-path: inset(0); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
-  :root { transition: none; }
-  .js .reveal { transform: none; }
+  :root.ready { transition: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal .dp { clip-path: none; }
 }
 </style>
 </head>
@@ -452,43 +626,52 @@ main { min-block-size: 70vh; }
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
-  <div class="header-inner">
-    <a class="brand" href="#/" aria-label="Obra home">
-      <svg class="brand-mark" viewBox="0 0 1320 420" aria-hidden="true"><use href="#wordmark"/></svg>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/whats-on">What's on</a>
-      <a href="#/visit">Visit</a>
-      <a href="#/membership">Membership</a>
-      <a href="#/about">About</a>
-    </nav>
-    <div class="header-actions">
-      <button class="round-btn" type="button" id="theme-toggle" aria-label="Switch to night colors">
-        <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
-      </button>
-      <a class="oval small" href="#/visit?at=tickets">Tickets</a>
-      <button class="menu-btn" type="button" id="menu-open" aria-controls="menu">
-        Menu <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-      </button>
-    </div>
+  <a class="brand" href="#/" aria-label="Obra home">
+    <svg class="brand-mark" viewBox="0 0 1320 420" aria-hidden="true"><use href="#wordmark"/></svg>
+  </a>
+  <div class="header-actions">
+    <a class="pill" href="#/membership">Membership</a>
+    <a class="pill fill" href="#/tickets">Tickets</a>
+    <button class="round-btn" type="button" id="theme-toggle" aria-label="Switch to night colors">
+      <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+    <button class="menu-btn" type="button" id="menu-open" aria-controls="menu" aria-label="Menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
   </div>
 </header>
 
 <dialog class="menu" id="menu" aria-label="Menu">
-  <div class="menu-top">
-    <span class="brand"><svg class="brand-mark" viewBox="0 0 1320 420" aria-hidden="true"><use href="#wordmark"/></svg></span>
-    <button class="round-btn" type="button" id="menu-close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-  </div>
-  <nav class="menu-links" aria-label="Menu">
-    <a href="#/whats-on">What's on <svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a href="#/visit">Visit <svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a href="#/membership">Membership <svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a href="#/about">About <svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a href="#/contact">Contact <svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </nav>
-  <div class="menu-foot">
-    <a class="oval" href="#/visit?at=tickets">Get tickets</a>
-    <span class="plate signal">Open today, 10:00 to 18:00</span>
+  <div class="menu-panel">
+    <div class="menu-mid">
+      <div class="menu-tools">
+        <a href="#/" lang="en" aria-current="true">English</a><a href="#/" lang="es">Español</a><a href="#/" lang="fr">Français</a>
+        <button class="round-btn" type="button" data-theme-switch aria-label="Switch day and night colors"><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg></button>
+      </div>
+      <img src="images/building.svg" width="1500" height="600" alt="The museum, a long low building with vertical fins on piers over the water" decoding="async">
+      <p class="small">Obra, 1 Ferry Pier Road, Harbour District</p>
+      <a class="oval" href="#/membership">Become a member</a>
+      <p class="small" style="margin:0 0 12px">Every membership includes</p>
+      <ul class="ticks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free entry to every exhibition, all year</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>First booking for talks, films and workshops</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Member evenings before new shows open</li>
+      </ul>
+    </div>
+    <div class="menu-right">
+      <button class="menu-close" type="button" id="menu-close" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <nav class="menu-links" aria-label="Menu">
+        <a href="#/visit">Visit</a>
+        <a href="#/whats-on">What's on</a>
+        <a href="#/exhibitions">Exhibitions</a>
+        <a href="#/magazine">Magazine</a>
+        <a href="#/membership">Join and support</a>
+        <a href="#/about">The museum</a>
+        <a href="#/faq">Questions</a>
+      </nav>
+      <label class="menu-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search the menu</span><input type="search" data-menu-search placeholder="Type to search" autocomplete="off"></label>
+      <p class="small" data-menu-empty hidden style="margin-top:14px">No page by that name. Try "tickets" or "events".</p>
+    </div>
   </div>
 </dialog>
 
@@ -497,6 +680,7 @@ main { min-block-size: 70vh; }
 <!-- ===================== HOME ===================== -->
 <div data-view="home">
   <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="images/atrium.svg" width="1600" height="1000" alt="" decoding="async">
     <svg class="logotype draw" viewBox="0 0 1320 420" aria-hidden="true">
       <path pathLength="1" vector-effect="non-scaling-stroke" d="M150 0A150 150 0 0 1 300 150V270A150 150 0 0 1 0 270V150A150 150 0 0 1 150 0ZM150 86A64 64 0 0 1 214 150V270A64 64 0 0 1 86 270V150A64 64 0 0 1 150 86Z"/>
       <path pathLength="1" vector-effect="non-scaling-stroke" d="M340 0H525A103 103 0 0 1 525 206H533A107 107 0 0 1 533 420H340ZM426 68H506A52 52 0 0 1 506 172H426ZM426 240H514A56 56 0 0 1 514 352H426Z"/>
@@ -506,444 +690,555 @@ main { min-block-size: 70vh; }
     <div class="tri hero-body">
       <div class="span-2">
         <h1 class="h1" id="hero-title">A waterfront museum of design and the moving image</h1>
-        <p class="hero-sub">Objects, posters, films and the people who make them, at the end of Ferry Pier.</p>
+        <p class="sub">Objects, posters, films and the people who make them, at the end of Ferry Pier.</p>
       </div>
       <div class="hero-side">
-        <p class="plates" style="margin:0"><span class="plate signal big">Open today, 10:00 to 18:00</span><span class="plate big">Thursdays until 22:00, free after 18:00</span></p>
-        <a class="oval" href="#/visit?at=tickets">Get tickets</a>
+        <p class="dps"><span class="dp p3">The museum is open until 18:00 today</span><span class="dp p1">Pier Cinema has films every night but Monday</span></p>
+        <a class="oval" href="#/tickets">Get tickets</a>
       </div>
     </div>
     <nav class="tri cta-cells" aria-label="Start here">
-      <a href="#/visit">Plan your visit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#/whats-on">See what's on <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#/membership">Become a member <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#/visit">Plan your visit</a>
+      <a href="#/whats-on">See what's on</a>
+      <a href="#/membership">Become a member</a>
     </nav>
   </section>
 
-  <section class="section" id="exhibitions" aria-labelledby="ex-title">
+  <section class="section" id="exhibitions-now" aria-labelledby="ex-title">
+    <hr class="rule">
     <div class="giant-head">
       <h2 class="display" id="ex-title">Exhibitions</h2>
-      <p class="sub">Now on and opening soon</p>
+      <p class="sub">On now and opening soon</p>
     </div>
     <div class="tri cards">
       <a class="xcard reveal" href="#/exhibition">
         <div class="media">
           <img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair on a pale floor, with curved lines tracing its rocking motion" decoding="async">
-          <span class="plate tag">Exhibition</span>
-          <span class="plates dates"><span class="plate s2">14 Mar 2027</span><span class="plate s3">30 Aug 2027</span></span>
+          <span class="tag">Special exhibition</span>
+          <span class="dps"><span class="dp p2">14 Mar 2027</span><span class="dp p3">30 Aug 2027</span></span>
         </div>
-        <div class="xcard-body"><h3 class="h3">Soft Machines</h3><p>Furniture that folds, rocks and rolls</p></div>
+        <div class="xcard-body"><h3 class="h2">Soft Machines</h3><p class="sub">Furniture that folds, rocks and rolls</p></div>
       </a>
       <a class="xcard reveal" href="#/exhibition">
         <div class="media">
           <img src="images/signal-noise.svg" width="800" height="600" alt="A dark wall hung with seven bold geometric posters in yellow, red, blue, pink and green" decoding="async">
-          <span class="plate tag">Exhibition</span>
-          <span class="plates dates"><span class="plate s3">2 Apr 2027</span><span class="plate s1">12 Sep 2027</span></span>
+          <span class="tag">Special exhibition</span>
+          <span class="dps"><span class="dp p3">2 Apr 2027</span><span class="dp p1">12 Sep 2027</span></span>
         </div>
-        <div class="xcard-body"><h3 class="h3">Signal and Noise</h3><p>Fifty years of posters from the street</p></div>
+        <div class="xcard-body"><h3 class="h2">Signal and Noise</h3><p class="sub">Fifty years of posters from the street</p></div>
       </a>
       <a class="xcard reveal" href="#/exhibition">
         <div class="media">
           <img src="images/paper-cities.svg" width="800" height="600" alt="White card models of towers, a bridge and low houses on a pale blue table" decoding="async">
-          <span class="plate tag">Collection</span>
-          <span class="plates dates"><span class="plate s1">Ongoing</span><span class="plate signal">Free</span></span>
+          <span class="dps"><span class="dp p2">Ongoing</span></span>
         </div>
-        <div class="xcard-body"><h3 class="h3">Paper Cities</h3><p>Architecture models in card and glue</p></div>
+        <div class="xcard-body"><h3 class="h2">Paper Cities</h3><p class="sub">Architecture models in card and glue</p></div>
       </a>
     </div>
-    <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/whats-on?type=exhibition">All exhibitions</a></div>
+    <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/exhibitions">All exhibitions</a></div>
   </section>
 
   <section class="section" style="padding-top:0" aria-labelledby="ev-title">
     <div class="giant-head">
       <h2 class="display" id="ev-title">Events</h2>
-      <p class="sub">Talks, films and workshops this month</p>
+      <p class="sub">Talks, films and workshops</p>
     </div>
     <div class="rows">
       <a class="tri erow reveal" href="#/exhibition">
-        <div class="when"><p class="h3">Sat 20 Mar</p><p>11:00 to 13:00, and two more dates</p></div>
-        <div class="media"><img src="images/family.svg" width="800" height="500" alt="Wooden blocks in red, blue, yellow and green stacked into a small ramp" loading="lazy" decoding="async"></div>
-        <div class="what"><h3 class="h3">Shape Lab: build a chair that moves</h3><p>For families with children aged 5 to 11</p><span class="plate signal">Free with entry</span></div>
+        <div class="when"><p class="h2">Sat 20 Mar<br>And two more dates</p></div>
+        <div class="media"><img src="images/family.svg" width="800" height="500" alt="Wooden blocks in red, blue, yellow and green stacked into a small ramp" decoding="async"></div>
+        <div class="what"><h3 class="h2">Shape Lab: build a chair that moves</h3><p class="sub">For families with children aged 5 to 11</p></div>
       </a>
       <a class="tri erow reveal" href="#/exhibition">
-        <div class="when"><p class="h3">Thu 25 Mar</p><p>19:30, Pier Cinema</p></div>
-        <div class="media"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen showing turning gears above dark rows of seats" loading="lazy" decoding="async"></div>
-        <div class="what"><h3 class="h3">Night Films: Machines at Work</h3><p>Four short films about factories, robots and repair</p><span class="plate">Late opening</span></div>
+        <div class="when"><p class="h2">Thu 25 Mar<br>19:30</p></div>
+        <div class="media"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen showing turning gears above dark rows of seats" decoding="async"></div>
+        <div class="what"><h3 class="h2">Night Films: Machines at Work</h3><p class="sub">Four short films about factories, robots and repair</p></div>
       </a>
       <a class="tri erow reveal" href="#/exhibition">
-        <div class="when"><p class="h3">Sat 3 Apr</p><p>14:00 to 17:00, Print Room</p></div>
-        <div class="media"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame, a squeegee and fresh prints drying on a line" loading="lazy" decoding="async"></div>
-        <div class="what"><h3 class="h3">Print in Public: a poster workshop</h3><p>Make a two-colour screen print to take home</p><span class="plate">Members book first</span></div>
+        <div class="when"><p class="h2">Sat 3 Apr<br>14:00–17:00</p></div>
+        <div class="media"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame, a squeegee and fresh prints drying on a line" decoding="async"></div>
+        <div class="what"><h3 class="h2">Print in Public: a poster workshop</h3><p class="sub">Make a two-colour screen print to take home</p></div>
       </a>
     </div>
     <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/whats-on">All events</a></div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-labelledby="mem-title">
+  <section class="section" style="padding-top:0" aria-labelledby="mag-title">
     <div class="giant-head">
-      <h2 class="display" id="mem-title">Become a member</h2>
-      <p class="sub">From $30 a year</p>
+      <h2 class="display" id="mag-title">Magazine</h2>
+      <p class="sub">Essays, interviews and short films</p>
     </div>
-    <div class="tri benefits">
-      <div class="reveal"><h3 class="h3">Free entry</h3><p>Every exhibition, as often as you like, all year.</p></div>
-      <div class="reveal"><h3 class="h3">Book first</h3><p>Talks, films and workshops open to members a week early.</p></div>
-      <div class="reveal"><h3 class="h3">Member evenings</h3><p>New shows before they open, with the galleries to yourselves.</p></div>
+    <div class="carousel" data-carousel>
+      <div class="track" tabindex="0" aria-label="Magazine stories">
+        <a class="xcard" href="#/article">
+          <div class="media"><img src="images/soft-machines.svg" width="800" height="600" alt="A rocking chair with lines tracing its motion" decoding="async"></div>
+          <div class="xcard-body"><h3 class="h3">Why a chair learned to rock</h3><p class="sub">12 Feb 2027 / Essay</p></div>
+        </a>
+        <a class="xcard" href="#/article">
+          <div class="media"><img src="images/signal-noise.svg" width="800" height="600" alt="Bold geometric posters on a dark wall" decoding="async"></div>
+          <div class="xcard-body"><h3 class="h3">Ten posters that stopped traffic</h3><p class="sub">30 Jan 2027 / Read</p></div>
+        </a>
+        <a class="xcard" href="#/article">
+          <div class="media"><img src="images/screening.svg" width="800" height="600" alt="A cinema screen above rows of seats" decoding="async"></div>
+          <div class="xcard-body"><h3 class="h3">Inside the projection booth</h3><p class="sub">18 Jan 2027 / Watch</p></div>
+        </a>
+        <a class="xcard" href="#/article">
+          <div class="media"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models of towers and houses" decoding="async"></div>
+          <div class="xcard-body"><h3 class="h3">Cities you can fold flat</h3><p class="sub">4 Jan 2027 / Read</p></div>
+        </a>
+        <a class="xcard" href="#/article">
+          <div class="media"><img src="images/workshop.svg" width="800" height="600" alt="A screen-printing frame and prints drying" decoding="async"></div>
+          <div class="xcard-body"><h3 class="h3">A morning in the print room</h3><p class="sub">20 Dec 2026 / Watch</p></div>
+        </a>
+      </div>
+      <button class="step prev" type="button" data-step="-1" aria-label="Previous stories"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="step next" type="button" data-step="1" aria-label="Next stories"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
-    <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/membership">Join today</a></div>
+    <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/magazine">Read more</a></div>
   </section>
 
-  <section class="section-tight" id="letter" aria-labelledby="letter-title">
-    <hr class="rule">
-    <div class="tri letter" style="padding-top:clamp(32px,4vw,56px)">
-      <div><h2 class="h2" id="letter-title">Stay in the loop</h2></div>
-      <ul class="ticks">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>New exhibitions before they open</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Talks and films worth leaving the house for</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One email every two weeks, never more</li>
-      </ul>
-      <div>
-        <form class="inline-form" data-form="newsletter" novalidate>
-          <div class="field">
-            <label for="nl-email">Email address</label>
-            <input class="input" id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="nl-email-error">
-            <span class="error" id="nl-email-error" aria-live="polite"></span>
-          </div>
-          <div><button class="oval small" type="submit">Subscribe</button></div>
-        </form>
-        <div class="success" data-success="newsletter" hidden role="status">
-          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-          <div><strong style="font-weight:500">You're on the list.</strong><p>The next letter arrives on Friday.</p></div>
-        </div>
+  <section class="section" style="padding-top:0" aria-labelledby="col-title">
+    <div class="scatter">
+      <figure style="--x:3%;--y:4%;--w:8%"><img src="images/folding.svg" width="800" height="600" alt="A folding chair, open and flat" decoding="async"></figure>
+      <figure style="--x:21%;--y:16%;--w:6%"><img src="images/rolling.svg" width="800" height="600" alt="A cabinet on castors" decoding="async"></figure>
+      <figure style="--x:44%;--y:2%;--w:7%"><img src="images/talk.svg" width="800" height="500" alt="Two chairs and a floor lamp on a round rug" decoding="async"></figure>
+      <figure style="--x:70%;--y:9%;--w:9%"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models of a small city" decoding="async"></figure>
+      <figure style="--x:88%;--y:28%;--w:8%"><img src="images/signal-noise.svg" width="800" height="600" alt="A wall of geometric posters" decoding="async"></figure>
+      <figure style="--x:8%;--y:62%;--w:9%"><img src="images/family.svg" width="800" height="500" alt="Wooden blocks stacked into a ramp" decoding="async"></figure>
+      <figure style="--x:31%;--y:78%;--w:6%"><img src="images/soft-machines.svg" width="800" height="600" alt="A rocking chair" decoding="async"></figure>
+      <figure style="--x:62%;--y:72%;--w:7%"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame" decoding="async"></figure>
+      <figure style="--x:84%;--y:66%;--w:10%"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"></figure>
+      <div class="scatter-mid">
+        <h2 class="display" id="col-title">The collection</h2>
+        <p class="h3">Look through 4,200 objects</p>
+        <a class="oval" href="#/about">Explore the collection</a>
       </div>
     </div>
   </section>
 
-  <section class="section-tight" style="padding-top:0" aria-label="More">
-    <nav class="bigrows" aria-label="More about your visit">
-      <a class="bigrow" href="#/visit"><span class="label">Plan your visit</span><span class="note">Hours, tickets and getting here</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="bigrow" href="#/visit?at=faq"><span class="label">Questions</span><span class="note">Bags, prams, photos and food</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="bigrow" href="#/contact"><span class="label">Contact us</span><span class="note">Groups, press and hiring a space</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </nav>
+  <section class="section" style="padding-top:0" aria-labelledby="mem-title">
+    <div class="giant-head">
+      <h2 class="display" id="mem-title">Become a member</h2>
+      <p class="sub">From $35 a year</p>
+    </div>
+    <div class="track perks" tabindex="0" aria-label="Member benefits">
+      <figure class="perk"><img src="images/signal-noise.svg" width="800" height="600" alt="Posters in a gallery" decoding="async"><figcaption><span class="perk-title p1">Free entry</span><p>Every exhibition, as often as you like</p></figcaption></figure>
+      <figure class="perk"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"><figcaption><span class="perk-title p2">Book first</span><p>Talks and films open a week early</p></figcaption></figure>
+      <figure class="perk"><img src="images/talk.svg" width="800" height="500" alt="Two chairs and a lamp" decoding="async"><figcaption><span class="perk-title p3">Member evenings</span><p>New shows before they open</p></figcaption></figure>
+      <figure class="perk"><img src="images/workshop.svg" width="800" height="500" alt="Prints drying on a line" decoding="async"><figcaption><span class="perk-title p1">Shop and café</span><p>Ten percent off, every day</p></figcaption></figure>
+      <figure class="perk"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models of a city" decoding="async"><figcaption><span class="perk-title p2">Bring a guest</span><p>On Thursday evenings</p></figcaption></figure>
+    </div>
+    <div class="center-row" style="margin-top:clamp(48px,6vw,80px)"><a class="oval" href="#/membership">Join today</a></div>
   </section>
 </div>
 
-<!-- ===================== WHAT'S ON ===================== -->
-<div data-view="whats-on">
-  <section class="page-head center">
-    <div style="padding-inline:var(--cell)">
-      <h1 class="display">What's on</h1>
-      <p class="lead">Exhibitions, talks, films and workshops. Most events are free with a ticket for the day.</p>
+<!-- ===================== EXHIBITIONS (listing) ===================== -->
+<div data-view="exhibitions">
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Exhibitions</span></h1><p class="page-sub"><span>On now and coming up</span></p></div>
+    <div class="col-2 span-2">
+      <p class="lede">Four exhibitions a year about how things are made and seen, and a free collection gallery that changes every season.</p>
+      <nav class="chips" aria-label="Jump to"><a class="pill" href="#now">On now</a><a class="pill" href="#soon">Coming up</a><a class="pill" href="#past">Past</a></nav>
     </div>
   </section>
-  <section style="padding-bottom:clamp(80px,10vw,144px)">
-    <div class="chips" role="group" aria-label="Filter by kind">
-      <button class="pill" type="button" aria-pressed="true" data-filter="all">Everything</button>
-      <button class="pill" type="button" aria-pressed="false" data-filter="exhibition">Exhibitions</button>
-      <button class="pill" type="button" aria-pressed="false" data-filter="talk">Talks</button>
-      <button class="pill" type="button" aria-pressed="false" data-filter="film">Films</button>
-      <button class="pill" type="button" aria-pressed="false" data-filter="workshop">Workshops</button>
-      <button class="pill" type="button" aria-pressed="false" data-filter="family">Families</button>
-    </div>
-    <div class="rows" data-filterable>
-      <a class="tri erow" href="#/exhibition" data-kind="exhibition">
-        <div class="when"><p class="h3">Until 30 Aug</p><p>Gallery 2, Level 1</p></div>
-        <div class="media"><img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair with curved lines tracing its motion" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Soft Machines</h2><p>Furniture that folds, rocks and rolls</p><span class="plate">Exhibition</span></div>
+  <section class="tri group" id="now" aria-labelledby="now-title">
+    <div class="group-label"><h2 class="h2" id="now-title">On now</h2><p class="sub">Three exhibitions</p></div>
+    <div class="span-2 grid2">
+      <a class="xcard wide reveal" href="#/exhibition">
+        <div class="media">
+          <img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair with curved lines tracing its motion" decoding="async">
+          <span class="tag">Special exhibition</span>
+          <span class="dps"><span class="dp p2">14 Mar 2027</span><span class="dp p3">30 Aug 2027</span></span>
+        </div>
+        <div class="xcard-body"><h3 class="h2">Soft Machines: Furniture That Moves</h3><span class="small text-link">Gallery 2, Level 1</span></div>
       </a>
-      <a class="tri erow" href="#/exhibition" data-kind="exhibition">
-        <div class="when"><p class="h3">From 2 Apr</p><p>Galleries 4 and 5, Level 2</p></div>
-        <div class="media"><img src="images/signal-noise.svg" width="800" height="600" alt="A dark wall hung with bold geometric posters" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Signal and Noise</h2><p>Fifty years of posters from the street</p><span class="plate">Exhibition</span></div>
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media">
+          <img src="images/paper-cities.svg" width="800" height="600" alt="White card models of towers and houses on a pale blue table" decoding="async">
+          <span class="tag">Free entry</span>
+          <span class="dps"><span class="dp p1">Ongoing</span></span>
+        </div>
+        <div class="xcard-body"><h3 class="h3">Paper Cities</h3><p class="sub">The Long Gallery, Level 0</p></div>
       </a>
-      <a class="tri erow" href="#/exhibition" data-kind="exhibition">
-        <div class="when"><p class="h3">Ongoing</p><p>The Long Gallery, Level 0</p></div>
-        <div class="media"><img src="images/paper-cities.svg" width="800" height="600" alt="White card models of towers and houses on a pale blue table" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Paper Cities</h2><p>Architecture models in card and glue</p><span class="plate signal">Free</span></div>
-      </a>
-      <a class="tri erow" href="#/exhibition" data-kind="family">
-        <div class="when"><p class="h3">Sat 20 Mar</p><p>11:00 to 13:00, and two more dates</p></div>
-        <div class="media"><img src="images/family.svg" width="800" height="500" alt="Colourful wooden blocks stacked into a ramp" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Shape Lab: build a chair that moves</h2><p>For families with children aged 5 to 11</p><span class="plate signal">Free with entry</span></div>
-      </a>
-      <a class="tri erow" href="#/exhibition" data-kind="film">
-        <div class="when"><p class="h3">Thu 25 Mar</p><p>19:30, Pier Cinema</p></div>
-        <div class="media"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen showing turning gears above rows of seats" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Night Films: Machines at Work</h2><p>Four short films about factories, robots and repair</p><span class="plate">Late opening</span></div>
-      </a>
-      <a class="tri erow" href="#/exhibition" data-kind="workshop">
-        <div class="when"><p class="h3">Sat 3 Apr</p><p>14:00 to 17:00, Print Room</p></div>
-        <div class="media"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame and prints drying on a line" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Print in Public: a poster workshop</h2><p>Make a two-colour screen print to take home</p><span class="plate">Members book first</span></div>
-      </a>
-      <a class="tri erow" href="#/exhibition" data-kind="talk">
-        <div class="when"><p class="h3">Thu 15 Apr</p><p>18:30, Auditorium</p></div>
-        <div class="media"><img src="images/talk.svg" width="800" height="500" alt="Two chairs, a small table and a floor lamp on a round rug" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">In Conversation: Rooms That Move</h2><p>Two furniture designers on homes that change through the day</p><span class="plate">$8, members free</span></div>
-      </a>
-      <a class="tri erow" href="#/exhibition" data-kind="talk">
-        <div class="when"><p class="h3">Sun 18 Apr</p><p>11:00, meet at Gallery 4</p></div>
-        <div class="media"><img src="images/signal-noise.svg" width="800" height="600" alt="Geometric posters on a dark wall" loading="lazy" decoding="async"></div>
-        <div class="what"><h2 class="h3">Curator's Walk: Signal and Noise</h2><p>Forty minutes through the show with the people who made it</p><span class="plate signal">Free with entry</span></div>
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media">
+          <img src="images/folding.svg" width="800" height="600" alt="A folding chair shown open and folded flat" decoding="async">
+          <span class="dps"><span class="dp p3">6 Feb 2027</span><span class="dp p1">16 May 2027</span></span>
+        </div>
+        <div class="xcard-body"><h3 class="h3">Flat Pack: A Short History</h3><p class="sub">Gallery 3, Level 1</p></div>
       </a>
     </div>
-    <p class="empty" data-empty hidden>Nothing of that kind this month. Try another filter.</p>
+  </section>
+  <section class="tri group" id="soon" aria-labelledby="soon-title">
+    <div class="group-label"><h2 class="h2" id="soon-title">Coming up</h2><p class="sub">Book from 1 March</p></div>
+    <div class="span-2 grid2">
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media">
+          <img src="images/signal-noise.svg" width="800" height="600" alt="A dark wall hung with bold geometric posters" decoding="async">
+          <span class="tag">Special exhibition</span>
+          <span class="dps"><span class="dp p3">2 Apr 2027</span><span class="dp p1">12 Sep 2027</span></span>
+        </div>
+        <div class="xcard-body"><h3 class="h3">Signal and Noise</h3><p class="sub">Galleries 4 and 5, Level 2</p></div>
+      </a>
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media">
+          <img src="images/screening.svg" width="800" height="500" alt="A cinema screen showing turning gears" decoding="async">
+          <span class="dps"><span class="dp p2">20 May 2027</span><span class="dp p3">3 Oct 2027</span></span>
+        </div>
+        <div class="xcard-body"><h3 class="h3">Moving Pictures, Still Rooms</h3><p class="sub">The Screen Wall, Level 0</p></div>
+      </a>
+    </div>
+  </section>
+  <section class="tri group" id="past" aria-labelledby="past-title">
+    <div class="group-label"><h2 class="h2" id="past-title">Past</h2><p class="sub">From the archive</p></div>
+    <div class="span-2 grid2">
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media"><img src="images/rolling.svg" width="800" height="600" alt="A tall cabinet on castors" decoding="async"><span class="dps"><span class="dp p1">2026</span></span></div>
+        <div class="xcard-body"><h3 class="h3">Rooms on Wheels</h3><p class="sub">Closed 10 January 2027</p></div>
+      </a>
+      <a class="xcard reveal" href="#/exhibition">
+        <div class="media"><img src="images/workshop.svg" width="800" height="500" alt="Prints drying on a line" decoding="async"><span class="dps"><span class="dp p2">2026</span></span></div>
+        <div class="xcard-body"><h3 class="h3">Ink on the Pier</h3><p class="sub">Closed 2 November 2026</p></div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WHAT'S ON (events) ===================== -->
+<div data-view="whats-on">
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>What's on</span></h1><p class="page-sub"><span>Talks, films and workshops</span></p></div>
+    <div class="col-2 span-2 carousel feature-carousel" data-carousel>
+      <div class="track" tabindex="0" aria-label="Featured events">
+        <a class="xcard" href="#/exhibition">
+          <div class="media"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen showing turning gears above rows of seats" decoding="async"><span class="dps"><span class="dp p2">Thu 25 Mar</span><span class="dp p3">And two more dates</span></span></div>
+          <div class="xcard-body"><h2 class="h3">Night Films: Machines at Work</h2><span class="small">Screening</span></div>
+        </a>
+        <a class="xcard" href="#/exhibition">
+          <div class="media"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame and prints drying on a line" decoding="async"><span class="dps"><span class="dp p2">Sat 3 Apr</span><span class="dp p3">14:00–17:00</span></span></div>
+          <div class="xcard-body"><h2 class="h3">Print in Public: a poster workshop</h2><span class="small">Workshop</span></div>
+        </a>
+      </div>
+      <div class="step-box p3">
+        <button type="button" data-step="-1" aria-label="Previous event"><svg class="icon" aria-hidden="true" style="rotate:180deg"><use href="#i-arrow"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next event"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="tri agenda">
+    <div class="filters" aria-label="Filter events">
+      <details class="frow">
+        <summary>Type <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="chips" role="group" aria-label="Type">
+          <button class="pill" type="button" aria-pressed="true" data-filter="all">Everything</button>
+          <button class="pill" type="button" aria-pressed="false" data-filter="talk">Talks</button>
+          <button class="pill" type="button" aria-pressed="false" data-filter="film">Films</button>
+          <button class="pill" type="button" aria-pressed="false" data-filter="workshop">Workshops</button>
+        </div>
+      </details>
+      <details class="frow">
+        <summary>Audience <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="chips" role="group" aria-label="Audience">
+          <button class="pill" type="button" aria-pressed="false" data-filter="family">Families</button>
+        </div>
+      </details>
+      <label class="frow check"><input type="checkbox" data-free-only> Free events only</label>
+    </div>
+    <div class="span-2" data-filterable>
+      <div class="day" data-day>
+        <h2 class="h2 day-label">Today</h2>
+        <ol class="srows">
+          <li><a class="srow" href="#/exhibition" data-kind="family" data-free="1"><span class="thumb"><img src="images/family.svg" width="800" height="500" alt="Wooden blocks stacked into a ramp" decoding="async"><span class="tag">Free</span></span><span class="srow-text"><span class="h3">Shape Lab: build a chair that moves</span><span class="small">11:00 / 13:00 / 15:00</span><span class="small">Workshop for families</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="srow" href="#/exhibition" data-kind="talk" data-free="1"><span class="thumb"><img src="images/signal-noise.svg" width="800" height="600" alt="Geometric posters on a dark wall" decoding="async"><span class="tag">Free</span></span><span class="srow-text"><span class="h3">Curator's Walk: Soft Machines</span><span class="small">14:00</span><span class="small">Tour, meet at Gallery 2</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="srow" href="#/exhibition" data-kind="film"><span class="thumb"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"></span><span class="srow-text"><span class="h3">Night Films: Machines at Work</span><span class="small">19:30</span><span class="small">Screening, Pier Cinema</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ol>
+      </div>
+      <div class="day" data-day>
+        <h2 class="h2 day-label">Sat 3 Apr</h2>
+        <ol class="srows">
+          <li><a class="srow" href="#/exhibition" data-kind="workshop"><span class="thumb"><img src="images/workshop.svg" width="800" height="500" alt="A screen-printing frame and prints drying" decoding="async"></span><span class="srow-text"><span class="h3">Print in Public: a poster workshop</span><span class="small">14:00–17:00</span><span class="small">Workshop, Print Room</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="srow" href="#/exhibition" data-kind="film"><span class="thumb"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"></span><span class="srow-text"><span class="h3">Short Films About Chairs</span><span class="small">17:30 / 20:00</span><span class="small">Screening, Pier Cinema</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ol>
+      </div>
+      <div class="day" data-day>
+        <h2 class="h2 day-label">Thu 15 Apr</h2>
+        <ol class="srows">
+          <li><a class="srow" href="#/exhibition" data-kind="talk"><span class="thumb"><img src="images/talk.svg" width="800" height="500" alt="Two chairs, a small table and a floor lamp" decoding="async"></span><span class="srow-text"><span class="h3">In Conversation: Rooms That Move</span><span class="small">18:30</span><span class="small">Talk, Auditorium, $8</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="srow" href="#/exhibition" data-kind="family" data-free="1"><span class="thumb"><img src="images/folding.svg" width="800" height="600" alt="A folding chair" decoding="async"><span class="tag">Free</span></span><span class="srow-text"><span class="h3">Drop-in Drawing: Things That Fold</span><span class="small">10:00–16:00</span><span class="small">Families, Learning Studio</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ol>
+      </div>
+      <p class="empty" data-empty hidden>Nothing of that kind on these dates. Try another filter.</p>
+    </div>
   </section>
 </div>
 
 <!-- ===================== DETAIL: EXHIBITION OR EVENT ===================== -->
 <div data-view="exhibition">
-  <section class="tri detail-head">
-    <div class="span-2">
-      <p class="plates" style="flex-direction:row;flex-wrap:wrap"><span class="plate s2 big">14 Mar 2027</span><span class="plate s3 big">30 Aug 2027</span></p>
-      <h1 class="display">Soft Machines</h1>
-      <p class="lead" style="margin-top:24px">Furniture that folds, rocks and rolls: ninety objects that change shape to fit the way we live, from a 1920s steamer chair to a sofa that becomes a bed in one pull.</p>
+  <a class="oval mini crumb" href="#/exhibitions">Exhibitions</a>
+  <section class="dhero">
+    <img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair on a pale floor, with curved lines tracing its rocking motion" decoding="async">
+    <div class="dhero-title">
+      <h1 class="dtitle"><span>Soft Machines: Furniture That Moves</span></h1>
+      <p class="dsub"><span>Special exhibition, Gallery 2</span></p>
     </div>
-    <div>
+  </section>
+  <section class="tri detail">
+    <aside class="detail-side">
+      <p class="ddates">14 Mar 2027<br>30 Aug 2027</p>
       <dl class="facts">
         <div><dt>Where</dt><dd>Gallery 2, Level 1</dd></div>
         <div><dt>Tickets</dt><dd>$18, members free</dd></div>
         <div><dt>Allow</dt><dd>About 75 minutes</dd></div>
         <div><dt>Access</dt><dd>Step-free, seats in every room</dd></div>
       </dl>
-      <a class="oval" href="#/visit?at=tickets">Book tickets</a>
+      <a class="oval" href="#/tickets">Get tickets</a>
+    </aside>
+    <article class="span-2 paper read">
+      <p class="read-lede">Ninety objects that change shape to fit the way we live, from a 1920s steamer chair to a sofa that becomes a bed in one pull.</p>
+      <p>Soft Machines looks at furniture as something that moves. Chairs rock, tables fold, beds roll out of walls, and every one of them was designed for a room that had to do more than one job.</p>
+      <p>The exhibition runs in three rooms, one for each kind of movement. You can sit on six of the pieces, and a short film in the last room shows each one at work in the homes it was made for.</p>
+      <div class="strip">
+        <figure><img src="images/folding.svg" width="800" height="600" alt="A folding chair shown open and folded flat beside it" decoding="async"><figcaption>Folding chair for a ferry cabin, 1931. Ash and canvas.</figcaption></figure>
+        <figure><img src="images/rolling.svg" width="800" height="600" alt="A tall cabinet on castors with one door swung open" decoding="async"><figcaption>Kitchen on wheels, 1968. Birch plywood and steel.</figcaption></figure>
+        <figure><img src="images/soft-machines.svg" width="800" height="600" alt="A rocking chair with motion lines" decoding="async"><figcaption>Rocking chair for a small flat, 1964. Loaned by the Halvorsen family.</figcaption></figure>
+      </div>
+      <blockquote>“A chair is a machine for sitting that learned to keep still. These ones never did.”<p class="small" style="margin-top:14px">Daniel Okafor, curator</p></blockquote>
+      <h2 class="h2">Further reading</h2>
+      <div class="links-list">
+        <a href="#/article">Why a chair learned to rock <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#/magazine">Six designers on rooms that change <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <h2 class="h2">Related events</h2>
+      <div class="minis">
+        <a href="#/whats-on?type=family"><img src="images/family.svg" width="800" height="500" alt="Wooden blocks stacked into a ramp" decoding="async"><h3 class="h3">Shape Lab: build a chair that moves</h3><p class="small">Sat 20 Mar, 11:00</p></a>
+        <a href="#/whats-on?type=talk"><img src="images/talk.svg" width="800" height="500" alt="Two chairs and a floor lamp" decoding="async"><h3 class="h3">In Conversation: Rooms That Move</h3><p class="small">Thu 15 Apr, 18:30</p></a>
+      </div>
+      <h2 class="h2">Supported by</h2>
+      <p>The Harbour Foundation, with Lowell &amp; Rhee Architects.</p>
+    </article>
+  </section>
+</div>
+
+<!-- ===================== MAGAZINE ===================== -->
+<div data-view="magazine">
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Magazine</span></h1><p class="page-sub"><span>Essays, interviews and short films</span></p></div>
+    <div class="col-2 span-2">
+      <p class="lede">Stories about design, film and the people who make the things around us.</p>
+      <nav class="chips" aria-label="Kinds of story"><a class="pill" href="#essays">Read</a><a class="pill" href="#essays">Watch</a><a class="pill" href="#essays">Listen</a></nav>
     </div>
   </section>
+  <section class="tri mag-top">
+    <a class="span-2 feature" href="#/article">
+      <img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair with lines tracing its motion" decoding="async">
+      <span class="feature-text"><span class="h2" style="display:block">Why a chair learned to rock</span><span class="small" style="display:block">12 Feb 2027 / Mei Arakawa / Essay</span></span>
+    </a>
+    <ol class="mag-list">
+      <li><a href="#/article"><img src="images/signal-noise.svg" width="800" height="600" alt="Geometric posters" decoding="async"><span><span class="h3" style="display:block">Ten posters that stopped traffic</span><span class="small" style="display:block">30 Jan 2027 / Read</span></span></a></li>
+      <li><a href="#/article"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"><span><span class="h3" style="display:block">Inside the projection booth</span><span class="small" style="display:block">18 Jan 2027 / Watch</span></span></a></li>
+      <li><a href="#/article"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models of a city" decoding="async"><span><span class="h3" style="display:block">Cities you can fold flat</span><span class="small" style="display:block">4 Jan 2027 / Read</span></span></a></li>
+    </ol>
+  </section>
+  <section class="tri group" id="essays" aria-labelledby="essays-title">
+    <div class="group-label"><h2 class="h2" id="essays-title">Essays</h2><p class="sub">Long reads from the curators</p></div>
+    <div class="span-2 grid2">
+      <a class="xcard reveal" href="#/article"><div class="media"><img src="images/workshop.svg" width="800" height="500" alt="Prints drying on a line" decoding="async"></div><div class="xcard-body"><h3 class="h3">A morning in the print room</h3><p class="sub">20 Dec 2026 / Watch</p></div></a>
+      <a class="xcard reveal" href="#/article"><div class="media"><img src="images/talk.svg" width="800" height="500" alt="Two chairs and a lamp" decoding="async"></div><div class="xcard-body"><h3 class="h3">Six designers on rooms that change</h3><p class="sub">8 Dec 2026 / Read</p></div></a>
+      <a class="xcard reveal" href="#/article"><div class="media"><img src="images/rolling.svg" width="800" height="600" alt="A cabinet on castors" decoding="async"></div><div class="xcard-body"><h3 class="h3">The kitchen that went for a walk</h3><p class="sub">21 Nov 2026 / Read</p></div></a>
+      <a class="xcard reveal" href="#/article"><div class="media"><img src="images/building.svg" width="1500" height="600" alt="The museum on its piers" decoding="async"></div><div class="xcard-body"><h3 class="h3">From ferry shed to museum</h3><p class="sub">2 Nov 2026 / Listen</p></div></a>
+    </div>
+  </section>
+</div>
 
-  <section class="tri detail-hero">
-    <figure class="span-2" style="padding-inline:0">
-      <div class="media"><img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair on a pale floor, with curved lines tracing its rocking motion" decoding="async"></div>
+<!-- ===================== ARTICLE ===================== -->
+<div data-view="article">
+  <a class="oval mini crumb" href="#/magazine">Magazine</a>
+  <section class="tri ahead">
+    <div class="ahead-text">
+      <p class="small">12 Feb 2027 / by Mei Arakawa</p>
+      <h1 class="h1">Why a chair learned to rock</h1>
+      <p class="small">8 min read / Design / Essay</p>
+    </div>
+    <figure class="span-2">
+      <img src="images/soft-machines.svg" width="800" height="600" alt="A wooden rocking chair on a pale floor" decoding="async">
+      <figcaption class="caption">Rocking chair for a small flat, 1964. Loaned by the Halvorsen family.</figcaption>
     </figure>
-    <div>
-      <p class="caption">Rocking chair for a small flat, 1964. Bent beech and canvas. Loaned by the Halvorsen family.</p>
-    </div>
   </section>
-
-  <section class="section">
-    <div class="giant-head"><h2 class="h1">Three ways to move</h2></div>
-    <div class="tri moves">
-      <div class="reveal">
-        <div class="media"><img src="images/folding.svg" width="800" height="600" alt="A folding chair shown open and folded flat beside it" loading="lazy" decoding="async"></div>
-        <h3 class="h3">Fold</h3>
-        <p>Chairs, tables and screens that flatten against a wall, made for rooms that have to be three rooms a day.</p>
-      </div>
-      <div class="reveal">
-        <div class="media"><img src="images/soft-machines.svg" width="800" height="600" alt="A rocking chair with motion lines" loading="lazy" decoding="async"></div>
-        <h3 class="h3">Rock</h3>
-        <p>Curved runners and sprung seats, from nursery chairs to a recliner built for a long-haul cockpit.</p>
-      </div>
-      <div class="reveal">
-        <div class="media"><img src="images/rolling.svg" width="800" height="600" alt="A tall cabinet on castors with one door swung open" loading="lazy" decoding="async"></div>
-        <h3 class="h3">Roll</h3>
-        <p>Cabinets, desks and beds on castors that let one floor plan change with the week.</p>
-      </div>
+  <article class="paper read reading">
+    <p class="read-lede">The rocking chair is the oldest moving furniture most of us own. It was never meant to stay still, and that is why it lasted.</p>
+    <p>Curved runners turn a seat into a pendulum. The first ones were cradles with a back added, made by people who knew that a small push, repeated, is the most restful movement there is.</p>
+    <h2 class="h2">From porch to flat</h2>
+    <p>By the 1960s, flats were small and families were not. Designers made rockers that folded against a wall, rockers on castors, and one that turned into a footstool when you lifted the back.</p>
+    <figure><img src="images/folding.svg" width="800" height="600" alt="A folding chair shown open and folded flat" decoding="async"><figcaption>Folding rocker, 1966. Bent beech and canvas.</figcaption></figure>
+    <blockquote>“You do not sit in it. You go somewhere in it, very slowly.”</blockquote>
+    <p>Six of the chairs in Soft Machines are there to be used. Sit down, push off once, and count how long it takes to stop.</p>
+  </article>
+  <section class="tri group" aria-labelledby="more-title">
+    <div class="group-label"><h2 class="h2" id="more-title">More stories</h2></div>
+    <div class="span-2 grid2">
+      <a class="xcard" href="#/article"><div class="media"><img src="images/signal-noise.svg" width="800" height="600" alt="Geometric posters" decoding="async"></div><div class="xcard-body"><h3 class="h3">Ten posters that stopped traffic</h3><p class="sub">30 Jan 2027 / Read</p></div></a>
+      <a class="xcard" href="#/article"><div class="media"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"></div><div class="xcard-body"><h3 class="h3">Inside the projection booth</h3><p class="sub">18 Jan 2027 / Watch</p></div></a>
     </div>
-  </section>
-
-  <figure class="big-quote reveal">
-    <blockquote>“A chair is a machine for sitting that learned to keep still. These ones never did.”</blockquote>
-    <figcaption>Daniel Okafor, curator</figcaption>
-  </figure>
-
-  <section class="section">
-    <div class="giant-head"><h2 class="h1">With the exhibition</h2></div>
-    <div class="rows">
-      <a class="tri erow" href="#/whats-on?type=family">
-        <div class="when"><p class="h3">Sat 20 Mar</p><p>11:00 to 13:00</p></div>
-        <div class="media"><img src="images/family.svg" width="800" height="500" alt="Colourful wooden blocks stacked into a ramp" loading="lazy" decoding="async"></div>
-        <div class="what"><h3 class="h3">Shape Lab: build a chair that moves</h3><p>For families with children aged 5 to 11</p></div>
-      </a>
-      <a class="tri erow" href="#/whats-on?type=talk">
-        <div class="when"><p class="h3">Thu 15 Apr</p><p>18:30, Auditorium</p></div>
-        <div class="media"><img src="images/talk.svg" width="800" height="500" alt="Two chairs, a small table and a floor lamp" loading="lazy" decoding="async"></div>
-        <div class="what"><h3 class="h3">In Conversation: Rooms That Move</h3><p>Two furniture designers on homes that change through the day</p></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section-tight" style="padding-top:0" aria-label="More">
-    <nav class="bigrows" aria-label="Plan your visit">
-      <a class="bigrow" href="#/visit"><span class="label">Plan your visit</span><span class="note">Hours, tickets and getting here</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="bigrow" href="#/membership"><span class="label">Go free as a member</span><span class="note">From $30 a year</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </nav>
   </section>
 </div>
 
 <!-- ===================== VISIT ===================== -->
 <div data-view="visit">
-  <section class="page-head center">
-    <div style="padding-inline:var(--cell)">
-      <h1 class="display">Plan your visit</h1>
-      <p class="lead">1 Ferry Pier Road, Harbour District. Tickets are on sale at the door and here, and members always walk straight in.</p>
-    </div>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Plan your visit</span></h1><p class="page-sub"><span>Hours, tickets and getting here</span></p></div>
+    <p class="col-2 span-2 lede">A museum of design and the moving image at the end of Ferry Pier, open Tuesday to Sunday.</p>
   </section>
-
-  <section class="tri info" style="padding-bottom:clamp(64px,8vw,120px)">
+  <section class="tri cols3">
     <div class="reveal">
-      <h2 class="h3">Opening hours</h2>
-      <ul class="hours">
-        <li>Tuesday to Sunday<span>10:00 to 18:00</span></li>
-        <li>Thursday<span>10:00 to 22:00, free after 18:00</span></li>
-        <li>Monday<span>Closed, except public holidays</span></li>
-        <li>Last entry<span>30 minutes before closing</span></li>
-      </ul>
+      <img src="images/building.svg" width="1500" height="600" alt="The museum, a long low building on piers over the water" decoding="async">
+      <h2 class="h2">Admission</h2><p class="sub">Free to walk in; exhibitions need a ticket</p>
+      <ul class="prices"><li>Adult<span>$18</span></li><li>Student, senior or carer<span>$12</span></li><li>Under 18 and members<span>Free</span></li></ul>
+      <a class="oval" href="#/tickets">Get tickets</a>
+      <div class="acc">
+        <details><summary>Members and patrons <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Show your card at the door. Patrons can bring two guests any day.</p></details>
+        <details><summary>Groups and schools <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>School groups visit free on weekdays. Write to us two weeks ahead.</p></details>
+      </div>
     </div>
-    <div class="reveal" id="tickets">
-      <h2 class="h3">Tickets</h2>
-      <table class="price-table">
-        <tbody>
-          <tr><th scope="row">Adult</th><td>$18</td></tr>
-          <tr><th scope="row">Student, senior or carer</th><td>$12</td></tr>
-          <tr><th scope="row">Under 18</th><td>Free</td></tr>
-          <tr><th scope="row">Members</th><td>Free</td></tr>
-        </tbody>
-      </table>
-      <a class="oval" href="#/membership">Go free as a member</a>
+    <div class="reveal" id="hours">
+      <img src="images/talk.svg" width="800" height="500" alt="Two chairs and a floor lamp in a quiet gallery" decoding="async">
+      <h2 class="h2">Opening hours</h2><p class="sub">Last entry 30 minutes before closing</p>
+      <ul class="hours"><li>Tuesday to Sunday<span>10:00–18:00</span></li><li>Thursday<span>10:00–22:00</span></li><li>Monday<span>Closed</span></li></ul>
+      <a class="oval" href="#/whats-on">Late openings</a>
+      <div class="acc">
+        <details><summary>Public holidays <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Open on public holidays, including Mondays, from 10:00 to 18:00.</p></details>
+        <details><summary>Bad weather <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>If the ferry stops, we close early and post it here by 9:00.</p></details>
+      </div>
     </div>
     <div class="reveal">
-      <h2 class="h3">Getting here</h2>
-      <ul class="ways">
-        <li>By ferry<span>Pier stop, then a two-minute walk</span></li>
-        <li>By bus<span>Routes 7 and 12 to Ferry Pier Road</span></li>
-        <li>By bike<span>Racks for 80 bikes at the north door</span></li>
-        <li>By car<span>No visitor parking; Harbour Square car park is 400 m away</span></li>
-      </ul>
+      <img src="images/paper-cities.svg" width="800" height="600" alt="Card models of the harbour streets" decoding="async">
+      <h2 class="h2">Getting here</h2><p class="sub">1 Ferry Pier Road, Harbour District</p>
+      <ul class="ways"><li>Ferry<span>Pier stop, two minutes</span></li><li>Bus<span>Routes 7 and 12</span></li><li>Bike<span>80 racks, north door</span></li></ul>
+      <a class="oval" href="#/faq">Questions</a>
+      <div class="acc">
+        <details><summary>Step-free access <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Every floor by lift and ramp. Wheelchairs and folding stools to borrow at the desk.</p></details>
+        <details><summary>Quiet mornings <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>First Sunday of the month, 9:00 to 10:00, with lower lights and sound.</p></details>
+      </div>
     </div>
   </section>
+</div>
 
-  <section class="section-tight" style="padding-top:0">
-    <hr class="rule">
-    <div class="tri benefits" style="padding-top:clamp(40px,5vw,72px)">
-      <div class="reveal"><h2 class="h3">Step-free</h2><p>Every floor by lift and ramp. Wheelchairs and folding stools to borrow at the desk.</p></div>
-      <div class="reveal"><h2 class="h3">Quiet mornings</h2><p>First Sunday of the month, 9:00 to 10:00, with lower lights and sound.</p></div>
-      <div class="reveal"><h2 class="h3">Captions on</h2><p>Every film and talk is captioned. Ask for a hearing loop at any desk.</p></div>
+<!-- ===================== TICKETS (booking, step one) ===================== -->
+<div data-view="tickets">
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Get tickets</span></h1><p class="page-sub"><span>Exhibitions, events and films</span></p></div>
+    <p class="col-2 span-2 lede">One ticket opens every gallery for the day. Events and films are booked one by one.</p>
+  </section>
+  <section class="tri cols3">
+    <div class="reveal">
+      <img src="images/signal-noise.svg" width="800" height="600" alt="Posters in a gallery" decoding="async">
+      <h2 class="h2">Day ticket</h2><p class="sub">Every exhibition, all day</p>
+      <ul class="prices"><li>Adult<span>$18</span></li><li>Concession<span>$12</span></li></ul>
+      <a class="oval" href="#/tickets?type=day&amp;at=book">Get tickets</a>
+    </div>
+    <div class="reveal">
+      <img src="images/family.svg" width="800" height="500" alt="Wooden blocks stacked into a ramp" decoding="async">
+      <h2 class="h2">Events</h2><p class="sub">Talks, tours and workshops</p>
+      <ul class="prices"><li>Most events<span>Free with entry</span></li><li>Talks<span>$8</span></li></ul>
+      <a class="oval" href="#/tickets?type=event&amp;at=book">Get tickets</a>
+    </div>
+    <div class="reveal">
+      <img src="images/screening.svg" width="800" height="500" alt="A cinema screen above rows of seats" decoding="async">
+      <h2 class="h2">Films</h2><p class="sub">Pier Cinema, every night but Monday</p>
+      <ul class="prices"><li>Adult<span>$11</span></li><li>Members<span>$7</span></li></ul>
+      <a class="oval" href="#/tickets?type=film&amp;at=book">Get tickets</a>
     </div>
   </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="giant-head"><h2 class="h1" id="faq-title">Questions</h2></div>
-    <div class="faq">
-      <details><summary>Can I bring a bag or a pram? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Bags larger than a cabin case go in the free lockers on Level 0. Prams are welcome in every gallery.</p></details>
-      <details><summary>Can I take photos? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Photos without flash are fine for personal use, except where a sign in the room says otherwise.</p></details>
-      <details><summary>Is there somewhere to eat? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The Pier Café on Level 0 serves lunch and coffee from 10:00. You can also eat your own food on the terrace.</p></details>
-      <details><summary>Do I need to book in advance? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not for the galleries. Workshops and films have limited places, so book those ahead.</p></details>
-      <details><summary>Can schools and groups visit? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, with free entry for school groups on weekdays. <a class="text-link" href="#/contact?topic=groups">Write to us</a> two weeks before you come.</p></details>
+  <section class="tri group" id="book" aria-labelledby="book-title">
+    <div class="group-label">
+      <h2 class="h2" id="book-title">Book a visit</h2><p class="sub">Step one of two</p>
+      <ol class="steps" style="margin-top:28px"><li><b>1</b><span>Choose your day and tickets.</span></li><li><b>2</b><span>Pay with the secure link we email you.</span></li></ol>
     </div>
-  </section>
-
-  <section class="section-tight" style="padding-top:0" aria-label="More">
-    <nav class="bigrows" aria-label="More">
-      <a class="bigrow" href="#/membership"><span class="label">Membership</span><span class="note">Free entry all year</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="bigrow" href="#/contact"><span class="label">Contact us</span><span class="note">Groups, press and hiring a space</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </nav>
+    <div class="span-2">
+      <form class="form" data-form="booking" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="t-type">Ticket</label><div class="select-wrap"><select class="select" id="t-type" name="type"><option value="day">Day ticket</option><option value="event">Event</option><option value="film">Film</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+          <div class="field"><label for="t-date">Day</label><div class="select-wrap"><select class="select" id="t-date" name="date"><option>Tue 16 Mar</option><option>Wed 17 Mar</option><option>Thu 18 Mar</option><option>Fri 19 Mar</option><option>Sat 20 Mar</option><option>Sun 21 Mar</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="t-adults">Adults</label><div class="select-wrap"><select class="select" id="t-adults" name="adults"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+          <div class="field"><label for="t-conc">Concessions</label><div class="select-wrap"><select class="select" id="t-conc" name="concessions"><option selected>0</option><option>1</option><option>2</option><option>3</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+        </div>
+        <div class="field"><label for="t-email">Email for your tickets</label><input class="input" id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="t-email-error"><span class="error" id="t-email-error" aria-live="polite"></span></div>
+        <div><button class="oval" type="submit">Continue</button></div>
+      </form>
+      <div class="success" data-success="booking" hidden role="status">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <div><strong style="font-weight:500">Your tickets are held for 15 minutes.</strong><p>We've emailed a secure payment link to the address you gave.</p></div>
+      </div>
+    </div>
   </section>
 </div>
 
 <!-- ===================== MEMBERSHIP ===================== -->
 <div data-view="membership">
-  <section class="page-head center">
-    <div style="padding-inline:var(--cell)">
-      <h1 class="display">Membership</h1>
-      <p class="lead">Free entry all year, first booking for events, and evenings with the galleries to yourselves.</p>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Membership</span></h1><p class="page-sub"><span>Free entry all year</span></p></div>
+    <p class="col-2 span-2 lede">Every exhibition, first booking for events, and evenings with the galleries to yourselves.</p>
+  </section>
+  <div class="track perks" tabindex="0" aria-label="Member benefits">
+    <figure class="perk"><img src="images/signal-noise.svg" width="800" height="600" alt="Posters in a gallery" decoding="async"><figcaption><span class="perk-title p1">Free entry</span><p>Every exhibition, as often as you like</p></figcaption></figure>
+    <figure class="perk"><img src="images/screening.svg" width="800" height="500" alt="A cinema screen" decoding="async"><figcaption><span class="perk-title p2">Book first</span><p>Talks and films open a week early</p></figcaption></figure>
+    <figure class="perk"><img src="images/talk.svg" width="800" height="500" alt="Two chairs and a lamp" decoding="async"><figcaption><span class="perk-title p3">Member evenings</span><p>New shows before they open</p></figcaption></figure>
+    <figure class="perk"><img src="images/workshop.svg" width="800" height="500" alt="Prints drying on a line" decoding="async"><figcaption><span class="perk-title p1">Shop and café</span><p>Ten percent off, every day</p></figcaption></figure>
+    <figure class="perk"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models of a city" decoding="async"><figcaption><span class="perk-title p2">Bring a guest</span><p>On Thursday evenings</p></figcaption></figure>
+  </div>
+  <section class="tri group" aria-labelledby="plans-title">
+    <div class="group-label">
+      <h2 class="h2" id="plans-title">Become a member</h2><p class="sub">Every card includes</p>
+      <ul class="bullets" style="margin-top:20px">
+        <li>Free entry to every exhibition</li><li>First booking for talks and films</li><li>Member evenings for new shows</li><li>Ten percent off in the shop and café</li><li>A guest on Thursday evenings</li>
+      </ul>
+    </div>
+    <div class="span-2 plans">
+      <a class="plan" href="#/join?tier=member"><span class="h2">Member<br>$70</span><span class="small">A year, one card</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="plan" href="#/join?tier=young"><span class="h2">Young member<br>$35</span><span class="small">Ages 16 to 25, or in full-time study</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="plan" href="#/join?tier=household"><span class="h2">Household<br>From $120</span><span class="small">Two adults and up to four children</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="plan" href="#/join?tier=patron"><span class="h2">Patron<br>$480</span><span class="small">Two guests any day, a private tour with a curator</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
-  <section style="padding-bottom:clamp(80px,10vw,144px)">
-    <div class="center-row" style="margin-bottom:clamp(40px,5vw,72px)">
-      <div class="switch" role="group" aria-label="Who the card is for">
-        <button type="button" aria-pressed="true" data-cards="one">One adult</button>
-        <button type="button" aria-pressed="false" data-cards="two">Two adults</button>
-      </div>
-    </div>
-    <div class="tri plans">
-      <div class="plan reveal" data-plan="student">
-        <h2 class="h3">Student</h2>
-        <p class="amount" data-one="$30" data-two="$50">$30</p>
-        <p class="per" data-one="a year, one card" data-two="a year, two cards">a year, one card</p>
-        <ul>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free entry to every exhibition</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Two free film tickets</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>For anyone in full-time study</li>
-        </ul>
-        <a class="oval" href="#/join?tier=student">Join as a student</a>
-      </div>
-      <div class="plan reveal" data-plan="friend">
-        <span class="plate signal">Most chosen</span>
-        <h2 class="h3">Friend</h2>
-        <p class="amount" data-one="$70" data-two="$115">$70</p>
-        <p class="per" data-one="a year, one card" data-two="a year, two cards">a year, one card</p>
-        <ul>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free entry, plus a guest on Thursdays</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Book events a week early</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Member evenings for new shows</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>10% off in the shop and café</li>
-        </ul>
-        <a class="oval solid" href="#/join?tier=friend">Join as a friend</a>
-      </div>
-      <div class="plan reveal" data-plan="patron">
-        <h2 class="h3">Patron</h2>
-        <p class="amount" data-one="$240" data-two="$380">$240</p>
-        <p class="per" data-one="a year, one card" data-two="a year, two cards">a year, one card</p>
-        <ul>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Everything in Friend</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bring two guests, any day</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A private tour with a curator</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Invitations to every opening</li>
-        </ul>
-        <a class="oval" href="#/join?tier=patron">Join as a patron</a>
-      </div>
-    </div>
-  </section>
-  <section class="section-tight" style="padding-top:0">
-    <hr class="rule">
-    <div class="tri benefits" style="padding-top:clamp(40px,5vw,72px)">
-      <div class="reveal"><h2 class="h3">Give it</h2><p>Any membership can be a gift. Choose the start date and we send the card.</p></div>
-      <div class="reveal"><h2 class="h3">Use it today</h2><p>Your card arrives by email within a day. Show it on your phone at the door.</p></div>
-      <div class="reveal"><h2 class="h3">Stop any time</h2><p>Memberships do not renew unless you ask, and we write a month before.</p></div>
-    </div>
+  <section class="tri notes section-tight">
+    <div class="reveal"><h2 class="h2">Give it</h2><p>Any membership can be a gift. Choose the start date and we send the card.</p></div>
+    <div class="reveal"><h2 class="h2">Use it today</h2><p>Your card arrives by email within a day. Show it on your phone at the door.</p></div>
+    <div class="reveal"><h2 class="h2">Stop any time</h2><p>Memberships do not renew unless you ask, and we write a month before.</p></div>
   </section>
 </div>
 
 <!-- ===================== JOIN (SIGN-UP) ===================== -->
 <div data-view="join">
-  <section class="page-head">
-    <div class="tri" style="row-gap:24px">
-      <div class="span-2"><h1 class="h1">Join Obra</h1><p class="lead" style="margin:20px 0 0">Your card arrives by email within a day. Free entry starts the moment it does.</p></div>
-    </div>
+  <a class="oval mini crumb" href="#/membership">Membership</a>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Join Obra</span></h1><p class="page-sub"><span>It takes about a minute</span></p></div>
+    <p class="col-2 span-2 lede">Your card arrives by email within a day. Free entry starts the moment it does.</p>
   </section>
-  <section class="tri" style="padding-bottom:clamp(80px,10vw,144px);row-gap:48px">
-    <div>
-      <h2 class="kicker">What happens next</h2>
-      <ol class="steps" style="margin:0;padding:0;list-style:none">
-        <li><b>1</b><span>Fill in this form. It takes about a minute.</span></li>
-        <li><b>2</b><span>Pay with the secure link we email you.</span></li>
-        <li><b>3</b><span>Show your card on your phone at the door.</span></li>
-      </ol>
+  <section class="tri group" style="padding-bottom:clamp(80px,10vw,144px)">
+    <div class="group-label">
+      <h2 class="h2">What happens next</h2>
+      <ol class="steps" style="margin-top:28px"><li><b>1</b><span>Fill in this form.</span></li><li><b>2</b><span>Pay with the secure link we email you.</span></li><li><b>3</b><span>Show your card on your phone at the door.</span></li></ol>
     </div>
     <div class="span-2">
       <form class="form" data-form="signup" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="j-tier">Membership</label>
-            <div class="select-wrap">
-              <select class="select" id="j-tier" name="tier"><option value="student">Student, $30</option><option value="friend" selected>Friend, $70</option><option value="patron">Patron, $240</option></select>
-              <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </div>
-          </div>
-          <div class="field">
-            <label for="j-cards">Cards</label>
-            <div class="select-wrap">
-              <select class="select" id="j-cards" name="cards"><option value="one">One adult</option><option value="two">Two adults</option></select>
-              <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </div>
+        <div class="field">
+          <label for="j-tier">Membership</label>
+          <div class="select-wrap">
+            <select class="select" id="j-tier" name="tier"><option value="member" selected>Member, $70</option><option value="young">Young member, $35</option><option value="household">Household, from $120</option><option value="patron">Patron, $480</option></select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
           </div>
         </div>
-        <div class="field"><label for="j-name">Full name</label><input class="input" id="j-name" name="name" autocomplete="name" required aria-describedby="j-name-error"><span class="error" id="j-name-error" aria-live="polite"></span></div>
-        <div class="field"><label for="j-email">Email</label><input class="input" id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="j-email-error"><span class="error" id="j-email-error" aria-live="polite"></span></div>
+        <div class="form-row">
+          <div class="field"><label for="j-name">Full name</label><input class="input" id="j-name" name="name" autocomplete="name" required aria-describedby="j-name-error"><span class="error" id="j-name-error" aria-live="polite"></span></div>
+          <div class="field"><label for="j-email">Email</label><input class="input" id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="j-email-error"><span class="error" id="j-email-error" aria-live="polite"></span></div>
+        </div>
         <label class="check"><input type="checkbox" name="gift"> This membership is a gift</label>
         <div class="field">
           <label class="check"><input type="checkbox" name="terms" required aria-describedby="j-terms-error"> I agree to the <a class="text-link" href="#/terms">membership terms</a></label>
           <span class="error" id="j-terms-error" aria-live="polite"></span>
         </div>
-        <div><button class="oval solid" type="submit">Join now</button></div>
+        <div><button class="oval" type="submit">Join now</button></div>
       </form>
       <div class="success" data-success="signup" hidden role="status">
         <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
@@ -955,68 +1250,89 @@ main { min-block-size: 70vh; }
 
 <!-- ===================== ABOUT ===================== -->
 <div data-view="about">
-  <section class="page-head center">
-    <div style="padding-inline:var(--cell)">
-      <h1 class="display">About Obra</h1>
-      <p class="lead">A public museum for the things people design and the images they make, in a former ferry shed at the end of the pier.</p>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>About Obra</span></h1><p class="page-sub"><span>A public museum on the pier</span></p></div>
+    <p class="col-2 span-2 lede">A museum for the things people design and the images they make, in a former ferry shed.</p>
+  </section>
+  <figure class="wide-pic">
+    <img src="images/building.svg" width="1500" height="600" alt="A long low museum building with vertical fins, standing on piers over calm water" decoding="async">
+    <figcaption class="caption">The north face from the ferry, with the cinema screen wall on the right.</figcaption>
+  </figure>
+  <section class="tri group story">
+    <div class="group-label"><h2 class="h2">The museum</h2><p class="sub">Since 2019</p></div>
+    <div class="span-2">
+      <p>Obra collects chairs, posters, packaging, type, film and games: the things that changed how ordinary days look and feel. The old ferry shed was rebuilt with three floors of galleries, a 220-seat cinema and a terrace over the water.</p>
+      <p>Four exhibitions a year, films every night but Monday, and workshops where you make something to take home. Entry to the collection galleries is free.</p>
     </div>
   </section>
-  <section class="tri prose-cols" style="padding-bottom:clamp(56px,7vw,96px);row-gap:32px">
-    <div class="reveal"><h2 class="h3" style="margin-bottom:16px">The building</h2><p>The old ferry shed was rebuilt in 2019 with three floors of galleries, a 220-seat cinema and a terrace over the water.</p></div>
-    <div class="reveal"><h2 class="h3" style="margin-bottom:16px">The collection</h2><p>Chairs, posters, packaging, type, film and games, collected because they changed how ordinary days look and feel.</p></div>
-    <div class="reveal"><h2 class="h3" style="margin-bottom:16px">The programme</h2><p>Four exhibitions a year, films every night but Monday, and workshops where you make something to take home.</p></div>
+  <section class="tri cols3">
+    <div class="reveal"><img src="images/building.svg" width="1500" height="600" alt="The museum on its piers" decoding="async"><h2 class="h2">The building</h2><p>Three floors of galleries over the water, rebuilt from the 1930 ferry shed.</p></div>
+    <div class="reveal"><img src="images/paper-cities.svg" width="800" height="600" alt="Card models from the collection" decoding="async"><h2 class="h2">The collection</h2><p>4,200 objects, from steamer chairs to film posters, with 600 on show.</p></div>
+    <div class="reveal"><img src="images/screening.svg" width="800" height="500" alt="The cinema" decoding="async"><h2 class="h2">Pier Cinema</h2><p>260 films a year, restored classics and new work from the region.</p></div>
   </section>
-  <section class="tri" style="padding-bottom:clamp(64px,8vw,120px)">
-    <figure class="span-3" style="margin:0">
-      <div class="media"><img src="images/building.svg" width="1500" height="600" alt="A long low museum building with vertical fins, standing on piers over calm water" loading="lazy" decoding="async"></div>
-      <p class="caption">The north face from the ferry, with the cinema screen wall on the right.</p>
-    </figure>
+  <section class="tri group" aria-labelledby="people-title">
+    <div class="group-label"><h2 class="h2" id="people-title">People</h2><p class="sub">The team</p></div>
+    <ul class="span-2 people">
+      <li><span class="initials" aria-hidden="true">RL</span><span class="h3">Rosa Lindgren</span><span class="small">Director</span></li>
+      <li><span class="initials" aria-hidden="true">DO</span><span class="h3">Daniel Okafor</span><span class="small">Curator, Design</span></li>
+      <li><span class="initials" aria-hidden="true">MA</span><span class="h3">Mei Arakawa</span><span class="small">Curator, Moving Image</span></li>
+      <li><span class="initials" aria-hidden="true">KH</span><span class="h3">Kofi Hart</span><span class="small">Head of Learning</span></li>
+    </ul>
   </section>
-  <section class="section-tight" style="padding-top:0">
-    <div class="tri numbers">
-      <div class="reveal"><p class="num">4,200</p><p>objects in the collection</p></div>
-      <div class="reveal"><p class="num">11</p><p>galleries over three floors</p></div>
-      <div class="reveal"><p class="num">260</p><p>films a year in the Pier Cinema</p></div>
-    </div>
+  <section class="tri notes section-tight">
+    <div class="reveal"><h2 class="h2">Careers</h2><p>We hire for the galleries, the cinema and the learning team twice a year.</p><a class="text-link" href="#/contact?topic=question">Ask about jobs</a></div>
+    <div class="reveal"><h2 class="h2">Press</h2><p>Images, dates and interviews for writers and broadcasters.</p><a class="text-link" href="#/contact?topic=press">Press enquiries</a></div>
+    <div class="reveal"><h2 class="h2">Hire a space</h2><p>The terrace, the cinema and two rooms for talks and dinners.</p><a class="text-link" href="#/contact?topic=hire">Hiring enquiries</a></div>
   </section>
-  <section class="section" aria-labelledby="people-title">
-    <div class="giant-head"><h2 class="h1" id="people-title">People</h2></div>
-    <div class="rows people">
-      <div class="tri erow"><div class="when"><span class="initials" aria-hidden="true">RL</span></div><div><p class="h3">Rosa Lindgren</p></div><div class="what"><p>Director</p></div></div>
-      <div class="tri erow"><div class="when"><span class="initials" aria-hidden="true">DO</span></div><div><p class="h3">Daniel Okafor</p></div><div class="what"><p>Curator, Design</p></div></div>
-      <div class="tri erow"><div class="when"><span class="initials" aria-hidden="true">MA</span></div><div><p class="h3">Mei Arakawa</p></div><div class="what"><p>Curator, Moving Image</p></div></div>
-      <div class="tri erow"><div class="when"><span class="initials" aria-hidden="true">KH</span></div><div><p class="h3">Kofi Hart</p></div><div class="what"><p>Head of Learning</p></div></div>
-    </div>
+</div>
+
+<!-- ===================== QUESTIONS ===================== -->
+<div data-view="faq">
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Questions</span></h1><p class="page-sub"><span>Before you come</span></p></div>
+    <p class="col-2 span-2 lede">About visiting, tickets, groups, access and membership.</p>
   </section>
-  <section class="section-tight" style="padding-top:0" aria-label="Supporters">
-    <p class="kicker center">Supported by</p>
-    <div class="names"><span>The Harbour Foundation</span><span>Lowell &amp; Rhee Architects</span><span>City Arts Council</span><span>Friends of Obra</span></div>
-  </section>
-  <section class="section-tight" aria-label="More">
-    <nav class="bigrows" aria-label="More">
-      <a class="bigrow" href="#/contact"><span class="label">Contact us</span><span class="note">Groups, press and hiring a space</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="bigrow" href="#/membership"><span class="label">Membership</span><span class="note">Free entry all year</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <section class="tri group" style="padding-bottom:clamp(80px,10vw,144px)">
+    <nav class="topics" aria-label="Topics">
+      <h2 class="h2" style="margin-bottom:24px">Topics</h2>
+      <a href="#q-visiting">Visiting <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#q-tickets">Tickets <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#q-members">Members <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </nav>
+    <div class="span-2">
+      <div class="qa acc" id="q-visiting">
+        <h2 class="h2">Visiting</h2>
+        <details><summary>Can I bring a bag or a pram? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Bags larger than a cabin case go in the free lockers on Level 0. Prams are welcome in every gallery.</p></details>
+        <details><summary>Can I take photos? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Photos without flash are fine for personal use, except where a sign in the room says otherwise.</p></details>
+        <details><summary>Is there somewhere to eat? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The Pier Café on Level 0 serves lunch and coffee from 10:00. You can also eat your own food on the terrace.</p></details>
+      </div>
+      <div class="qa acc" id="q-tickets">
+        <h2 class="h2">Tickets</h2>
+        <details><summary>Do I need to book in advance? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not for the galleries. Workshops and films have limited places, so book those ahead.</p></details>
+        <details><summary>Can I change the date? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, up to a day before, at no cost. Reply to your ticket email with the new date.</p></details>
+      </div>
+      <div class="qa acc" id="q-members">
+        <h2 class="h2">Members</h2>
+        <details><summary>When does my card start? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The day you join, or the start date you chose for a gift.</p></details>
+        <details><summary>Can schools and groups visit? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, with free entry for school groups on weekdays. <a class="text-link" href="#/contact?topic=groups">Write to us</a> two weeks before you come.</p></details>
+      </div>
+    </div>
   </section>
 </div>
 
 <!-- ===================== CONTACT ===================== -->
 <div data-view="contact">
-  <section class="page-head center">
-    <div style="padding-inline:var(--cell)">
-      <h1 class="display">Contact</h1>
-      <p class="lead">We answer within two working days. For today's opening hours, see Visit.</p>
-    </div>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Contact</span></h1><p class="page-sub"><span>We answer within two working days</span></p></div>
+    <p class="col-2 span-2 lede">For questions, groups, press or hiring a space, write or call.</p>
   </section>
-  <section class="tri" style="padding-bottom:clamp(80px,10vw,144px);row-gap:48px">
-    <div>
-      <ul class="ways">
-        <li>Visitor desk<span>+1 555 0140, Tuesday to Sunday</span></li>
-        <li>Email<span>hello@obra.example</span></li>
-        <li>Press<span>press@obra.example</span></li>
-        <li>Address<span>1 Ferry Pier Road, Harbour District</span></li>
-      </ul>
-    </div>
+  <section class="tri notes">
+    <div><h2 class="h2">Visitor desk</h2><p>+1 555 0140<br>Tuesday to Sunday, 10:00–18:00</p></div>
+    <div><h2 class="h2">Email</h2><p>hello@obra.example<br>Press: press@obra.example</p></div>
+    <div><h2 class="h2">Address</h2><p>1 Ferry Pier Road<br>Harbour District</p></div>
+  </section>
+  <section class="tri group" style="padding-bottom:clamp(80px,10vw,144px)">
+    <div class="group-label"><h2 class="h2">Write to us</h2><p class="sub">Every message gets a reply from a person</p></div>
     <div class="span-2">
       <form class="form" data-form="contact" novalidate>
         <div class="form-row">
@@ -1031,7 +1347,7 @@ main { min-block-size: 70vh; }
           </div>
         </div>
         <div class="field"><label for="c-message">Message</label><textarea class="textarea" id="c-message" name="message" required minlength="10" aria-describedby="c-message-error"></textarea><span class="error" id="c-message-error" aria-live="polite"></span></div>
-        <div><button class="oval solid" type="submit">Send message</button></div>
+        <div><button class="oval" type="submit">Send message</button></div>
       </form>
       <div class="success" data-success="contact" hidden role="status">
         <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
@@ -1043,10 +1359,13 @@ main { min-block-size: 70vh; }
 
 <!-- ===================== LEGAL ===================== -->
 <div data-view="privacy">
-  <section class="tri legal">
-    <div class="span-2">
-      <h1 class="h1">Privacy</h1>
-      <p class="lead" style="margin-top:20px">What we keep about you, and why, in plain words.</p>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Privacy</span></h1><p class="page-sub"><span>In plain words</span></p></div>
+  </section>
+  <section class="tri legal" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="group-label"><p class="sub" style="margin:0">Updated 1 March 2027</p></div>
+    <div class="span-2 paper read">
+      <p class="read-lede">What we keep about you, and why.</p>
       <h2>What we keep</h2><p>Your name and email when you book, join or write to us, and the tickets you buy. Nothing else.</p>
       <h2>Who sees it</h2><p>Only Obra staff, to run your booking or membership and answer your message.</p>
       <h2>Your choices</h2><p>Unsubscribe from any email with one click, or write to hello@obra.example and we will delete your details.</p>
@@ -1054,10 +1373,13 @@ main { min-block-size: 70vh; }
   </section>
 </div>
 <div data-view="terms">
-  <section class="tri legal">
-    <div class="span-2">
-      <h1 class="h1">Terms</h1>
-      <p class="lead" style="margin-top:20px">The short version of how tickets and memberships work.</p>
+  <section class="tri page-head">
+    <div class="span-3"><h1 class="page-title"><span>Terms</span></h1><p class="page-sub"><span>Tickets and memberships</span></p></div>
+  </section>
+  <section class="tri legal" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="group-label"><p class="sub" style="margin:0">Updated 1 March 2027</p></div>
+    <div class="span-2 paper read">
+      <p class="read-lede">The short version of how tickets and memberships work.</p>
       <h2>Tickets</h2><p>Tickets are for the date shown. Change the date up to a day before at no cost.</p>
       <h2>Memberships</h2><p>A membership lasts a year from the day it starts and does not renew unless you ask.</p>
       <h2>In the galleries</h2><p>Please do not touch the objects unless a sign invites you to.</p>
@@ -1071,8 +1393,8 @@ main { min-block-size: 70vh; }
     <svg class="logotype" viewBox="0 0 1320 420" aria-hidden="true"><use href="#wordmark"/></svg>
     <div style="padding-inline:var(--cell)">
       <h1 class="h1">This room is closed.</h1>
-      <p class="lead">The link may be old, or the show has moved on. Everything on now is one click away.</p>
-      <div class="center-row"><a class="oval solid" href="#/">Go home</a><a class="oval" href="#/whats-on">See what's on</a></div>
+      <p class="sub">The link may be old, or the show has moved on. Everything on now is one click away.</p>
+      <div class="center-row"><a class="oval" href="#/">Go home</a><a class="oval" href="#/whats-on">See what's on</a></div>
     </div>
   </section>
 </div>
@@ -1081,27 +1403,60 @@ main { min-block-size: 70vh; }
 
 <footer class="site-footer">
   <hr class="rule">
-  <div class="tri footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="#/" aria-label="Obra home"><svg class="brand-mark" viewBox="0 0 1320 420" aria-hidden="true"><use href="#wordmark"/></svg></a>
-      <p style="margin:0">1 Ferry Pier Road<br>Harbour District</p>
+  <section class="tri letter" aria-labelledby="letter-title">
+    <div><h2 class="h2" id="letter-title">Stay in the loop</h2><p class="sub">One email every two weeks</p></div>
+    <ul class="ticks">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>New exhibitions before they open</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Talks and films worth leaving the house for</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Stop any time, in one click</li>
+    </ul>
+    <div><button class="oval" type="button" id="letter-open" aria-controls="letter">Subscribe</button></div>
+  </section>
+  <nav class="bigrows" id="more-rows" aria-label="More">
+    <a class="bigrow" href="#/visit"><span class="label">Plan your visit</span><span class="note">Hours, tickets and getting here</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bigrow" href="#/faq"><span class="label">Questions</span><span class="note">Bags, prams, photos and food</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bigrow" href="#/contact"><span class="label">Contact us</span><span class="note">Groups, press and hiring a space</span><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+  <div class="footer-end">
+    <p class="small" style="margin:0">Obra thanks its supporters</p>
+    <p class="names"><span>The Harbour Foundation</span><span>Lowell &amp; Rhee Architects</span><span>City Arts Council</span></p>
+    <p class="legal-line"><span>© 2027 Obra Museum Trust</span><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></p>
+  </div>
+</footer>
+
+<dialog class="letter-dialog" id="letter" aria-labelledby="letter-dialog-title">
+  <button class="dialog-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="letter-grid">
+    <div>
+      <h2 class="h2" id="letter-dialog-title">Stay in the loop</h2>
+      <ul class="ticks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>New exhibitions before they open</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Choose what you hear about</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Stop any time</li>
+      </ul>
     </div>
     <div>
-      <h2>Visit</h2>
-      <ul><li><a href="#/whats-on">What's on</a></li><li><a href="#/visit">Plan your visit</a></li><li><a href="#/membership">Membership</a></li></ul>
-    </div>
-    <div>
-      <h2>Obra</h2>
-      <ul><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/join">Join</a></li></ul>
+      <form class="form" data-form="newsletter" novalidate>
+        <div class="field"><label for="nl-email">Email address</label><input class="input" id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="nl-email-error"><span class="error" id="nl-email-error" aria-live="polite"></span></div>
+        <div class="field"><label for="nl-topic">I'm most interested in</label><div class="select-wrap"><select class="select" id="nl-topic" name="topic"><option>Everything</option><option>Exhibitions</option><option>Films</option><option>Families</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" required aria-describedby="nl-consent-error"> I'd like to receive the letter and have read the <a class="text-link" href="#/privacy">privacy notice</a></label>
+          <span class="error" id="nl-consent-error" aria-live="polite"></span>
+        </div>
+        <div><button class="oval" type="submit">Subscribe</button></div>
+      </form>
+      <div class="success" data-success="newsletter" hidden role="status">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <div><strong style="font-weight:500">You're on the list.</strong><p>The next letter arrives on Friday.</p></div>
+      </div>
     </div>
   </div>
-  <div class="footer-legal"><span>© 2027 Obra Museum Trust</span><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></div>
-</footer>
+</dialog>
 
 <!-- ===================== SVG SPRITE: wordmark and icons ===================== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- The wordmark, filled: header, menu, footer and the 404 outline. The hero draws its own inline copy. -->
+    <!-- The wordmark, filled: header and the 404 outline. The hero draws its own inline copy. -->
     <symbol id="wordmark" viewBox="0 0 1320 420">
       <path fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M150 0A150 150 0 0 1 300 150V270A150 150 0 0 1 0 270V150A150 150 0 0 1 150 0ZM150 86A64 64 0 0 1 214 150V270A64 64 0 0 1 86 270V150A64 64 0 0 1 150 86Z"/>
       <path fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M340 0H525A103 103 0 0 1 525 206H533A107 107 0 0 1 533 420H340ZM426 68H506A52 52 0 0 1 506 172H426ZM426 240H514A56 56 0 0 1 514 352H426Z"/>
@@ -1109,11 +1464,13 @@ main { min-block-size: 70vh; }
       <path fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M1120 0H1220L1320 420H1230L1211 340H1129L1110 420H1020ZM1170 168L1194 270H1146Z"/>
     </symbol>
 
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5.5 5.5"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -1125,6 +1482,10 @@ main { min-block-size: 70vh; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  /* If anything below throws before the first view is shown, drop the js class so every view stays readable */
+  try {
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
   /* ---------- Storage (sandbox-safe) ---------- */
   const memory = new Map();
@@ -1134,13 +1495,13 @@ main { min-block-size: 70vh; }
   };
 
   /* ---------- Theme: day (light) and night (dark); the system setting is the default ---------- */
-  const themeButton = document.getElementById("theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to day colors" : "Switch to night colors");
-    themeButton.querySelector("use").setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const saved = store.get("obra-theme");
   applyTheme(saved === "light" || saved === "dark" ? saved : currentTheme());
@@ -1151,20 +1512,61 @@ main { min-block-size: 70vh; }
   });
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map([...document.querySelectorAll("[data-view]")].map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = {
     home: "Obra: a waterfront museum of design and the moving image",
+    exhibitions: "Exhibitions · Obra",
     "whats-on": "What's on · Obra",
     exhibition: "Soft Machines · Obra",
+    magazine: "Magazine · Obra",
+    article: "Why a chair learned to rock · Obra",
     visit: "Plan your visit · Obra",
+    tickets: "Get tickets · Obra",
     membership: "Membership · Obra",
     join: "Join · Obra",
     about: "About · Obra",
+    faq: "Questions · Obra",
     contact: "Contact · Obra",
     privacy: "Privacy · Obra",
     terms: "Terms · Obra",
     "404": "Page not found · Obra",
   };
+  /* The big link rows at the foot of each view: [link, label, note] */
+  const visitRow = ["#/visit", "Plan your visit", "Hours, tickets and getting here"];
+  const faqRow = ["#/faq", "Questions", "Bags, prams, photos and food"];
+  const contactRow = ["#/contact", "Contact us", "Groups, press and hiring a space"];
+  const ticketsRow = ["#/tickets", "Get tickets", "Day tickets from $18"];
+  const exRow = ["#/exhibitions", "Exhibitions", "On now and coming up"];
+  const magRow = ["#/magazine", "Magazine", "Essays, interviews and films"];
+  const memberRow = ["#/membership", "Membership", "Free entry all year"];
+  const moreRows = {
+    home: [visitRow, faqRow, contactRow],
+    exhibitions: [ticketsRow, magRow, visitRow],
+    exhibition: [ticketsRow, exRow, magRow],
+    "whats-on": [ticketsRow, exRow, magRow],
+    magazine: [exRow, ["#/whats-on", "What's on", "Talks, films and workshops"]],
+    article: [["#/magazine", "More stories", "Back to the magazine"], exRow],
+    visit: [ticketsRow, faqRow, contactRow],
+    tickets: [visitRow, faqRow, memberRow],
+    membership: [visitRow, faqRow, contactRow],
+    join: [memberRow, faqRow],
+    about: [exRow, visitRow, contactRow],
+    faq: [["#/", "Home", "What's on today"], visitRow, ticketsRow],
+    contact: [visitRow, faqRow],
+  };
+  const rowsNav = one("#more-rows");
+  const rowTemplate = one(".bigrow", rowsNav).cloneNode(true);
+  function renderRows(name) {
+    const rows = (moreRows[name] || moreRows.home).map(([link, label, note]) => {
+      const row = rowTemplate.cloneNode(true);
+      row.setAttribute("href", link);
+      one(".label", row).textContent = label;
+      one(".note", row).textContent = note;
+      return row;
+    });
+    rowsNav.replaceChildren(...rows);
+  }
+
   let current = null;
   function parse(hash) {
     if (!hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
@@ -1176,15 +1578,18 @@ main { min-block-size: 70vh; }
     if (current) current.classList.remove("is-active");
     current = views.get(name);
     current.classList.add("is-active");
+    root.dataset.page = name;
     document.title = titles[name] || titles.home;
-    document.querySelectorAll(".nav a, .menu-links a").forEach((a) => {
+    all(".menu-links a").forEach((a) => {
       if (parse(a.getAttribute("href")).view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    renderRows(name);
     if (name === "whats-on") applyFilter(route.params.get("type") || "all");
     if (name === "join") preselect("j-tier", route.params.get("tier"));
     if (name === "contact") preselect("c-topic", route.params.get("topic"));
+    if (name === "tickets") preselect("t-type", route.params.get("type"));
     const at = route.params.get("at");
-    const target = at && current.querySelector(`#${CSS.escape(at)}`);
+    const target = at && one(`#${CSS.escape(at)}`, current);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
     else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     observeReveals(current);
@@ -1204,56 +1609,80 @@ main { min-block-size: 70vh; }
     if (href.startsWith("#/")) {
       event.preventDefault();
       if (menu.open) menu.close();
+      if (letter.open) letter.close();
       go(href);
     } else if (href.length > 1) {
-      const target = document.querySelector(href);
+      const target = one(href);
       if (target) { event.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
     }
   });
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
-  /* ---------- Header and full-screen menu ---------- */
-  const header = document.querySelector(".site-header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  const menu = document.getElementById("menu");
-  document.getElementById("menu-open").addEventListener("click", () => menu.showModal());
-  document.getElementById("menu-close").addEventListener("click", () => menu.close());
+  /* ---------- Menu and the newsletter dialog ---------- */
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+  menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
+  /* The menu search narrows the link rows as you type; Enter opens the first match */
+  const menuSearch = one("[data-menu-search]", menu);
+  const menuLinks = all(".menu-links a", menu);
+  menuSearch.addEventListener("input", () => {
+    const query = menuSearch.value.trim().toLowerCase();
+    let shown = 0;
+    menuLinks.forEach((a) => { const match = !query || a.textContent.toLowerCase().includes(query) || a.getAttribute("href").includes(query); a.hidden = !match; if (match) shown += 1; });
+    one("[data-menu-empty]", menu).hidden = shown > 0;
+  });
+  menuSearch.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    const first = menuLinks.find((a) => !a.hidden);
+    if (first) { menu.close(); go(first.getAttribute("href")); }
+  });
+  one("[data-theme-switch]", menu).addEventListener("click", () => themeButton.click());
+  const letter = one("#letter");
+  one("#letter-open").addEventListener("click", () => letter.showModal());
+  one("[data-close]", letter).addEventListener("click", () => letter.close());
+  letter.addEventListener("click", (event) => { if (event.target === letter) letter.close(); });
+
+  /* ---------- Carousels: the arrows move one card; the track also scrolls by touch ---------- */
+  all("[data-carousel]").forEach((wrap) => {
+    const track = one(".track", wrap);
+    all("[data-step]", wrap).forEach((button) => button.addEventListener("click", () => {
+      const step = track.firstElementChild.getBoundingClientRect().width;
+      track.scrollBy({ left: Number(button.dataset.step) * step, behavior: "smooth" });
+    }));
+  });
 
   /* ---------- Reveal (content stays visible without JS; timed fallback) ---------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observeReveals(scope) {
-    scope.querySelectorAll(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    all(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
   }
-  setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("is-in")), 1500);
 
-  /* ---------- What's on filters ---------- */
-  const chips = document.querySelectorAll("[data-filter]");
+  /* ---------- What's on filters: type and free ---------- */
+  const chips = all("[data-filter]");
+  const freeOnly = one("[data-free-only]");
+  let activeKind = "all";
   function applyFilter(kind) {
-    const known = [...chips].some((chip) => chip.dataset.filter === kind);
-    const active = known ? kind : "all";
-    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === active)));
+    activeKind = chips.some((chip) => chip.dataset.filter === kind) ? kind : "all";
+    chips.forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.filter === activeKind));
+      if (chip.dataset.filter === activeKind && activeKind !== "all") chip.closest("details").open = true;
+    });
     let shown = 0;
-    document.querySelectorAll("[data-filterable] [data-kind]").forEach((row) => {
-      const match = active === "all" || row.dataset.kind === active;
-      row.hidden = !match;
+    all("[data-filterable] [data-kind]").forEach((row) => {
+      const match = (activeKind === "all" || row.dataset.kind === activeKind) && (!freeOnly.checked || row.dataset.free === "1");
+      row.parentElement.hidden = !match;
       if (match) shown += 1;
     });
-    document.querySelector("[data-empty]").hidden = shown > 0;
+    all("[data-day]").forEach((day) => { day.hidden = !all("li:not([hidden])", day).length; });
+    one("[data-empty]").hidden = shown > 0;
   }
   chips.forEach((chip) => chip.addEventListener("click", () => applyFilter(chip.dataset.filter)));
-
-  /* ---------- Membership: one or two cards ---------- */
-  document.querySelectorAll("[data-cards]").forEach((button) => button.addEventListener("click", () => {
-    const cards = button.dataset.cards;
-    document.querySelectorAll("[data-cards]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    document.querySelectorAll(`[data-${cards}]`).forEach((el) => { el.textContent = el.dataset[cards]; });
-    const select = document.getElementById("j-cards");
-    if (select) select.value = cards;
-  }));
+  freeOnly.addEventListener("change", () => applyFilter(activeKind));
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
      The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
@@ -1267,12 +1696,12 @@ main { min-block-size: 70vh; }
     field.setAttribute("aria-invalid", String(Boolean(problem)));
     return !problem;
   }
-  document.querySelectorAll("form[data-form]").forEach((form) => {
-    const fields = [...form.querySelectorAll("input[aria-describedby], textarea[aria-describedby]")];
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input[aria-describedby], textarea[aria-describedby]", form);
     fields.forEach((field) => field.addEventListener(field.type === "checkbox" ? "change" : "blur", () => checkField(field)));
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = form.querySelector("[type=submit]");
+    const button = one("[type=submit]", form);
     button.addEventListener("click", (event) => {
       event.preventDefault();
       const valid = fields.map(checkField).every(Boolean);
@@ -1281,7 +1710,7 @@ main { min-block-size: 70vh; }
       button.textContent = "Sending…";
       setTimeout(() => {
         form.hidden = true;
-        const success = form.parentElement.querySelector(`[data-success="${form.dataset.form}"]`);
+        const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
         if (success) success.hidden = false;
       }, 500);
     });
@@ -1289,6 +1718,11 @@ main { min-block-size: 70vh; }
 
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+  } catch (error) {
+    root.classList.remove("js");
+    throw error;
+  }
 })();
 </script>
 </body>

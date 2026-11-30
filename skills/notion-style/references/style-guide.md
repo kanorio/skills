@@ -1,6 +1,6 @@
 # Style guide: Notion style
 
-The look in one sentence: a warm white page, ink-black words, a few pastel blocks, and a line drawing that makes it human.
+The look in one sentence: a pure white page, short bold black headlines, blue buttons, warm gray cards, product views framed in saturated pastel panels, and chunky ink drawings with a dot of red, blue or yellow.
 
 ## Tokens
 
@@ -8,70 +8,80 @@ All values live as CSS custom properties on `:root` in `assets/template.html`, a
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | warm off-white | warm near-black | page background |
-| `--surface` | white | slightly lifted near-black | cards, inputs, dialogs |
-| `--surface-2` | soft warm gray | a step lighter | alternate sections, table heads, hover |
-| `--text` | ink | warm off-white | headings, body, illustrations |
-| `--text-muted` | warm gray | light warm gray | lead paragraphs, metadata, captions |
-| `--border` / `--border-strong` | hairline / control outline | the same roles in dark | card edges / inputs and ghost buttons |
-| `--accent` / `--accent-text` | ink / white | off-white / near-black | primary buttons, selected chips, checked boxes |
-| `--link` / `--focus` | quiet blue | lighter blue | inline links, focus rings |
-| `--tint-*` | six pastels | six deep, low-chroma tints | callouts, tags, card covers, illustration blobs |
+| `--bg` / `--surface` | pure white | near-black / a step lighter | page, app windows, white cards |
+| `--surface-2` | warm light gray | warm dark gray | gray cards, tabs, tiles, the closing band |
+| `--surface-3` | barely gray | barely lifted | big library panels, the second plan group, the sign-up backdrop |
+| `--text` / `--text-muted` | near-black / mid gray | off-white / light gray | words; muted for leads under small headings, metadata, captions |
+| `--border` / `--border-strong` | hairline / control outline | the same roles | white cards, tables, inputs |
+| `--accent` / `--accent-hover` | clear medium blue | the same blue | primary buttons, "Learn more" links, checked boxes |
+| `--accent-soft` / `--accent-soft-text` | pale blue / deep blue | deep blue / pale blue | the secondary button |
+| `--ink` / `--ink-text` | near-black / white | off-white / near-black | the "take it" button on detail pages, badges, pressed pills |
+| `--tone-*` | peach, coral, blue, teal, yellow, lilac, cream, rose | deep versions | frames behind product views, covers on cards and posts |
+| `--tint-blue`, `--tint-lilac` | almost white tints | deep tints | the featured story, the letter panel, the story hero |
+| `--spot-red`, `--spot-blue`, `--spot-yellow` | flat primaries | the same | fills inside illustrations only |
+| `--tag-*` | pale database-tag colors | deep | small tags inside product views |
 
-The accent is the ink color itself. Blue appears only for inline links and focus rings, never for buttons or large areas.
+Blue is the action color. Big areas of color come only from the `--tone-*` panels and covers; the page itself stays white.
 
 ## Typography
 
-- One family: **Inter**, variable weight, with `cv11` and `ss01` for the single-storey a and open digits.
-- Display: 800 weight, letter-spacing about -0.04em, line-height 1.02. Used once per page, for the hero headline.
-- H1 and H2: 750 to 800 weight, -0.03em. H3: 650 weight, -0.012em.
-- Body: 17px, line-height 1.6, normal letter-spacing. Lead paragraphs are a size up and muted.
-- Eyebrows above section titles: 14px, 600 weight, muted, sentence case. No all-caps labels.
-- Headlines are short statements with a period: "Write clearly. One page at a time." Never two sentences in a heading unless both are under five words.
+- **Inter** for everything on screen (variable weight, `cv11` and `ss01`). Headlines are **700**, tight and short:
+  - Display 64px, letter-spacing -0.033em, line-height 1.0 (page heroes).
+  - H1 54px, -0.035em, 1.04 (article titles, list titles like "Stories").
+  - H2 42px, -0.036em, 1.14 (section titles, detail page titles).
+  - H3 22px, -0.011em; a 26px variant (`.h3-lg`) for panel and group titles.
+  - Card titles 15 to 18px at 600.
+- Lead paragraphs are 20px with line-height 1.4. Body is 16px with line-height 1.5. Metadata is 12px.
+- **Newsreader** (a serif) for quotes and long reading: pull quotes at 32px, quote cards at 18px, the footer line at 16px, article and story body text at 20px with line-height 1.55 in a 700px column. Headings inside articles stay in the sans.
+- Eyebrows are small and sentence case: 14px at 600 in the text color, or a 22px muted line above an about page title. Tiny all-caps labels are only for utility text such as "Share this post".
+- Headlines are statements, often with a period: "Write clearly. One page at a time." No exclamation marks.
 
 ## Spacing, layout and radius
 
-- Page width 1120px with a fluid gutter; long-form text sits in a 680px column.
-- Sections breathe: 64 to 120px of vertical padding. Alternate the page background with `--surface-2` to separate sections instead of drawing lines.
-- Section heads are left-aligned by default; center them only for quotes, FAQ and the closing call to action.
-- Radius: 8px for buttons, inputs and icons tiles; 12px for cards and callouts; 14px for the document card.
-- Grids: three columns of cards on desktop, two on tablets, one on phones.
+- Two page widths: 1040px for product-style pages (home, teams, about, changelog) and 1252px for list pages (library, journal, pricing, stories) and the footer. The header spans up to 1376px. Long text sits in a 700px column.
+- Sections are far apart: about 144px at desktop. White space separates them; the only full-width color is the gray closing band.
+- Radius: 8px for buttons, inputs, tabs inside cards; 12px for cards and plan groups; 16px for frames and big panels; 6px for cover images and previews; pills are fully round.
+- Grids: four tabs or tiles, three cards, two posts per row on desktop; two then one on smaller screens.
 
 ## Surfaces and depth
 
-- Cards are white (`--surface`) with a hairline border and almost no shadow.
-- Only the document card and dialogs get the soft overlay shadow.
-- Pastel tints are always flat fills. No gradients, no glass, no blur except the sticky header.
+- Gray cards (`--surface-2`) have no border and no shadow. White cards have a 1px hairline and no shadow.
+- Only app windows (a soft drop shadow), the dropdown and the sign-up card (the overlay shadow) float.
+- Pastel tones are flat color with a fine grain on product frames (an original SVG noise at low opacity). No gradients, no glass, no blur.
 
 ## Signature elements
 
-These make the style recognizable. Keep at least three on every page.
+These make the style recognizable. Keep at least four on every page.
 
-1. **Callout blocks.** A pastel rectangle, a small white icon tile on the left (36px, 8px radius, hairline shadow), a short bold title and one muted sentence. They group ideas the way a note groups thoughts.
-2. **The document card.** A product view drawn as a page: a thin bar with three dots, a pastel cover strip, a big bold page title, tag pills, a callout, gray placeholder lines and a toggle row. Use it to show any product, lesson or note without a screenshot.
-3. **Line illustrations.** Single-weight ink lines with round caps and a slight hand-drawn wobble, one pastel blob behind. They follow the text color, so they invert in dark mode. See `images.md`.
-4. **Ink buttons.** The primary button is a solid ink rectangle with white text; the secondary is a hairline outline. One primary button per view section.
-5. **Pastel tags.** Rounded pills in a tint with ink text, for levels, categories and small labels.
-6. **Toggles and checkboxes.** FAQ and curriculum rows open like toggle lists, with a chevron that turns 90 degrees. Checklists use square boxes; done items are filled with ink.
+1. **The three-part header.** Text links on the left, the brand mark alone in the middle, Pricing, a quiet link, the theme toggle and one small blue button on the right. A white dropdown panel with three link columns opens from "Resources". On phones it becomes a full-screen menu with big bold links and the buttons stacked at the bottom.
+2. **Blue buttons in three tiers.** Solid blue primary, pale blue secondary with deep blue text, white with a hairline for the third choice. 48px in heroes, 36px in cards and the header, 8px radius. An ink button is the "take it" action on detail pages (Start the course, Get started on a team plan).
+3. **Framed product views.** A white app window (three dots, a breadcrumb, a sidebar, a page with an icon, a bold title, properties with colored tags, a callout, a checklist) set inside a saturated pastel panel with 16px corners, cropped at the bottom edge.
+4. **Chunky ink drawings.** Thick black outlines, solid black hair and shadows, paper-white fills, and one or two flat spot colors (red, blue, yellow). People are simple figures with dot eyes. See `images.md`.
+5. **Serif quotes.** Customer and reader words are always in the serif: a big centered pull quote with the organisation as bold type above the name, or gray quote cards.
+6. **Warm gray cards.** Feature cards, stat cards with big bold numbers, quote cards, tabs and topic tiles all share the same gray fill and 12px corners.
+7. **Cover cards.** On list pages the cover sits on top with its own 6px corners and the words sit underneath with no box around them. Library items show a small white page preview (title, tags, a checklist) on a pale tone; journal and story covers show a drawing that fills about two thirds of the cover height on a saturated tone.
+8. **Bold type logo row.** Customer names set as black type in different weights and styles. Never draw fake logos.
 
 ## Components
 
-- **Header:** brand mark and name, four quiet links, theme toggle, "Log in" as a quiet button and one ink button. It becomes a right-side sheet on narrow screens. A hairline appears under it after scrolling.
-- **Hero:** tag pill linking to the newest thing, display headline, one muted lead paragraph, an ink and a ghost button, a small note under them, and an illustration on the right (above on phones).
-- **Logo row:** customer or reader names set as type in different weights and styles, muted. Do not draw fake logos.
-- **Cards:** a pastel cover with a small illustration, a tag, an H3 title, one muted sentence and a metadata line pushed to the bottom.
-- **Quotes:** white cards, the quote first in 17px, then an initials avatar in a tint with name and role.
-- **Letter block:** a large yellow callout with an inline email form and a small illustration.
-- **Pricing:** a pill switch for the billing period, then plan cards; the featured plan has an ink border, the overlay shadow and a yellow "Most popular" tag on its title row.
-- **Forms:** labels above fields, 44px inputs with the strong border, a blue focus ring, the error text under the field, and a green success callout that replaces the form.
+- **Header:** see signature 1. A hairline appears under it after scrolling.
+- **Center hero (home, stories):** display headline centered, a 20px lead, a blue and a pale blue button, a small note, then a framed product view.
+- **Split hero (teams):** eyebrow, display headline, lead and buttons on the left; a large drawing on the right.
+- **Tabs:** four gray cards with a blue icon, a bold label and a short line. The selected one turns white with a hairline, and the framed view below changes.
+- **Section heads:** on product-style pages, H2 and one muted line on the left, an optional blue "Learn more" link, a small drawing on the right. On list sections (cards, more like this), the H2 sits left and a small bold ink "see all" link with a filled circle arrow sits on the right (`.link-all`).
+- **Questions and answers:** a left-aligned H2 "Questions & answers", rows divided by hairlines, a plus that turns into a cross when open.
+- **Closing band:** full-width gray, centered H1 or H2, one or two buttons.
+- **Footer:** the mark and wordmark with a serif line under it, four columns with small gray headings, a copyright line and a round "Back to top" pill.
+- **Forms:** small gray labels above 44px inputs, a blue focus ring, the error under the field with its space reserved, a full-width blue submit on contact and sign-up forms, and a green success message that replaces the form.
 
 ## Do and don't
 
-- Do let white space separate things. Don't add dividers between every block.
-- Do keep one pastel per block. Don't mix two tints inside one element.
-- Do write short headlines with periods. Don't use exclamation marks or ALL CAPS headlines.
-- Do use initials avatars. Don't use stock photos of people.
-- Do keep icons at 20px with round caps. Don't use emoji, filled icon sets or icon fonts.
+- Do use blue for the main action and keep one primary button per group. Don't make every button ink black.
+- On pricing, only the recommended plan gets a solid button, in ink; the other plans use gray or white buttons. Never two solid colors in one row.
+- Do put product views inside a pastel panel. Don't float them on the white page with a big shadow.
+- Do set quotes in the serif. Don't set headlines in it.
+- Do let white space separate sections. Don't add dividers between every block; hairlines belong to tables, lists and questions.
+- Do keep icons at 16 to 20px with round caps, colored blue (sometimes red) in cards. Don't use emoji, icon fonts or filled icon sets.
 - Don't add gradients, neon accents, glassmorphism or heavy shadows; they belong to other styles.
 
 ## Voice

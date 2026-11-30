@@ -4,6 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
+- **Archivo**: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 - **Figtree**: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 ```text

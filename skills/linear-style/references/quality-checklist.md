@@ -4,49 +4,50 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The site opens in dark; the light theme is complete behind the toggle.
-- [ ] At least four signature elements are on the home page: glow, gradient headlines, product window, hairlines with top highlights, monospace details, faint grid.
-- [ ] One glow per screen, never behind paragraphs.
-- [ ] Violet appears only as light, thin rules, chips and charts; buttons are white (dark theme) or ink (light theme).
-- [ ] Headlines are 600 weight with tight tracking and the gradient; H3s are plain.
+- [ ] The site opens in dark; the light theme is complete behind the toggle, and art plates stay dark in it.
+- [ ] At least five signature elements are on the home page: product window on a lit floor, left-aligned two-line headlines, hairline columns, pill buttons, line-art figures, two-column section heads with vignettes, the changelog timeline, tinted quote cards.
+- [ ] Headlines of 40px and up are weight 540 with -0.03em tracking, smaller titles 510, all in plain color; the hero is left-aligned; only the call to action and story or article heads are centered.
+- [ ] No colored glows, gradient text or colored section backgrounds; color appears only in small interface details, the "now" dot, quote cards and customer tiles.
+- [ ] Every button is a pill: light-gray primary, translucent secondary.
+- [ ] Monospace appears only in figure labels, dates, tags, numbered lists and IDs.
 - [ ] Copy is short and concrete, without hype, lorem ipsum or em dashes.
 
 ## Product visuals
 
-- [ ] The product window shows this product's own objects, names, states and timestamps.
-- [ ] Bento vignettes are small pieces of the same interface, not generic icons.
+- [ ] The product window shows this product's own objects, names, states and IDs.
+- [ ] Vignettes are pieces of the same interface, fading at the edges.
+- [ ] Line art uses one thin stroke, shows the product's own things, and has no striped circles or emblem-like marks.
 - [ ] Charts are drawn from data in SVG and follow the theme.
-- [ ] The window collapses cleanly at 1000px and 680px.
 
 ## Motion
 
-- [ ] Reveals rise, fade and un-blur once; the window settles flat once; only the caret loops.
-- [ ] With reduced motion, everything is static and flat, and the caret does not blink.
-- [ ] Content is visible and flat with JavaScript turned off.
+- [ ] Views fade up once on load; sections fade up once on scroll; only the caret loops.
+- [ ] With reduced motion, everything is static and the caret does not blink.
+- [ ] Content is visible with JavaScript turned off, and a script error never blanks the page.
 
 ## Completeness and interactions
 
 - [ ] Every nav, footer and in-page link reaches a view, a section or a real page; the 404 view catches the rest.
-- [ ] The mobile menu opens, traps focus, and closes with Escape, the close button and a link.
-- [ ] The theme toggle remembers the choice.
-- [ ] Code tabs switch, and the copy button copies the visible tab or explains when the clipboard is blocked.
-- [ ] The billing switch updates every price and period line; `?plan=` links set the featured plan and the sign-up plan.
-- [ ] Every form shows an error under each invalid field, a sending state and a success message.
+- [ ] The mobile menu opens full screen, closes with Escape, the close button and any link.
+- [ ] The header toggle and the footer switch change the theme together and remember the choice.
+- [ ] The billing switch updates every price; `?plan=` links set the featured plan and the sign-up plan.
+- [ ] Filter tabs, search fields and "Load more" work and show an empty state.
+- [ ] Every form shows an error under each invalid field without moving the button, a sending state and a success message.
 - [ ] Document titles change per view.
 
 ## Responsiveness
 
-- [ ] Checked at 1440, 1024, 768, 390 and 360 px.
-- [ ] No horizontal scrolling at any width; the comparison table scrolls inside its own container.
-- [ ] Bento goes from six columns to two to one; steps stack with hairlines between them.
+- [ ] Checked at 1440, 1024, 768, 390 and 360 px; the header never wraps.
+- [ ] No horizontal scrolling at any width; the comparison table scrolls inside its own container; the product window is cropped by its stage.
+- [ ] Hairline columns stack cleanly; figures become a horizontal scroller on phones.
 - [ ] Touch targets are at least 44px on phones.
 
 ## Accessibility
 
 - [ ] Landmarks: header, nav, main, footer; one `h1` per view.
-- [ ] Contrast meets WCAG 2.2 AA in both themes, including faint labels on surfaces and gradient headline ends.
+- [ ] Contrast meets WCAG 2.2 AA in both themes, including faint labels and dark text on tinted cards.
 - [ ] Focus rings are visible on every interactive element.
-- [ ] Form fields have labels; errors are linked with `aria-describedby`; tabs use `role="tab"` and `aria-selected`.
+- [ ] Form fields have labels; errors are linked with `aria-describedby`; switches use `role="switch"` and `aria-checked`; filter tabs use `aria-pressed`.
 
 ## Performance and sandbox
 

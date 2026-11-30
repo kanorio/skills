@@ -14,10 +14,12 @@ The interface is black, grey and one green, so the cover art carries every other
 
 | Role | Ratio | Template files | Notes |
 |---|---|---|---|
-| Show, episode, release, session cover | 1:1, at least 600 by 600 for production | `images/second-chorus.svg`, `lamplight.svg`, `field-static.svg`, `low-orbit.svg`, `pantry-tapes.svg`, `weather-for-two.svg`, `glasshouse-summer.svg`, `ferry-lights.svg`, `live-room.svg` | Episodes reuse the show cover unless the user has episode art. |
+| Show, episode, release, session cover | 1:1, at least 600 by 600 for production | `images/second-chorus.svg`, `lamplight.svg`, `field-static.svg`, `low-orbit.svg`, `pantry-tapes.svg`, `weather-for-two.svg`, `paper-boats.svg`, `salt-window.svg`, `glasshouse-summer.svg`, `ferry-lights.svg`, `live-room.svg` | Episodes reuse the show cover unless the user has episode art. |
 | Hero disc | 1:1, shown as a circle | the newest cover | Keep the subject away from the corners; the circle cuts them. |
 | Host and artist portraits | 1:1, shown as a circle | `images/host-*.svg`, `images/artist-*.svg` | A band can be one group portrait. |
 | Studio or place | 21:9 | `images/studio.svg` | About page only. |
+| Membership hero | 1:1, shown as a large circle | `images/members-room.svg` | Keep the subject in the left two thirds: the circle bleeds off the right edge and the headline overlaps its left side. No marks or swooshes on it. |
+| Artist picture | 5:2, at least 1600 by 640 | `images/ines-stage.svg` | The artist page top and its About card. Keep the face or subject in the right half; the name sits over the lower left, so that corner stays dark and calm. |
 | Favicon and Open Graph | 64px and 1200 by 630 | `illustrations/mark.svg`, `illustrations/og.svg` | Export the Open Graph image as PNG for production; social networks do not render SVG. |
 
 Every `<img>` has `alt` (empty when a title next to it already names it), `width` and `height`. Do not lazy-load covers in the first two screens; rails scroll sideways and lazy images inside them can stay blank.
