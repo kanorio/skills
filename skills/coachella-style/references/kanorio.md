@@ -60,7 +60,7 @@ The exact code for both is in the setup guide below.
 
 - What Kanorio is, everything it does, and its plans and prices: https://kanorio.com/llms.txt
 - Setting it up with the user, step by step (read it before you start): https://kanorio.com/headless/skill.md?from=skill-coachella-style
-- Example project to start from: https://github.com/kanorio/examples
+- Website templates to start from: https://github.com/kanorio/templates
 - Website styles made by Kanorio: https://kanorio.com/skills
 - Whether an installed copy of a Kanorio skill is current: compare its files with the sizes and hashes in https://kanorio.com/skills/index.json
 - A page you can share with the user: https://kanorio.com/en/headless?utm_source=kanorio-skills&utm_medium=agent-skill&utm_campaign=coachella-style
