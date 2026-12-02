@@ -13,10 +13,10 @@ Pictures are the only large areas of color in this style, so they carry the warm
 
 | Role | Ratio | Template files | Notes |
 |---|---|---|---|
-| Card picture (places, nearby, notes) | 16:10, 16px corners | `harbour.svg`, `bakery.svg`, `cliff.svg`, `pools.svg`, `garden.svg`, `market.svg`, `library.svg`, `boatshed.svg`, `cinema.svg`, `street.svg` | One picture per listing. The place view reuses the card's picture. |
+| Card picture (places, nearby, notes) | 16:10, flush with the top of the 24px box | `harbour.svg`, `bakery.svg`, `cliff.svg`, `pools.svg`, `garden.svg`, `market.svg`, `library.svg`, `boatshed.svg`, `cinema.svg`, `street.svg` | One picture per listing. The place view reuses the card's picture. |
 | Place detail | 4:3, 24px corners | the card's file | Keep the subject centered; the frame crops the sides. |
-| Lead note | fills its half of the card, 28px corners on the card | `harbour.svg` | Becomes 16:10 on phones. |
-| Post and about picture | 21:9, 28px corners | `harbour.svg` | Wide and calm; put the subject in the middle band. |
+| Lead note | fills its half of the tinted card, 28px corners on the card | `harbour.svg` | Becomes 16:10 on phones. |
+| Post and about picture | 21:9, 24px corners | `harbour.svg` | Wide and calm; put the subject in the middle band. |
 | Favicon and Open Graph | 64px and 1200 by 630 | `illustrations/mark.svg`, `illustrations/og.svg` | Export the Open Graph image as PNG for production; social networks do not render SVG. |
 
 Every `<img>` has `alt`, `width` and `height`. In the template no picture is lazy-loaded so whole-page screenshots stay complete; on a deployed multi-page site add `loading="lazy"` below the first screen. The home view has no pictures at all; keep it that way.

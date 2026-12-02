@@ -4,7 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Figtree**: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+- **Inter**: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

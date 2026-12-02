@@ -7,6 +7,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 - **Crimson Pro**: Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
 - **Fragment Mono**: Copyright 2022 The Fragment-Mono Project Authors (https://github.com/weiweihuanghuang/fragment-mono)
 - **Hanken Grotesk**: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+- **Pinyon Script**: Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

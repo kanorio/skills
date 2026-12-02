@@ -6,6 +6,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 - **Brygada 1918**: Copyright 2020 The Brygada 1918 Project Authors (https://github.com/kosmynkab/Brygada-1918)
 - **Cabin**: Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin)
+- **Poiret One**: Copyright 2011 The Poiret One Project Authors (https://github.com/alexeiva/poiretone)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

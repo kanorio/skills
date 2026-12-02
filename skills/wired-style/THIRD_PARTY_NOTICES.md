@@ -4,6 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
+- **Hanken Grotesk**: Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
 - **Newsreader**: Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 - **Sofia Sans Extra Condensed**: Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
 

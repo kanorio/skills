@@ -4,7 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Nunito**: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+- **Lexend**: Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

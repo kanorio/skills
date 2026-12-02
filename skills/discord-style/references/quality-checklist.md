@@ -4,12 +4,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] Night sky by default whatever the system setting; the day sky is complete behind the toggle and remembered.
+- [ ] Night sky by default whatever the system setting; the day sky is complete behind the toggle and remembered. Inner pages open under a full-width blurple sky with sparkles that fades to black, with blurple rising into the footer (magenta to purple on the plans page); posts and patch notes open on lavender paper; the 404 is white.
 - [ ] The home page has all seven signature elements: sky with sparkles, double frames, floating toys, wide heavy titles, the hero with centred buttons, the word marquee, and the finale over the footer wordmark.
-- [ ] Every frame, card, row and panel is glass with huge corners (64px frames, 44px media, 28px cards); buttons are rounded rectangles, never full pills.
+- [ ] Frames, cards, rows and panels are glass with huge corners (64px frames, 44px media, 56px plans, 28px cards); directory tiles are solid with 12px corners, jobs and timeline cards solid with 48px; buttons are 12px rounded rectangles, only the small header button is rounder.
 - [ ] Frames alternate sides down the page; one toy at most peeks over each frame.
-- [ ] Colour lives in media panels, date tiles, tags and toys; the page itself is always the sky.
-- [ ] Headlines are short, Unbounded, sentence case; only the finale is uppercase.
+- [ ] Colour lives in media panels, date tiles, number tiles, plan and closing panels, tags and toys; the page itself is the sky, space or paper.
+- [ ] Page and section titles are short, Unbounded 800 and uppercase; article and patch-note titles switch to Manrope in sentence case.
 - [ ] Copy is friendly and plain, with no hype, no exclamation marks outside the finale, no emoji and no lorem ipsum.
 
 ## Images

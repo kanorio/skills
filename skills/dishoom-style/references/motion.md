@@ -25,8 +25,9 @@ Pictures settle over 1.8s (2.8s for the hero), slower than the text around them.
 | Day cards | the picture scales to 1.04 under the plate | hover |
 | Arrow links | the arrow slides 6px right | hover |
 | Nav links | a hairline grows under the text, and stays on the current section | hover, current page |
-| Buttons and chips | fill with ink (teal for solid buttons) | hover, pressed |
-| FAQ | the plus turns into a cross | open |
+| Buttons and chips | fill with ink (slate for solid buttons) | hover, pressed |
+| Header over a photograph | turns from transparent to paper | the page scrolls past 24px |
+| Accordion rows | the round chevron turns over | open |
 | Menu sheet | fades in | open |
 
 Nothing loops: no carousels, no parallax, no marquees, no autoplaying video, no animated steam.

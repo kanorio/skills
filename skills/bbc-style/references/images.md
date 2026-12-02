@@ -19,10 +19,14 @@ The template's pictures are original placeholder illustrations drawn in that lan
 |---|---|---|---|---|
 | Lead story | 16:9 | 1600 x 900 | `.lead .media` | The strongest news picture of the day, with a credit. |
 | Article hero | 16:9 | 2000 x 1125 | `.art-hero` | Same picture as the lead when they match; caption under it, credit on it. |
-| Cards, section pages, watch | 16:9 | 1200 x 675 | `.card .media`, `.sec-lead .media`, `.player` | Video and audio cards add a `.badge` with the duration. |
+| Cards, section pages, watch, dated lists | 16:9 | 1200 x 675 | `.card .media`, `.sec-lead .media`, `.player`, `.tlist .media`, `.hits .media` | Video and audio cards add a `.badge` with the duration. |
+| Promo and newsletter band | 16:9 | 1600 x 900 | `.pfeat .media`, `.nl-band .media` | The newsletter band fades the picture into the dark box on its left. |
+| Weather head | 16:9 | 2000 x 1125 | `.wx-bg` | A wide view of the town, darkened so white text reads on it. |
+| Newsletter rows | 16:9 | 640 x 360 | `.nl .media` | One picture per newsletter; illustrations work as well as photographs. |
 | Inline figure | 16:9 | 1280 x 720 | `.prose figure` | A second picture or a video inside the text, with a caption. |
 | Live header | 16:9 | 1200 x 675 | `.live-top .media` | A picture from today, credited. |
-| People | none | none | `.avatar` | Initials in a circle. Use real portraits (square, cropped to a circle) only when the user supplies them. |
+| People | none | none | `.avatar`, `.au-plate` | Initials in a circle, or on a square colored plate on author pages. Use real portraits only when the user supplies them. |
+| Team crests | none | none | `.crest` | Two club colors cut on the diagonal into a shield. Use real crests only with the club's permission. |
 | Podcast covers | 1:1 | none | `.cover` | Type on a single deep color (`--c`); no picture needed. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The wordmark plate on white and one line. Export as PNG for production. |
 

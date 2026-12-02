@@ -5,7 +5,7 @@ The interface is white, grey and ink, so the thumbnails bring every color on the
 ## The image language
 
 - **One subject, centred, on one color.** The sample uses overhead flat-lay illustrations: a dish, a pan or a board seen from above, on a saturated backdrop with a faint dot texture and a hard offset shadow under the object. Each video owns one backdrop color, so a shelf reads as a row of distinct tiles.
-- **Built to crop.** The subject sits in the middle third. The same 16:9 file fills the card, the player poster, the "Up next" row, the course cover and the 9:16 clip tile (`object-fit: cover`), so a vertical crop still shows the subject.
+- **Built to crop.** The subject sits in the middle third. The same 16:9 file fills the card, the player poster, the related rows, the course cover and the 9:16 clip tile (`object-fit: cover`), so a vertical crop still shows the subject.
 - **No text inside pictures.** Titles, durations, badges and counts are HTML on top of or under the picture; a real channel that uses lettering on its thumbnails can keep it, but the template's pictures stay clean.
 - **No real platforms, people or brands.** Never draw another video service's logo, play button or interface into a thumbnail, and never use real people's faces without permission.
 
@@ -14,7 +14,7 @@ The interface is white, grey and ink, so the thumbnails bring every color on the
 | Role | Ratio | Template files | Notes |
 |---|---|---|---|
 | Video thumbnail and player poster | 16:9 | one per video in `images/` (`soup.svg`, `curry.svg`, `sourdough.svg`…) | 1280 by 720 is enough; the poster can be a frame from the video. |
-| Clip | 9:16 tile, cropped from the 16:9 file | the same files | For real clips, export a 1080 by 1920 cover instead. |
+| Clip tile and clip player | 9:16, cropped from the 16:9 file | the same files | The player shows the clip tall, edge to edge on phones. For real clips, export a 1080 by 1920 cover instead. |
 | Channel banner | 6.15:1 desktop, 4:1 phones | `banner.svg` | Keep anything important in the middle 60 percent. |
 | Channel avatar | 1:1, shown round | `avatar.svg` | The logo or the creator's face, centred with room around it. |
 | Course cover | 16:9 | reuses a video file | Shown in the course card and in the tinted panel. |

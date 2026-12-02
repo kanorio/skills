@@ -8,7 +8,7 @@ Two kinds of picture carry this style: **soft 3D toys** that float around the co
 - Soft volume: a radial gradient from a pale highlight (upper left) to a saturated middle and a deep shadow colour, plus one white highlight blob. No outlines, no hard drop shadows.
 - Palette: blurple and lavender, candy pink, mint, sunshine yellow, sky blue. Two or three colours per toy.
 - Faces are optional and tiny (two dark ovals, a small smile, pink cheeks). Never draw a real character or someone else's mascot.
-- Sizes: 90 to 150px beside content, 120px peeking over frames, 52 to 132px in the finale lineup. Far toys are larger, blurred and faded (`.toy.far`).
+- Sizes: 90 to 150px beside content, 120px peeking over frames and on closing panels, 52 to 132px in the finale lineup, 42px inside icon tiles. Far toys are larger, blurred and faded (`.toy.far`).
 
 ## Key art and screens
 
@@ -21,6 +21,8 @@ Two kinds of picture carry this style: **soft 3D toys** that float around the co
 | Role | Ratio | Template files | Notes |
 |---|---|---|---|
 | Hero screen | 16:10 | `images/comet-picnic.svg` | The flagship product, event or community moment. |
+| Directory banners and icon tiles | 2:1 banner cropped from the art; a toy in a 54px gradient tile | the game art and the toys | One banner and one icon per item. |
+| Wide art (featured post, article head) | 16:10 picture centred in a 5:2 panel | `images/deep-sky-diner.svg` | The panel glows around the picture; 16:11 on phones. |
 | Frame media and card thumbnails | 16:10 inside 4:3 panels | `images/lantern-hop.svg`, `snailpost.svg`, `deep-sky-diner.svg`, `pebble-pals.svg`, `orbit-knit.svg` | One per game, post or event. |
 | Story picture | 16:10, fills the panel | `images/studio.svg` | About page. |
 | Toys | 1:1, transparent | `illustrations/planet.svg`, `cube.svg`, `star.svg`, `pad.svg`, `mushroom.svg`, `heart.svg`, `coin.svg`, `gem.svg`, `moth.svg` | Decorative: `alt=""`. |

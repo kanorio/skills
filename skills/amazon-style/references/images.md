@@ -1,6 +1,6 @@
 # Images
 
-This style is sold by product pictures, not by mood photography. Every product is shown the same way, cut out on an even light ground, so a grid of twenty items reads as one tidy shelf. Colour bands carry the promotions with product cut-outs on them; there are no full-bleed lifestyle photos behind text.
+This style is sold by product pictures, not by mood photography. Every product is shown the same way, cut out on an even light ground, so a grid of twenty items reads as one tidy shelf. Hero cards, colour strips and banners carry the promotions with product cut-outs on them. A brand store banner may use one lifestyle photo with the maker's name and a line over it; nowhere else does text sit on a photo.
 
 ## Product pictures
 
@@ -20,7 +20,7 @@ Put one image per product in the `#photos` holder, before `<header>`:
 </div>
 ```
 
-`art()` then uses that file in every card, the product page, the cart and the added panel, and `scripts/inline.mjs` embeds it when making a single file. Static spots that draw art directly (the hero slides, the quad boxes, the promo band, the orders page) are edited by hand: swap the `<svg><use href="#art-…"></svg>` for an `<img>` with `width`, `height` and `alt`.
+`art()` then uses that file in every card, the product page, the cart and the added panel, and `scripts/inline.mjs` embeds it when making a single file. Static spots that draw art directly (the hero cards, the quad boxes, the colour banner, the perk circles, the orders page) are edited by hand: swap the `<svg><use href="#art-…"></svg>` for an `<img>` with `width`, `height` and `alt`.
 
 ## Slots and ratios
 
@@ -28,8 +28,8 @@ Put one image per product in the `#photos` holder, before `<header>`:
 |---|---|---|---|
 | Product tile, gallery stage, cart line | 1:1 | 1200 × 1200 transparent PNG or WebP, or white JPEG | Product fills about 80 percent of the frame |
 | Gallery views | 1:1 | 3 per product: front, back or side, a close-up of the best detail | The template fakes them with a mirror and a zoom |
-| Promotion band art | each item 1:1 | the same product cut-outs | Two or three side by side, grounded on the band |
-| Promo band, about band | 1:1 cut-outs | | One to two items |
+| Hero card art | each item 1:1 | the same product cut-outs | One or two standing at the bottom of the card |
+| Colour banner, about band, store banner, perk circles | 1:1 cut-outs | | One to three items |
 | Department tiles in quad boxes | 1:1 | a representative product per department | Same treatment as products |
 | Open Graph (`illustrations/og.svg`) | 1200 × 630 | | Mark and a calm block layout |
 

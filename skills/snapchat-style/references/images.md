@@ -20,6 +20,8 @@ The story cards are the design: tall, saturated, close-up photographs that look 
 | Viewer | 9:16, cropped and pushed in per snap | the same file | `#v-img` | Pick pictures that survive a 1.3x crop low and to the left. |
 | Night card | 4:5, cropped | the same file | `.night .media img` | Descriptive alt; the date chip covers the top left corner. |
 | Product | 4:5 | 720 x 900 | `.prod img`, `#i-img` | One object on a soft single-colour sweep, centred, a soft shadow below. |
+| Profile tile | 9:16, cropped | the story files | `.snapt img` | Copied from the person's story tiles; the alt is the story's title. |
+| App phone | 9:18, cropped | a story file | `.phone img` | A calm, dark picture: a glass ticket covers the lower fifth. |
 | About strip | 4:5, three in a row | the story files | `.strip img` | Three different moods. |
 | Visit map | 4:5 or wider | 720 x 1260 | `.visit img` | A drawn map with a pin, or a photo of the entrance. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | White, the mark, the H1 in heavy type, a yellow pill and four tall coloured cards. Export as PNG for production. |
@@ -49,4 +51,4 @@ Never hotlink stock photos, and never use photographs, logos or artwork from a r
 ## Mark, avatars and favicon
 
 - The mark (`#mark` in the sprite, `illustrations/mark.svg`) is a 36px yellow circle with one simple black shape. If the brand has a logo, put its SVG in `.brand` at the same size and keep the circle only if it fits the logo. The wordmark (`.brand span`) is hidden by default and can be shown when the mark alone is not recognisable.
-- People are initials in a coloured circle (`.av[data-u]`, colours in `--av-*`); on About they get a yellow ring. Use real portraits only when the user supplies them; keep them round.
+- People are flat cartoon faces (`#face-*` symbols in the sprite) in a coloured circle (`.av[data-u]`, colours in `--av-*`); on About they get a yellow ring. Draw new faces the same way: flat fills, no shading, dot eyes, one accessory; never copy another app's avatar style. Use real portraits only when the user supplies them; keep them round.

@@ -4,13 +4,13 @@ Walk this list before delivering. Every item is a yes or no.
 
 ## Visual
 
-- [ ] The home hero is a split screen: headline with one gradient phrase and the fan of three story cards on one side, a hairline, the form panel on the other (stacked below 900px).
-- [ ] Headlines are weight 500 with tight spacing; exactly one gradient phrase per screen.
-- [ ] The gradient appears only on rings, the mark, step numbers, the success tick, the nav dot and that phrase.
-- [ ] Every face and highlight sits in a gradient ring with a page-coloured gap; watched highlights turn grey.
-- [ ] The grid is three columns of 4:5 photographs, 4px apart, with square corners, at every width.
-- [ ] One blue button per screen; other actions are grey or outlined.
-- [ ] Stickers appear only in the hero fan.
+- [ ] The home hero is a split screen: a regular-weight headline with one gradient phrase and the fan of three story cards on one side, a hairline, the form panel on the other (stacked below 900px).
+- [ ] The type scale holds: the big headline 40px at most and weight 400, titles 24px bold, interface text 14px, meta 12px grey; no tracked capitals.
+- [ ] The gradient appears only on story rings, the mark, step numbers, the success tick and the phrase in a `.display` headline.
+- [ ] Faces with a story sit in a gradient ring with a page-coloured gap and turn grey once watched; highlights have a thin grey ring; other faces are plain circles.
+- [ ] The grid is three columns of 3:4 photographs, 2px apart, with square corners, at every width.
+- [ ] Buttons follow the three shapes: 8px app buttons, 12px calls to action, pills in sign-up style forms; one filled blue per group.
+- [ ] Stickers appear in the hero fan and at most once in a prompt or empty state.
 - [ ] Both themes are complete: rings keep a gap the colour of the page, prints keep their paper, text and lines are readable.
 
 ## Pictures
@@ -30,6 +30,7 @@ Walk this list before delivering. Every item is a yes or no.
 ## Completeness and interaction
 
 - [ ] Every link reaches a view, a section ID or a real page; there is no `href="#"`.
+- [ ] Follow and the footer link open the join prompt; it closes with its X, "Not now", Escape and any route change.
 - [ ] Highlights open the viewer; "Open the photograph" goes to the post.
 - [ ] Work: the series chips filter with counts, the tabs switch with clicks and arrow keys, the counts come from the data.
 - [ ] Post: like, save, share, previous and next, and "Ask about this photograph" opening Contact with the title.
@@ -42,7 +43,7 @@ Walk this list before delivering. Every item is a yes or no.
 ## Responsive
 
 - [ ] 1440, 1024, 768 and 390 px wide: the header never wraps, nothing scrolls sideways (`document.documentElement.scrollWidth <= innerWidth` in a normal, non-mobile 390 window).
-- [ ] At 390 the hero stacks, the fan keeps all three cards, the grid stays three columns, walk cards scroll sideways, the post panel folds around the photograph.
+- [ ] At 390 the hero stacks, the fan keeps all three cards, the grid stays three columns, walk cards and journal cards scroll sideways, the post panel folds around the photograph, the tab bar sits at the bottom and covers nothing at the end of the page.
 - [ ] Touch targets are at least 44 by 44 px.
 
 ## Accessibility

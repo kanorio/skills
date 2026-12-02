@@ -20,8 +20,9 @@ Motion here is short and functional: things appear where you expect them, shadow
 | Search box | hairline border gives way to a soft shadow | hover and focus |
 | Suggestion list | fades in under the box; the box squares its lower corners | typing |
 | Chips, quiet buttons, toggles | background, border or a faint shadow changes | hover, press |
-| Question chevron | turns 180 degrees | opening a question |
-| Menu sheet | drops 16px from the top and fades in (`@keyframes drop`) | opening the menu |
+| Question and footer chevrons | turn 180 degrees | opening a question, unfolding a footer column on phones |
+| Floating label | moves up onto the field's border and shrinks to 12px | focusing or filling a field |
+| Menu drawer | slides in from the left edge (`@keyframes slide`) | opening the menu |
 | Success panel and toast | rise and fade in | sending a form, saving, copying |
 
 Entrance effects use `@keyframes`, not transitions: a class added during the first load does not start a transition, but it does start an animation.

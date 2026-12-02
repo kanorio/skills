@@ -5,12 +5,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The home page's first screen holds only the wordmark, the pill search box, two quiet grey buttons, one line of small links, the corner utility links and the footer bar. No pictures, cards or marketing copy.
-- [ ] On home the header has no logo; inner pages show the mark and wordmark on the left and a tab row with a blue indicator under the current page.
-- [ ] One filled blue pill per screen (the header action), plus at most the submit button of a form. Other actions are quiet grey, tonal or text links.
-- [ ] Color is limited to the blue, the pale tonal blue and the small category dots; no gradients, colored sections or colored headings.
-- [ ] Headlines are Gantari 400, centered on index pages, never bold; titles of cards and panels are 500.
-- [ ] Panels are pale blue-grey with 24px corners and white icon wells; cards have no box or shadow.
-- [ ] The footer is the grey bar with the place line on top and small links below.
+- [ ] On home the header has no logo; inner pages show the mark, wordmark and section word on the left and a tab row where the current tab is blue over a blue indicator.
+- [ ] At most one filled blue pill per section (the header action, a section's main action or a form's submit); next to it only tonal or outlined pills and text links.
+- [ ] Color is the blue, the pale tonal blue, the four tints on feature cards (text in the matching ink) and the small category dots; no gradients, no colored headings on white, the post band is the only tinted full-width area.
+- [ ] Headlines and card titles are Gantari 400, never bold; index intros are centered, the post headline is left-aligned.
+- [ ] Listing and note cards are grey 24px boxes with the picture on top; panels are pale with white icon wells; no card has a shadow at rest.
+- [ ] Fields are 56px with 4px corners and floating labels that never cover typed text.
+- [ ] Inner pages end in the link-column footer (folded on phones); home keeps the grey bar.
 - [ ] Copy is plain and brief, leads with the answer, and has no exclamation marks, emoji or lorem ipsum.
 
 ## Images
@@ -41,7 +42,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
 - [ ] No horizontal scrolling at any width.
-- [ ] The header never wraps; below 900px the links move into the menu sheet.
+- [ ] The header never wraps; below 900px it is the menu button at the far left, the wordmark and the filled pill, and the links move into the left drawer.
 - [ ] The two home buttons stay side by side or wrap neatly; button labels never break inside.
 
 ## Accessibility

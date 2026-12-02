@@ -1,15 +1,16 @@
 # Images
 
-Pictures do half the work in this style: every product is shown lit on black, in cards, heroes and bands, in both themes. The interface around them stays white, grey and green.
+Pictures do half the work in this style: flagship products are shown lit on black, in cards, heroes and bands, in both themes. The interface around them stays white, grey and green.
 
 ## The photographic language
 
 One studio, one lighting plan:
 
-- **Products on black**: the product at a three-quarter angle from slightly above, on a black sweep, lit by one soft key light from above and a thin rim light along the top edges. One green light on the product (a strip, a status LED, an edge) is allowed and is the only colour.
+- **Products on black** (flagship and consumer hardware): the product at a three-quarter angle from slightly above, on a black sweep, lit by one soft key light from above and a thin rim light along the top edges. One green light on the product (a strip, a status LED, an edge) is allowed and is the only colour.
+- **Enterprise hardware in bright light**: racks and compact systems may stand in clean, light-grey studio light or a white server room, still one product, one angle, no props.
 - **Scenes**: abstract renders on black for topics without a product: a wireframe surface glowing green, a corridor of racks with a light at the end, an orbit of nodes, a stage with a green screen. Same black, same green, no other hues.
-- **People**: when the user supplies portraits, crop them 16:9, dark background, soft light from one side. Without portraits, the template's black initials blocks.
-- No white backgrounds, no colour gradients behind products, no text or logos baked into pictures, no stock photos of hands on keyboards.
+- **People**: when the user supplies portraits, crop them 16:9, dark background, soft light from one side. Documentary photographs of people at work (a lab, a studio, a factory floor) suit story cards. Without them, the template's flat silhouette portraits (`#pp0` to `#pp2` in the sprite): grey head and shoulders on the pale band colour, one green line, no faces drawn.
+- No colour gradients behind products, no text or logos baked into pictures, no posed stock clichés.
 
 ## Slots and ratios
 

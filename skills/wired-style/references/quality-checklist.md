@@ -4,24 +4,24 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] Every section opens with a 2px heavy rule and a black tab; the tab touches the rule.
-- [ ] Headlines are the condensed display face, big and tight, in title case; the lead and article headlines are centered.
+- [ ] Content sections open with a 2px heavy rule and a black tab that touches it; desk tabs sit on their picture; utility groups use the 1px rule head.
+- [ ] Leading headlines are condensed and lists are bold sans, in title case; page titles are article-sized, not posters; the front-page lead and the long read are centered, article, review and guide heads are left-aligned with name tags.
 - [ ] Every story has a monospace kicker above and a monospace byline below; dates and read times use the same voice.
 - [ ] Columns are separated by vertical hairlines and stacked stories by horizontal hairlines.
-- [ ] The page is black, white and gray; color comes only from pictures, the accent appears in a handful of places.
-- [ ] Nothing is rounded and nothing has a shadow.
+- [ ] The page is black, white and gray; color comes only from pictures; blue appears only on Subscribe, the subscribe strip and writers' role lines; article links are ink and underlined.
+- [ ] Corners are square except the retailer pills, the newsletter status pills and the add and play circles; nothing has a shadow.
 - [ ] Copy is specific and calm; no exclamation marks, clickbait or lorem ipsum.
 
 ## Pictures
 
 - [ ] One art direction across every picture (flat color fields and halftone, or one consistent photographic look).
 - [ ] Thumbnails keep their subject in the middle after the square crop.
-- [ ] Every image has `alt`, `width` and `height`; decorative thumbnails have `alt=""`; below-the-fold images are lazy.
+- [ ] Every image has `alt`, `width` and `height`; decorative thumbnails have `alt=""`.
 - [ ] Placeholder pictures are listed in your reply.
 
 ## Motion
 
-- [ ] Views fade in once; nothing loops, zooms or scrolls on its own.
+- [ ] Views fade in once; nothing loops, zooms or scrolls on its own; reels move only by arrow or swipe.
 - [ ] With reduced motion, views and the menu appear instantly.
 - [ ] Content is visible with JavaScript turned off.
 
@@ -30,10 +30,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every nav, kicker, headline, byline, tab, footer and menu link reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] The menu opens from the left, closes with Escape, the close button, the backdrop and any link; search filters stories and shows an empty message.
 - [ ] The theme toggle switches light and dark and remembers the choice; the system setting is the default.
-- [ ] Topic chips filter the cards, "Load more" reveals the rest, and the empty message appears when nothing matches; `?c=` sets the section.
+- [ ] Topic chips filter the river, "More stories" reveals the rest, and the empty message appears when nothing matches; `?c=` sets the section.
+- [ ] The search page finds rows by any word in them, shows a count and an empty message; `?q=` and Enter in the menu search both open it.
+- [ ] The review shows a score, two verdict lists and a buy box; every retailer pill and guide pick link goes somewhere real.
 - [ ] The billing switch changes every price and period line; plan buttons preselect the plan on the sign-up form.
 - [ ] Every form shows an error under each invalid field without moving anything, a sending state and a success message, and works inside a sandbox without `allow-forms`.
-- [ ] The reading progress bar appears only on articles; the Save toggle remembers its state.
+- [ ] The reading progress bar appears only on long views (story, long read, review, guide); the Save toggle remembers its state; the play button toggles.
 - [ ] Document titles change per view.
 
 ## Responsiveness
@@ -54,7 +56,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Performance and sandbox
 
 - [ ] The single-file page makes no network requests and runs inside `<iframe sandbox="allow-scripts">`.
-- [ ] Two font families (display and body); labels use the system monospace.
+- [ ] Three font files (display, sans and body); labels use the system monospace.
 - [ ] No `alert`, `confirm`, `prompt`, `window.open` or top navigation.
 
 ## Real brief

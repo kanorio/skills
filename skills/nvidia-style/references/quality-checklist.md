@@ -5,15 +5,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] Light theme: white page, pale grey bands, near-black text, one acid green. Dark theme: black page, dark grey cards, near-white text, the same green.
-- [ ] Every headline is bold Encode Sans; leads are regular with loose line-height; nothing is uppercase except the wordmark.
-- [ ] Buttons, fields, chips and arrows have 2px corners; cards, panels and media have 12px corners; nothing is pill-shaped.
-- [ ] Green appears only on buttons, arrows, chevrons, underlines, bars, badges and on text over black; no green paragraph text on white.
-- [ ] The home page shows at least four signature elements: the hero ticker, a carousel row with square green arrows, cards with pictures on black, the black product band, the black strip (on product or event pages), the black footer with green links.
+- [ ] Every headline is bold Encode Sans, 50px at most, line-height 1.25, no tracking; leads are regular with loose line-height; no headline in capitals.
+- [ ] Buttons, fields, chips and arrows have 4px corners and small bold labels; content cards have 12px corners, panels and feature tiles 16px, all with a 2px translucent edge; pictures outside cards 8px; only event tags are pills.
+- [ ] Green appears on buttons, arrows, chevrons, underlines, bars, badges, pills, text over black and as the event band; no green paragraph text on white. Secondary buttons are 2px green outlines.
+- [ ] The home page shows at least four signature elements: the hero ticker, a carousel row with square green arrows, cards with pictures on black, the black product band, the black strip (on product or event pages), the black footer with green links. Inner views carry the black section bar under the header.
 - [ ] Copy is specific, with numbers and units; no lorem ipsum, hype words, exclamation marks or em dashes.
 
 ## Images
 
-- [ ] Every product picture sits on black and shares one lighting plan; scenes use only black and green.
+- [ ] Every product picture shares one lighting plan (black sweep, or bright light grey for enterprise hardware); scenes use only black and green.
 - [ ] Every `<img>` has `alt`, `width` and `height`; no `loading="lazy"` in a single-file page.
 - [ ] Placeholder pictures are listed in the reply.
 

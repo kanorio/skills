@@ -1,6 +1,6 @@
 # Motion
 
-Motion in this style is like turning a page: things settle into place once, gently, and then stay still so people can read. The only movement that lasts is a blinking caret in a dark card, a small sign that the product is at work.
+Motion in this style is like turning a page: things settle into place once, gently, and then stay still so people can read. The only movement that lasts is a blinking caret in a product window, a small sign that the product is at work.
 
 ## Tokens
 
@@ -17,15 +17,16 @@ Motion in this style is like turning a page: things settle into place once, gent
 |---|---|---|
 | `.enter` (pill, headline, lead, buttons, fine line) | fades in and rises 16px, 80ms apart via `--i` | page load, as keyframes |
 | `.hero-tile .ink` | rises into the tile over 800ms after a 160ms pause | page load, as keyframes |
+| `.toast` (floating news card) | pops in from 97 percent scale after 1.2s | page load, as keyframes |
 | `.hero-tile .note` | pops in from 97 percent scale after 900ms | page load, as keyframes |
 | `.reveal` | fades in and rises 16px | entering the viewport, once |
 | `.bar i` (theme bars) | grows from the left over 900ms | the view becoming active |
-| Showcase card | rises as its tab is selected | tab change |
+| Showcase window | rises as its tab is selected | tab change |
 | `.caret` | blinks once a second | always, only with motion allowed (the one loop) |
-| `.post` tile | lifts 3px; the title underlines in terracotta | hover and focus |
+| `.post` card, `.case` cover | lifts 2px; the title underlines in terracotta | hover and focus |
 | `.more` arrow | moves 3px right | hover |
 | Header | gains a hairline | scrolled past 8px |
-| FAQ icon | plus turns 45 degrees | open |
+| FAQ icon, filter chevron | plus turns 45 degrees, chevron flips | open |
 
 Entrances use `@keyframes`, not transitions on a class added at load: a class added in the same frame as the first paint never transitions. No parallax, no scroll-jacking, no typing effects that hide text, no carousels, no cursor-following effects.
 

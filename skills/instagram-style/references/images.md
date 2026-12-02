@@ -14,12 +14,14 @@ The photographs are the colour of the whole site. The page around them is white,
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Grid tile | 4:5 | 720 x 900 | `.tile img` | Cropped with `object-fit: cover`. The alt is the title, because the tile link has no other text. |
+| Grid tile | 3:4, cropped from the 4:5 file | 720 x 900 | `.tile img` | Cropped with `object-fit: cover`. The alt is the title, because the tile link has no other text. |
+| Series tile | 2:3, cropped from the same file | the same files | `.reel img` | The series name and count sit on the picture; keep the bottom third calm. |
 | Post | 4:5 | 1080 x 1350 for a deployed site; 720 x 900 in the single file | `#p-img` | The alt describes what is in the picture. |
 | Story card | 9:16, cropped from the same 4:5 file | the same files | `.story > img` | Keep the subject in the middle third. |
 | Highlight and avatar | 1:1, cropped round | the same files | `.hl .av img`, `.ring .av img` | Pick pictures with one clear shape that reads at 78px. |
-| Print | 4:5 on a paper mat | the same files | `.mat img` | Shown with a 10% white border and a soft shadow. |
-| Journal | 4:5 | the same files | `.post-card img`, `#a-img` | |
+| Print | 4:5 on a paper mat | the same files | `.mat img` | Shown with a 10% paper border and a hairline edge, flat on the page. |
+| Topic card | 4:5 | the same files | `.topic img` | Under a dim layer with large thin words; pick calm pictures without a busy middle. |
+| Journal | 9:16 on the shelf, 4:5 in the article | the same files | `.post-card img`, `#a-img` | Keep the subject in the central column. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | White, the wordmark, the headline with its gradient phrase, three tilted story cards and a heart sticker. Export as PNG for production. |
 
 Every `<img>` has `alt`, `width` and `height`. Decorative copies (the fan, highlight circles, avatars, story backgrounds) use `alt=""`. Do not add `loading="lazy"` or `decoding="async"` in a single-file delivery (full-page captures skip lazy pictures); on a deployed site, lazy-load everything below the first screen. Export WebP or AVIF under 150 KB at 720 wide.

@@ -4,12 +4,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The header is white with a hairline, thin text links and the Search, Cart, theme and Sign in tools on the right; the offer bar sits under it only when there is a real offer.
+- [ ] The header is white with a hairline; home shows the main links, every other view shows "mark name | Section", that section's links and small buttons; the All menu, Search, Cart, theme and Sign in sit on the right; on phones the section folds into a second row; the offer bar sits under it only when there is a real offer.
 - [ ] Home opens on the tinted wash with one centered greeting, the pill switch, the ask box with its blue to violet to teal edge, and chips.
 - [ ] The product rail shows big 24px cards with a tint, a drawn product or real photo, a navy scrim, white text and a white button; the next card peeks in from the right.
-- [ ] Primary buttons are solid blue rectangles with 4px corners; only the switch and chips are pills; violet is used only for badges and the offer bar.
-- [ ] Section heads are centered; sections alternate white, pale blue and the wash; the footer is the only gray band.
-- [ ] Open Sans throughout, headlines at weight 600, no uppercase labels, italics or monospace.
+- [ ] Primary buttons are solid blue rectangles with 8px corners; only the switch, pill tabs, chips and round arrows are pills; violet marks new and limited-time, yellow marks savings.
+- [ ] Section heads are centered on home, plans and support, and left-aligned under an eyebrow on product, docs and careers pages; sections alternate white, pale blue and the wash, with at most one dark band per page; the footer is the only gray band.
+- [ ] Open Sans throughout; big headlines at weight 500 with tight tracking, card titles at 600; uppercase only in eyebrows and docs labels, italics only in the ask box, monospace only for docs commands.
+- [ ] Every product overview has the local bar, the eyebrow and headline on gradient art, the audience tab cards, the accordion with art and the FAQ rows with the plus square.
 - [ ] Both themes are complete: deep navy surfaces, light blue buttons with navy text, glows in the wash.
 - [ ] No emoji, gradient text, glass effects, neon glows or stock photos. Copy is warm and plain, without hype words, exclamation marks, em dashes or lorem ipsum.
 
@@ -33,10 +34,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] The audience switch changes the chips, the rail and the plans; the billing switch changes every price and the buy buttons.
 - [ ] The ask box and chips open the help center with matching articles; the help search, topics, count, empty state and feedback work.
 - [ ] Shop filters, sort, count and empty state work; `?cat=` opens the right category.
+- [ ] The product overview accordion keeps one row open and its picture follows; the pill tabs switch the stats with clicks and arrow keys.
+- [ ] Expand all and Collapse all open and close their own FAQ list.
+- [ ] The docs contents filter hides titles that do not match and shows the empty line; the job search filters by keyword and location.
 - [ ] The product page updates color, configuration, accessories and total; the tabs work with clicks and arrow keys.
 - [ ] Adding to the cart updates the header count and shows the toast; quantities, Remove, the empty cart and checkout work.
 - [ ] Every form shows an error under each invalid field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">` and with Enter.
-- [ ] The theme toggle works and remembers the choice; the mobile menu opens, closes with Escape, the close button and a link.
+- [ ] The theme toggle works and remembers the choice; the phone menu opens, folds its groups, and closes with Escape, the close button and a link.
 - [ ] Document titles change per view.
 
 ## Responsiveness

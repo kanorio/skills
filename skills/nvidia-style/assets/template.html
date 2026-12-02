@@ -35,19 +35,22 @@
   --focus: light-dark(oklch(47% 0.13 133), oklch(80% 0.19 128));
   --danger: light-dark(oklch(52% 0.2 27), oklch(72% 0.17 22));
   --strip: oklch(21.8% 0 0);
-  --shadow-card: 0 1px 2px light-dark(oklch(0% 0 0 / 0.08), oklch(0% 0 0 / 0.5)), 0 2px 6px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.5));
+  --card-edge: light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0.2));
+  --shadow-card: 0 4px 6px light-dark(oklch(0% 0 0 / 0.12), oklch(0% 0 0 / 0.5));
   --shadow-lift: 0 12px 28px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.7));
 
   --font: "Encode Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem);
-  --fs-h1: clamp(2rem, 1.45rem + 1.9vw, 3rem);
-  --fs-h2: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 1.9vw, 3.125rem);
+  --fs-h1: clamp(2rem, 1.5rem + 1.6vw, 3.125rem);
+  --fs-h2: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
   --fs-h3: 1.25rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
-  --r-control: 2px;
+  --r-control: 4px;
   --r-card: 12px;
-  --r-media: 12px;
+  --r-panel: 16px;
+  --r-media: 8px;
+  --r-pill: 999px;
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-slow: 500ms;
@@ -57,12 +60,12 @@
   --gutter: clamp(16px, 5.2vw, 75px);
   --inset: max(var(--gutter), (100% - var(--page)) / 2);
   --sec: clamp(56px, 7vw, 96px);
-  --hh: 60px;
+  --hh: 56px;
   --sh: 64px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
-.black, .strip, .ft, .toast { color-scheme: dark; background: var(--bg); color: var(--text); }
+.black, .dark, .secbar, .strip, .ft, .toast, .dark-view .hd { color-scheme: dark; background: var(--bg); color: var(--text); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,9 +94,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .center .lead { margin-inline: auto; }
 
 /* ---------- Type: bold headlines, roomy intros ---------- */
-.display { font-size: var(--fs-display); line-height: 1.14; letter-spacing: -0.005em; }
-.h1 { font-size: var(--fs-h1); line-height: 1.15; }
-.h2 { font-size: var(--fs-h2); line-height: 1.2; }
+.display { font-size: var(--fs-display); line-height: 1.25; }
+.h1 { font-size: var(--fs-h1); line-height: 1.25; }
+.h2 { font-size: var(--fs-h2); line-height: 1.25; }
 .h3 { font-size: var(--fs-h3); line-height: 1.3; }
 .lead { max-width: 40rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.75; }
 .eyebrow { display: block; margin-bottom: 12px; font-size: 1.0625rem; font-weight: 700; }
@@ -111,30 +114,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .u { text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
 .u:hover { text-decoration-thickness: 3px; }
 
-/* ---------- Buttons: square, bold, acid green ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--r-control); background: none; font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+/* ---------- Buttons: 4px corners, small bold labels, acid green; the secondary is a 2px green outline ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid transparent; border-radius: var(--r-control); background: none; font-size: 0.875rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
 .btn .icon { width: 18px; height: 18px; }
 .btn-primary { background: var(--accent); color: var(--accent-text); }
 .btn-primary:hover { background: var(--accent-hover); }
-.btn-secondary { border-color: var(--text); color: var(--text); }
-.btn-secondary:hover { background: var(--text); color: var(--bg); }
-.btn-lg { min-height: 48px; padding: 0 24px; }
-.btn-sm { min-height: 34px; padding: 0 12px; font-size: 0.875rem; }
+.btn-secondary { border-color: var(--accent); color: var(--text); }
+.btn-secondary:hover { background: var(--accent); color: var(--accent-text); }
+.btn-dark { background: oklch(0% 0 0); color: oklch(100% 0 0); }
+.btn-dark:hover { background: oklch(28% 0 0); }
+.btn-lg { min-height: 44px; padding: 0 18px; font-size: 1rem; }
+.btn-sm { min-height: 30px; padding: 0 9px; font-size: 0.75rem; }
 .btn-block { width: 100%; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+/* Touch screens get 44px targets; the small desktop sizes stay for mouse pointers */
+@media (pointer: coarse) { .btn, .chip { min-height: 44px; } .arr { width: 44px; height: 44px; } }
 
 /* ---------- Header: white bar, plain links, green underline on the current page ---------- */
 .hd { position: relative; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); }
 .hd-in { display: flex; align-items: center; gap: 4px; height: var(--hh); }
 .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: 20px; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-.brand svg { width: 28px; height: 28px; }
+.brand svg { width: 26px; height: 26px; }
 .nav { display: flex; align-self: stretch; }
 .nav a { position: relative; display: flex; align-items: center; padding: 0 14px; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-fast) var(--ease); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; inset: auto 14px -1px; height: 3px; background: var(--accent); }
 .hd-act { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-.hd-act .btn { margin-left: 8px; min-height: 36px; }
+.hd-link { padding: 0 12px; color: var(--text); font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+.hd-link:hover, .hd-link[aria-current="page"] { text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+.hd-link + .icon-btn { margin-left: 8px; }
 .icon-btn { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--r-control); background: none; color: var(--text); cursor: pointer; text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
 .icon-btn:hover { background: var(--hover); }
 .badge { position: absolute; top: 2px; right: 0; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--r-control); background: var(--accent); color: var(--accent-text); font-size: 0.6875rem; font-weight: 800; line-height: 1; }
@@ -145,8 +154,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sheet nav a { display: flex; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); font-weight: 700; text-decoration: none; }
 .sheet nav a[aria-current="page"] { box-shadow: inset 4px 0 var(--accent); }
 .sheet .btn { margin: 24px 16px; width: calc(100% - 32px); }
-@media (max-width: 1023px) { .nav { display: none; } .menu-btn { display: inline-grid; } }
-@media (max-width: 599px) { .hd-act .btn { display: none; } .brand { margin-right: 0; } }
+@media (max-width: 1023px) { .nav { display: none; } .menu-btn { display: inline-grid; } .hd-in > .brand { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); } }
+@media (max-width: 1023px) { .hd-link { display: none; } }
+@media (max-width: 599px) { .brand { margin-right: 0; } }
+
+/* ---------- Section bar: black, the bold section name and a few links under the white header (signature) ---------- */
+.secbar { background: oklch(0% 0 0); }
+.secbar-in { display: flex; align-items: center; gap: 12px 32px; min-height: 52px; }
+.secbar-t { margin: 0; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.secbar nav { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.secbar nav a { color: var(--text-2); font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+.secbar nav a:hover { color: var(--text); }
+.secbar-in > .btn { margin-left: auto; flex: none; }
+@media (max-width: 767px) { .secbar nav { display: none; } }
 
 /* ---------- Views: every view renders in order without JS ---------- */
 .js [data-view]:not(.is-active) { display: none; }
@@ -202,7 +222,7 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 .crow:last-child, .crow.end { padding-bottom: var(--sec); }
 .crow-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .arrows { display: flex; gap: 8px; }
-.arr { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--r-control); background: var(--accent); color: var(--accent-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+.arr { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--r-control); background: var(--accent); color: var(--accent-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
 .arr:hover:not([disabled]) { background: var(--accent-hover); }
 .arr[disabled] { opacity: 0.35; cursor: default; }
 .arr .icon { stroke-width: 2.5; }
@@ -223,7 +243,7 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 }
 
 /* ---------- Cards: 12px corners, hairline border, soft shadow, picture on black on top (signature) ---------- */
-.card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--dur-base) var(--ease); }
+.card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 2px solid var(--card-edge); border-radius: var(--r-card); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--dur-base) var(--ease); }
 .card:hover { box-shadow: var(--shadow-lift); }
 .card-img { aspect-ratio: 16 / 9; background: oklch(0% 0 0); overflow: hidden; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
@@ -245,7 +265,9 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 .card-wide .card-img { aspect-ratio: auto; min-height: 320px; }
 .card-wide .card-body { justify-content: center; padding: clamp(24px, 4vw, 48px); }
 @media (max-width: 799px) { .card-wide { grid-template-columns: minmax(0, 1fr); } .card-wide .card-img { aspect-ratio: 16 / 9; min-height: 0; } }
-.feat { padding: 28px 24px; }
+.feat { padding: 28px 24px; border-radius: var(--r-panel); }
+.dark .feat { align-items: center; text-align: center; }
+.dark .feat .picto { color: var(--text); }
 .feat .picto { margin-bottom: 20px; color: var(--accent-ink); }
 .feat h3 { margin-bottom: 10px; }
 .feat p { margin: 0; }
@@ -277,7 +299,16 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
   .js .strip-links a::after { inset: 0 auto 0 calc(-1 * var(--gutter)); width: 4px; height: auto; }
 }
 
-/* ---------- Product and event heroes on black ---------- */
+/* ---------- Product heroes on black; the event hero is an acid-green band with thin white line geometry ---------- */
+.dark { background: var(--bg); color: var(--text); }
+.lime { position: relative; overflow: hidden; color-scheme: light; background: var(--accent); color: var(--text); }
+.lime-lines { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; fill: none; stroke: oklch(100% 0 0 / 0.85); stroke-width: 1.25; stroke-linejoin: round; pointer-events: none; }
+@media (max-width: 899px) { .lime-lines { inset: auto 0 0; width: 100%; height: 44%; } }
+.lime .hero-in { position: relative; }
+.lime .crumbs a, .lime .crumbs li + li::before { color: var(--text); }
+.lime .more::after { border-color: currentColor; }
+.lime :focus-visible { outline-color: var(--text); }
+.lime .hero-img img { clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
 .price-big { margin: 0 0 28px; font-size: 1.125rem; }
 .price-big b { font-size: 2rem; }
 .black .crumbs a, .black .crumbs li + li::before { color: var(--text-2); }
@@ -297,6 +328,8 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 .chip:hover { border-color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .tag { display: inline-block; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: var(--r-control); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+.pill { display: inline-block; padding: 3px 11px; border: 2px solid var(--accent); border-radius: var(--r-pill); background: var(--accent); color: var(--accent-text); font-size: 0.75rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.pill.o { background: none; color: var(--text); }
 .empty { padding: 48px 24px; border: 1px dashed var(--border-strong); border-radius: var(--r-card); text-align: center; }
 
 /* ---------- Performance chart: green bars against grey ---------- */
@@ -323,7 +356,7 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 .opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .opt input { position: absolute; top: 19px; left: 16px; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .opt small { color: var(--text-2); font-size: 0.875rem; }
-.panel { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+.panel { padding: 24px; background: var(--surface); border: 2px solid var(--card-edge); border-radius: var(--r-panel); box-shadow: var(--shadow-card); }
 .sum { position: sticky; top: calc(var(--sh) + 24px); }
 .rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; }
 .rows dt { color: var(--text-2); }
@@ -346,8 +379,8 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; font-size: 0.9375rem; }
 .avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: oklch(0% 0 0); color: var(--accent); font-weight: 800; }
-.cover { margin: 40px 0 0; }
-.cover img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-media); }
+.cover { margin: 32px 0 40px; }
+.cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-media); }
 .prose { max-width: 46rem; margin-inline: auto; font-size: 1.0625rem; line-height: 1.75; }
 .prose h2 { margin: 48px 0 16px; font-size: 1.75rem; }
 .prose ul { margin: 0 0 1em; padding-left: 1.25em; list-style: disc; }
@@ -389,9 +422,24 @@ html:not(.js) .slide ~ .slide, html:not(.js) .ticker { display: none; }
 .link-btn { padding: 0; border: 0; background: none; color: var(--text-2); font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
 .link-btn:hover { color: var(--text); }
 @media (max-width: 639px) { .cart-line { grid-template-columns: 6rem minmax(0, 1fr); } .cart-end { grid-column: 2; flex-direction: row; align-items: center; } }
-.person .face { display: grid; place-items: end start; aspect-ratio: 16 / 9; padding: 20px; background: radial-gradient(circle at 70% 35%, oklch(30% 0 0), oklch(0% 0 0) 70%); color: var(--accent); font-size: 2.75rem; font-weight: 800; line-height: 1; }
-.timeline li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--border); }
-.timeline b { color: var(--accent-ink); font-size: 1.25rem; }
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px clamp(32px, 4vw, 56px); align-items: start; padding-bottom: 48px; }
+.feature .h2 { margin-bottom: 24px; }
+.feature aside { padding-top: 8px; }
+.recent { margin: 16px 0 20px; border-top: 2px solid var(--text); }
+.recent li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.recent a { font-weight: 700; line-height: 1.4; text-decoration: none; }
+.recent a:hover { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
+.recent small { color: var(--text-2); font-size: 0.8125rem; }
+.kicker { justify-self: start; padding: 1px 8px; border-radius: var(--r-control); background: var(--hover); font-size: 0.75rem; font-weight: 700; }
+.article { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+.art-main .prose { margin: 0; }
+.art-side { position: sticky; top: 24px; display: grid; gap: 32px; }
+.deck { margin: 16px 0 0; color: var(--text-2); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.6; }
+.year .card-body b { color: var(--accent-ink); }
+.year h3 { font-size: 1.5rem; }
+@media (max-width: 899px) { .feature, .article { grid-template-columns: minmax(0, 1fr); } .art-side { position: static; } }
+.person .face { aspect-ratio: 4 / 3; background: var(--band); --pp-skin: light-dark(oklch(86% 0 0), oklch(64% 0 0)); --pp-ink: light-dark(oklch(32% 0 0), oklch(36% 0 0)); }
+.person .face svg { width: 100%; height: 100%; }
 
 /* ---------- Forms: square fields, labels above, errors in a reserved line ---------- */
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; }
@@ -422,8 +470,8 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 /* ---------- Footer: black, white column heads over a rule, green links ---------- */
 .ft { padding-top: 64px; border-top: 1px solid var(--border); }
-.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-bottom: 56px; }
-.ft h2 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 1.375rem; }
+.ft-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-bottom: 40px; }
+.ft h2 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 1.25rem; }
 .ft li { margin-bottom: 12px; }
 .ft-cols a { color: var(--accent); text-decoration: none; }
 .ft-cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -431,12 +479,22 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 .news-row { display: flex; }
 .news-row .in { flex: 1; min-width: 0; }
 .news-row .btn { flex: none; min-height: 44px; }
-.ft-bot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 24px 40px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 0.875rem; }
-.ft-bot ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ft-sign { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-bottom: 48px; }
+.ft-sign .mail { width: 40px; height: 30px; color: var(--accent); stroke-width: 1.75; }
+.ft-sign p { margin: 0; color: var(--text); font-size: 1rem; }
+.ft-sign form { flex: 1 1 20rem; max-width: 27rem; }
+.ft-sign .err { min-height: 0; }
+.ft-sign .ok { flex: 1 1 20rem; }
+/* The bottom bar stays light in both themes */
+.ft-bot { color-scheme: light; background: var(--bg); color: var(--text-2); font-size: 0.8125rem; }
+.ft-bot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 24px 32px; }
+.ft-bot .brand { color: var(--text); font-size: 1rem; }
+.ft-bot ul { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ft-bot li + li::before { content: "|"; margin-right: 10px; color: var(--border-strong); }
 .ft-bot a { text-decoration: none; }
 .ft-bot a:hover { color: var(--text); text-decoration: underline; }
-@media (max-width: 1023px) { .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 599px) { .ft-cols > div:last-child { grid-column: 1 / -1; } .ft h2 { font-size: 1.125rem; } }
+
+@media (max-width: 599px) { .ft-cols { grid-template-columns: minmax(0, 1fr); } .ft h2 { font-size: 1.125rem; } }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; bottom: 24px; left: 50%; z-index: 60; display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100% - 32px); padding: 14px 18px; background: var(--strip); border-left: 4px solid var(--accent); border-radius: var(--r-control); box-shadow: var(--shadow-lift); transform: translateX(-50%); animation: pop var(--dur-base) var(--ease) both; }
@@ -465,15 +523,15 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     <a class="brand" href="#/" aria-label="Quillon home"><svg aria-hidden="true"><use href="#mark"/></svg>Quillon</a>
     <nav class="nav" aria-label="Main">
       <a href="#/products">Products</a>
-      <a href="#/support">Support</a>
       <a href="#/news">News</a>
       <a href="#/events">Events</a>
       <a href="#/about">Company</a>
     </nav>
     <div class="hd-act">
+      <a class="hd-link" href="#/support">Support</a>
+      <a class="hd-link" href="#/contact">Talk to sales</a>
       <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <a class="icon-btn" href="#/cart" aria-label="Cart"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="badge" id="cart-count" hidden>0</span></a>
-      <a class="btn btn-primary" href="#/contact">Talk to sales</a>
     </div>
   </div>
 </header>
@@ -481,7 +539,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 <dialog class="sheet" id="menu" aria-label="Menu">
   <div class="sheet-top"><span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Quillon</span><button class="icon-btn" type="button" id="menu-close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <nav aria-label="Menu"><a href="#/">Home</a><a href="#/products">Products</a><a href="#/support">Support</a><a href="#/news">News</a><a href="#/events">Events</a><a href="#/about">Company</a><a href="#/cart">Cart</a></nav>
-  <a class="btn btn-primary btn-lg" href="#/contact">Talk to sales</a>
+  <a class="btn btn-primary" href="#/contact">Talk to sales</a>
 </dialog>
 
 <main id="main" tabindex="-1">
@@ -496,7 +554,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
             <span class="eyebrow">New workstation</span>
             <h1 class="display" style="--i:1">Thorn W8: up to four accelerators under your desk</h1>
             <p class="lead" style="--i:2">Train models, render final frames and run simulations on one quiet tower, assembled and burned in for 48 hours before it ships.</p>
-            <div class="btn-row" style="--i:3"><a class="btn btn-primary btn-lg" href="#/product">Configure Thorn W8</a><a class="more" href="#/products">Compare workstations</a></div>
+            <div class="btn-row" style="--i:3"><a class="btn btn-primary" href="#/product">Configure Thorn W8</a><a class="more" href="#/products">Compare workstations</a></div>
           </div>
           <div class="hero-img"><img src="images/tower.svg" alt="A dark tower workstation with a green light strip, lit on black" width="1600" height="1000"></div>
         </div>
@@ -507,7 +565,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
             <span class="eyebrow">Servers</span>
             <h2 class="display" style="--i:1">Spire R2: eight accelerators in two rack units</h2>
             <p class="lead" style="--i:2">Shared training for teams of five to fifty, with remote management, spare parts in stock and next-day swaps.</p>
-            <div class="btn-row" style="--i:3"><a class="btn btn-primary btn-lg" href="#/products?cat=server">See servers</a><a class="more" href="#/contact?topic=servers">Talk to an engineer</a></div>
+            <div class="btn-row" style="--i:3"><a class="btn btn-primary" href="#/products?cat=server">See servers</a><a class="more" href="#/contact?topic=servers">Talk to an engineer</a></div>
           </div>
           <div class="hero-img"><img src="images/rack.svg" alt="A two-unit rack server with a row of drive bays and green status lights" width="1600" height="1000"></div>
         </div>
@@ -518,7 +576,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
             <span class="eyebrow">Taipei · 18 to 19 March 2027</span>
             <h2 class="display" style="--i:1">Build Day 2027: two days of talks, labs and open benches</h2>
             <p class="lead" style="--i:2">Free to attend. Bring a laptop, a model you want to run faster, or a question for the people who build the machines.</p>
-            <div class="btn-row" style="--i:3"><a class="btn btn-primary btn-lg" href="#/events">Register free</a><a class="more" href="#/events">See the agenda</a></div>
+            <div class="btn-row" style="--i:3"><a class="btn btn-primary" href="#/events">Register free</a><a class="more" href="#/events">See the agenda</a></div>
           </div>
           <div class="hero-img"><img src="images/stage.svg" alt="A dark stage with a large green screen and an audience in silhouette" width="1600" height="1000"></div>
         </div>
@@ -553,7 +611,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
           <div><dt>under full load</dt><dd>38 dB</dd></div>
           <div><dt>burn-in before shipping</dt><dd>48 h</dd></div>
         </dl>
-        <div class="btn-row"><a class="btn btn-primary btn-lg" href="#/product">Configure yours</a><a class="more" href="#/product">See full specs</a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="#/product">Configure yours</a><a class="more" href="#/product">See full specs</a></div>
       </div>
       <img src="images/tower.svg" alt="Thorn W8 seen from the front corner, its side window showing four accelerators edged in green" width="1600" height="1000">
     </div>
@@ -589,7 +647,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
           <p class="label">Event <i>|</i> Taipei, 18 to 19 March 2027</p>
           <h2 class="h2" id="ev-h">Build Day 2027</h2>
           <p>Two days of talks, hands-on labs and open benches for people who build with accelerated hardware. Free to attend; seats are limited.</p>
-          <div class="btn-row"><a class="btn btn-primary btn-lg" href="#/events">Register free</a><a class="more" href="#/events">See the agenda</a></div>
+          <div class="btn-row"><a class="btn btn-primary" href="#/events">Register free</a><a class="more" href="#/events">See the agenda</a></div>
         </div>
       </article>
     </div>
@@ -598,6 +656,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== PRODUCTS (filterable catalog) ===================== -->
 <div data-view="products">
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Systems</p><nav aria-label="Systems"><a href="#/products?cat=workstation">Workstations</a><a href="#/products?cat=laptop">Laptops</a><a href="#/products?cat=server">Servers</a><a href="#/products?cat=edge">Edge</a><a href="#/support">Drivers</a></nav><a class="btn btn-primary btn-sm" href="#/contact?topic=workstations">Talk to sales</a></div></div>
   <section class="phead">
     <div class="wrap">
       <ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">Products</li></ol>
@@ -620,13 +679,14 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   <section class="band sec" aria-labelledby="help-h">
     <div class="wrap split">
       <h2 class="h2" id="help-h">Not sure which one?</h2>
-      <div><p class="lead">Send us the model, the scene or the simulation you want to run. An engineer replies within one business day with a configuration and a price.</p><a class="btn btn-primary btn-lg" href="#/contact?topic=workstations">Ask an engineer</a></div>
+      <div><p class="lead">Send us the model, the scene or the simulation you want to run. An engineer replies within one business day with a configuration and a price.</p><a class="btn btn-primary" href="#/contact?topic=workstations">Ask an engineer</a></div>
     </div>
   </section>
 </div>
 
 <!-- ===================== PRODUCT (detail, configurator) ===================== -->
-<div data-view="product">
+<div data-view="product" class="dark">
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Thorn workstations</p><nav aria-label="Thorn workstations"><a href="#/products?cat=workstation">Compare models</a><a href="#/support">Drivers</a><a href="#/news?topic=engineering">Engineering notes</a></nav><a class="btn btn-primary btn-sm" href="#/products">Shop</a></div></div>
   <section class="black" aria-label="Thorn W8">
     <div class="hero-in">
       <div class="hero-copy">
@@ -635,7 +695,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
         <h1 class="display">Up to four accelerators. One quiet tower.</h1>
         <p class="lead">Fine-tune models, render final frames and run simulations under your desk, at 38 dB under full load.</p>
         <p class="price-big">From <b>$14,900</b> or $620 a month over 24 months</p>
-        <div class="btn-row"><a class="btn btn-primary btn-lg" href="#configure">Configure</a><a class="more" href="#specs">See full specs</a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="#configure">Configure</a><a class="more" href="#specs">See full specs</a></div>
       </div>
       <div class="hero-img"><img src="images/tower.svg" alt="Thorn W8: a dark tower with a green light strip and a side window over four accelerators" width="1600" height="1000"></div>
     </div>
@@ -766,10 +826,16 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== NEWS (filterable) ===================== -->
 <div data-view="news">
-  <section class="phead">
-    <div class="wrap"><ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">News</li></ol><h1 class="h1">Newsroom</h1><p class="lead">Launches, engineering notes and customer stories from Quillon.</p></div>
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Newsroom</p><nav aria-label="Newsroom"><a href="#/news?topic=products">Products</a><a href="#/news?topic=engineering">Engineering</a><a href="#/news?topic=customers">Customers</a><a href="#/news?topic=company">Company</a></nav><a class="btn btn-primary btn-sm" href="#f-email">Subscribe</a></div></div>
+  <section class="wrap sec feature" aria-labelledby="ft-h">
+    <h1 class="sr-only">Quillon newsroom</h1>
+    <div>
+      <h2 class="h2" id="ft-h">Featured</h2>
+      <article class="card card-wide"><div class="card-img"><img src="images/tower.svg" alt="" width="1600" height="1000"></div><div class="card-body"><p class="label">Customers <i>|</i> Story</p><h3 class="h3"><a class="stretch" href="#/post">How a twelve-person studio rendered a feature film on three towers</a></h3><p>Final frames moved off a rented farm and onto machines under their own desks. Time per frame fell from 52 to 19 minutes.</p><div class="card-foot"><span class="more">Read more</span><span class="muted" style="font-size:.875rem">4 Nov 2026</span></div></div></article>
+    </div>
+    <aside aria-labelledby="rn-h"><h2 class="h3" id="rn-h">Recent news</h2><ul class="recent" data-render="recent"><li><span class="kicker">Products</span><a href="#/post">Spire R2 is shipping: eight accelerators in two rack units</a><small>28 Oct 2026</small></li></ul><a class="more" href="#n-list">All stories</a></aside>
   </section>
-  <section class="wrap sec" aria-label="All news">
+  <section class="wrap sec" aria-label="All news" style="padding-top:0">
     <div class="toolbar">
       <div class="tabs" role="group" aria-label="Topic">
         <button class="tab" type="button" data-topic="all" aria-pressed="true">All</button><button class="tab" type="button" data-topic="products" aria-pressed="false">Products</button><button class="tab" type="button" data-topic="engineering" aria-pressed="false">Engineering</button><button class="tab" type="button" data-topic="customers" aria-pressed="false">Customers</button><button class="tab" type="button" data-topic="company" aria-pressed="false">Company</button>
@@ -784,17 +850,16 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== POST ===================== -->
 <div data-view="post">
-  <article>
-    <header class="wrap sec" style="padding-bottom:0">
-      <div class="prose" style="font-size:1rem">
-        <ol class="crumbs"><li><a href="#/">Home</a></li><li><a href="#/news">News</a></li><li aria-current="page">Customer story</li></ol>
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Newsroom</p><nav aria-label="Newsroom"><a href="#/news?topic=products">Products</a><a href="#/news?topic=engineering">Engineering</a><a href="#/news?topic=customers">Customers</a><a href="#/news?topic=company">Company</a></nav><a class="btn btn-primary btn-sm" href="#f-email">Subscribe</a></div></div>
+  <div class="wrap sec article">
+    <article class="art-main">
+      <header>
         <p class="label">Customers <i>|</i> Story</p>
-        <h1 class="h1" style="margin-top:12px">How a twelve-person studio rendered a feature film on three towers</h1>
+        <h1 class="h2" style="margin-top:12px">How a twelve-person studio rendered a feature film on three towers</h1>
+        <p class="deck">Final frames moved off a rented render farm and onto three machines under the artists' own desks.</p>
         <div class="byline"><span class="avatar" aria-hidden="true">PR</span><span><b>Priya Raman</b><br><span class="muted">4 November 2026 · 7 min read</span></span></div>
-      </div>
-      <figure class="cover"><img src="images/tower.svg" alt="A Thorn workstation on black, the kind the studio used for final frames" width="1600" height="1000"></figure>
-    </header>
-    <div class="wrap sec">
+        <figure class="cover"><img src="images/tower.svg" alt="A Thorn workstation on black, the kind the studio used for final frames" width="1600" height="1000"></figure>
+      </header>
       <div class="prose">
         <p>Northlight Studio makes animated features with twelve people and no render farm of its own. For their last film, every final frame went out to a rented farm, and every revision meant another invoice and another overnight wait.</p>
         <aside class="keys"><h2>Key takeaways</h2><ul><li>Three Thorn W8 towers replaced a rented render farm for final frames.</li><li>Average time per final frame fell from 52 to 19 minutes.</li><li>The machines paid for themselves in about seven months.</li></ul></aside>
@@ -808,8 +873,12 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
         <h2>What they would do differently</h2>
         <p>Plan the power first. Two of the towers shared a circuit with the kitchen, and the first week of overnight renders tripped it twice. A dedicated circuit fixed it. If you are planning something similar, <a href="#/contact?topic=workstations">talk to our engineers</a> before you order.</p>
       </div>
-    </div>
-  </article>
+    </article>
+    <aside class="art-side" aria-label="More from the newsroom">
+      <article class="card"><div class="card-img"><img src="images/stage.svg" alt="" width="1600" height="1000"></div><div class="card-body"><p class="label">Event <i>|</i> Taipei</p><h2 class="h3"><a class="stretch" href="#/events">Build Day 2027: registration is open</a></h2><div class="card-foot"><span class="more">Register free</span></div></div></article>
+      <div><h2 class="h3">Recent news</h2><ul class="recent" data-render="recent"><li><span class="kicker">Products</span><a href="#/post">Spire R2 is shipping: eight accelerators in two rack units</a><small>28 Oct 2026</small></li></ul><a class="more" href="#/news">All news</a></div>
+    </aside>
+  </div>
   <section class="crow end band" aria-labelledby="mo-h">
     <div class="wrap crow-head"><h2 class="h2" id="mo-h">More stories</h2><div class="arrows" data-for="mo-track"></div></div>
     <div class="crow-body">
@@ -821,14 +890,16 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== EVENTS ===================== -->
 <div data-view="events">
-  <section class="black" aria-label="Build Day 2027">
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Events</p><a class="btn btn-primary btn-sm" href="#register">Register free</a></div></div>
+  <section class="lime" aria-label="Build Day 2027">
+    <svg class="lime-lines" viewBox="0 0 720 640" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#facets"/></svg>
     <div class="hero-in">
       <div class="hero-copy">
         <ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">Events</li></ol>
         <span class="eyebrow">Taipei · 18 to 19 March 2027</span>
         <h1 class="display">Build Day 2027</h1>
         <p class="lead">Two days of talks, hands-on labs and open benches for people who build with accelerated hardware. Free to attend; seats are limited.</p>
-        <div class="btn-row"><a class="btn btn-primary btn-lg" href="#register">Register free</a><a class="more" href="#agenda">See the agenda</a></div>
+        <div class="btn-row"><a class="btn btn-dark" href="#register">Register free</a><a class="more" href="#agenda">See the agenda</a></div>
       </div>
       <div class="hero-img"><img src="images/stage.svg" alt="A dark stage with a large green screen and an audience in silhouette" width="1600" height="1000"></div>
     </div>
@@ -847,14 +918,14 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
       <div class="chips" role="group" aria-label="Format"><button class="chip" type="button" data-track="all" aria-pressed="true">All</button><button class="chip" type="button" data-track="talk" aria-pressed="false">Talks</button><button class="chip" type="button" data-track="lab" aria-pressed="false">Labs</button><button class="chip" type="button" data-track="workshop" aria-pressed="false">Workshops</button></div>
       <p class="count" id="a-count" aria-live="polite">5 sessions</p>
     </div>
-    <ul class="lines" id="a-list" data-render="sessions"><li><time>09:30</time><div><h3>Keynote: what we learned shipping 3,400 workstations</h3><p>Ines Varga · Main hall</p></div><span class="tag">Talk</span></li></ul>
+    <ul class="lines" id="a-list" data-render="sessions"><li><time>09:30</time><div><h3>Keynote: what we learned shipping 3,400 workstations</h3><p>Ines Varga · Main hall</p></div><span class="pill">Talk</span></li></ul>
     <div class="empty" id="a-empty" hidden><p>No session of that format on this day.</p><button class="btn btn-secondary" type="button" data-reset="agenda">Show all formats</button></div>
   </section>
   <section class="crow band" id="speakers" aria-labelledby="sk-h" style="padding-bottom:var(--sec)">
     <div class="wrap crow-head"><h2 class="h2" id="sk-h">Speakers</h2><div class="arrows" data-for="sk-track"></div></div>
     <div class="crow-body">
       <div class="crow-intro"><p class="lead">Engineers, artists and researchers who run accelerated hardware every day.</p></div>
-      <ul class="track" id="sk-track" aria-label="Speakers" data-render="cards" data-set="speakers"><li><article class="card person"><div class="face" aria-hidden="true">IV</div><div class="card-body"><h3>Ines Varga</h3><p>Founder and CEO, Quillon</p></div></article></li></ul>
+      <ul class="track" id="sk-track" aria-label="Speakers" data-render="cards" data-set="speakers"><li><article class="card person"><div class="face" aria-hidden="true"><svg><use href="#pp0"/></svg></div><div class="card-body"><h3>Ines Varga</h3><p>Founder and CEO, Quillon</p></div></article></li></ul>
     </div>
   </section>
   <section class="band sec" id="register" aria-labelledby="rg-h">
@@ -869,7 +940,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
           <fieldset class="fld full"><legend>Days</legend><div class="radios"><label class="check"><input type="radio" name="days" value="both" required aria-describedby="r-days-e">Both days</label><label class="check"><input type="radio" name="days" value="1" aria-describedby="r-days-e">Day 1 only</label><label class="check"><input type="radio" name="days" value="2" aria-describedby="r-days-e">Day 2 only</label></div><span class="err" id="r-days-e"></span></fieldset>
           <div class="fld full"><label class="check"><input type="checkbox" name="lab">Save me a lab seat</label><span class="err"></span></div>
           <div class="fld full"><label class="check"><input type="checkbox" name="consent" required aria-describedby="r-consent-e">I agree to receive event emails about Build Day 2027</label><span class="err" id="r-consent-e"></span></div>
-          <button class="btn btn-primary btn-lg" type="submit">Register</button>
+          <button class="btn btn-primary" type="submit">Register</button>
         </form>
         <div class="ok" data-success="register" hidden role="status"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><div><h3>You are registered</h3><p>Check your inbox for the confirmation and your lab seat, if you asked for one.</p><button class="link-btn" type="button" data-again>Register someone else</button></div></div>
       </div>
@@ -879,6 +950,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== SUPPORT (downloads finder, FAQ) ===================== -->
 <div data-view="support">
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Support</p><nav aria-label="Support"><a href="#dl-h">Drivers and downloads</a><a href="#s-faq">Warranty and returns</a><a href="#/contact?topic=support">Contact support</a></nav><a class="btn btn-primary btn-sm" href="#d-prod">Find downloads</a></div></div>
   <section class="phead">
     <div class="wrap"><ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">Support</li></ol><h1 class="h1">Support and downloads</h1><p class="lead">Drivers, firmware and tools for every system we ship, plus engineers who answer within one business day.</p></div>
   </section>
@@ -909,24 +981,34 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
 <!-- ===================== ABOUT ===================== -->
 <div data-view="about">
-  <section class="phead">
-    <div class="wrap"><ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">Company</li></ol><h1 class="h1">We build the machines our customers' models run on</h1><p class="lead">Quillon started in 2019 with three engineers and one bench in Taipei. We still build every system by hand and test it before it leaves.</p></div>
+  <div class="secbar"><div class="wrap secbar-in"><p class="secbar-t">Company</p><nav aria-label="Company"><a href="#tl-h">Our story</a><a href="#tm-h">Leadership</a><a href="#jobs">Careers</a><a href="#/news">Newsroom</a><a href="#/events">Events</a></nav></div></div>
+  <section class="black" aria-label="About Quillon">
+    <div class="hero-in">
+      <div class="hero-copy"><ol class="crumbs"><li><a href="#/">Home</a></li><li aria-current="page">Company</li></ol><h1 class="h1">We build the machines our customers' models run on</h1><p class="lead">Quillon started in 2019 with three engineers and one bench in Taipei. We still build every system by hand and test it before it leaves.</p></div>
+      <div class="hero-img"><img src="images/aisle.svg" alt="A corridor of server racks lit green at the far end" width="1600" height="1000"></div>
+    </div>
   </section>
-  <section class="black sec">
+  <section class="sec">
     <div class="wrap"><h2 class="sr-only">Quillon in numbers</h2><dl class="stats s4" style="margin:0"><div><dt>founded in Taipei</dt><dd>2019</dd></div><div><dt>systems shipped</dt><dd>3,400</dd></div><div><dt>burn-in on every machine</dt><dd>48 h</dd></div><div><dt>engineers on the team</dt><dd>32</dd></div></dl></div>
   </section>
-  <section class="band sec" aria-labelledby="tl-h">
-    <div class="wrap split">
-      <h2 class="h2" id="tl-h">Our story so far</h2>
-      <ol class="timeline"><li><b>2019</b><span>Three engineers build quiet render towers for studios in Taipei.</span></li><li><b>2021</b><span>The first Thorn workstation ships with two accelerators.</span></li><li><b>2025</b><span>Ember E1 brings vision models to factory floors and farms.</span></li><li><b>2026</b><span>Thorn W8 and Spire R2; 3,400 systems shipped.</span></li></ol>
+  <section class="crow band end" aria-labelledby="tl-h">
+    <div class="wrap crow-head"><h2 class="h2" id="tl-h">Our story so far</h2><div class="arrows" data-for="tl-track"></div></div>
+    <div class="crow-body">
+      <div class="crow-intro"><p class="lead">From one bench and three engineers to 3,400 systems in labs, studios and factories across Asia and the Americas.</p></div>
+      <ol class="track" id="tl-track" aria-label="Timeline">
+        <li><article class="card year"><div class="card-img"><img src="images/cube.svg" alt="" width="1600" height="1000"></div><div class="card-body"><b>2019</b><h3>One bench in Taipei</h3><p>Three engineers build quiet render towers for animation studios.</p></div></article></li>
+        <li><article class="card year"><div class="card-img"><img src="images/tower.svg" alt="" width="1600" height="1000"></div><div class="card-body"><b>2021</b><h3>The first Thorn</h3><p>The first Thorn workstation ships with two accelerators.</p></div></article></li>
+        <li><article class="card year"><div class="card-img"><img src="images/edge.svg" alt="" width="1600" height="1000"></div><div class="card-body"><b>2025</b><h3>Out to the edge</h3><p>Ember E1 brings vision models to factory floors and farms.</p></div></article></li>
+        <li><article class="card year"><div class="card-img"><img src="images/rack.svg" alt="" width="1600" height="1000"></div><div class="card-body"><b>2026</b><h3>Into the rack</h3><p>Thorn W8 and Spire R2 ship; 3,400 systems in the field.</p></div></article></li>
+      </ol>
     </div>
   </section>
   <section class="wrap sec" aria-labelledby="tm-h">
     <div class="shead"><h2 class="h2" id="tm-h">Leadership</h2></div>
-    <ul class="g g3" data-render="team"><li><article class="card person"><div class="face" aria-hidden="true">IV</div><div class="card-body"><h3>Ines Varga</h3><p>Founder and CEO, and five more people who run engineering, support and operations.</p></div></article></li></ul>
+    <ul class="g g3" data-render="team"><li><article class="card person"><div class="face" aria-hidden="true"><svg><use href="#pp0"/></svg></div><div class="card-body"><h3>Ines Varga</h3><p>Founder and CEO, and five more people who run engineering, support and operations.</p></div></article></li></ul>
   </section>
   <section class="black sec" id="jobs" aria-labelledby="hi-h">
-    <div class="wrap split"><h2 class="h2" id="hi-h">We are hiring in Taipei and Austin</h2><div><p class="lead">Thermal, firmware and support engineers, and people who like to build things by hand. Tell us what you would build.</p><a class="btn btn-primary btn-lg" href="#/contact?topic=careers">Send us your CV</a></div></div>
+    <div class="wrap split"><h2 class="h2" id="hi-h">We are hiring in Taipei and Austin</h2><div><p class="lead">Thermal, firmware and support engineers, and people who like to build things by hand. Tell us what you would build.</p><a class="btn btn-primary" href="#/contact?topic=careers">Send us your CV</a></div></div>
   </section>
 </div>
 
@@ -945,7 +1027,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
           <div class="fld"><label for="c-topic">Topic</label><div class="pick"><select class="in" id="c-topic" name="topic" required aria-describedby="c-topic-e"><option value="">Choose a topic</option><option value="workstations">Workstations</option><option value="servers">Servers and clusters</option><option value="edge">Edge systems</option><option value="support">Support</option><option value="careers">Careers</option><option value="press">Press</option></select></div><span class="err" id="c-topic-e"></span></div>
           <div class="fld full"><label for="c-msg">What do you want to run?</label><textarea class="in" id="c-msg" name="message" minlength="20" required aria-describedby="c-msg-e" placeholder="Models, scenes or simulations, team size, and where the machine will sit"></textarea><span class="err" id="c-msg-e"></span></div>
           <div class="fld full"><label class="check"><input type="checkbox" name="consent" required aria-describedby="c-consent-e">I agree that Quillon may contact me about this request</label><span class="err" id="c-consent-e"></span></div>
-          <button class="btn btn-primary btn-lg" type="submit">Send request</button>
+          <button class="btn btn-primary" type="submit">Send request</button>
         </form>
         <div class="ok" data-success="contact" hidden role="status"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><div><h2>Thanks, we have your request</h2><p>An engineer will reply within one business day.</p><button class="link-btn" type="button" data-again>Send another request</button></div></div>
       </div>
@@ -989,7 +1071,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     <p class="display" style="color:var(--accent-ink)" aria-hidden="true">404</p>
     <h1 class="h1">This page is not here</h1>
     <p class="lead" style="margin:16px 0 32px">It may have moved, or the link may be wrong.</p>
-    <div class="btn-row"><a class="btn btn-primary btn-lg" href="#/">Go to the home page</a><a class="more" href="#/products">Browse products</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#/">Go to the home page</a><a class="more" href="#/products">Browse products</a></div>
   </section>
 </div>
 
@@ -1001,18 +1083,22 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
       <div><h2>Products</h2><ul><li><a href="#/products?cat=workstation">Workstations</a></li><li><a href="#/products?cat=laptop">Laptops</a></li><li><a href="#/products?cat=server">Servers</a></li><li><a href="#/products?cat=edge">Edge systems</a></li><li><a href="#/products?cat=upgrade">Upgrades</a></li></ul></div>
       <div><h2>Support</h2><ul><li><a href="#/support">Drivers and downloads</a></li><li><a href="#/support">Warranty and repairs</a></li><li><a href="#/contact?topic=support">Contact support</a></li><li><a href="#/cart">Your cart</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="#/about">About us</a></li><li><a href="#jobs">Careers</a></li><li><a href="#/news">Newsroom</a></li><li><a href="#/events">Build Day 2027</a></li><li><a href="#/contact?topic=press">Press</a></li></ul></div>
-      <div><h2>Stay informed</h2><p>Launches, driver releases and event dates, about once a month.</p>
-        <form data-form="newsletter" novalidate aria-label="Newsletter">
-          <div class="fld"><label class="sr-only" for="f-email">Email</label><div class="news-row"><input class="in" id="f-email" name="email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="f-email-e"><button class="btn btn-primary" type="submit">Subscribe</button></div><span class="err" id="f-email-e"></span></div>
-        </form>
-        <div class="ok" data-success="newsletter" hidden role="status"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><div><h3>You are subscribed</h3><p>The next update arrives early next month.</p></div></div>
-      </div>
+    </div>
+    <div class="ft-sign">
+      <svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>
+      <p id="nl-t">Sign up for Quillon news: launches, driver releases and event dates, about once a month.</p>
+      <form data-form="newsletter" novalidate aria-labelledby="nl-t">
+        <div class="fld"><label class="sr-only" for="f-email">Email</label><div class="news-row"><input class="in" id="f-email" name="email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="f-email-e"><button class="btn btn-primary" type="submit">Subscribe</button></div><span class="err" id="f-email-e"></span></div>
+      </form>
+      <div class="ok" data-success="newsletter" hidden role="status"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><div><h3>You are subscribed</h3><p>The next update arrives early next month.</p></div></div>
     </div>
   </div>
-  <div class="wrap ft-bot">
-    <a class="brand" href="#/" aria-label="Quillon home"><svg aria-hidden="true"><use href="#mark"/></svg>Quillon</a>
-    <ul><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms of sale</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#/contact">Contact</a></li></ul>
-    <span>© 2026 Quillon Computing Co.</span>
+  <div class="ft-bot">
+    <div class="wrap ft-bot-in">
+      <a class="brand" href="#/" aria-label="Quillon home"><svg aria-hidden="true"><use href="#mark"/></svg>Quillon</a>
+      <ul><li><a href="#privacy">Privacy</a></li><li><a href="#terms">Terms of sale</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#warranty">Warranty</a></li><li><a href="#/contact">Contact</a></li></ul>
+      <span>© 2026 Quillon Computing Co.</span>
+    </div>
   </div>
 </footer>
 
@@ -1021,6 +1107,11 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="2" style="fill:var(--accent)"/><path d="M8 8h14v14H8zM18 18l7 7" style="fill:none;stroke:var(--accent-text);stroke-width:4"/></symbol>
+    <symbol id="facets" viewBox="0 0 720 640"><path d="M-40 -50L82 -50L87 72zM-40 -50L87 72L-40 41zM82 -50L175 -50L87 72zM175 -50L163 93L87 72zM175 -50L321 -50L335 48zM175 -50L335 48L163 93zM321 -50L392 -50L335 48zM392 -50L390 40L335 48zM392 -50L510 -50L556 61zM392 -50L556 61L390 40zM510 -50L684 -50L556 61zM684 -50L624 50L556 61zM684 -50L765 -50L765 40zM684 -50L765 40L624 50zM-40 41L87 72L-40 185zM87 72L95 153L-40 185zM87 72L163 93L171 210zM87 72L171 210L95 153zM163 93L335 48L171 210zM335 48L299 190L171 210zM335 48L390 40L393 186zM335 48L393 186L299 190zM390 40L556 61L393 186zM556 61L551 153L393 186zM556 61L624 50L644 152zM556 61L644 152L551 153zM624 50L765 40L644 152zM765 40L765 185L644 152zM-40 185L95 153L58 283zM-40 185L58 283L-40 319zM95 153L171 210L58 283zM171 210L209 274L58 283zM171 210L299 190L286 301zM171 210L286 301L209 274zM299 190L393 186L286 301zM393 186L425 300L286 301zM393 186L551 153L524 271zM393 186L524 271L425 300zM551 153L644 152L524 271zM644 152L640 288L524 271zM644 152L765 185L765 271zM644 152L765 271L640 288zM-40 319L58 283L-40 415zM58 283L49 416L-40 415zM58 283L209 274L163 419zM58 283L163 419L49 416zM209 274L286 301L163 419zM286 301L297 411L163 419zM286 301L425 300L454 407zM286 301L454 407L297 411zM425 300L524 271L454 407zM524 271L541 409L454 407zM524 271L640 288L674 403zM524 271L674 403L541 409zM640 288L765 271L674 403zM765 271L765 399L674 403zM-40 415L49 416L64 539zM-40 415L64 539L-40 510zM49 416L163 419L64 539zM163 419L187 500L64 539zM163 419L297 411L309 528zM163 419L309 528L187 500zM297 411L454 407L309 528zM454 407L449 551L309 528zM454 407L541 409L544 541zM454 407L544 541L449 551zM541 409L674 403L544 541zM674 403L673 513L544 541zM674 403L765 399L765 533zM674 403L765 533L673 513zM-40 510L64 539L-40 640zM64 539L50 640L-40 640zM64 539L187 500L171 640zM64 539L171 640L50 640zM187 500L309 528L171 640zM309 528L336 640L171 640zM309 528L449 551L439 640zM309 528L439 640L336 640zM449 551L544 541L439 640zM544 541L522 640L439 640zM544 541L673 513L659 640zM544 541L659 640L522 640zM673 513L765 533L659 640zM765 533L765 640L659 640z"/><path d="M82 -50L175 -50L87 72zM87 72L163 93L171 210zM556 61L624 50L644 152zM765 40L765 185L644 152zM-40 185L95 153L58 283zM299 190L393 186L286 301zM524 271L640 288L674 403zM163 419L309 528L187 500zM674 403L765 399L765 533zM-40 510L64 539L-40 640zM64 539L50 640L-40 640zM309 528L336 640L171 640zM309 528L449 551L439 640zM449 551L544 541L439 640zM544 541L673 513L659 640z" style="fill:oklch(100% 0 0 / 0.22);stroke:none"/></symbol>
+    <symbol id="pp0" viewBox="0 0 160 120"><path d="M34 120c3-24 21-36 46-36s43 12 46 36z" style="fill:var(--pp-ink)"/><path d="M72 66h16v22H72z" style="fill:var(--pp-skin)"/><ellipse cx="80" cy="50" rx="19" ry="23" style="fill:var(--pp-skin)"/><path d="M61 47c-1-16 8-25 19-25s21 7 20 24c-5-7-12-10-20-10s-14 4-19 11z" style="fill:var(--pp-ink)"/><path d="M67 88l13 11 13-11" style="fill:none;stroke:var(--accent);stroke-width:3"/></symbol>
+    <symbol id="pp1" viewBox="0 0 160 120"><path d="M55 54c0-23 10-34 25-34s25 11 25 34v32c-7 4-15 6-25 6s-18-2-25-6z" style="fill:var(--pp-ink)"/><path d="M36 120c3-23 20-34 44-34s41 11 44 34z" style="fill:var(--pp-ink)"/><path d="M73 66h14v22H73z" style="fill:var(--pp-skin)"/><ellipse cx="80" cy="52" rx="18" ry="22" style="fill:var(--pp-skin)"/><path d="M61 46c4-13 11-19 19-19s16 6 20 19c-7-5-13-7-20-7s-13 2-19 7z" style="fill:var(--pp-ink)"/><path d="M58 120l6-26M102 120l-6-26" style="fill:none;stroke:var(--accent);stroke-width:3"/></symbol>
+    <symbol id="pp2" viewBox="0 0 160 120"><circle cx="80" cy="21" r="10" style="fill:var(--pp-ink)"/><path d="M32 120c4-25 22-37 48-37s44 12 48 37z" style="fill:var(--pp-ink)"/><path d="M72 66h16v21H72z" style="fill:var(--pp-skin)"/><ellipse cx="80" cy="51" rx="19" ry="22" style="fill:var(--pp-skin)"/><path d="M61 48c0-14 8-21 19-21s19 7 19 21c-4-6-11-9-19-9s-15 3-19 9z" style="fill:var(--pp-ink)"/><path d="M66 52a6 6 0 1 0 12 0a6 6 0 1 0-12 0M82 52a6 6 0 1 0 12 0a6 6 0 1 0-12 0M78 52h4" style="fill:none;stroke:var(--pp-ink);stroke-width:2"/><path d="M60 120V98M100 120V98" style="fill:none;stroke:var(--accent);stroke-width:3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="1"/><path d="M3 4l17 13L37 4"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
@@ -1053,8 +1144,10 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  /* If anything below throws, drop the js class so every view shows in order instead of a blank page */
+  try {
+  const one = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const money = (n) => "$" + n.toLocaleString("en-US");
@@ -1068,13 +1161,13 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   };
 
   /* ---------- Theme: follows the system until the visitor picks one ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const saved = store.get("quillon-theme");
   applyTheme(saved === "light" || saved === "dark" ? saved : currentTheme());
@@ -1146,7 +1239,6 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     { type: "firmware", name: "Laptop embedded controller 1.06", date: "12 September 2026", size: "6 MB", os: ["win", "u24", "u22"], only: ["l16"] },
   ];
   const FILE_TYPE = { driver: "Driver", firmware: "Firmware", tool: "Tool" };
-  const initials = (name) => name.split(/[\s-]+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
   /* ---------- Cards: one template for every row and grid ---------- */
   function card({ img, flip, alt = "", label, title, to, text, extra = "", foot = chev("Learn more") }) {
@@ -1158,7 +1250,8 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     foot: full ? `${chev("Learn more")}<button class="btn btn-primary btn-sm" type="button" data-add="${p.id}">Add to cart</button>` : chev("Learn more"),
   });
   const postCard = (p) => card({ img: p.img, label: `${TOPIC[p.topic]} <i>|</i> ${p.kind}`, title: p.title, to: "/post", text: p.text, foot: `${chev("Read more")}<span class="muted" style="font-size:.875rem">${p.date}</span>` });
-  const personCard = (p) => `<li><article class="card person"><div class="face" aria-hidden="true">${initials(p.name)}</div><div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div></article></li>`;
+  /* Portraits: three original silhouettes (#pp0 to #pp2) in turn; swap in real 4:3 photographs when the user has them */
+  const personCard = (p, i) => `<li><article class="card person"><div class="face" aria-hidden="true"><svg><use href="#pp${i % 3}"/></svg></div><div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div></article></li>`;
   const SETS = {
     ws: () => PRODUCTS.filter((p) => p.cat === "workstation" || p.cat === "laptop").map((p) => productCard(p)),
     dc: () => PRODUCTS.filter((p) => ["server", "edge", "upgrade"].includes(p.cat)).map((p) => productCard(p)),
@@ -1170,17 +1263,18 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     cards: (list) => SETS[list.dataset.set]().join(""),
     catalog: () => PRODUCTS.map((p, i) => productCard(p, true).replace("<li>", `<li data-cat="${p.cat}" data-work="${p.work.join(" ")}" data-price="${p.price}" data-order="${i}">`)).join(""),
     posts: () => POSTS.map((p) => postCard(p).replace("<li>", `<li data-topic="${p.topic}" data-text="${esc(p.title.toLowerCase())}">`)).join(""),
-    sessions: () => SESSIONS.map((s) => `<li data-day="${s.day}" data-track="${s.track}"><time>${s.time}</time><div><h3>${esc(s.title)}</h3><p>${esc(s.who)} · ${esc(s.room)}</p></div><span class="tag">${TRACK[s.track]}</span></li>`).join(""),
+    sessions: () => SESSIONS.map((s) => `<li data-day="${s.day}" data-track="${s.track}"><time>${s.time}</time><div><h3>${esc(s.title)}</h3><p>${esc(s.who)} · ${esc(s.room)}</p></div><span class="pill">${TRACK[s.track]}</span></li>`).join(""),
     team: () => TEAM.map(personCard).join(""),
+    recent: () => POSTS.slice(1, 6).map((p) => `<li><span class="kicker">${TOPIC[p.topic]}</span><a href="#/post">${esc(p.title)}</a><small>${p.date}</small></li>`).join(""),
     downloads: () => "",
   };
-  $$("[data-render]").forEach((list) => { list.innerHTML = RENDER[list.dataset.render](list); });
+  all("[data-render]").forEach((list) => { list.innerHTML = RENDER[list.dataset.render](list); });
 
   /* ---------- Carousel rows: square arrows scroll one card; they disable at either end ---------- */
-  $$(".arrows").forEach((box) => {
+  all(".arrows").forEach((box) => {
     const track = document.getElementById(box.dataset.for);
     box.innerHTML = `<button class="arr" type="button" aria-label="Previous" aria-controls="${track.id}"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="arr" type="button" aria-label="Next" aria-controls="${track.id}"><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
-    const [prev, next] = $$("button", box);
+    const [prev, next] = all("button", box);
     const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 32;
     const update = () => {
       prev.disabled = track.scrollLeft < 4;
@@ -1195,9 +1289,9 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   });
 
   /* ---------- Hero: three slides, a ticker with progress bars; rotates until the visitor picks one ---------- */
-  const hero = $(".hero");
-  const ticks = $$(".tick", hero);
-  const slides = $$(".slide", hero);
+  const hero = one(".hero");
+  const ticks = all(".tick", hero);
+  const slides = all(".slide", hero);
   function showSlide(i) {
     ticks.forEach((t, n) => { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; });
     slides.forEach((s, n) => { s.classList.toggle("is-on", n === i); if (n === i) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true"); });
@@ -1213,7 +1307,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     });
   }
   tablist(ticks, (i) => { hero.classList.remove("is-auto"); showSlide(i); });
-  ticks.forEach((t, i) => $(".bar", t).addEventListener("animationend", () => { if (hero.classList.contains("is-auto")) showSlide((i + 1) % ticks.length); }));
+  ticks.forEach((t, i) => one(".bar", t).addEventListener("animationend", () => { if (hero.classList.contains("is-auto")) showSlide((i + 1) % ticks.length); }));
   if (!reduced.matches) hero.classList.add("is-auto");
   showSlide(0);
 
@@ -1227,48 +1321,48 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   const press = (buttons, attr, value) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
 
   const cat = { cat: "all" };
-  const workSel = $("#p-work");
-  const sortSel = $("#p-sort");
-  const pList = $("#p-list");
+  const workSel = one("#p-work");
+  const sortSel = one("#p-sort");
+  const pList = one("#p-list");
   function filterProducts() {
-    press($$("button[data-cat]"), "cat", cat.cat);
+    press(all("button[data-cat]"), "cat", cat.cat);
     const key = { featured: (li) => +li.dataset.order, low: (li) => +li.dataset.price, high: (li) => -li.dataset.price }[sortSel.value];
     [...pList.children].sort((a, b) => key(a) - key(b)).forEach((li) => pList.append(li));
-    filterList(pList, (li) => (cat.cat === "all" || li.dataset.cat === cat.cat) && (workSel.value === "all" || li.dataset.work.split(" ").includes(workSel.value)), $("#p-count"), ["product", "products"], $("#p-empty"));
+    filterList(pList, (li) => (cat.cat === "all" || li.dataset.cat === cat.cat) && (workSel.value === "all" || li.dataset.work.split(" ").includes(workSel.value)), one("#p-count"), ["product", "products"], one("#p-empty"));
   }
-  $$("button[data-cat]").forEach((b) => b.addEventListener("click", () => { cat.cat = b.dataset.cat; filterProducts(); }));
+  all("button[data-cat]").forEach((b) => b.addEventListener("click", () => { cat.cat = b.dataset.cat; filterProducts(); }));
   [workSel, sortSel].forEach((s) => s.addEventListener("change", filterProducts));
 
   const news = { topic: "all" };
-  const nq = $("#n-q");
+  const nq = one("#n-q");
   function filterNews() {
-    press($$("button[data-topic]"), "topic", news.topic);
+    press(all("button[data-topic]"), "topic", news.topic);
     const q = nq.value.trim().toLowerCase();
-    filterList($("#n-list"), (li) => (news.topic === "all" || li.dataset.topic === news.topic) && (!q || li.dataset.text.includes(q)), $("#n-count"), ["story", "stories"], $("#n-empty"));
+    filterList(one("#n-list"), (li) => (news.topic === "all" || li.dataset.topic === news.topic) && (!q || li.dataset.text.includes(q)), one("#n-count"), ["story", "stories"], one("#n-empty"));
   }
-  $$("button[data-topic]").forEach((b) => b.addEventListener("click", () => { news.topic = b.dataset.topic; filterNews(); }));
+  all("button[data-topic]").forEach((b) => b.addEventListener("click", () => { news.topic = b.dataset.topic; filterNews(); }));
   nq.addEventListener("input", filterNews);
 
   const agenda = { day: "1", track: "all" };
   function filterAgenda() {
-    press($$("button[data-day]"), "day", agenda.day);
-    press($$("button[data-track]"), "track", agenda.track);
-    filterList($("#a-list"), (li) => li.dataset.day === agenda.day && (agenda.track === "all" || li.dataset.track === agenda.track), $("#a-count"), ["session", "sessions"], $("#a-empty"));
+    press(all("button[data-day]"), "day", agenda.day);
+    press(all("button[data-track]"), "track", agenda.track);
+    filterList(one("#a-list"), (li) => li.dataset.day === agenda.day && (agenda.track === "all" || li.dataset.track === agenda.track), one("#a-count"), ["session", "sessions"], one("#a-empty"));
   }
-  $$("button[data-day]").forEach((b) => b.addEventListener("click", () => { agenda.day = b.dataset.day; filterAgenda(); }));
-  $$("button[data-track]").forEach((b) => b.addEventListener("click", () => { agenda.track = b.dataset.track; filterAgenda(); }));
+  all("button[data-day]").forEach((b) => b.addEventListener("click", () => { agenda.day = b.dataset.day; filterAgenda(); }));
+  all("button[data-track]").forEach((b) => b.addEventListener("click", () => { agenda.track = b.dataset.track; filterAgenda(); }));
 
-  const dProd = $("#d-prod");
-  const dOs = $("#d-os");
-  const dType = $("#d-type");
+  const dProd = one("#d-prod");
+  const dOs = one("#d-os");
+  const dType = one("#d-type");
   function findDownloads() {
     const files = FILES.filter((f) => f.os.includes(dOs.value) && (!f.only || f.only.includes(dProd.value)) && !(f.not || []).includes(dProd.value));
-    $("#d-list").innerHTML = files.map((f) => `<li data-type="${f.type}"><div><h3>${esc(f.name)}</h3><p>${FILE_TYPE[f.type]} · Released ${f.date} · ${f.size}</p></div><button class="btn btn-secondary btn-sm" type="button" data-dl="${esc(f.name)}"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Download</button></li>`).join("");
-    filterList($("#d-list"), (li) => dType.value === "all" || li.dataset.type === dType.value, $("#d-count"), ["file", "files"], $("#d-empty"));
+    one("#d-list").innerHTML = files.map((f) => `<li data-type="${f.type}"><div><h3>${esc(f.name)}</h3><p>${FILE_TYPE[f.type]} · Released ${f.date} · ${f.size}</p></div><button class="btn btn-secondary btn-sm" type="button" data-dl="${esc(f.name)}"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Download</button></li>`).join("");
+    filterList(one("#d-list"), (li) => dType.value === "all" || li.dataset.type === dType.value, one("#d-count"), ["file", "files"], one("#d-empty"));
   }
   [dProd, dOs, dType].forEach((s) => s.addEventListener("change", findDownloads));
 
-  $$("[data-reset]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-reset]").forEach((b) => b.addEventListener("click", () => {
     const r = b.dataset.reset;
     if (r === "products") { cat.cat = "all"; workSel.value = "all"; filterProducts(); }
     if (r === "news") { news.topic = "all"; nq.value = ""; filterNews(); }
@@ -1285,7 +1379,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     const t = document.createElement("div");
     t.className = "toast";
     t.innerHTML = `<svg class="icon" aria-hidden="true" style="color:var(--accent)"><use href="#i-ok"/></svg><span>${html}</span>`;
-    $("#toasts").replaceChildren(t);
+    one("#toasts").replaceChildren(t);
     setTimeout(() => t.remove(), 4500);
   }
 
@@ -1295,18 +1389,18 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     render: { x: ["Interior scene", "Product shot", "Animation frame", "Viewport"], v: [2.2, 1.9, 2.5, 1.6] },
     sim: { x: ["Fluid", "Structural", "Robotics", "Weather"], v: [2.3, 1.7, 2.0, 2.4] },
   };
-  const chartTabs = $$("[data-chart]");
+  const chartTabs = all("[data-chart]");
   function drawChart(tab) {
     const data = CHART[tab.dataset.chart];
     chartTabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    $("#chart").setAttribute("aria-labelledby", tab.id);
-    $$("#bars .grp").forEach((g, i) => {
-      const [bar] = $$(".bar-v", g);
+    one("#chart").setAttribute("aria-labelledby", tab.id);
+    all("#bars .grp").forEach((g, i) => {
+      const [bar] = all(".bar-v", g);
       bar.style.setProperty("--v", Math.round((data.v[i] / 2.6) * 100));
-      $("span", bar).textContent = `${data.v[i]}×`;
+      one("span", bar).textContent = `${data.v[i]}×`;
     });
-    $$("#bars-x span").forEach((s, i) => { s.textContent = data.x[i]; });
-    const bars = $("#bars");
+    all("#bars-x span").forEach((s, i) => { s.textContent = data.x[i]; });
+    const bars = one("#bars");
     bars.classList.remove("is-drawn");
     void bars.offsetWidth;
     bars.classList.add("is-drawn");
@@ -1315,12 +1409,12 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
 
   /* ---------- Configurator and cart (kept in the store; nothing is charged) ---------- */
   const BASE = byId.w8.price;
-  const cfgForm = $("#cfg-form");
-  const picked = () => $$("input:checked", cfgForm);
+  const cfgForm = one("#cfg-form");
+  const picked = () => all("input:checked", cfgForm);
   function updateConfig() {
     const opts = picked();
-    $$("#sum-rows dd").forEach((dd, i) => { dd.textContent = opts[i].value; });
-    $("#sum-total").textContent = money(BASE + opts.reduce((s, o) => s + +o.dataset.price, 0));
+    all("#sum-rows dd").forEach((dd, i) => { dd.textContent = opts[i].value; });
+    one("#sum-total").textContent = money(BASE + opts.reduce((s, o) => s + +o.dataset.price, 0));
   }
   cfgForm.addEventListener("change", updateConfig);
   updateConfig();
@@ -1330,15 +1424,15 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   function saveCart() {
     store.set("quillon-cart", JSON.stringify(cart));
     const n = cart.reduce((s, l) => s + l.qty, 0);
-    const badge = $("#cart-count");
+    const badge = one("#cart-count");
     badge.textContent = n;
     badge.hidden = n === 0;
     badge.parentElement.setAttribute("aria-label", n ? `Cart, ${n} ${n === 1 ? "item" : "items"}` : "Cart");
     renderCart();
   }
   function addToCart(id) {
-    const co = $("[data-form=checkout]");
-    if (co.hidden) { co.reset(); co.hidden = false; $("[data-success=checkout]").hidden = true; }
+    const co = one("[data-form=checkout]");
+    if (co.hidden) { co.reset(); co.hidden = false; one("[data-success=checkout]").hidden = true; }
     const p = byId[id === "cfg" ? "w8" : id];
     const opts = id === "cfg" ? picked() : [];
     const config = opts.length ? opts.map((o) => o.value).join(", ") : p.specs.join(", ");
@@ -1349,14 +1443,14 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     toast(`${esc(p.name)} added to your cart. <a href="#/cart">View cart</a>`);
   }
   function renderCart() {
-    $("#cart-empty").hidden = cart.length > 0;
-    $("#cart-full").hidden = cart.length === 0;
-    $("#cart-lines").innerHTML = cart.map((l, i) => {
+    one("#cart-empty").hidden = cart.length > 0;
+    one("#cart-full").hidden = cart.length === 0;
+    one("#cart-lines").innerHTML = cart.map((l, i) => {
       const p = byId[l.id];
       return `<li class="cart-line"><div class="${p.flip ? "flip" : ""}"><img src="${p.img}" alt="" width="1600" height="1000"></div><div><h3 class="h3">${esc(p.name)}</h3><p>${esc(l.config)}</p><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One fewer ${esc(p.name)}"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">${l.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="One more ${esc(p.name)}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="cart-end"><b>${money(l.price * l.qty)}</b><button class="link-btn" type="button" data-rm="${i}">Remove</button></div></li>`;
     }).join("");
     const sub = cart.reduce((s, l) => s + l.price * l.qty, 0);
-    $("#c-sub").textContent = $("#c-total").textContent = money(sub);
+    one("#c-sub").textContent = one("#c-total").textContent = money(sub);
   }
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
@@ -1364,7 +1458,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     const q = e.target.closest("[data-q]");
     if (q) { const l = cart[+q.dataset.q]; l.qty += +q.dataset.d; if (l.qty < 1) cart.splice(+q.dataset.q, 1); saveCart(); return; }
     const rm = e.target.closest("[data-rm]");
-    if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); $("#cart-full").hidden || $("#cart-lines button")?.focus(); return; }
+    if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); one("#cart-full").hidden || one("#cart-lines button")?.focus(); return; }
     const dl = e.target.closest("[data-dl]");
     if (dl) toast(`${esc(dl.dataset.dl)}: link this button to your real file.`);
   });
@@ -1374,14 +1468,14 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   const spy = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      const strip = $(".strip", entry.target.closest("[data-view]"));
-      $$(".strip-links a", strip).forEach((a) => { if (a.getAttribute("href") === `#${entry.target.id}`) { a.setAttribute("aria-current", "true"); $(".strip-toggle span", strip).textContent = a.textContent; } else a.removeAttribute("aria-current"); });
+      const strip = one(".strip", entry.target.closest("[data-view]"));
+      all(".strip-links a", strip).forEach((a) => { if (a.getAttribute("href") === `#${entry.target.id}`) { a.setAttribute("aria-current", "true"); one(".strip-toggle span", strip).textContent = a.textContent; } else a.removeAttribute("aria-current"); });
     }
   }, { rootMargin: "-30% 0px -60% 0px" }) : null;
-  $$(".strip").forEach((strip) => {
-    const toggle = $(".strip-toggle", strip);
+  all(".strip").forEach((strip) => {
+    const toggle = one(".strip-toggle", strip);
     toggle.addEventListener("click", () => { const open = !strip.classList.contains("is-open"); strip.classList.toggle("is-open", open); toggle.setAttribute("aria-expanded", String(open)); });
-    $$(".strip-links a", strip).forEach((a) => {
+    all(".strip-links a", strip).forEach((a) => {
       a.addEventListener("click", () => { strip.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); });
       const target = document.getElementById(a.getAttribute("href").slice(1));
       if (target && spy) spy.observe(target);
@@ -1389,7 +1483,7 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   });
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = { home: "Quillon: workstations and servers for AI, rendering and simulation", products: "Products · Quillon", product: "Thorn W8 workstation · Quillon", cart: "Your cart · Quillon", news: "Newsroom · Quillon", post: "A feature film on three towers · Quillon", events: "Build Day 2027 · Quillon", support: "Support and downloads · Quillon", about: "Company · Quillon", contact: "Talk to sales · Quillon", legal: "Privacy and terms · Quillon", "404": "Page not found · Quillon" };
   const parent = { product: "products", post: "news" };
   let current = null;
@@ -1403,18 +1497,19 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     if (current) current.classList.remove("is-active");
     current = views.get(name);
     current.classList.add("is-active");
+    root.classList.toggle("dark-view", current.classList.contains("dark"));
     document.title = titles[name] || titles.home;
-    $$(".nav a, .sheet nav a").forEach((a) => {
+    all(".nav a, .hd-link, .sheet nav a").forEach((a) => {
       const target = parse(a.getAttribute("href")).view;
       if (target === name || target === parent[name]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const p = route.params;
-    if (name === "products") { const w = p.get("work"); cat.cat = CAT[p.get("cat")] ? p.get("cat") : "all"; workSel.value = w && $(`option[value="${CSS.escape(w)}"]`, workSel) ? w : "all"; filterProducts(); }
+    if (name === "products") { const w = p.get("work"); cat.cat = CAT[p.get("cat")] ? p.get("cat") : "all"; workSel.value = w && one(`option[value="${CSS.escape(w)}"]`, workSel) ? w : "all"; filterProducts(); }
     if (name === "news") { news.topic = TOPIC[p.get("topic")] ? p.get("topic") : "all"; filterNews(); }
-    if (name === "contact" && p.get("topic")) { const s = $("#c-topic"); if ($(`option[value="${CSS.escape(p.get("topic"))}"]`, s)) s.value = p.get("topic"); }
+    if (name === "contact" && p.get("topic")) { const s = one("#c-topic"); if (one(`option[value="${CSS.escape(p.get("topic"))}"]`, s)) s.value = p.get("topic"); }
     if (name === "product") drawChart(chartTabs.find((t) => t.getAttribute("aria-selected") === "true") || chartTabs[0]);
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
-    $$(".arrows", current).forEach((box) => box.update());
+    all(".arrows", current).forEach((box) => box.update());
     observeReveals(current);
   }
   function go(hash) {
@@ -1439,9 +1534,9 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Mobile menu ---------- */
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
   menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
 
   /* ---------- Reveal: keyframes on entry; content stays visible without JS; timed fallback ---------- */
@@ -1449,9 +1544,9 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observeReveals(scope) {
-    $$(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    all(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
   }
-  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver. ---------- */
   const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please enter a valid email address.", tooShort: "Please add a little more detail." };
@@ -1461,19 +1556,19 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
     if (!error) return true;
     const problem = Object.keys(messages).find((key) => field.validity[key]);
     error.textContent = problem ? (problem === "valueMissing" && missing[field.type]) || messages[problem] : "";
-    const group = field.type === "radio" ? $$(`[name="${field.name}"]`, field.form) : [field];
+    const group = field.type === "radio" ? all(`[name="${field.name}"]`, field.form) : [field];
     group.forEach((f) => f.setAttribute("aria-invalid", String(Boolean(problem))));
     return !problem;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("input, select, textarea", form).filter((f) => f.hasAttribute("aria-describedby"));
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input, select, textarea", form).filter((f) => f.hasAttribute("aria-describedby"));
     fields.forEach((field) => {
       field.addEventListener("blur", () => { if (field.value && field.type !== "radio" && field.type !== "checkbox") checkField(field); });
       field.addEventListener(field.type === "radio" || field.type === "checkbox" || field.tagName === "SELECT" ? "change" : "input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
     });
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     /* Sandboxed frames block native submission before "submit" fires, so the button's click runs it too (Enter clicks it). */
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.innerHTML;
     const success = form.parentElement.querySelector(`[data-success="${form.dataset.form}"]`);
     const send = () => {
@@ -1487,15 +1582,15 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
         success.hidden = false;
         button.disabled = false;
         button.innerHTML = label;
-        if (form.dataset.form === "checkout") { cart = []; saveCart(); $("#cart-empty").hidden = true; $("#cart-full").hidden = false; $("#cart-lines").innerHTML = ""; }
+        if (form.dataset.form === "checkout") { cart = []; saveCart(); one("#cart-empty").hidden = true; one("#cart-full").hidden = false; one("#cart-lines").innerHTML = ""; }
       }, 600);
     };
     form.addEventListener("submit", (event) => { event.preventDefault(); send(); });
     button.addEventListener("click", (event) => { event.preventDefault(); send(); });
-    $("[data-again]", success)?.addEventListener("click", () => {
+    one("[data-again]", success)?.addEventListener("click", () => {
       form.reset();
       fields.forEach((f) => f.removeAttribute("aria-invalid"));
-      $$(".err", form).forEach((e) => { e.textContent = ""; });
+      all(".err", form).forEach((e) => { e.textContent = ""; });
       success.hidden = true;
       form.hidden = false;
       fields[0].focus();
@@ -1506,6 +1601,10 @@ select.in { appearance: none; padding-right: 40px; cursor: pointer; }
   const start = parse(location.hash);
   show(start, { scroll: false });
   if (start.anchor) document.getElementById(start.anchor.slice(1))?.scrollIntoView();
+  } catch (error) {
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

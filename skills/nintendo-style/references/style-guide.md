@@ -1,6 +1,6 @@
 # Style guide: Nintendo style
 
-The look in one sentence: a bright white page with one signal red, a red tab holding the wordmark at the top left, section titles over a short red rule with a small grey label at the right, rounded cards under red platform tabs, and a round red arrow dot on everything you can open.
+The look in one sentence: a bright white page with one signal red, a red tab holding the wordmark at the top left, semibold titles over light body text, rounded cards with small coloured tags, product cards under a red platform strip, full-width red and graphite bands on shop pages, and a red footer band.
 
 ## Tokens
 
@@ -8,71 +8,83 @@ All values live as CSS custom properties on `:root` (light), on `:root[data-them
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | white | warm near-black | the page, cards, buttons that are not red |
-| `--surface` / `--surface-2` | soft warm grey / one step darker | one and two steps above the background | tiles band, newsletter, notices, feature boxes / chips, image wells, round icon buttons |
-| `--text` / `--text-muted` | warm graphite / mid grey | warm white / light grey | headings and body / dates, labels, captions |
-| `--border` / `--border-strong` | light hairline / grey | dark hairline / mid grey | card outlines, section rules / dotted row dividers, field outlines |
-| `--accent` / `--accent-text` | the red / white | a slightly deeper red / white | every red fill: brand tab, platform tabs, buttons, date blocks, dots, icon tiles, footer band |
-| `--link` | the red | a lighter coral red | red used as text: links, nav icons, hearts, footer links, errors |
-| `--ink` / `--ink-text` | graphite / light grey | near black / light grey | the footer base bar |
-| `--focus` | the red | the coral red | focus rings |
+| `--bg` | white | neutral near-black | the page, cards, the buy card, buttons on bands |
+| `--surface` / `--surface-2` | very light grey / one step darker | one and two steps above the background | promo strip, filter panel, perk tiles, help band, round icon buttons / image wells |
+| `--text` / `--text-strong` / `--text-muted` | graphite / near-black / mid grey | light grey / white / grey | body and headings / big list titles / dates, captions, fine print |
+| `--border` / `--border-strong` | light hairline / grey | dark hairline / mid grey | card outlines, section rules, spec rows / field outlines |
+| `--accent` / `--accent-deep` / `--accent-text` | the red / a deeper red / white | a slightly deeper red / deeper / white | every red fill: brand tab, platform strips, buttons, tags, bands, plan headers, the footer band |
+| `--link` | a red a shade darker than the fill | a lighter coral | red used as text: links, nav glyphs, "Read more", hearts, footer links, errors |
+| `--indigo` / `--indigo-text` | indigo / a shade darker | indigo / a light periwinkle | utility actions ("Load more"), demo and pre-order tags / help links and topic buttons |
+| `--violet` | violet | violet | update and add-on tags |
+| `--ink` / `--ink-text` | graphite / light grey | near black / light grey | graphite bands, the footer base bar |
+| `--band` | mid grey | dark grey | the band behind the product buy card (or the title's own dark colour) |
+| `--event` | night blue | darker night blue | the showcase band, taken from the colour of the event's key art |
+| `--focus` | the red | the coral | focus rings |
 
-Red is the only color in the interface. Everything else is white, warm grey and graphite, so the game art carries all the other colors. Two reds exist because white text needs a deep red behind it, and red text on a dark page needs a lighter one: fills always use `--accent`, text always uses `--link`.
+Red is the main interface colour and does all the pointing. Indigo and violet appear only in small doses: tags on cards and the one utility button that loads more. Everything else is white, neutral greys and graphite, so the game art brings the colour. Two reds exist because red text needs a little more contrast than a red fill: fills use `--accent`, text uses `--link`.
 
-Text is never pure black. Headings use the same graphite as body text and get their weight from size and the 800 to 900 font weight.
+Text is never pure black. Headings use the same graphite as body text; only big list titles go one step darker.
 
 ## Typography
 
-- **Nunito** for everything: a rounded sans with a variable weight axis from 200 to 1000. The round terminals make the whole page feel friendly and toy-like without a novelty font.
-- Body 16px at weight 500, line height 1.65. Weight 400 looks thin on white; do not use it.
-- Headings 800; the brand tab, prices, spotlight titles and the 404 headline 900. Letter-spacing is normal except a slight negative on the H1 and display.
-- Small labels (platform tabs, section labels, months, legends): 11 to 14px, weight 800 to 900, uppercase, 0.06 to 0.14em tracking.
-- Dates are numeric with dots, `2027.03.14`, in tabular figures, everywhere: cards, rows, article meta. Write long dates ("8 and 9 May") only inside sentences.
-- One display headline per site at most (the 404). Page titles are H1 at 28 to 42px, section titles H2 at 24 to 32px: the style is calm and organised, not loud.
+- **Lexend** for everything: a wide, open geometric sans on a variable weight axis. Its round, generous letters keep the page friendly without a novelty font.
+- Body 16px at weight 300 with a 1.45 line height. Light body text is part of the look; raise it to 400 only for CJK.
+- Headings 600, never heavier. List page titles (shop, news) 28 to 38px, product, article and 404 titles 24 to 28px, section titles 22 to 28px, card titles 15 to 16px, footer column titles 18px.
+- Letter-spacing stays normal everywhere and nothing is set in capitals: tags, strips, labels and dates are sentence case.
+- Dates are numeric month, day and year with slashes, `03/14/27`, in tabular figures, on cards, rows and article meta. Write long dates ("April 3") inside sentences.
+- There is no display size: the largest text on a page is a 38px list title or a 38px band title.
 
 ## Spacing, layout and radius
 
-- Page width 1200px plus a fluid 16 to 40px gutter (`.wrap`). The header is full width with the brand tab flush to the left edge of the window.
-- Sections are separated by 48 to 88px of space and by their section heads, never by background bands, except the soft grey tiles band at the end of the home page and the red footer band.
-- Grids: four columns for news, features and games on desktop, two on tablets; news becomes a one-column list with small thumbnails on phones, games stay two across.
-- Radius: 999px for buttons, chips and the dock; 14px for cards; 10px for images inside cards; 12px for icon tiles and date blocks; 18px for the spotlight and gallery frames. Nothing is square-cornered except chips inside rows (4px).
-- Shadows only on hover (cards lift 4px with a soft shadow) and on floating things (the phone dock, the menu sheet).
+- Page width 1280px (1380px on the home page) plus a fluid 16 to 40px gutter (`.wrap`); promo, news, article and plans sit in a narrower 1120px column (`.wrap.narrow`), the article in 640px. The header runs full width with the brand tab flush to the left edge of the window; the spotlight runs edge to edge.
+- Home sections are 32 to 48px tall paddings separated by a 1px hairline (`.rule`). Shop pages switch to full-width bands: red with white text and white buttons, then graphite. The help band and the 404 band are light grey with a scalloped edge.
+- Grids: four columns for products, news and worlds on desktop, three and two below; the featured and product rails scroll sideways with a grey arrow tab at the edge.
+- Radius: 8px for buttons and fields, 999px only for filter chips, the search pill and the outlined sign-up pill, 12px for cards, banners and pictures, 6px for the top of a platform strip. Full-bleed heroes and bands are square.
+- Cards are flat with a hairline at rest. Raised panels (the buy card, plan cards, the success card) carry a soft shadow; cards lift their shadow on hover.
 
 ## Signature elements
 
-Keep at least five on the home page, and the section head, the dot and the footer on every page.
+Keep at least five on the home page, and the brand tab, the red buttons and the footer band on every page.
 
-1. **The red brand tab.** The header starts with a solid red block, flush to the left edge and the full height of the header, holding a small white mark and the wordmark in Nunito 900. On phones the whole header turns red.
-2. **Section heads with a short red rule.** Title on the left, a 3px red rule under the title only (a little longer than the text) sitting on a 2px grey hairline that runs the full width, and a small uppercase grey label at the right ("Topics", "Library", "Calendar"). The label can carry a second language, or a "See all" link in red.
-3. **The round red arrow dot.** An 18px red circle with a white chevron, drawn in CSS (`.dot`). It ends every news card, update row, platform link, menu link and FAQ question, and sits inside buttons (white with a red chevron on red buttons). It nudges right on hover.
-4. **Red platform tabs.** Every game card wears a red strip across its top edge with the platforms in spaced capitals and a small icon. The card below is white with a hairline border, a square picture, the title, a dotted date, the price in 900 weight, the genre and a red heart.
-5. **The text-first news grid.** Four columns of news cards: an optional 16:9 picture, two or three lines of title text, then the date at the bottom left and a red dot at the bottom right, each card closed by a hairline. Half the cards have no picture.
-6. **The spotlight.** A wide rounded frame (21:9, 4:3 on phones) with one slide per story, a title and one red button underneath, and a row of square thumbnail tiles with a round red pause button. The current tile lifts and gets a red ring.
-7. **Red date blocks and icon tiles.** Events start with a red rounded block (month, big day, weekday); shortcuts and features start with a red rounded square holding a white line icon.
-8. **The footer.** A full-width red band with the white mark and wordmark centred, then link columns with grey titles, red links and a thin grey rule on the left of each column, then a graphite base bar with the copyright and legal links.
-9. **The phone dock.** Below 960px a white floating pill at the bottom of the screen with five destinations and a big red circle in the middle for the main one (games).
+1. **The red brand tab.** The white header starts with a solid red block, flush to the left edge and the full height of the header, holding a small white mark and the wordmark in 600. Nav links follow with a small red glyph before each label; at the right sit a grey search pill, round icon buttons and a red-outlined sign-up pill. On phones the whole header turns red.
+2. **The full-width spotlight.** One slide per story, edge to edge at about 16:5, the caption in large muted semibold text under it with an age box at the right, then a centred row of small square tiles and a round red pause button. The current tile gets a dark ring.
+3. **Red 8px buttons.** 48px tall, 18px semibold, white text. On red and graphite bands they turn white with red text; "Load more" is the only indigo button.
+4. **Rounded cards with small tags.** Featured cards: a picture, a two-line title, one 20px tag in red, violet or indigo, and a category line with a 2px red bar on its left.
+5. **Product cards under a red platform strip.** A red strip across the top of the picture names the platforms or the range, then a square picture, the title, the date, tags, the price (sale prices with the old price struck through and a red percent tag), the category with a glyph and a red outlined heart.
+6. **News cards with "Read more".** A rounded picture, a small red glyph for the category and the date, a semibold title, a two-line excerpt on big cards, and a red underlined "Read more".
+7. **Shop bands.** A red band with two featured titles and white buttons, then a graphite band with small cards, before the filter panel and the grid.
+8. **Plan cards.** A red header bar with the plan name centred, a red art block next to prices and a red button, then a grid of light grey perk tiles. The page title above is centred on a short red rule.
+9. **The footer.** A full-width red band with the white mark and wordmark centred, then link columns divided by thin vertical rules with semibold titles and red links, a row of solid dark grey 26px social glyphs, and a graphite base bar with the copyright, legal links and the language.
+10. **The phone dock.** Below 960px a white floating pill at the bottom of the screen with five icon-only destinations (each with an `aria-label`) and a big red circle in the middle for the main one.
 
 ## Components
 
-- **Header:** brand tab, four nav links with a red icon before each, then at the right a round grey "saved" button with a red count, the theme toggle (`#theme-toggle`) and a small red pill button for the one action that matters (here, play-test sign-up). The current nav link gets a 3px red underline.
-- **Buttons:** red pill with white text and a white dot (`.btn`); white pill with a grey outline and a red dot (`.btn.ghost`); 48px tall, 40px for `.small`. They press down to 96% on click. Labels never wrap.
-- **Pills and chips:** `.pill` is a small rounded tag (red for new, out now, sale or limited; grey otherwise). `.chip` is a squarer grey category label inside rows. Filter chips are outlined pills that fill red when pressed.
-- **Feature card:** white card with a 16:9 picture flush at the top, a two-line title, one pill and a small category line with a 2px red bar on its left.
-- **Update row:** date in 900 weight, a grey chip, one line of text, a red dot; rows divided by dotted lines.
-- **Event row:** red date block, title, a meta line with clock, pin or globe icons, an optional pill, and a ghost button at the right.
-- **Game page:** gallery (16:9 frame and thumbnails that swap it), red platform pills, the H1, a short line, facts, edition cards (radio cards whose border turns red), the price in 32px 900, a red "Where to buy" button and a ghost "Save" toggle; then an overview with a facts list, three feature boxes and a where-to-buy list.
-- **Forms:** labels in 14px 900 above 50px fields with a 2px grey outline and 12px radius; the focused field gets a red outline and a soft red halo. Required marks are a red asterisk. Checkboxes sit in outlined pills. Errors float under the field in red with a small red "!" disc, so the layout never moves. The success state is a red-outlined card with a red round check.
-- **FAQ:** a rounded search field with a red magnifier that filters the questions; questions are rows with a red dot that turns down when open.
+- **Header:** see signature 1. The current nav link gets a 3px red underline. Below 1120px the search pill shrinks to its icon, below 1060px the sign-up pill too; below 960px only the brand and the theme toggle stay, and the dock takes over.
+- **Promo strip:** a light grey bar under the header on shop pages with one or two short lines, each after a small red glyph.
+- **Breadcrumbs:** centred, 12px grey, separated by `>`.
+- **Art row and type band:** list pages open with four rounded square pictures between the breadcrumbs and the title; a light grey band with scalloped edges holds a row of red line icons to browse by type.
+- **Buttons:** `.btn` red, `.btn.white` on bands, `.btn.indigo` for "Load more", `.btn.outline` for a quiet second action (indigo on help pages), `.btn.small` 40px, `.btn.block` full width. Buttons go full width in promo rows on phones. They press to 97%.
+- **Tags and chips:** `.tag` is a 20px rounded label (`.indigo`, `.violet`, `.grey`). Filter chips are 40px pills with a red outline and red text that fill red when pressed; shortcut chips are filled red from the start.
+- **Promo block:** a title, a wide rounded banner (a red flag panel with the mark can sit at its left), then one semibold line and a red button on the same row, and fine print in 12px grey.
+- **Worlds grid:** rounded square art with the name under it.
+- **Rails:** a sideways scroller with grey translucent arrow tabs on the edges that appear only when there is more to see.
+- **Shop list:** a light grey filter panel (clear all, search, groups that fold open with checkboxes), the result count and a sort select above a four-column grid, "Load more" under it, then a row of white shortcut cards with red glyphs.
+- **Product page:** a mid-grey band behind a raised white buy card: the gallery with the platform strip on top, an indigo demo tag and thumbnails underlined in red when active, and the buy box (category line, title, meta tags, edition select with a round red chevron, price and heart, a full-width red button, fine print, a red text link with a glyph). Then a description with bullets, a "Details" spec table (glyph, label, value, hairlines) and a related-titles rail.
+- **Article:** a "News" bar with a link to all news, a light grey band behind the top of the picture, a 640px column with the date and a red button on one row, a 24px title, prose with plain bullets, product rows (picture with strip, name, price, heart, red button) and a "More news" grid.
+- **Showcase:** a full-width band in the event's colour with the title centred, a video frame with a white border and a red play disc, filter chips and white event cards (picture, title, time and place with red glyphs, a red button).
+- **Forms:** 14px semibold labels above 48px fields with a 1px grey outline and 8px radius; focus turns the outline red with a soft red halo. Selects end in a round red chevron. Checkboxes sit in outlined 8px boxes. Errors float under the field in red with a small red "!" disc, so the layout never moves. The success state is a raised card with a red round check.
+- **Support:** a light grey band with a scalloped bottom edge holding the title, a search field and topic buttons outlined in indigo; topic cards with a line glyph, an indigo link and a short line with a grey bar; FAQ rows with a red chevron that turns when open; a shortcuts card and a "Can't find it?" card with an indigo outlined button.
 
 ## Do and don't
 
-- Do keep the page white and let the art bring color. Don't tint sections, add gradients, or use a second accent color in the interface.
-- Do put a red dot on things that open something. Don't use arrows, chevrons alone or "Read more" links instead.
-- Do round every corner. Don't use sharp corners, heavy borders or drop shadows at rest.
-- Do write dates as `2027.03.14`. Don't mix date formats in cards.
-- Do use the section head for every section title. Don't center section titles or use the red rule without the grey hairline under it.
+- Do keep the page white and let the art bring colour. Use indigo and violet only for tags and "Load more"; don't give sections their own colours except the red and graphite shop bands and an event's own band.
+- Do use red underlined "Read more" links and chevrons in lists. Don't add arrow dots or circles after links.
+- Do keep titles at 600 and body at 300. Don't use 800 or 900, capitals or letter-spacing.
+- Do write dates as `03/14/27`. Don't mix date formats in cards.
+- Do round cards, pictures, buttons and fields. Leave full-bleed heroes and bands square.
+- Do separate home sections with a hairline. Don't centre section titles, except the plans title on its short red rule.
 - Don't add emoji, icon fonts, glassmorphism, neon or dark-by-default.
 
 ## Voice
 
-Warm, plain and a little playful, written for families: short sentences, concrete facts (dates, prices, places, ages), no hype words ("epic", "insane", "revolutionary") and no exclamation marks in headings. Titles say what it is ("Lantern Lake is out now", "Join a play-test"); labels are one or two words. Speak to players and parents as "you" and to the studio as "we". Say what something costs and who it is for.
+Warm, plain and a little excited, written for families: short sentences, concrete facts (dates, prices, places, ages), no hype words ("epic", "insane", "revolutionary"). An exclamation mark is fine in a short friendly line ("Off the map!", "Thanks, you're signed up!"), not in every title. Titles say what it is ("Lantern Lake is out now", "Join a play-test"); tags are one or two words. Speak to players and parents as "you" and to the studio as "we". Say what something costs and who it is for.

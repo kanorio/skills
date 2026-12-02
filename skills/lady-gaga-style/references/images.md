@@ -7,18 +7,20 @@ This style lives on its pictures: full-bleed, grainy, lit like a stage, each era
 - **One object, one hard light, darkness around it.** A pane of glass breaking, a ring of light in fog, an orchid in steam, a lamp over a desk. The subject glows; the edges fall to black through a vignette.
 - **Duotone per era.** Black plus the era color (vermilion, green, violet, gold, blue), with white only for the brightest highlights. One era may break the rule with paper and ink, as a quiet record.
 - **Film grain everywhere.** A layer of fine noise over every image, stronger than you think, so flat shapes read as photographs of light.
-- **No faces, no text, no logos.** People appear as crowds, silhouettes or hands at most. Titles, dates and names stay in HTML.
+- **No drawn faces, no text, no logos.** In drawn art, people appear as crowds, silhouettes or hands at most. Titles, dates and names stay in HTML. Real photos of the artist and the crowd are welcome when the user has the rights.
 
 ## Slots and ratios
 
 | Role | Ratio | Template file | Notes |
 |---|---|---|---|
 | Hero | 16:10, cropped by `object-fit: cover` | `illustrations/hero-saltglass.svg` | The bright point sits in the upper right; the center and the lower third stay darker for the lettering and the strip. Set `object-position` so the light stays clear of the lettering on phones. |
-| Era cover | 1:1 | `cover-*.svg` | One per era and one per single. Used in the era panel, the collection, moments and the strip. |
+| Era cover | 1:1 | `cover-*.svg` | One per era and one per single. Used on the era's head block, the music page, the collection, moments and the strip. |
 | Moment still | 16:9 | `still-*.svg` | Videos, shows and news. Videos get the round play mark from CSS. |
-| Tour art | 4:5, cropped | `halftone.svg` | Dots fading out of a shape, one accent disc. Stays black in both themes. |
-| Band background | 16:9 | `still-halo.svg` | Shown at half opacity behind text; keep the middle calm. |
-| Product | drawn in the sprite | `#p-*` symbols | Flat drawings colored through `--g` on the `<svg>`. With real products, use photos on one plain gray backdrop, square or 4:5. |
+| Route map | 3:4, drawn in the page | `svg.map` | A dotted land shape on a smoky gray gradient with white route lines and nodes. Redraw the `#land` path for the real tour as loose blobs; do not trace an exact map outline. Stays black in both themes. |
+| Fan photo | 4:5, 14px corners | `still-*.svg` | In fan notes and the night page gallery. Real fan photos need the fan's permission. |
+| Ornaments | drawn in the sprite | `#o-arch`, `#o-corner`, `#d-*` | Thin hand-drawn lines for the stamp frame and the corners; solid stickers of the era's own motifs (here shards, a shell, a wave) shaded with gradients and given a paper die-cut edge and grain by the `#sticker` filter, 150 to 200px. Draw new motifs for each era; never copy someone else's ornaments. |
+| Cut-out photo | 1:1 inside a paper border, tilted | any cover or still | One taped snapshot in the timeline with a handwritten Pinyon Script caption. |
+| Product | drawn in the sprite | `#p-*` symbols | Flat drawings colored through `--g` on the `<svg>`, on pale gray cards. With real products, use photos on one plain pale gray backdrop, 4:5. |
 | Grain | 220px tile | `grain.svg` | Under the whole page. |
 | Favicon and Open Graph | 32px and 1200 by 630 | `mark.svg`, `og.svg` | Export the Open Graph image as PNG for production; social networks do not render SVG. |
 

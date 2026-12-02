@@ -1,6 +1,6 @@
 # Pictures and images
 
-Pictures are the main content of this style after the words: the food, the rooms and the streets around them. Every picture is framed, captioned and calm, like a photograph in a family album.
+Pictures are the main content of this style after the words: the food, the rooms and the streets around them. Story pictures are framed and captioned like photographs in a family album; the big pictures behind page titles, goods and cards run without frames.
 
 ## The photographic language
 
@@ -14,16 +14,20 @@ One photographer, one way of looking:
 
 ## Frames and captions
 
-- Every picture sits in `.frame` (or `.frame.dbl` for the one feature picture per page), with `.pic` around the `<img>`.
+- Story and feature pictures sit in `.frame` (or `.frame.dbl` for the one feature picture per page), with `.pic` around the `<img>`.
 - Every framed picture has a caption: "Above:" under the frame, or "Right:" or "Left:" running vertically beside it in a `.side` figure. Captions name what is in the picture and where ("Kaya toast, soft eggs and a kopi."), in one plain sentence.
 - Set the crop with `--r` on the `<img>` (`style="--r:4/3"`) and move the focus with `object-position`.
-- The day cards and the darkened pictures behind ink bands are the only unframed pictures; their `alt` is empty because the text on them says what the link does.
+- Unframed: the home hero picture (4px corners), photograph heads, the location hero, the shop hero, the sign-off band, day cards, goods, location cards and the product picture. Pictures behind text have an empty `alt` because the text on them says what the page or link is.
 
 ## Slots and ratios
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Hero | 3:2, shown wider | 2000 x 1333 | `.hero-pic` | A room or a table with dark areas; it is darkened under the quote. Keep the middle quiet. |
+| Home hero | 8:5 (3:5 on phones) | 1600 x 1000 | `.hero-pic` | A room or a table with dark areas; it is darkened under the quote. Keep the middle quiet and give it a portrait crop for phones. |
+| Photograph head | 16:9, shown full-bleed | 2400 x 1350 | `.photo-head` | A room, a street or a table with a calm lower third: the title sits there. |
+| Location hero | 16:9 | 2400 x 1350 | `.cafe-hero` | The front of the place or its staircase, darkened under the name. |
+| Shop hero and sign-off | 16:9 | 2400 x 1350 | `.shop-hero`, `.sendoff` | A counter or a street with space on the left for the plate or the line. |
+| Goods and product | 4:5 | 1200 x 1500 | `.good`, `.pdp-pic` | One object on a real surface, daylight from one side. |
 | Introduction, tall | 4:5 | 1200 x 1500 | `.st-a` | The kitchen, the stove, a counter. |
 | Introduction, small | 4:5 | 1000 x 1250 | `.st-c` | One dish or drink from above. |
 | Day card | 5:6 | 1000 x 1200 | `.dcard` | Keep the bottom third simple: the plate covers it. |
@@ -31,8 +35,7 @@ One photographer, one way of looking:
 | Split, small | 4:5 | 1000 x 1250 | `.photos` | A drink, a grill, a pair of hands. |
 | Locations band | 16:9 | 2400 x 1350 | `.band-bg` | A street at dusk; it is darkened. |
 | Feature | 5:4 | 1600 x 1280 | `.feature .frame.dbl` | The special, close up. |
-| Location card | 4:5 | 1000 x 1250 | `.cafe .frame` | The front of the building or its best corner. |
-| Location page | 21:8 | 2400 x 915 | `#/cafe` hero frame | Shot wide; the crop is a strip. |
+| Location card | 3:2 | 1500 x 1000 | `.cafe-pic` | The room or its best corner. |
 | Journal | 4:3 | 1200 x 900 | `.post`, `.feature-post` | One subject per story. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | Cream, the double-rule frame, the wordmark and one line. Export as PNG for production. |
 
@@ -57,5 +60,5 @@ Never hot-link stock photos, and never use pictures, logos or artwork from a rea
 
 ## Wordmark and favicon
 
-- The wordmark is live text: the name in Brygada 1918 italic 600 over a tiny tracked line of Cabin capitals between two short rules (`.brand-name`, `.brand-sub`). Replace both lines; if the brand has a real logo, put its SVG in `.brand` instead and keep the size.
+- The wordmark is live text: the name in Brygada 1918 italic 600 over a tiny tracked line of Cabin capitals between two short rules (`.brand-name`, `.brand-sub`). It uses `currentColor`, so it reads on paper and over photographs. Replace both lines; if the brand has a real logo, put its SVG in `.brand` instead and keep the size.
 - The favicon is an ink square with a thin cream inner rule and a simple object of the brand (the sample uses a lamp). Keep it to three shapes.

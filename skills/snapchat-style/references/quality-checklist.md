@@ -4,12 +4,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] Home on a wide screen is split: the calm join column on the left (sticky, content centred, a hairline beside it) and two columns of tall 4:7 story cards on the right.
+- [ ] Home on a wide screen is split: the calm join column on the left (sticky for the whole page, content centred, a hairline beside it) and, on the right, two columns of tall 4:7 story cards, then the display line and the directory.
 - [ ] Every story card has a big white sentence at the top over a dark gradient and one dark glass pill at the bottom centre, and nothing else.
-- [ ] The header has icons over labels in the middle, grey round buttons and pills on the right, one yellow pill.
-- [ ] Yellow appears on one main action per screen, the page badges and at most one banner. Blue appears only on submits and links.
+- [ ] The header has icons over labels in the middle, grey round buttons and small 32px pills on the right, one yellow pill (none on a wide home).
+- [ ] Type stays demi-bold: no weight above 750, no negative letter-spacing, the display line at most 48px, page titles at most 36px.
+- [ ] Yellow appears on one main action per screen, the page badges, at most one banner and the app page's blocks; yellow text only on black bars. Blue appears only on submits and links.
 - [ ] Inner pages open with a round yellow badge beside the H1; filters are outline pills with a thicker outline when chosen.
-- [ ] One huge centred line sits between the cards and the directory; the footer is a black bar.
+- [ ] One centred line sits under the cards in the card column; home ends with the black safety bar, inner pages with the grey link columns and the black legal bar; wide home and viewer keep the legal bar fixed at the bottom.
+- [ ] The pass page and its header are dark in both themes; profiles show a centred grid of tall tiles with counts.
+- [ ] On phones: the header reads menu, search, yellow pill, then theme and "Get app"; the tab bar is fixed at the bottom with the current section filled; home opens with the app prompt and faces over the first card; the viewer is full-bleed with the rail over the right edge; the pass pill is fixed at the bottom.
 - [ ] Copy is short and warm; card lines are sentences with full stops.
 
 ## Pictures

@@ -52,14 +52,24 @@
   --c-shops: oklch(74% 0.15 75);
   --c-services: oklch(56% 0.17 258);
   --c-culture: oklch(56% 0.16 305);
+  /* Four pastel tints for feature cards, hero cards and the post band, each with a deep ink for its text */
+  --tint-blue: oklch(95.2% 0.022 262);
+  --tint-green: oklch(95.6% 0.03 155);
+  --tint-yellow: oklch(97.2% 0.04 92);
+  --tint-red: oklch(94.8% 0.026 22);
+  --ink-blue: oklch(33% 0.11 262);
+  --ink-green: oklch(35% 0.07 170);
+  --ink-yellow: oklch(38% 0.07 65);
+  --ink-red: oklch(39% 0.12 25);
+  --box: oklch(98.1% 0.002 250);           /* boxed article cards, the inner-page footer */
 
   --shadow-box: 0 1px 6px oklch(28% 0.01 250 / 0.24);
   --shadow-overlay: 0 8px 28px oklch(28% 0.01 250 / 0.2);
 
   --font: "Gantari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-wordmark: clamp(52px, 7.6vw, 92px);
-  --fs-display: clamp(34px, 4.4vw, 54px);
-  --fs-h2: clamp(24px, 2.6vw, 32px);
+  --fs-display: clamp(36px, 4.4vw, 60px);
+  --fs-h2: clamp(28px, 3.2vw, 44px);
   --fs-h3: 20px;
   --fs-body: 16px;
   --fs-small: 14px;
@@ -69,6 +79,7 @@
   --r-card: 24px;
   --r-media: 16px;
   --r-panel: 28px;
+  --r-field: 4px;
 
   --dur-fast: 120ms;
   --dur-base: 200ms;
@@ -110,6 +121,15 @@
     --c-shops: oklch(82% 0.13 80);
     --c-services: oklch(73% 0.12 258);
     --c-culture: oklch(72% 0.12 305);
+    --tint-blue: oklch(31% 0.05 262);
+    --tint-green: oklch(30.5% 0.04 160);
+    --tint-yellow: oklch(31.5% 0.04 85);
+    --tint-red: oklch(30.5% 0.045 25);
+    --ink-blue: oklch(88% 0.06 262);
+    --ink-green: oklch(88% 0.07 160);
+    --ink-yellow: oklch(90% 0.07 90);
+    --ink-red: oklch(88% 0.06 25);
+    --box: oklch(26.4% 0.004 250);
     --shadow-box: 0 1px 6px oklch(0% 0 0 / 0.5);
     --shadow-overlay: 0 8px 28px oklch(0% 0 0 / 0.55);
   }
@@ -142,6 +162,15 @@
   --c-shops: oklch(82% 0.13 80);
   --c-services: oklch(73% 0.12 258);
   --c-culture: oklch(72% 0.12 305);
+  --tint-blue: oklch(31% 0.05 262);
+  --tint-green: oklch(30.5% 0.04 160);
+  --tint-yellow: oklch(31.5% 0.04 85);
+  --tint-red: oklch(30.5% 0.045 25);
+  --ink-blue: oklch(88% 0.06 262);
+  --ink-green: oklch(88% 0.07 160);
+  --ink-yellow: oklch(90% 0.07 90);
+  --ink-red: oklch(88% 0.06 25);
+  --box: oklch(26.4% 0.004 250);
   --shadow-box: 0 1px 6px oklch(0% 0 0 / 0.5);
   --shadow-overlay: 0 8px 28px oklch(0% 0 0 / 0.55);
 }
@@ -180,6 +209,13 @@ button { cursor: pointer; }
 .btn.tonal:hover { box-shadow: 0 1px 2px oklch(28% 0.01 250 / 0.25); }
 .btn.text { background: transparent; color: var(--link); padding-inline: 12px; }
 .btn.text:hover { background: var(--surface); box-shadow: none; }
+.btn.outline { background: var(--bg); color: var(--link); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.btn.outline:hover { background: var(--tint-blue); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.btn.ghost { background: transparent; color: inherit; font-weight: 400; box-shadow: inset 0 0 0 1px currentColor; }
+.btn.ghost:hover { background: oklch(50% 0 0 / 0.08); box-shadow: inset 0 0 0 1px currentColor; }
+.btn.lg { min-block-size: 48px; padding-inline: 28px; font-size: 16px; }
+.btn.sm { min-block-size: 32px; padding-inline: 14px; font-size: 13px; }
+.btn.sm .icon { inline-size: 16px; block-size: 16px; }
 .btn .icon, .qbtn .icon { inline-size: 18px; block-size: 18px; }
 .qbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 36px; padding: 0 16px; border: 1px solid var(--quiet); border-radius: var(--r-control); background: var(--quiet); color: var(--text); font-size: 14px; text-decoration: none; white-space: nowrap; transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
 .qbtn:hover { border-color: var(--border); box-shadow: 0 1px 1px oklch(28% 0.01 250 / 0.12); }
@@ -212,10 +248,11 @@ button { cursor: pointer; }
 .top-in { display: flex; align-items: center; gap: 8px; block-size: 100%; padding-inline: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; margin-inline-end: 20px; color: var(--text); font-size: 22px; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; }
 .brand svg { inline-size: 28px; block-size: 28px; color: var(--accent); }
+.brand-sub { margin-inline-start: -4px; color: var(--text-muted); font-weight: 400; letter-spacing: -0.01em; }
 .nav { display: flex; align-self: stretch; }
 .nav a { position: relative; display: flex; align-items: center; padding: 0 14px; color: var(--text-muted); font-size: 14px; font-weight: 500; text-decoration: none; }
 .nav a:hover { color: var(--text); }
-.nav a[aria-current="page"] { color: var(--text); }
+.nav a[aria-current="page"] { color: var(--link); }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 14px; inset-block-end: 0; block-size: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
 .acts { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
 .acts .btn { margin-inline-start: 8px; }
@@ -226,23 +263,26 @@ button { cursor: pointer; }
 [data-page="home"] .nav a:hover { text-decoration: underline; }
 [data-page="home"] .acts { margin-inline-start: 4px; }
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .menu-btn { display: inline-grid; }
+  .top-in { padding-inline: 8px 16px; }
+  .nav, #theme-toggle { display: none; }
+  .menu-btn { display: inline-grid; margin-inline-end: 4px; }
   [data-page="home"] .acts { margin-inline-start: auto; }
 }
 @media (max-width: 420px) {
   .acts .btn { padding-inline: 16px; }
   .brand { margin-inline-end: 0; }
 }
+@media (max-width: 520px) { .brand-sub { display: none; } }
 
-/* ---------- Phone menu: a sheet that drops from the top ---------- */
-.menu { position: fixed; inset: 0 0 auto; inline-size: 100%; max-inline-size: none; max-block-size: 100svh; margin: 0; padding: 8px 16px 24px; border: 0; border-radius: 0 0 var(--r-panel) var(--r-panel); background: var(--bg); color: var(--text); box-shadow: var(--shadow-overlay); }
+/* ---------- Phone menu: a drawer from the left; the current page is a pale bar rounded on its right end ---------- */
+.menu { position: fixed; inset: 0 auto 0 0; inline-size: min(320px, 86vw); max-inline-size: none; block-size: 100%; max-block-size: none; margin: 0; padding: 8px 12px 24px 0; overflow-y: auto; border: 0; border-radius: 0 16px 16px 0; background: var(--bg); color: var(--text); box-shadow: var(--shadow-overlay); }
 .menu::backdrop { background: oklch(0% 0 0 / 0.32); }
-.menu[open] { animation: drop var(--dur-slow) var(--ease); }
-.menu-head { display: flex; justify-content: space-between; align-items: center; block-size: 48px; margin-block-end: 8px; }
-.menu-links a { display: block; padding: 12px 16px; border-radius: 16px; color: inherit; font-size: 20px; text-decoration: none; }
-.menu-links a:hover, .menu-links a[aria-current="page"] { background: var(--surface); }
-.menu .btn { margin: 16px 16px 0; }
+.menu[open] { animation: slide var(--dur-slow) var(--ease); }
+.menu-head { display: flex; align-items: center; gap: 4px; block-size: 56px; padding-inline-start: 8px; margin-block-end: 8px; }
+.menu-links a { display: flex; align-items: center; min-block-size: 48px; padding: 0 24px; border-radius: 0 var(--r-pill) var(--r-pill) 0; color: inherit; font-size: 15px; font-weight: 500; text-decoration: none; }
+.menu-links a:hover { background: var(--surface); }
+.menu-links a[aria-current="page"] { background: var(--tonal); color: var(--tonal-text); }
+.menu .btn { margin: 20px 0 0 24px; }
 
 /* ---------- The search box: a pill that grows its suggestions underneath ---------- */
 .sbox { position: relative; inline-size: min(100%, 600px); margin-inline: auto; text-align: start; }
@@ -281,8 +321,8 @@ button { cursor: pointer; }
 .page { padding-block: 40px 96px; }
 .intro { max-inline-size: 760px; margin: 0 auto; text-align: center; }
 .eyebrow { margin-block-end: 12px; color: var(--text-muted); font-size: 14px; font-weight: 500; }
-.display { font-size: var(--fs-display); line-height: 1.12; letter-spacing: -0.02em; }
-.h2 { font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.012em; }
+.display { font-size: var(--fs-display); line-height: 1.18; letter-spacing: -0.01em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.22; letter-spacing: -0.008em; }
 .lead { margin-block-start: 16px; color: var(--text-muted); font-size: 18px; }
 .band { margin-block: 72px; padding-block: 72px; background: var(--surface); }
 .sec { margin-block-start: 72px; }
@@ -301,14 +341,28 @@ button { cursor: pointer; }
 .empty .row { justify-content: center; margin-block-start: 16px; }
 
 /* ---------- Cards: a rounded picture and quiet text, no box ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 24px; }
-.card > a { display: block; color: inherit; text-decoration: none; border-radius: var(--r-media); }
-.card img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-media); background: var(--surface-2); }
-.card .tag { margin-block-start: 14px; }
-.card h3 { margin-block-start: 4px; font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.card > a { display: flex; flex-direction: column; block-size: 100%; overflow: hidden; padding-block-end: 24px; border-radius: var(--r-card); background: var(--box); color: inherit; text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.card > a:hover { background: var(--surface); }
+.card img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); }
+.card .tag, .card h3, .card-line, .card-meta, .card .btn { margin-inline: 22px; }
+.card .tag { margin-block-start: 18px; }
+.card h3 { margin-block-start: 6px; font-size: var(--fs-h3); font-weight: 400; line-height: 1.35; }
 .card > a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.card-line { margin-block-start: 4px; color: var(--text-muted); font-size: 15px; }
-.card-meta { margin-block-start: 6px; color: var(--text-muted); font-size: 13px; }
+.card-line { margin-block-start: 6px; color: var(--text-muted); font-size: 15px; }
+.card-meta { margin-block-start: 8px; color: var(--text-muted); font-size: 13px; }
+.card .btn { align-self: flex-start; margin-block-start: auto; }
+.card .card-line:has(+ .btn) { margin-block-end: 20px; }
+
+/* ---------- Tints: pastel feature cards with a deep ink ---------- */
+.t-blue { --tint: var(--tint-blue); --ink: var(--ink-blue); }
+.t-green { --tint: var(--tint-green); --ink: var(--ink-green); }
+.t-yellow { --tint: var(--tint-yellow); --ink: var(--ink-yellow); }
+.t-red { --tint: var(--tint-red); --ink: var(--ink-red); }
+.kicker { font-size: 13px; font-weight: 500; }
+.kicker.caps { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-block: 72px 28px; }
+.sec-head .chips { margin: 0; justify-content: flex-start; }
 
 /* ---------- Place ---------- */
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
@@ -332,6 +386,19 @@ button { cursor: pointer; }
 .topic li { padding-block: 3px; font-size: 15px; }
 .topic a { text-decoration: none; }
 .topic a:hover { text-decoration: underline; }
+.guide.page { padding-block-start: 0; }
+.guide-band { padding-block: 48px 44px; background: var(--surface); }
+.guide-band .display { font-size: var(--fs-h2); line-height: 1.22; }
+.hello-mark { inline-size: 36px; block-size: 36px; margin: 0 auto; color: var(--accent); }
+.hello { margin-block: 12px 4px; font-size: 18px; }
+.guide-band .sbox { inline-size: min(100%, 680px); margin-block-start: 28px; }
+.guide-band .sfield { block-size: 56px; border-radius: 28px; border-color: transparent; box-shadow: 0 1px 2px oklch(28% 0.01 250 / 0.14); }
+.guide-band .pchip { background: var(--bg); }
+.pop { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-inline-size: 760px; margin: 20px auto 0; }
+.pop p { flex-basis: 100%; margin-block-end: 4px; color: var(--text-muted); font-size: 14px; text-align: center; }
+.pchip { display: inline-flex; align-items: center; gap: 8px; min-block-size: 36px; padding: 0 16px 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-pill); color: var(--text); font-size: 14px; text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.pchip:hover { background: var(--surface); }
+.pchip .icon { inline-size: 18px; block-size: 18px; color: var(--accent); }
 .qa { max-inline-size: 760px; margin: 80px auto 0; }
 .qa .h2 { margin-block-end: 20px; }
 .qa details { border-block-end: 1px solid var(--border); }
@@ -347,6 +414,7 @@ button { cursor: pointer; }
 .toc p { margin-block-end: 10px; font-weight: 500; }
 .toc a { display: block; padding: 6px 0 6px 14px; border-inline-start: 2px solid var(--border); color: var(--text-muted); text-decoration: none; }
 .toc a:hover { border-color: var(--accent); color: var(--text); }
+.doc .display { font-size: clamp(30px, 3vw, 36px); line-height: 1.25; }
 .meta { margin-block-start: 14px; color: var(--text-muted); font-size: 14px; }
 .answer { margin-block-start: 32px; padding: 28px; border-radius: var(--r-card); background: var(--surface); }
 .answer h2 { font-size: 20px; font-weight: 500; }
@@ -369,6 +437,14 @@ button { cursor: pointer; }
 .useful { margin-block-start: 48px; padding-block: 28px; border-block: 1px solid var(--border); }
 .useful .row { margin-block-start: 12px; }
 .useful .form { margin-block-start: 16px; }
+.help-card { margin-block-start: 40px; padding: 28px 24px; border: 1px solid var(--border); border-radius: var(--r-control); text-align: center; }
+.help-card h2 { font-size: 22px; }
+.help-card > p { margin-block-start: 4px; }
+.help-row { display: inline-flex; align-items: center; gap: 14px; margin-block-start: 16px; padding: 12px 20px 12px 12px; border-radius: var(--r-control); background: var(--surface); color: inherit; text-align: start; text-decoration: none; }
+.help-row:hover { background: var(--surface-2); }
+.help-row b { display: block; color: var(--link); font-weight: 500; }
+.help-row .small { display: block; }
+.hic { display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); }
 .related { margin-block-start: 40px; }
 .related h2 { margin-block-end: 8px; font-size: 18px; font-weight: 500; }
 .related a { display: inline-flex; align-items: center; gap: 6px; padding-block: 4px; text-decoration: none; }
@@ -385,33 +461,57 @@ button { cursor: pointer; }
 .ev-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block-start: 4px; color: var(--text-muted); font-size: 14px; }
 
 /* ---------- Notes ---------- */
-.lead-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); margin-block-start: 48px; overflow: hidden; border-radius: var(--r-panel); background: var(--surface); color: inherit; text-decoration: none; }
-.lead-card > div { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 48px; }
-.lead-card h2 { font-size: var(--fs-h2); line-height: 1.2; }
-.lead-card img { inline-size: 100%; block-size: 100%; min-block-size: 320px; object-fit: cover; }
-.lead-card .btn { align-self: flex-start; margin-block-start: 8px; }
-.notes-chips { margin-block-start: 56px; }
-.notes-grid { margin-block-start: 36px; }
-.lead-card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.leads { position: relative; display: flex; gap: 16px; margin-block-start: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.leads::-webkit-scrollbar { display: none; }
+.leads > * { flex: none; scroll-snap-align: start; }
+.leads > .lead-card { inline-size: min(100%, 700px); }
+.leads > .feature { inline-size: min(86%, 360px); }
+.car-ctrl { display: flex; align-items: center; gap: 4px; margin-block-start: 14px; }
+.car-btn { inline-size: 36px; block-size: 36px; background: var(--surface); color: var(--text); }
+.car-btn[disabled] { opacity: 0.4; cursor: default; }
+.icon.flip { scale: -1 1; }
+.car-bar { position: relative; inline-size: 140px; block-size: 2px; margin-inline-start: 12px; overflow: hidden; border-radius: 2px; background: var(--border); }
+#car-fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 50%; border-radius: 2px; background: var(--text); transition: inset-inline-start var(--dur-base) var(--ease); }
+.lead-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; border-radius: var(--r-panel); background: var(--tint); color: var(--ink); text-decoration: none; }
+.lead-card > div, .feature { display: flex; flex-direction: column; gap: 12px; padding: 36px; }
+.feature { border-radius: var(--r-panel); background: var(--tint); color: var(--ink); text-decoration: none; }
+.lead-card h2, .feature h2 { font-size: 28px; line-height: 1.25; }
+.lead-card img { inline-size: 100%; block-size: 100%; min-block-size: 340px; object-fit: cover; }
+.lead-card .btn, .feature .btn { align-self: flex-start; margin-block-start: auto; }
+.lead-card:hover h2, .feature:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* ---------- Post ---------- */
-.post-head { max-inline-size: 820px; margin: 0 auto; text-align: center; }
-.post-head .crumbs { justify-content: center; }
-.byline { display: flex; justify-content: center; align-items: center; gap: 12px; margin-block-start: 24px; color: var(--text-muted); font-size: 14px; text-align: start; }
+.post.page { padding-block-start: 0; }
+.post-band { padding-block: 32px 48px; background: var(--tint-blue); }
+.post-band .crumbs a, .post-band .crumbs .icon { color: var(--link); }
+.post-band .display { max-inline-size: 920px; }
+.post-meta { display: grid; grid-template-columns: 150px minmax(0, 640px); gap: 12px 32px; margin-block-start: 28px; }
+.post-sum { font-size: 18px; }
+.byline { display: flex; align-items: center; gap: 12px; max-inline-size: 822px; margin-block-start: 28px; color: var(--text-muted); font-size: 14px; }
+.byline .btn { margin-inline-start: auto; }
 .avatar { display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--tonal); color: var(--tonal-text); font-weight: 600; }
 .byline b { display: block; color: var(--text); font-weight: 500; }
 .figure { max-inline-size: 1040px; margin: 40px auto 0; }
-.figure img { inline-size: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-panel); }
+.figure img { inline-size: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-card); }
 .figure figcaption { margin-block-start: 10px; color: var(--text-muted); font-size: 13px; text-align: center; }
 .post .prose { max-inline-size: 700px; margin-inline: auto; }
+.posted { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-inline-size: 700px; margin: 40px auto 0; color: var(--text-muted); font-size: 14px; }
+.ptag { padding: 4px 12px; border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-size: 13px; text-decoration: none; }
+.ptag:hover { background: var(--surface-2); }
 
 /* ---------- About ---------- */
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px 32px; margin-block-start: 40px; }
-.col .ticon { background: var(--bg); }
-.col h3 { margin-block-end: 8px; font-size: var(--fs-h3); font-weight: 500; }
-.col p { color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-block-start: 36px; }
+.col { padding: 32px 28px; border-radius: var(--r-card); background: var(--tint); color: var(--ink); }
+.col .ticon { margin-block-end: 20px; }
+.col h3 { margin-block: 6px 8px; font-size: var(--fs-h3); font-weight: 400; }
 .how { max-inline-size: 560px; margin: 32px auto 0; }
-.how-cta { justify-content: center; margin-block-start: 16px; }
+.cta-panel { margin-block-start: 88px; padding: 64px 32px; border-radius: var(--r-card); background: var(--accent); color: var(--accent-text); text-align: center; }
+.cta-panel h2 { font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.008em; }
+.cta-panel p { max-inline-size: 560px; margin: 12px auto 0; font-size: 18px; }
+.cta-panel .row { justify-content: center; gap: 24px; margin-block-start: 28px; }
+.cta-panel .btn { background: var(--accent-text); color: var(--accent); }
+.cta-panel .btn:hover { background: var(--accent-text); box-shadow: 0 2px 6px oklch(0% 0 0 / 0.3); }
+.cta-link { color: inherit; font-size: 15px; font-weight: 500; text-underline-offset: 3px; }
 .letter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; max-inline-size: 960px; margin: 88px auto 0; padding: 36px 40px; border-radius: var(--r-panel); background: var(--surface); }
 .letter > div:first-child { flex: 1 1 320px; }
 .letter .h2 { font-size: 26px; }
@@ -419,6 +519,7 @@ button { cursor: pointer; }
 .inline { display: flex; gap: 12px; align-items: flex-start; }
 .inline .field { flex: 1; }
 .inline .btn { min-block-size: 48px; }
+.letter .input { block-size: 48px; }
 
 /* ---------- Forms: labels above, errors in reserved space so nothing moves ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; margin-block-start: 48px; }
@@ -427,17 +528,22 @@ button { cursor: pointer; }
 .field label, .field legend { display: block; margin-block-end: 6px; padding: 0; font-size: 14px; font-weight: 500; }
 .field .opt { color: var(--text-muted); font-weight: 400; }
 fieldset.field { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-.input { inline-size: 100%; block-size: 48px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--r-control); background: var(--bg); color: var(--text); font-size: 16px; transition: border-color var(--dur-fast) var(--ease); }
-textarea.input { block-size: auto; min-block-size: 140px; padding: 12px 16px; resize: vertical; line-height: 1.5; }
+.field.fl { position: relative; }
+.field.fl > label { position: absolute; inset-inline-start: 12px; inset-block-start: 16px; z-index: 1; max-inline-size: calc(100% - 24px); margin: 0; padding: 0 4px; overflow: hidden; background: var(--bg); color: var(--text-muted); font-size: 16px; font-weight: 400; line-height: 24px; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; transition: inset-block-start var(--dur-fast) var(--ease), font-size var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.field.fl .input:focus + label, .field.fl .input:not(:placeholder-shown) + label, .field.fl .select-wrap + label { inset-block-start: -10px; font-size: 12px; line-height: 20px; }
+.field.fl .input:focus + label, .field.fl .select-wrap:focus-within + label { color: var(--accent); }
+.field.fl .input[aria-invalid="true"] + label { color: var(--danger); }
+.input { inline-size: 100%; block-size: 56px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--r-field); background: var(--bg); color: var(--text); font-size: 16px; transition: border-color var(--dur-fast) var(--ease); }
+textarea.input { block-size: auto; min-block-size: 140px; padding: 16px; resize: vertical; line-height: 1.5; }
 select.input { appearance: none; padding-inline-end: 40px; }
 .input:hover { border-color: var(--text-muted); }
 .input:focus { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .input[aria-invalid="true"] { border-color: var(--danger); }
 .input[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1px var(--danger); }
 .field .select-wrap { display: flex; }
-.select-wrap .input { padding: 0 40px 0 16px; font-size: 16px; min-block-size: 48px; }
+.select-wrap .input { padding: 0 40px 0 16px; font-size: 16px; min-block-size: 56px; }
 main:focus { outline: 0; }
-.err { min-block-size: 20px; margin: 4px 0 10px; color: var(--danger); font-size: 13px; line-height: 20px; }
+.err { min-block-size: 20px; margin: 4px 0 12px; color: var(--danger); font-size: 13px; line-height: 20px; }
 .hint { display: flex; justify-content: space-between; gap: 12px; margin-block-start: 4px; color: var(--text-muted); font-size: 13px; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .pick label { position: relative; margin: 0; }
@@ -448,6 +554,18 @@ main:focus { outline: 0; }
 .field .check { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; font-weight: 400; }
 .check input { flex: none; inline-size: 18px; block-size: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 .form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block-start: 8px; }
+/* Sign-up: one card on a pale page, title on the left, fields on the right, the action bottom right */
+.signup { background: var(--surface); }
+.sign-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px 56px; max-inline-size: 1040px; margin: 0 auto; padding: 40px 40px 32px; border-radius: var(--r-panel); background: var(--bg); }
+.sign-mark { inline-size: 40px; block-size: 40px; color: var(--accent); }
+.sign-title { margin-block: 20px 12px; font-size: 36px; line-height: 1.22; }
+.sign-next { margin-block: 32px 14px; font-size: 16px; font-weight: 500; }
+.sign-body { padding-block-start: 8px; }
+.sign-body .form-end { justify-content: flex-end; }
+.sign-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; max-inline-size: 1040px; margin: 14px auto 0; padding-inline: 12px; color: var(--text-muted); font-size: 13px; }
+.sign-foot span { display: flex; gap: 20px; }
+.sign-foot a { color: inherit; text-decoration: none; }
+.sign-foot a:hover { color: var(--text); text-decoration: underline; }
 .success { padding: 40px 28px; border-radius: var(--r-card); background: var(--surface); text-align: center; animation: rise var(--dur-slow) var(--ease) both; }
 .success h2 { margin-block-end: 8px; font-size: 24px; }
 .success p { color: var(--text-muted); }
@@ -465,14 +583,37 @@ main:focus { outline: 0; }
 /* ---------- Legal and 404 ---------- */
 .legal .chips { margin-block-start: 24px; }
 .legal .chip { text-decoration: none; }
-.nf { flex: 1; display: grid; place-content: center; padding: 80px var(--gutter); text-align: center; }
-.nf .big { font-size: clamp(72px, 12vw, 128px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; color: var(--text-muted); }
-.nf .row { justify-content: center; margin-block-start: 28px; }
+.nf { flex: 1; display: grid; place-items: center; padding: 72px var(--gutter); }
+.nf-in { display: grid; grid-template-columns: minmax(0, 420px) 220px; align-items: center; gap: 40px 72px; }
+.nf-code { font-size: 24px; }
+.nf-code b { font-weight: 600; }
+.nf-code span { color: var(--text-muted); }
+.nf-title { margin-block: 14px 8px; font-size: 20px; font-weight: 500; }
+.nf .row { margin-block-start: 28px; }
+.nf-art { inline-size: 220px; block-size: auto; color: var(--text-muted); }
 
-/* ---------- Footer: a grey bar, the place on top, small links below ---------- */
-.foot { flex: none; background: var(--foot); color: var(--text-muted); font-size: 14px; }
+/* ---------- Footer: link columns and a bottom row on inner pages; the plain grey bar on home ---------- */
+.foot { flex: none; background: var(--box); color: var(--text-muted); font-size: 14px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 48px 32px; }
+.fcol summary { display: flex; justify-content: space-between; align-items: center; margin-block-end: 10px; color: var(--text); font-size: 15px; font-weight: 500; list-style: none; pointer-events: none; }
+.fcol summary::-webkit-details-marker { display: none; }
+.fcol summary .icon { display: none; color: var(--text-muted); transition: rotate var(--dur-base) var(--ease); }
+.fcol li a { display: inline-block; padding-block: 5px; color: inherit; text-decoration: none; }
+.foot-base { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 20px 28px; border-block-start: 1px solid var(--border); }
+.foot-brand { color: var(--text); font-size: 20px; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; }
+.foot-base nav { display: flex; gap: 24px; }
+.foot-base a { color: inherit; text-decoration: none; }
+.foot-end { display: flex; align-items: center; gap: 20px; margin-inline-start: auto; }
+.foot-end > a { display: inline-flex; align-items: center; gap: 6px; }
+.foot-end .icon { inline-size: 18px; block-size: 18px; }
+.fcol li a:hover, .foot-base a:hover { color: var(--text); text-decoration: underline; }
+.foot-loc, .foot-row { display: none; }
+[data-page="home"] .foot { background: var(--foot); }
+[data-page="home"] .foot-cols, [data-page="home"] .foot-base { display: none; }
+[data-page="home"] .foot-loc { display: block; }
+[data-page="home"] .foot-row { display: flex; }
 .foot-loc { padding: 14px 30px; border-block-end: 1px solid var(--border); }
-.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 15px; }
+.foot-row { flex-wrap: wrap; justify-content: space-between; padding: 0 15px; }
 .foot-row nav { display: flex; flex-wrap: wrap; }
 .foot-row a { padding: 14px 15px; color: inherit; text-decoration: none; }
 .foot-row a:hover { color: var(--text); text-decoration: underline; }
@@ -490,11 +631,18 @@ main:focus { outline: 0; }
   .toc { display: none; }
 }
 @media (max-width: 800px) {
-  .detail, .split, .lead-card { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .detail, .split, .lead-card, .sign-card { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .lead-card { gap: 0; }
   .lead-card > div { order: 2; padding: 28px; }
   .lead-card img { min-block-size: 0; aspect-ratio: 16 / 10; }
+  .feature { padding: 28px; }
+  .leads > .lead-card, .leads > .feature { inline-size: 86%; }
   .letter { padding: 28px; }
+  .signup { background: var(--bg); }
+  .sign-card { gap: 8px; padding: 0; }
+  .sign-next, .sign-intro .steps { display: none; }
+  .nf-in { grid-template-columns: minmax(0, 1fr); }
+  .nf-art { inline-size: 160px; order: -1; }
 }
 @media (max-width: 600px) {
   .form { grid-template-columns: minmax(0, 1fr); }
@@ -506,12 +654,23 @@ main:focus { outline: 0; }
   .band { padding-block: 56px; }
   .foot-loc { padding-inline: 20px; }
   .foot-row { justify-content: center; }
+  .post-meta { grid-template-columns: minmax(0, 1fr); }
+  .cta-panel { padding: 48px 24px; }
+}
+@media (max-width: 700px) {
+  .foot-cols { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 12px 8px; }
+  .fcol { border-block-end: 1px solid var(--border); }
+  .fcol summary { min-block-size: 52px; margin: 0; pointer-events: auto; cursor: pointer; }
+  .fcol summary .icon { display: block; }
+  .fcol[open] summary .icon { rotate: 180deg; }
+  .fcol ul { padding-block-end: 12px; }
+  .foot-end { margin-inline-start: 0; inline-size: 100%; }
 }
 
 /* ---------- Motion: keyframes only (they also run on first load); reduced motion removes them ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes drop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -547,13 +706,15 @@ main:focus { outline: 0; }
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19.5c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M15 14.3c2.8-.6 5 1.2 5.5 4.7"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.8-1.1 1.5v.5"/><path d="M12 16.8v.1"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10Z"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#/" aria-label="Larkhaven guide, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>larkhaven</span></a>
+    <button class="ibtn menu-btn" id="menu-open" type="button" aria-label="Open the menu" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#/" aria-label="Larkhaven guide, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>larkhaven</span><span class="brand-sub">guide</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#/places">Places</a>
       <a href="#/guide">Guide</a>
@@ -563,7 +724,6 @@ main:focus { outline: 0; }
     </nav>
     <div class="acts">
       <button class="ibtn" id="theme-toggle" type="button" aria-label="Switch to dark colors"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <button class="ibtn menu-btn" id="menu-open" type="button" aria-label="Open the menu" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       <a class="btn" href="#/signup">List your place</a>
     </div>
   </div>
@@ -571,8 +731,8 @@ main:focus { outline: 0; }
 
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-head">
-    <a class="brand" href="#/"><svg aria-hidden="true"><use href="#mark"/></svg><span>larkhaven</span></a>
     <button class="ibtn" id="menu-close" type="button" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <a class="brand" href="#/"><svg aria-hidden="true"><use href="#mark"/></svg><span>larkhaven</span></a>
   </div>
   <nav class="menu-links" aria-label="Menu">
     <a href="#/places">Places</a>
@@ -652,7 +812,7 @@ main:focus { outline: 0; }
       <p>No places match that. The answer might be in the guide or on the events list.</p>
       <div class="row"><button class="qbtn" type="button" data-clear="places">Clear search and filters</button><a class="btn text" href="#/guide">Search the guide</a></div>
     </div>
-    <div class="more"><button class="qbtn" type="button" data-more="places">Show more places</button></div>
+    <div class="more"><button class="btn outline" type="button" data-more="places">Show more places<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
   </div>
 </section>
 
@@ -692,13 +852,16 @@ main:focus { outline: 0; }
 </section>
 
 <!-- ================= GUIDE ================= -->
-<section data-view="guide" class="page" aria-labelledby="guide-title">
+<section data-view="guide" class="page guide" aria-labelledby="guide-title">
+  <div class="guide-band">
   <div class="wrap">
     <div class="intro">
+      <svg class="hello-mark" aria-hidden="true"><use href="#mark"/></svg>
+      <p class="hello">Hello, neighbour.</p>
       <h1 class="display" id="guide-title">How things work here</h1>
       <p class="lead">Short, checked answers about getting around, bins, beaches and the rest of everyday life in Larkhaven.</p>
     </div>
-    <div class="sbox compact" role="search">
+    <div class="sbox" role="search">
       <div class="sfield">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
         <label class="sr-only" for="q-guide">Search the guide</label>
@@ -706,6 +869,16 @@ main:focus { outline: 0; }
         <button class="ibtn sm" type="button" data-clear-box aria-label="Clear the search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
     </div>
+    <div class="pop">
+      <p>People often ask about</p>
+      <a class="pchip" href="#/article"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg>Bin days</a>
+      <a class="pchip" href="#/post"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Winter ferry</a>
+      <a class="pchip" href="#/place?id=health"><svg class="icon" aria-hidden="true"><use href="#i-health"/></svg>Seeing a doctor</a>
+      <a class="pchip" href="#/place?id=library"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Printing and wifi</a>
+    </div>
+  </div>
+  </div>
+  <div class="wrap">
     <ul class="topics" data-topics>
       <li class="topic"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span><h2>Getting around</h2><ul><li><a href="#/post">Winter ferry times</a></li><li><a href="#/article">Parking permits</a></li><li><a href="#/article">Buses to the station</a></li></ul></li>
       <li class="topic"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg></span><h2>Bins and recycling</h2><ul><li><a href="#/article">Bin and recycling days</a></li><li><a href="#/article?at=a-what">What goes in which bin</a></li><li><a href="#/article?at=a-bulky">Bulky items</a></li></ul></li>
@@ -794,14 +967,19 @@ main:focus { outline: 0; }
         </div>
         <p class="muted small" data-useful-thanks hidden>Thanks. That helps the volunteers know what to keep.</p>
         <form class="form" data-form="feedback" novalidate hidden>
-          <div class="field full">
+          <div class="field fl full">
+            <textarea placeholder=" " class="input" id="f-missing" name="missing" rows="3" required minlength="10" aria-describedby="f-missing-err"></textarea>
             <label for="f-missing">What was missing?</label>
-            <textarea class="input" id="f-missing" name="missing" rows="3" required minlength="10" aria-describedby="f-missing-err"></textarea>
             <p class="err" id="f-missing-err" aria-live="polite"></p>
           </div>
           <div class="form-end full"><button class="btn" type="submit">Send</button></div>
         </form>
         <div data-success="feedback" hidden><p class="muted small">Thanks. A volunteer reads every note.</p></div>
+      </div>
+      <div class="help-card">
+        <h2>Need more help?</h2>
+        <p class="muted small">Ask the people who keep the guide.</p>
+        <a class="help-row" href="#/contact?topic=question"><span class="hic"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg></span><span><b>Ask a volunteer</b><span class="muted small">Replies within three working days</span></span></a>
       </div>
       <div class="related">
         <h2>Related answers</h2>
@@ -838,7 +1016,7 @@ main:focus { outline: 0; }
       <li class="ev" data-id="e8" data-cat="market"><time class="date" datetime="2027-01-09"><span>Jan</span><b>9</b></time><div><h2>Seed swap</h2><p class="ev-meta"><span class="tag"><i class="dot"></i>Market</span><span>Orchard Lane allotments · 11:00–13:00</span></p></div><button class="qbtn pill remind" type="button" aria-pressed="false" data-remind="e8"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Remind me</span></button></li>
     </ol>
     <div class="empty" data-empty="events" hidden><p>Nothing of that kind is coming up.</p></div>
-    <div class="more"><button class="qbtn" type="button" data-more="events">Show more events</button></div>
+    <div class="more"><button class="btn outline" type="button" data-more="events">Show more events<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
   </div>
 </section>
 
@@ -849,27 +1027,52 @@ main:focus { outline: 0; }
       <h1 class="display" id="notes-title">Notes</h1>
       <p class="lead">Short pieces about the town: what changed, who keeps it running and what the season brings.</p>
     </div>
-    <a class="lead-card" href="#/post">
-      <div>
-        <span class="tag" data-cat="news"><i class="dot"></i>Town news · 9 Nov 2026</span>
-        <h2>The winter ferry, explained</h2>
-        <p class="muted">Fewer crossings, an earlier last boat and a new stop at Gull Point. Here is what changes on 1 December.</p>
-        <span class="btn tonal">Read the note</span>
-      </div>
-      <img src="images/harbour.svg" width="640" height="400" alt="Small sailing boats in a calm harbour">
-    </a>
-    <div class="chips notes-chips" role="group" aria-label="Show" data-chips="notes">
+    <div class="carousel">
+    <div class="leads" id="leads" tabindex="0" role="region" aria-label="Featured notes">
+      <a class="lead-card t-green" href="#/post">
+        <div>
+          <span class="kicker">Town news · 9 Nov 2026</span>
+          <h2>The winter ferry, explained</h2>
+          <p>Fewer crossings, an earlier last boat and a new stop at Gull Point. Here is what changes on 1 December.</p>
+          <p class="small">By Mari Ostend</p>
+          <span class="btn ghost">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+        <img src="images/harbour.svg" width="640" height="400" alt="Small sailing boats in a calm harbour">
+      </a>
+      <a class="feature t-blue" href="#/events?cat=market">
+        <span class="kicker">Coming up · 12 Dec</span>
+        <h2>The winter craft fair is back</h2>
+        <p>Makers from along the coast fill the fish hall for one day, 10:00–16:00.</p>
+        <span class="btn ghost">See what's on<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="feature t-red" href="#/article?at=a-holidays">
+        <span class="kicker">Guide · Bins</span>
+        <h2>Collections move a day later over the holidays</h2>
+        <p>Winter holidays and storm warnings shift the rounds. Here is how to check yours.</p>
+        <span class="btn ghost">Read the answer<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+    <div class="car-ctrl">
+      <button class="ibtn car-btn" type="button" data-car="-1" aria-label="Previous notes" aria-controls="leads"><svg class="icon flip" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button class="ibtn car-btn" type="button" data-car="1" aria-label="Next notes" aria-controls="leads"><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <span class="car-bar" aria-hidden="true"><span id="car-fill"></span></span>
+    </div>
+    </div>
+    <div class="sec-head">
+      <h2 class="h2">More notes</h2>
+      <div class="chips" role="group" aria-label="Show" data-chips="notes">
       <button class="chip" type="button" data-value="all" aria-pressed="true"><svg class="icon ck" aria-hidden="true"><use href="#i-check"/></svg>All</button>
       <button class="chip" type="button" data-value="news" aria-pressed="false"><i class="dot" data-c="news"></i><svg class="icon ck" aria-hidden="true"><use href="#i-check"/></svg>Town news</button>
       <button class="chip" type="button" data-value="people" aria-pressed="false"><i class="dot" data-c="people"></i><svg class="icon ck" aria-hidden="true"><use href="#i-check"/></svg>People</button>
       <button class="chip" type="button" data-value="seasons" aria-pressed="false"><i class="dot" data-c="seasons"></i><svg class="icon ck" aria-hidden="true"><use href="#i-check"/></svg>Seasons</button>
+      </div>
     </div>
     <ul class="grid notes-grid" data-list="notes">
-      <li class="card" data-cat="seasons"><a href="#/post"><img src="images/garden.svg" width="640" height="400" alt="Allotment beds with sunflowers and a shed"><span class="tag"><i class="dot"></i>Seasons · 2 Nov 2026</span><h3>What grows on Orchard Lane in November</h3><p class="card-line">Leeks, kale and a stubborn row of sunflowers.</p></a></li>
-      <li class="card" data-cat="people"><a href="#/post"><img src="images/library.svg" width="640" height="400" alt="Library shelves full of colourful books"><span class="tag"><i class="dot"></i>People · 26 Oct 2026</span><h3>Ten years behind the library desk</h3><p class="card-line">The questions people ask, and the ones they used to.</p></a></li>
-      <li class="card" data-cat="news"><a href="#/post"><img src="images/market.svg" width="640" height="400" alt="Market stalls under striped awnings"><span class="tag"><i class="dot"></i>Town news · 18 Oct 2026</span><h3>Why the market moved indoors</h3><p class="card-line">Wind, a new roof and twenty stallholders who voted.</p></a></li>
-      <li class="card" data-cat="seasons"><a href="#/post"><img src="images/pools.svg" width="640" height="400" alt="Rock pools on the sand with a starfish"><span class="tag"><i class="dot"></i>Seasons · 3 Oct 2026</span><h3>A quiet hour at the tide pools</h3><p class="card-line">What to look for, and what to leave where it is.</p></a></li>
-      <li class="card" data-cat="people"><a href="#/post"><img src="images/boatshed.svg" width="640" height="400" alt="A red boatshed with a white rowing boat inside"><span class="tag"><i class="dot"></i>People · 21 Sep 2026</span><h3>Meet the boatshed volunteers</h3><p class="card-line">Six people, one boat and a lot of varnish.</p></a></li>
+      <li class="card" data-cat="seasons"><a href="#/post"><img src="images/garden.svg" width="640" height="400" alt="Allotment beds with sunflowers and a shed"><span class="tag"><i class="dot"></i>Seasons · 2 Nov 2026</span><h3>What grows on Orchard Lane in November</h3><p class="card-line">Leeks, kale and a stubborn row of sunflowers.</p><span class="btn ghost sm">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li class="card" data-cat="people"><a href="#/post"><img src="images/library.svg" width="640" height="400" alt="Library shelves full of colourful books"><span class="tag"><i class="dot"></i>People · 26 Oct 2026</span><h3>Ten years behind the library desk</h3><p class="card-line">The questions people ask, and the ones they used to.</p><span class="btn ghost sm">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li class="card" data-cat="news"><a href="#/post"><img src="images/market.svg" width="640" height="400" alt="Market stalls under striped awnings"><span class="tag"><i class="dot"></i>Town news · 18 Oct 2026</span><h3>Why the market moved indoors</h3><p class="card-line">Wind, a new roof and twenty stallholders who voted.</p><span class="btn ghost sm">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li class="card" data-cat="seasons"><a href="#/post"><img src="images/pools.svg" width="640" height="400" alt="Rock pools on the sand with a starfish"><span class="tag"><i class="dot"></i>Seasons · 3 Oct 2026</span><h3>A quiet hour at the tide pools</h3><p class="card-line">What to look for, and what to leave where it is.</p><span class="btn ghost sm">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li class="card" data-cat="people"><a href="#/post"><img src="images/boatshed.svg" width="640" height="400" alt="A red boatshed with a white rowing boat inside"><span class="tag"><i class="dot"></i>People · 21 Sep 2026</span><h3>Meet the boatshed volunteers</h3><p class="card-line">Six people, one boat and a lot of varnish.</p><span class="btn ghost sm">Read the note<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
     </ul>
     <div class="empty" data-empty="notes" hidden><p>No notes in this topic yet.</p></div>
   </div>
@@ -877,12 +1080,18 @@ main:focus { outline: 0; }
 
 <!-- ================= POST ================= -->
 <section data-view="post" class="page post" aria-labelledby="post-title">
-  <div class="wrap">
-    <header class="post-head">
+  <header class="post-band">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/notes">Notes</a><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg><a href="#/notes?cat=news">Town news</a></nav>
       <h1 class="display" id="post-title">The winter ferry, explained</h1>
-      <div class="byline"><span class="avatar" aria-hidden="true">M</span><span><b>Written by Mari Ostend</b>9 Nov 2026 · 4 min read</span></div>
-    </header>
+      <div class="post-meta">
+        <p class="small muted">9 Nov 2026<br>4 min read</p>
+        <p class="post-sum">Fewer crossings, an earlier last boat and a new stop at Gull Point: what changes on 1 December, and how to plan around it.</p>
+      </div>
+      <div class="byline"><span class="avatar" aria-hidden="true">M</span><span><b>Mari Ostend</b>Harbour volunteer</span><button class="btn outline sm" type="button" id="share-post"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Share</button></div>
+    </div>
+  </header>
+  <div class="wrap">
     <figure class="figure">
       <img src="images/harbour.svg" width="640" height="400" alt="Small sailing boats in a calm harbour">
       <figcaption>The slipway at high water, where the ferry ties up.</figcaption>
@@ -907,9 +1116,11 @@ main:focus { outline: 0; }
       <h2>Tickets</h2>
       <p>Prices stay the same. Return tickets bought in winter are valid until the end of March, and children under five travel free.</p>
     </div>
-    <div class="related prose">
-      <div class="row"><a class="btn tonal" href="#/notes">More notes</a><a class="btn text" href="#/place?id=cliff">About the cliff path</a></div>
-    </div>
+    <p class="posted">Posted in <a class="ptag" href="#/notes?cat=news">Town news</a><a class="ptag" href="#/guide?q=ferry">Getting around</a><a class="ptag" href="#/place?id=cliff">Gull Point</a></p>
+    <section class="sec" id="related" aria-labelledby="related-title" hidden>
+      <h2 class="h2" id="related-title">More notes</h2>
+      <ul class="grid" id="related-list"></ul>
+    </section>
   </div>
 </section>
 
@@ -922,25 +1133,27 @@ main:focus { outline: 0; }
       <p class="lead">Larkhaven is a harbour town of four thousand people. The guide started as a list pinned up in the library; now it is twelve volunteers, a few hundred pages and a short note every Sunday.</p>
     </div>
     <figure class="figure"><img src="images/harbour.svg" width="640" height="400" alt="Small sailing boats in a calm harbour"></figure>
-  </div>
-  <div class="band">
-    <div class="wrap">
-      <h2 class="h2 center">How we keep it useful</h2>
+    <section class="sec" aria-labelledby="keep-title">
+      <h2 class="h2 center" id="keep-title">How we keep it useful</h2>
       <div class="cols">
-        <div class="col"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span><h3>Checked by a neighbour</h3><p>Every place is visited and every answer is checked by someone who lives here, with the date on the page.</p></div>
-        <div class="col"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><h3>Free to read, free to list</h3><p>No ads and no paid placements. The guide is run on small donations and a lot of goodwill.</p></div>
-        <div class="col"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Short answers first</h3><p>Each page starts with the answer, then the detail. If it takes more than three minutes to read, we split it.</p></div>
+        <div class="col t-blue"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span><p class="kicker caps">Checked</p><h3>Checked by a neighbour</h3><p>Every place is visited and every answer is checked by someone who lives here, with the date on the page.</p></div>
+        <div class="col t-green"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><p class="kicker caps">Free</p><h3>Free to read, free to list</h3><p>No ads and no paid placements. The guide is run on small donations and a lot of goodwill.</p></div>
+        <div class="col t-yellow"><span class="ticon"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span><p class="kicker caps">Brief</p><h3>Short answers first</h3><p>Each page starts with the answer, then the detail. If it takes more than three minutes to read, we split it.</p></div>
       </div>
+    </section>
+    <section class="sec" aria-labelledby="how-title">
+      <div class="intro"><h2 class="h2" id="how-title">How a place gets listed</h2></div>
+      <ol class="steps how">
+        <li><b>Tell us about it.</b> Send the short form with what the place is and when it is open.</li>
+        <li><b>A volunteer visits.</b> They write the listing in their own words and take a note of access and hours.</li>
+        <li><b>It goes live.</b> You get an email with the page, and you can suggest changes at any time.</li>
+      </ol>
+    </section>
+    <div class="cta-panel">
+      <h2>Know a place that belongs here?</h2>
+      <p>Listing is free. Send the short form and a volunteer does the rest.</p>
+      <div class="row"><a class="btn lg" href="#/signup">List your place</a><a class="cta-link" href="#/contact">Contact the team</a></div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="intro"><h2 class="h2">How a place gets listed</h2></div>
-    <ol class="steps how">
-      <li><b>Tell us about it.</b> Send the short form with what the place is and when it is open.</li>
-      <li><b>A volunteer visits.</b> They write the listing in their own words and take a note of access and hours.</li>
-      <li><b>It goes live.</b> You get an email with the page, and you can suggest changes at any time.</li>
-    </ol>
-    <div class="row how-cta"><a class="btn" href="#/signup">List your place</a><a class="btn text" href="#/contact">Contact the team</a></div>
     <div class="letter" id="letter">
       <div>
         <h2 class="h2">The Sunday note</h2>
@@ -953,7 +1166,7 @@ main:focus { outline: 0; }
             <input class="input" id="n-email" name="email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="n-email-err">
             <p class="err" id="n-email-err" aria-live="polite"></p>
           </div>
-          <button class="btn tonal" type="submit">Subscribe</button>
+          <button class="btn" type="submit">Subscribe</button>
         </div>
       </form>
       <div class="success" data-success="newsletter" hidden>
@@ -974,18 +1187,17 @@ main:focus { outline: 0; }
     <div class="split">
       <div>
         <form class="form" data-form="contact" novalidate>
-          <div class="field">
+          <div class="field fl">
+            <input placeholder=" " class="input" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err">
             <label for="c-name">Your name</label>
-            <input class="input" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err">
             <p class="err" id="c-name-err" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field fl">
+            <input placeholder=" " class="input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err">
             <label for="c-email">Email</label>
-            <input class="input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err">
             <p class="err" id="c-email-err" aria-live="polite"></p>
           </div>
-          <div class="field full">
-            <label for="c-topic">What is it about?</label>
+          <div class="field fl full">
             <span class="select-wrap"><select class="input" id="c-topic" name="topic" required aria-describedby="c-topic-err">
               <option value="">Choose one</option>
               <option value="question">A question for the guide</option>
@@ -993,11 +1205,12 @@ main:focus { outline: 0; }
               <option value="event">Adding an event</option>
               <option value="other">Something else</option>
             </select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+            <label for="c-topic">What is it about?</label>
             <p class="err" id="c-topic-err" aria-live="polite"></p>
           </div>
-          <div class="field full">
+          <div class="field fl full">
+            <textarea placeholder=" " class="input" id="c-msg" name="message" rows="6" required minlength="20" aria-describedby="c-msg-err"></textarea>
             <label for="c-msg">Message</label>
-            <textarea class="input" id="c-msg" name="message" rows="6" required minlength="20" aria-describedby="c-msg-err"></textarea>
             <p class="err" id="c-msg-err" aria-live="polite"></p>
           </div>
           <div class="form-end full"><button class="btn" type="submit">Send message</button><span class="muted small">We only use your email to reply.</span></div>
@@ -1022,18 +1235,25 @@ main:focus { outline: 0; }
 </section>
 
 <!-- ================= SIGNUP: list your place ================= -->
-<section data-view="signup" class="page" aria-labelledby="signup-title">
+<section data-view="signup" class="page signup" aria-labelledby="signup-title">
   <div class="wrap">
-    <div class="intro">
-      <h1 class="display" id="signup-title">List your place</h1>
-      <p class="lead">Listings are free. Tell us the basics and a volunteer will visit, write it up and send you the page.</p>
-    </div>
-    <div class="split">
-      <div>
+    <div class="sign-card">
+      <div class="sign-intro">
+        <svg class="sign-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <h1 class="sign-title" id="signup-title">List your place</h1>
+        <p class="muted">Listings are free. Tell us the basics and a volunteer will visit, write it up and send you the page.</p>
+        <h2 class="sign-next">What happens next</h2>
+        <ol class="steps">
+          <li>We read every request within a week.</li>
+          <li>A volunteer visits at a time that suits you.</li>
+          <li>Your listing goes live and you get the link.</li>
+        </ol>
+      </div>
+      <div class="sign-body">
         <form class="form" data-form="signup" novalidate>
-          <div class="field full">
+          <div class="field fl full">
+            <input placeholder=" " class="input" id="s-name" name="place" required aria-describedby="s-name-err">
             <label for="s-name">Name of the place</label>
-            <input class="input" id="s-name" name="place" required aria-describedby="s-name-err">
             <p class="err" id="s-name-err" aria-live="polite"></p>
           </div>
           <fieldset class="field full" data-group-required aria-describedby="s-kind-err">
@@ -1047,19 +1267,19 @@ main:focus { outline: 0; }
             </div>
             <p class="err" id="s-kind-err" aria-live="polite"></p>
           </fieldset>
-          <div class="field">
+          <div class="field fl">
+            <input placeholder=" " class="input" id="s-email" name="email" type="email" autocomplete="email" required aria-describedby="s-email-err">
             <label for="s-email">Your email</label>
-            <input class="input" id="s-email" name="email" type="email" autocomplete="email" required aria-describedby="s-email-err">
             <p class="err" id="s-email-err" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field fl">
+            <input class="input" id="s-web" name="website" type="url" placeholder=" " aria-describedby="s-web-err">
             <label for="s-web">Website <span class="opt">(optional)</span></label>
-            <input class="input" id="s-web" name="website" type="url" placeholder="https://" aria-describedby="s-web-err">
             <p class="err" id="s-web-err" aria-live="polite"></p>
           </div>
-          <div class="field full">
+          <div class="field fl full">
+            <textarea placeholder=" " class="input" id="s-about" name="about" rows="3" required minlength="20" maxlength="160" aria-describedby="s-about-err s-about-count"></textarea>
             <label for="s-about">In one or two sentences, what is it?</label>
-            <textarea class="input" id="s-about" name="about" rows="3" required minlength="20" maxlength="160" aria-describedby="s-about-err s-about-count"></textarea>
             <p class="hint"><span>Plain words help. We will write the rest.</span><span id="s-about-count">0 / 160</span></p>
             <p class="err" id="s-about-err" aria-live="polite"></p>
           </div>
@@ -1076,15 +1296,8 @@ main:focus { outline: 0; }
           <a class="qbtn" href="#/places">Browse places</a>
         </div>
       </div>
-      <aside class="side" aria-labelledby="next-title">
-        <h2 id="next-title">What happens next</h2>
-        <ol class="steps">
-          <li>We read every request within a week.</li>
-          <li>A volunteer visits at a time that suits you.</li>
-          <li>Your listing goes live and you get the link.</li>
-        </ol>
-      </aside>
     </div>
+    <p class="sign-foot"><span>Free to list · No ads</span><span><a href="#/contact">Help</a><a href="#/legal?at=privacy">Privacy</a><a href="#/legal?at=terms">Terms</a></span></p>
   </div>
 </section>
 
@@ -1109,15 +1322,35 @@ main:focus { outline: 0; }
 
 <!-- ================= 404 ================= -->
 <section data-view="404" class="nf" aria-labelledby="nf-title">
-  <p class="big" aria-hidden="true">404</p>
-  <h1 class="h2" id="nf-title">This page isn't in the guide</h1>
-  <p class="lead">It may have moved, or the link has a typo.</p>
-  <div class="row"><a class="btn" href="#/">Go to the start</a><a class="qbtn pill" href="#/places">Browse places</a></div>
+  <div class="nf-in">
+    <div>
+      <p class="nf-code"><b>404.</b> <span>Off the map.</span></p>
+      <h1 class="nf-title" id="nf-title">This page isn't in the guide</h1>
+      <p class="muted">It may have moved, or the link has a typo. The start page and the list of places are good ways back in.</p>
+      <div class="row"><a class="btn" href="#/">Go to the start</a><a class="btn outline" href="#/places">Browse places</a></div>
+    </div>
+    <svg class="nf-art" viewBox="0 0 220 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 160q15-10 30 0t30 0 30 0 30 0 30 0 30 0"/><path d="M50 182q15-10 30 0t30 0 30 0 30 0"/><path d="M52 132h96l-14 22H66Z"/><path d="M100 132V44"/><path d="M100 52l40 72h-40"/><path d="M100 64l-30 60h30"/><path d="M176 156l7-40 7 40"/><circle cx="183" cy="108" r="6"/><path d="M150 40q0-12 12-12t12 12-12 12v6"/><path d="M162 70v.5"/></g><path d="M100 52l40 72h-40Z" fill="var(--c-services)" opacity=".3"/><path d="M100 64l-30 60h30Z" fill="var(--c-shops)" opacity=".35"/><circle cx="183" cy="108" r="6" fill="var(--c-eat)"/><path d="M57 133h90l-12 19H69Z" fill="var(--c-outdoors)" opacity=".3"/></svg>
+  </div>
 </section>
 
 </main>
 
 <footer class="foot">
+  <div class="foot-cols wrap">
+    <details class="fcol" open><summary>Find<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><ul><li><a href="#/places">Places</a></li><li><a href="#/guide">Guide</a></li><li><a href="#/events">What's on</a></li><li><a href="#/notes">Notes</a></li></ul></details>
+    <details class="fcol" open><summary>Take part<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><ul><li><a href="#/signup">List your place</a></li><li><a href="#/contact?topic=event">Add an event</a></li><li><a href="#/contact?topic=edit">Suggest an edit</a></li><li><a href="#/about?at=letter">The Sunday note</a></li></ul></details>
+    <details class="fcol" open><summary>Popular answers<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><ul><li><a href="#/article">Bin and recycling days</a></li><li><a href="#/post">Winter ferry times</a></li><li><a href="#/places?q=tide">Tide pools</a></li></ul></details>
+    <details class="fcol" open><summary>About us<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><ul><li><a href="#/about">About the guide</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/guide?at=questions">Common questions</a></li></ul></details>
+  </div>
+  <div class="foot-base wrap">
+    <a class="foot-brand" href="#/">larkhaven</a>
+    <nav aria-label="Policies"><a href="#/legal?at=privacy">Privacy</a><a href="#/legal?at=terms">Terms</a></nav>
+    <div class="foot-end">
+      <a href="#/contact"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Help</a>
+      <label class="sr-only" for="theme-pick">Colors</label>
+      <span class="select-wrap"><select id="theme-pick"><option value="light">Light colors</option><option value="dark">Dark colors</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+    </div>
+  </div>
   <p class="foot-loc">Larkhaven, North Coast · Kept by neighbours</p>
   <div class="foot-row">
     <nav aria-label="About the guide"><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/signup">List your place</a><a href="#/about?at=letter">The Sunday note</a></nav>
@@ -1131,9 +1364,10 @@ main:focus { outline: 0; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  try {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const one = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   /* ---------- Storage (sandbox-safe) ---------- */
@@ -1145,18 +1379,20 @@ main:focus { outline: 0; }
   const readSet = (key) => { try { return new Set(JSON.parse(store.get(key) || "[]")); } catch { return new Set(); } };
 
   /* ---------- Toast ---------- */
-  const toast = $("#toast");
+  const toast = one("#toast");
   let toastTimer;
   function say(text) { toast.textContent = text; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 3200); }
 
   /* ---------- Theme: light by default following the system setting, dark behind the toggle ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
+  const themePick = one("#theme-pick");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colors" : "Switch to dark colors");
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    themePick.value = theme;
   }
   const savedTheme = store.get("larkhaven-theme");
   applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : currentTheme());
@@ -1165,6 +1401,7 @@ main:focus { outline: 0; }
     applyTheme(next);
     store.set("larkhaven-theme", next);
   });
+  themePick.addEventListener("change", () => { applyTheme(themePick.value); store.set("larkhaven-theme", themePick.value); });
 
   /* ---------- Places: extra detail per card; the cards in the HTML hold the name, kind, line, area, hours and picture ---------- */
   const PLACES = {
@@ -1183,7 +1420,7 @@ main:focus { outline: 0; }
   };
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = {
     home: "Larkhaven: the town guide",
     places: "Places · Larkhaven",
@@ -1215,16 +1452,16 @@ main:focus { outline: 0; }
     document.body.dataset.page = name;
     document.title = titles[name];
     const section = parents[name] || name;
-    $$(".nav a, .menu-links a").forEach((a) => {
+    all(".nav a, .menu-links a").forEach((a) => {
       if (parse(a.getAttribute("href")).view === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const p = route.params;
     if (name === "places") lists.places.set({ cat: p.get("cat"), q: p.get("q") });
     if (name === "events") lists.events.set({ cat: p.get("cat") });
-    if (name === "notes") lists.notes.set({ cat: p.get("cat") });
+    if (name === "notes") { lists.notes.set({ cat: p.get("cat") }); requestAnimationFrame(syncCar); }
     if (name === "guide") filterGuide(p.get("q") || "");
     if (name === "place") showPlace(p.get("id"));
-    if (name === "contact" && p.get("topic")) $("#c-topic").value = p.get("topic");
+    if (name === "contact" && p.get("topic")) one("#c-topic").value = p.get("topic");
     const at = p.get("at");
     const target = at && current.querySelector(`#${CSS.escape(at)}`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
@@ -1250,21 +1487,21 @@ main:focus { outline: 0; }
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Phone menu ---------- */
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
   menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
 
   /* ---------- Lists: chips, a search field, "Show more", a count and an empty state, from the items in the HTML ---------- */
   let saved = readSet("larkhaven-saved");
   function listControl(name, { per = Infinity, noun = ["item", "items"] } = {}) {
-    const list = $(`[data-list="${name}"]`);
+    const list = one(`[data-list="${name}"]`);
     const items = [...list.children];
-    const chips = $$(`[data-chips="${name}"] .chip`);
-    const input = $(`[data-filter-input="${name}"]`);
-    const more = $(`[data-more="${name}"]`);
-    const count = $(`[data-count="${name}"]`);
-    const empty = $(`[data-empty="${name}"]`);
+    const chips = all(`[data-chips="${name}"] .chip`);
+    const input = one(`[data-filter-input="${name}"]`);
+    const more = one(`[data-more="${name}"]`);
+    const count = one(`[data-count="${name}"]`);
+    const empty = one(`[data-empty="${name}"]`);
     const state = { cat: "all", q: "", limit: per };
     function render() {
       const q = state.q.trim().toLowerCase();
@@ -1282,7 +1519,7 @@ main:focus { outline: 0; }
     chips.forEach((chip) => chip.addEventListener("click", () => { state.cat = chip.dataset.value; state.limit = per; render(); }));
     input?.addEventListener("input", () => { state.q = input.value; state.limit = per; render(); });
     more?.addEventListener("click", () => { state.limit += per; render(); });
-    $(`[data-clear="${name}"]`)?.addEventListener("click", () => { state.cat = "all"; state.q = ""; if (input) { input.value = ""; input.dispatchEvent(new Event("input")); } render(); });
+    one(`[data-clear="${name}"]`)?.addEventListener("click", () => { state.cat = "all"; state.q = ""; if (input) { input.value = ""; input.dispatchEvent(new Event("input")); } render(); });
     return {
       list, items, render,
       set({ cat, q } = {}) {
@@ -1301,31 +1538,31 @@ main:focus { outline: 0; }
     notes: listControl("notes"),
   };
   const placeCards = lists.places.items;
-  $("#places-sort").addEventListener("change", (event) => {
+  one("#places-sort").addEventListener("change", (event) => {
     const by = event.target.value;
     const sorted = [...placeCards].sort((a, b) => by === "new"
       ? b.dataset.added.localeCompare(a.dataset.added)
-      : $("h3", a).textContent.localeCompare($("h3", b).textContent));
+      : one("h3", a).textContent.localeCompare(one("h3", b).textContent));
     sorted.forEach((card) => lists.places.list.append(card));
     lists.places.render();
   });
-  function syncSaved() { const n = saved.size; $("[data-saved-count]").textContent = n ? `(${n})` : ""; }
+  function syncSaved() { const n = saved.size; one("[data-saved-count]").textContent = n ? `(${n})` : ""; }
   syncSaved();
 
   /* ---------- Search boxes: clear buttons; the home box suggests places, answers and events as you type ---------- */
-  function syncClear(input) { const clear = $("[data-clear-box]", input.closest(".sfield")); if (clear) clear.hidden = !input.value; }
-  $$(".sfield input").forEach((input) => {
+  function syncClear(input) { const clear = one("[data-clear-box]", input.closest(".sfield")); if (clear) clear.hidden = !input.value; }
+  all(".sfield input").forEach((input) => {
     input.addEventListener("input", () => syncClear(input));
-    $("[data-clear-box]", input.closest(".sfield"))?.addEventListener("click", () => { input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); });
+    one("[data-clear-box]", input.closest(".sfield"))?.addEventListener("click", () => { input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); });
   });
   const suggestions = [
-    ...placeCards.map((li) => ({ label: $("h3", li).textContent, hint: $(".tag", li).textContent, href: `#/place?id=${li.dataset.id}`, cat: li.dataset.cat })),
-    ...$$(".topic a").map((a) => ({ label: a.textContent, hint: "Guide", href: a.getAttribute("href"), icon: "i-doc" })),
-    ...lists.events.items.map((li) => ({ label: $("h2", li).textContent, hint: $(".date", li).textContent.replace(/(\D+)(\d+)/, "$2 $1"), href: `#/events?cat=${li.dataset.cat}`, icon: "i-bell" })),
+    ...placeCards.map((li) => ({ label: one("h3", li).textContent, hint: one(".tag", li).textContent, href: `#/place?id=${li.dataset.id}`, cat: li.dataset.cat })),
+    ...all(".topic a").map((a) => ({ label: a.textContent, hint: "Guide", href: a.getAttribute("href"), icon: "i-doc" })),
+    ...lists.events.items.map((li) => ({ label: one("h2", li).textContent, hint: one(".date", li).textContent.replace(/(\D+)(\d+)/, "$2 $1"), href: `#/events?cat=${li.dataset.cat}`, icon: "i-bell" })),
   ].filter((s, i, all) => all.findIndex((t) => t.label === s.label) === i);
-  const homeBox = $("#home-search");
-  const homeInput = $("#q-home");
-  const homeList = $("#q-home-list");
+  const homeBox = one("#home-search");
+  const homeInput = one("#q-home");
+  const homeList = one("#q-home-list");
   let active = -1;
   function openList(open) {
     homeList.hidden = !open;
@@ -1353,7 +1590,7 @@ main:focus { outline: 0; }
     openList(true);
   }
   function mark(i) {
-    const options = $$("[role=option]", homeList);
+    const options = all("[role=option]", homeList);
     if (!options.length) return;
     active = (i + options.length) % options.length;
     options.forEach((o, n) => o.setAttribute("aria-selected", String(n === active)));
@@ -1363,7 +1600,7 @@ main:focus { outline: 0; }
     const term = q.trim();
     if (!term) { homeInput.focus(); return; }
     openList(false);
-    const inGuide = $$(".topic, .qa details").some((el) => el.textContent.toLowerCase().includes(term.toLowerCase()));
+    const inGuide = all(".topic, .qa details").some((el) => el.textContent.toLowerCase().includes(term.toLowerCase()));
     go(lists.places.count(term) || !inGuide ? `#/places?q=${encodeURIComponent(term)}` : `#/guide?q=${encodeURIComponent(term)}`);
   }
   homeInput.addEventListener("input", suggest);
@@ -1374,30 +1611,30 @@ main:focus { outline: 0; }
     else if (event.key === "Escape" && !homeList.hidden) { event.preventDefault(); openList(false); }
     else if (event.key === "Enter") {
       event.preventDefault();
-      const chosen = active >= 0 && $$("[role=option]", homeList)[active];
+      const chosen = active >= 0 && all("[role=option]", homeList)[active];
       if (chosen) { openList(false); go(chosen.getAttribute("href")); } else searchAll(homeInput.value);
     }
   });
   homeList.addEventListener("pointerdown", (event) => event.preventDefault());
   homeInput.addEventListener("blur", () => openList(false));
-  $("#home-go").addEventListener("click", () => searchAll(homeInput.value));
-  $("#surprise").addEventListener("click", () => go(`#/place?id=${placeCards[Math.floor(Math.random() * placeCards.length)].dataset.id}`));
+  one("#home-go").addEventListener("click", () => searchAll(homeInput.value));
+  one("#surprise").addEventListener("click", () => go(`#/place?id=${placeCards[Math.floor(Math.random() * placeCards.length)].dataset.id}`));
 
   /* ---------- Guide: filter topics and questions as you type ---------- */
-  const guideInput = $("#q-guide");
+  const guideInput = one("#q-guide");
   function filterGuide(q) {
     if (guideInput.value !== q) { guideInput.value = q; syncClear(guideInput); }
     const s = q.trim().toLowerCase();
     let shown = 0;
-    $$(".topic").forEach((topic) => {
-      const topicMatch = !s || $("h2", topic).textContent.toLowerCase().includes(s);
+    all(".topic").forEach((topic) => {
+      const topicMatch = !s || one("h2", topic).textContent.toLowerCase().includes(s);
       let inTopic = 0;
-      $$("li", topic).forEach((li) => { const hit = topicMatch || li.textContent.toLowerCase().includes(s); li.hidden = !hit; if (hit) inTopic += 1; });
+      all("li", topic).forEach((li) => { const hit = topicMatch || li.textContent.toLowerCase().includes(s); li.hidden = !hit; if (hit) inTopic += 1; });
       topic.hidden = inTopic === 0;
       shown += inTopic;
     });
-    $$(".qa details").forEach((item) => { const hit = !s || item.textContent.toLowerCase().includes(s); item.hidden = !hit; if (hit) shown += 1; if (s && hit) item.open = true; });
-    $("[data-empty='guide']").hidden = shown > 0;
+    all(".qa details").forEach((item) => { const hit = !s || item.textContent.toLowerCase().includes(s); item.hidden = !hit; if (hit) shown += 1; if (s && hit) item.open = true; });
+    one("[data-empty='guide']").hidden = shown > 0;
   }
   guideInput.addEventListener("input", () => filterGuide(guideInput.value));
 
@@ -1408,43 +1645,43 @@ main:focus { outline: 0; }
     placeId = card.dataset.id;
     const extra = PLACES[placeId] || {};
     const cat = card.dataset.cat;
-    const name = $("h3", card).textContent;
-    const [area, hours] = $$(".card-meta span", card).map((s) => s.textContent);
-    const img = $("img", card);
-    $("#place-box").dataset.cat = cat;
-    $("#place-cat").textContent = $("#place-crumb").textContent = $(".tag", card).textContent;
-    $("#place-crumb").setAttribute("href", `#/places?cat=${cat}`);
-    $("#place-title").textContent = name;
-    $("#place-line").textContent = $(".card-line", card).textContent;
-    $("#place-img").src = img.getAttribute("src");
-    $("#place-img").alt = img.alt;
-    $("#place-area").textContent = area;
-    $("#place-hours").textContent = hours;
-    $("#place-access").textContent = extra.access || "Ask the place.";
-    $("#place-good").textContent = extra.good || "";
-    $("#place-about").textContent = extra.about || "";
-    $("#place-checked").textContent = extra.checked ? `Last checked on ${extra.checked}.` : "";
+    const name = one("h3", card).textContent;
+    const [area, hours] = all(".card-meta span", card).map((s) => s.textContent);
+    const img = one("img", card);
+    one("#place-box").dataset.cat = cat;
+    one("#place-cat").textContent = one("#place-crumb").textContent = one(".tag", card).textContent;
+    one("#place-crumb").setAttribute("href", `#/places?cat=${cat}`);
+    one("#place-title").textContent = name;
+    one("#place-line").textContent = one(".card-line", card).textContent;
+    one("#place-img").src = img.getAttribute("src");
+    one("#place-img").alt = img.alt;
+    one("#place-area").textContent = area;
+    one("#place-hours").textContent = hours;
+    one("#place-access").textContent = extra.access || "Ask the place.";
+    one("#place-good").textContent = extra.good || "";
+    one("#place-about").textContent = extra.about || "";
+    one("#place-checked").textContent = extra.checked ? `Last checked on ${extra.checked}.` : "";
     document.title = `${name} · Larkhaven`;
     setSave();
     const others = placeCards.filter((li) => li !== card)
-      .map((li) => ({ li, score: ($(".card-meta span", li).textContent === area ? 2 : 0) + (li.dataset.cat === cat ? 1 : 0) }))
+      .map((li) => ({ li, score: (one(".card-meta span", li).textContent === area ? 2 : 0) + (li.dataset.cat === cat ? 1 : 0) }))
       .sort((a, b) => b.score - a.score).slice(0, 3);
-    $("#nearby").replaceChildren(...others.map(({ li }) => { const copy = li.cloneNode(true); copy.hidden = false; return copy; }));
+    one("#nearby").replaceChildren(...others.map(({ li }) => { const copy = li.cloneNode(true); copy.hidden = false; return copy; }));
   }
   function setSave() {
     const on = saved.has(placeId);
-    const button = $("#save");
+    const button = one("#save");
     button.setAttribute("aria-pressed", String(on));
-    $("span", button).textContent = on ? "Saved" : "Save";
+    one("span", button).textContent = on ? "Saved" : "Save";
   }
-  $("#save").addEventListener("click", () => {
+  one("#save").addEventListener("click", () => {
     if (saved.has(placeId)) saved.delete(placeId); else saved.add(placeId);
     store.set("larkhaven-saved", JSON.stringify([...saved]));
     setSave();
     syncSaved();
     say(saved.has(placeId) ? "Saved. Find it under Saved on the places page." : "Removed from your saved places.");
   });
-  $("#share").addEventListener("click", async () => {
+  one("#share").addEventListener("click", async () => {
     const url = location.href.split("#")[0] + `#/place?id=${placeId}`;
     try { await navigator.clipboard.writeText(url); say("Link copied."); }
     catch { say("Copy the address from your browser to share this place."); }
@@ -1452,8 +1689,8 @@ main:focus { outline: 0; }
 
   /* ---------- Events: reminders are kept in this browser; a real site sends them from a backend ---------- */
   const reminders = readSet("larkhaven-remind");
-  $$("[data-remind]").forEach((button) => {
-    const sync = () => { const on = reminders.has(button.dataset.remind); button.setAttribute("aria-pressed", String(on)); $("span", button).textContent = on ? "Reminder on" : "Remind me"; };
+  all("[data-remind]").forEach((button) => {
+    const sync = () => { const on = reminders.has(button.dataset.remind); button.setAttribute("aria-pressed", String(on)); one("span", button).textContent = on ? "Reminder on" : "Remind me"; };
     sync();
     button.addEventListener("click", () => {
       const id = button.dataset.remind;
@@ -1472,11 +1709,11 @@ main:focus { outline: 0; }
     gull: "<b>Thursday</b> · all bins every other week; the cliff road is done by a small truck",
     orchard: "<b>Friday</b> · green bin and glass box every week, grey bin every other week",
   };
-  $("#area").addEventListener("change", (event) => { $("#area-out").innerHTML = DAYS[event.target.value]; });
-  $$("[data-useful]").forEach((button) => button.addEventListener("click", () => {
-    $("[data-useful-row]").hidden = true;
-    if (button.dataset.useful === "yes") $("[data-useful-thanks]").hidden = false;
-    else { $("[data-form='feedback']").hidden = false; $("#f-missing").focus(); }
+  one("#area").addEventListener("change", (event) => { one("#area-out").innerHTML = DAYS[event.target.value]; });
+  all("[data-useful]").forEach((button) => button.addEventListener("click", () => {
+    one("[data-useful-row]").hidden = true;
+    if (button.dataset.useful === "yes") one("[data-useful-thanks]").hidden = false;
+    else { one("[data-form='feedback']").hidden = false; one("#f-missing").focus(); }
   }));
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
@@ -1486,7 +1723,7 @@ main:focus { outline: 0; }
   function checkField(field) {
     const error = document.getElementById(field.getAttribute("aria-describedby").split(" ")[0]);
     let problem = "";
-    if (field.matches("fieldset")) problem = $("input:checked", field) ? "" : "Please choose one.";
+    if (field.matches("fieldset")) problem = one("input:checked", field) ? "" : "Please choose one.";
     else if (!field.closest("[hidden]")) {
       const key = Object.keys(messages).find((k) => field.validity[k]);
       if (key) problem = field.type === "checkbox" ? "Please tick this box to continue." : field.tagName === "SELECT" ? "Please choose one." : field.type === "url" ? "Enter the full address, starting with https://" : field.validity.tooShort ? `Please write at least ${field.minLength} characters.` : messages[key];
@@ -1496,21 +1733,21 @@ main:focus { outline: 0; }
     return !problem;
   }
   const onValid = {
-    signup() { $("#s-ref").textContent = `LH-${String(Date.now()).slice(-4)}`; },
+    signup() { one("#s-ref").textContent = `LH-${String(Date.now()).slice(-4)}`; },
   };
-  $$("form[data-form]").forEach((form) => {
-    const fields = () => $$("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = () => all("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
     fields().forEach((field) => field.addEventListener(field.matches("fieldset, [type=checkbox], select") ? "change" : "blur", () => checkField(field)));
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.textContent;
     button.addEventListener("click", (event) => {
       event.preventDefault();
       const list = fields();
       if (!list.map(checkField).every(Boolean)) {
         const first = list.find((f) => f.getAttribute("aria-invalid") === "true");
-        (first?.matches("fieldset") ? $("input", first) : first)?.focus();
+        (first?.matches("fieldset") ? one("input", first) : first)?.focus();
         return;
       }
       button.disabled = true;
@@ -1525,11 +1762,49 @@ main:focus { outline: 0; }
       }, 600);
     });
   });
-  const about = $("#s-about");
-  about.addEventListener("input", () => { $("#s-about-count").textContent = `${about.value.length} / 160`; });
+  const about = one("#s-about");
+  about.addEventListener("input", () => { one("#s-about-count").textContent = `${about.value.length} / 160`; });
+
+  /* ---------- Notes: the featured carousel (arrows step one card; the thin line shows where you are) ---------- */
+  const track = one("#leads");
+  const fill = one("#car-fill");
+  function syncCar() {
+    if (!track.scrollWidth) return;
+    const max = track.scrollWidth - track.clientWidth;
+    fill.style.inlineSize = `${(track.clientWidth / track.scrollWidth) * 100}%`;
+    fill.style.insetInlineStart = `${(track.scrollLeft / track.scrollWidth) * 100}%`;
+    all("[data-car]").forEach((button) => { button.disabled = Number(button.dataset.car) < 0 ? track.scrollLeft <= 1 : track.scrollLeft >= max - 1; });
+  }
+  all("[data-car]").forEach((button) => button.addEventListener("click", () => {
+    const step = track.firstElementChild.getBoundingClientRect().width + 16;
+    track.scrollBy({ left: Number(button.dataset.car) * step, behavior: reduced.matches ? "auto" : "smooth" });
+  }));
+  track.addEventListener("scroll", syncCar, { passive: true });
+  window.addEventListener("resize", syncCar);
+
+  /* ---------- Post: share, and three related notes copied from the notes list ---------- */
+  one("#share-post").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href.split("#")[0] + "#/post"); say("Link copied."); }
+    catch { say("Copy the address from your browser to share this note."); }
+  });
+  one("#related-list").replaceChildren(...lists.notes.items.slice(0, 3).map((li) => { const copy = li.cloneNode(true); copy.hidden = false; return copy; }));
+  one("#related").hidden = false;
+
+  /* ---------- Footer: link columns are open on wide screens and fold into rows on phones ---------- */
+  const narrow = matchMedia("(max-width: 700px)");
+  const columns = all(".fcol");
+  const syncFoot = () => columns.forEach((d) => { d.open = !narrow.matches; });
+  columns.forEach((d) => d.addEventListener("toggle", () => { if (!narrow.matches && !d.open) d.open = true; }));
+  narrow.addEventListener("change", syncFoot);
+  syncFoot();
 
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  } catch (error) {
+    /* A script error must never blank the page: drop the view switching and show every view. */
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

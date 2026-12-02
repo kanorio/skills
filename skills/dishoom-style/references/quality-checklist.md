@@ -4,13 +4,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The page is cream paper with ink text; the hero, the locations band and the footer are ink in both themes.
-- [ ] Every picture (except day cards and darkened band pictures) sits in a double-rule frame and has a direction caption.
-- [ ] Section titles are uppercase serif with wide tracking; page headings are sentence case; nothing is bold and tight.
-- [ ] Home has the staggered introduction: a two-line lede and offset frames, one with a vertical caption.
-- [ ] Ornaments are only the diamond row, the diamond chain, the flourish, pinstripes and short double rules, one per section.
-- [ ] Buttons are square outlines with an inner rule; the solid button is ink. No pills, shadows or gradients outside band scrims.
-- [ ] Teal is only for dish names and red only for chains, tags and errors.
+- [ ] The page is cream paper with charcoal text; the home band, the locations band and the photograph heads are dark in both themes; the footer is paper under a photograph sign-off.
+- [ ] Story and feature pictures sit in a double-rule frame with a direction caption; heads, cards, goods and product pictures are unframed.
+- [ ] Inner pages use the head their kind calls for: photograph head, split head, form over a photograph, recipe head or location hero.
+- [ ] Photograph heads and section titles are uppercase serif tracked 0.2em; page H1s are sentence case around 42px; nothing is bold and tight.
+- [ ] Home has the black quote band and the staggered introduction: a two-line lede and offset frames, one with a vertical caption.
+- [ ] Each location page has its own `--house` colour in the rail, the flag and the ruled boxes.
+- [ ] Ornaments are only the diamond row, the diamond chain, the flourish, the heavy quote mark, the rails and short double rules, one per section.
+- [ ] Buttons are square outlines with an inner rule; the solid button is ink; the only pill is the header booking link. No shadows or gradients outside photograph scrims.
+- [ ] Slate is only for dish names and brick only for chains, tags and errors; at most one coloured field per page.
 - [ ] Copy is warm and specific, with real times and plain dish descriptions; no hype words, exclamation marks or lorem ipsum.
 
 ## Pictures
@@ -33,7 +35,9 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] The menu sheet opens, traps focus in the dialog, and closes with Escape, the close button and a link.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] Menu tabs work with clicks and arrow keys; `?tab=` opens the right one; the dietary chips hide dishes and empty courses and show the empty message.
-- [ ] The town and journal filters update their lists, counts and empty messages; `?city=` and `?kind=` preselect.
+- [ ] The town, journal and shop filters update their lists, counts and empty messages; `?city=` and `?kind=` preselect.
+- [ ] The header sits over dark photographs and turns to paper on scroll; the product stepper updates the total.
+- [ ] The carousel arrows move one card and switch off at the ends; on phones the dietary chips open from the bottom button.
 - [ ] Booking links pass `?cafe=` and preselect the location; the date cannot be in the past; time slots are required.
 - [ ] Every form shows an error under each invalid field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">` and when submitted with Enter.
 - [ ] Document titles change per view.
@@ -42,7 +46,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
 - [ ] No horizontal scrolling at any width; the tab bar scrolls inside itself.
-- [ ] The staggered layouts stack cleanly; vertical captions stay beside their frames; the menu becomes one column without splitting dishes.
+- [ ] The staggered layouts stack cleanly; vertical captions stay beside their frames; the menu becomes one column without splitting dishes; on phones the location sub-navigation and the basket bar sit at the bottom without covering the footer.
 - [ ] Touch targets are at least 44px.
 
 ## Accessibility

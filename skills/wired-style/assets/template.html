@@ -13,11 +13,13 @@
 <link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ---------- Fonts: two families. Labels use the platform's monospace, so nothing else loads ---------- */
+/* ---------- Fonts: condensed display, serif text, grotesque sans. Labels use the platform's monospace ---------- */
 @font-face { font-family: "Sofia Sans Extra Condensed"; src: url("fonts/sofia-sans-extra-condensed-latin-wght.woff2") format("woff2"); font-weight: 1 1000; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-italic-wght.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens: light (paper) ---------- */
 :root {
@@ -36,16 +38,19 @@
   --footer-text: oklch(97% 0 0);
   --footer-muted: oklch(76% 0 0);
   --footer-border: oklch(32% 0 0);
+  --band-accent: oklch(78% 0.12 245); /* role links on the always-dark author band */
 
   --display: "Sofia Sans Extra Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --fs-display: clamp(3.75rem, 2rem + 5.4vw, 7rem);
-  --fs-h1: clamp(2.75rem, 1.6rem + 3.2vw, 4.75rem);
-  --fs-h2: clamp(2.125rem, 1.5rem + 1.8vw, 3.25rem);
-  --fs-h3: clamp(1.625rem, 1.35rem + 0.7vw, 2rem);
+  --fs-display: clamp(2.5rem, 2rem + 1.4vw, 3.375rem); /* page, article and review titles */
+  --fs-h1: clamp(2.375rem, 1.4rem + 3vw, 4rem);         /* the front-page lead and the long read */
+  --fs-h2: clamp(2rem, 1.5rem + 1.7vw, 3rem);           /* section leads and features */
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.4vw, 1.625rem);     /* secondary condensed stories */
   --fs-h4: 1.4375rem;
+  --fs-hed: 1.25rem;                                     /* sans list, river and card headlines */
   --fs-body: 1.1875rem;
   --fs-ui: 1.0625rem;
   --fs-small: 0.75rem;
@@ -100,28 +105,44 @@ em, i { font-style: italic; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Type roles ---------- */
-.label, .kicker, .byline, .meta, .nav a, .strip, .tab, .chip, .btn, .caption, .err, .topic {
+.label, .kicker, .byline, .meta, .nav a, .strip, .tab, .chip, .caption, .err, .topic, .name-tag {
   font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase;
 }
 .kicker { display: block; margin-bottom: 10px; }
 .byline { margin-top: 12px; }
 .byline a:hover, .kicker a:hover, .meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dek { margin-top: 12px; color: var(--text-muted); font-size: var(--fs-ui); line-height: 1.5; }
-.display, .hed-xl, .hed-l, .hed-m, .hed-s, .hed-xs { font-family: var(--display); font-weight: 650; text-wrap: balance; }
-.display { font-size: var(--fs-display); line-height: 0.88; }
-.hed-xl { font-size: var(--fs-h1); }
-.hed-l { font-size: var(--fs-h2); }
-.hed-m { font-size: var(--fs-h3); }
-.hed-s { font-size: var(--fs-h4); line-height: 1; }
-.hed-xs { display: block; font-size: 1.25rem; line-height: 1.02; }
-:is(h1, h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.08em; }
+.dek-sans { margin-top: 16px; font: 500 1.125rem/1.45 var(--sans); }
+.dek-sans.b { font-weight: 700; font-size: 1.0625rem; }
+.display, .hed-xl, .hed-l, .hed-m, .hed-s { font-family: var(--display); font-weight: 650; text-wrap: balance; }
+.display { font-size: var(--fs-display); line-height: 1.02; }
+.hed-xl { font-size: var(--fs-h1); line-height: 0.94; }
+.hed-l { font-size: var(--fs-h2); line-height: 0.98; }
+.hed-m { font-size: var(--fs-h3); line-height: 1; }
+.hed-s { font-size: var(--fs-h4); line-height: 1.02; }
+/* The grotesque sans: list, river and card headlines, names, subheads and buttons */
+.sh, .sh-s, .sh-l, .sh-xl, .hed-xs { font-family: var(--sans); font-weight: 700; letter-spacing: -0.005em; text-wrap: balance; }
+.sh { font-size: var(--fs-hed); line-height: 1.2; }
+.sh-s { font-size: 1rem; line-height: 1.3; }
+.sh-l { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.625rem); line-height: 1.2; letter-spacing: -0.01em; }
+.sh-xl { font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); line-height: 1.15; letter-spacing: -0.01em; }
+.hed-xs { display: block; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+:is(h1, h2, h3) a:hover, a:hover > :is(.sh-s, .hed-xs) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .media { display: block; overflow: hidden; background: var(--surface); }
 .media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .sq img { aspect-ratio: 1; }
+.wide img { aspect-ratio: 16 / 9; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.name-tag { display: inline-block; padding: 5px 8px 4px; background: var(--rule); color: var(--bg); }
+a.name-tag:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lead-in { font: 700 0.84em var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; align-self: flex-start; min-height: 26px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); font: 500 0.8125rem/1 var(--sans); }
+.rule-head { margin-bottom: 16px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.rule-head .label { font-size: 0.8125rem; font-weight: 700; }
 
 /* ---------- Signature: the black tab on a heavy rule ---------- */
 .tab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; border-top: 2px solid var(--rule); }
-.tab { display: inline-block; margin: 0; padding: 6px 10px 5px; background: var(--rule); color: var(--bg); font-weight: 600; letter-spacing: 0.12em; }
+.tab { display: inline-block; margin: 0; padding: 6px 10px 5px; background: var(--rule); color: var(--bg); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; }
 .tab-head .label { margin-top: 9px; }
 .tab-head .label:hover { text-decoration: underline; text-underline-offset: 3px; }
 .block { margin-top: 72px; }
@@ -147,7 +168,7 @@ em, i { font-style: italic; }
 [data-theme="dark"] .i-sun { display: block; }
 [data-theme="dark"] .i-moon { display: none; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; opacity: 0; }
-[data-page="story"] .progress { opacity: 1; }
+:is([data-page="story"], [data-page="feature"], [data-page="review"], [data-page="guide"]) .progress { opacity: 1; }
 @media (max-width: 1100px) { .nav, .hide-md { display: none; } }
 @media (max-width: 560px) { .hide-sm { display: none; } .hdr { gap: 14px; } .hdr-end { gap: 14px; } .brand { font-size: 1.625rem; } }
 
@@ -165,7 +186,8 @@ em, i { font-style: italic; }
 .results a { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .results a:hover .hed-xs { text-decoration: underline; text-decoration-thickness: 2px; }
 .results .kicker { margin-bottom: 4px; color: var(--text-muted); }
-.menu-sections a { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font: 650 2rem/1 var(--display); }
+.menu-sections a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 0; border-bottom: 1px solid var(--border); font: 600 1.0625rem/1.3 var(--sans); }
+.menu-sections a .icon { width: 18px; height: 18px; }
 .menu-sections a .icon { transition: transform var(--dur-base) var(--ease); }
 .menu-sections a:hover .icon { transform: translateX(6px); }
 .menu-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -202,7 +224,7 @@ main { display: block; }
 .promo .hed-m { margin: 10px 0 8px; }
 .promo p:not(.label) { font-size: 1rem; line-height: 1.45; }
 .promo .btn { margin-top: 18px; background: var(--bg); color: var(--rule); border-color: var(--bg); }
-.promo .btn:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.promo .btn:hover { background: transparent; color: var(--bg); border-color: var(--bg); }
 @media (max-width: 1100px) {
   .top-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ph ph" "lead lead" "picks th" "picks trend"; column-gap: 40px; }
   .lead { padding: 0 0 32px; margin-bottom: 32px; border: 0; border-bottom: 1px solid var(--border); }
@@ -210,10 +232,12 @@ main { display: block; }
 }
 @media (max-width: 760px) {
   .top-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ph" "lead" "picks" "th" "trend"; }
-  .duo { grid-template-columns: minmax(0, 1fr); }
-  .duo > article { padding: 0; }
-  .duo > article + article { margin-top: 20px; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--border); }
-  .pick { grid-template-columns: 92px minmax(0, 1fr); }
+  .duo > article { padding-right: 14px; }
+  .duo > article + article { padding-left: 14px; }
+  .duo .hed-m { font-size: 1.25rem; }
+  .duo .dek { font-size: 0.9375rem; }
+  .pick { grid-template-columns: minmax(0, 1fr) 92px; }
+  .pick .media { order: 2; }
   .th { margin-top: 48px; }
 }
 
@@ -222,6 +246,7 @@ main { display: block; }
 .note { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 14px; align-items: start; padding-inline: 20px; border-left: 1px solid var(--border); }
 .note:first-child { padding-left: 0; border-left: 0; }
 .note:last-child { padding-right: 0; }
+.note .hed-xs { font-weight: 500; }
 @media (max-width: 1100px) {
   .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .note:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -239,23 +264,29 @@ main { display: block; }
 .feature + .notes { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); }
 @media (max-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.desk > .tab { display: table; }
 .desk .media { margin-bottom: 4px; }
 .desk li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--border); }
 .desk li a:hover .hed-xs { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .trio { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
-.band { margin-top: 88px; padding: 64px var(--gutter); background: var(--surface); text-align: center; }
-.band .hed-l { max-width: 18ch; margin: 12px auto 12px; }
+.band { margin-top: 88px; padding: 64px var(--gutter); border-top: 1px solid var(--border); text-align: center; }
+.band .sh-l { max-width: 22ch; margin: 12px auto; }
 .band .dek { max-width: 46ch; margin-inline: auto; }
 .fine { margin-top: 4px; color: var(--text-muted); font-size: 0.875rem; line-height: 1.45; }
 .fine a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Buttons and forms ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 1px solid var(--rule); border-radius: 0; background: var(--rule); color: var(--bg); font-weight: 600; letter-spacing: 0.14em; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 1px solid var(--rule); border-radius: 0; background: var(--rule); color: var(--bg); font: 700 var(--fs-small)/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.btn:hover { background: var(--bg); border-color: var(--rule); color: var(--text); }
 .btn.ghost { background: transparent; color: var(--text); }
 .btn.ghost:hover { background: var(--rule); border-color: var(--rule); color: var(--bg); }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 .btn .icon { width: 16px; height: 16px; }
+/* Retailer buttons are the one rounded control: outlined pills */
+.btn-pill { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px; border: 1px solid var(--rule); border-radius: 999px; font: 700 0.8125rem/1.2 var(--sans); letter-spacing: 0.06em; text-align: center; text-transform: uppercase; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.btn-pill:hover { background: var(--rule); color: var(--bg); }
+.btn-pill s { color: var(--text-muted); font-weight: 500; }
+.btn-pill:hover s { color: inherit; }
 .form { display: grid; }
 .field { position: relative; display: grid; gap: 8px; padding-bottom: 28px; }
 .field > label:not(.check), .legend { font: 500 var(--fs-small)/1.35 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -284,13 +315,10 @@ textarea.input { min-height: 160px; resize: vertical; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; }
 @media (max-width: 560px) { .two { grid-template-columns: minmax(0, 1fr); } .inline-form .btn { padding: 0 16px; } }
 
-/* ---------- Page heads and section pages ---------- */
-.page-head { padding: 56px 0 36px; text-align: center; }
-.page-head .dek { max-width: 54ch; margin: 16px auto 0; font-size: 1.1875rem; }
-.nl-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 24px; padding: 14px 0; border-block: 1px solid var(--border); text-align: center; }
-.nl-strip p { font-size: 1rem; }
-.nl-strip .btn { min-height: 44px; padding: 0 18px; }
-.sec-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 40px; }
+/* ---------- Page heads, section pages and the river ---------- */
+.page-head { padding: 48px 0 32px; text-align: center; }
+.page-head .dek { max-width: 60ch; margin: 14px auto 0; font-size: 1rem; }
+.sec-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .sec-top .big { padding-right: 28px; border-right: 1px solid var(--border); }
 .sec-top .big .media { margin-bottom: 18px; }
 .sec-top .side { display: grid; gap: 24px; align-content: start; padding-left: 28px; }
@@ -306,67 +334,149 @@ textarea.input { min-height: 160px; resize: vertical; }
   .sec-top .side { grid-template-columns: minmax(0, 1fr); }
   .side article + article { padding-top: 24px; border-top: 1px solid var(--border); }
 }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-.chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 0; background: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-.chip:hover { border-color: var(--rule); }
-.chip[aria-pressed="true"] { background: var(--rule); border-color: var(--rule); color: var(--bg); }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 0; background: var(--surface); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.chip:hover { background: var(--border); }
+.chip[aria-pressed="true"] { background: var(--rule); color: var(--bg); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
 .card .media { margin-bottom: 14px; }
-.card .dek { font-size: 1rem; }
+.card .dek { font-size: 0.9375rem; line-height: 1.45; }
 @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 820px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+/* The river: picture left, words right, a hairline under every story */
+.river { max-width: 864px; }
+.river > li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.river.sq > li { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+.river .byline { margin-top: 10px; color: var(--text-muted); }
+@media (max-width: 640px) {
+  .river > li, .river.sq > li { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px 0; }
+  .river .sh { font-size: 1.0625rem; }
+}
 .empty { padding: 28px 0; border-top: 1px solid var(--border); }
-.more-wrap { display: flex; justify-content: center; margin-top: 44px; }
+.more-wrap { display: flex; justify-content: center; margin-top: 40px; }
 
-/* ---------- Story ---------- */
-.story-head { max-width: 900px; margin: 0 auto; padding: 52px 0 32px; text-align: center; }
-.story-head .dek { max-width: 46ch; margin: 18px auto 0; font-size: 1.25rem; }
-.story-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 22px; }
-.story-meta .dot { color: var(--text-muted); }
-@media (max-width: 560px) { .story-meta .dot { display: none; } }
+/* ---------- Story: split head, prose, author box ---------- */
+.story-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 48px 8px; }
+.story-head .display { margin-top: 18px; }
+.story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
+.story-art .media img { aspect-ratio: 4 / 3; }
+@media (max-width: 900px) { .story-head { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 32px; } }
 .save { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); background: none; cursor: pointer; }
 .save:hover { border-color: var(--rule); }
 .save[aria-pressed="true"] { background: var(--rule); border-color: var(--rule); color: var(--bg); }
 .save[aria-pressed="true"] .icon { fill: currentColor; }
 .save .icon { width: 16px; height: 16px; }
-.story-hero .media img { aspect-ratio: 16 / 9; }
 .caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 10px; color: var(--text-muted); letter-spacing: 0.06em; }
 .caption span:first-child { font: italic 400 0.9375rem/1.4 var(--serif); letter-spacing: 0; text-transform: none; }
-.prose { max-width: 680px; margin: 44px auto 0; font-size: var(--fs-body); line-height: 1.62; }
-.prose p + p { margin-top: 1.1em; }
-.prose h2 { margin: 1.7em 0 0.45em; font-size: var(--fs-h3); line-height: 1; }
-.prose :is(p, li) a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose { max-width: 680px; margin: 44px auto 0; font-size: var(--fs-body); line-height: 1.5; }
+.prose p + p { margin-top: 1em; }
+.prose h2 { margin: 1.6em 0 0.5em; font: 700 clamp(1.5rem, 1.25rem + 0.7vw, 2.125rem)/1.18 var(--sans); letter-spacing: -0.01em; }
+.prose :is(p, li) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose :is(p, li) a:hover { text-decoration-thickness: 2px; }
 .prose ul { margin: 1em 0; padding-left: 1.2em; list-style: square; }
 .prose li + li { margin-top: 0.4em; }
-.lede::first-letter { float: left; margin: 0.06em 0.1em 0 0; font: 700 4.6em/0.78 var(--display); }
 .pull { margin: 1.8em 0; padding: 26px 0; border-block: 2px solid var(--rule); font: 650 var(--fs-h2)/1 var(--display); text-align: center; text-wrap: balance; }
 .pull cite { display: block; margin-top: 14px; font: 500 var(--fs-small)/1.35 var(--mono); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; }
 .figure { margin: 2em 0; }
 .author-box { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
 .author-box p:not(.label) { margin-top: 8px; font-size: 1rem; line-height: 1.5; }
 .author-box .label { margin-top: 6px; color: var(--text-muted); }
-.author-box .name { font: 650 1.5rem/1 var(--display); }
+.author-box .name { font: 700 1.25rem/1.2 var(--sans); }
 .author-box .name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .initials { display: grid; place-items: center; aspect-ratio: 1; background: var(--rule); color: var(--bg); font: 700 1.75rem/1 var(--display); letter-spacing: 0.04em; }
-.topics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.topics .label { margin-right: 8px; color: var(--text-muted); }
-.topic { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); }
-.topic:hover { border-color: var(--rule); }
+.topics { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); }
+.topics .label { margin-right: 4px; color: var(--text-muted); }
+.topic { display: inline-flex; align-items: center; min-height: 44px; }
+.topic:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Author ---------- */
-.author-head { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 36px; align-items: center; max-width: 980px; margin: 0 auto; padding: 56px 0 44px; }
-.author-head .initials { font-size: 4rem; }
-.author-head .dek { max-width: 58ch; font-size: 1.1875rem; }
-.author-head .meta { margin-top: 16px; }
-.author-head .meta a { color: var(--accent); }
-.row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 220px; gap: 28px; align-items: start; padding: 24px 0; border-top: 1px solid var(--border); }
-.row .when { padding-top: 3px; color: var(--text-muted); }
+/* ---------- The long read: a dark head and a full-width picture ---------- */
+.feature-head { padding: 48px 0 44px; background: var(--footer); color: var(--footer-text); text-align: center; }
+.feature-head .tags { justify-content: center; }
+.feature-head .name-tag { background: var(--footer-text); color: var(--footer); }
+.feature-head .hed-xl { max-width: 20ch; margin: 22px auto 0; }
+.feature-head .dek-sans { max-width: 52ch; margin-inline: auto; }
+.bleed .media img { aspect-ratio: 16 / 9; }
+.bleed .caption { margin-top: 10px; }
+@media (max-width: 760px) { .bleed .media img { aspect-ratio: 4 / 3; } }
+
+/* ---------- Review and buying guide: verdict, buy box, picks ---------- */
+.subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.subnav .label { margin-right: 6px; color: var(--text-muted); }
+.rv { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "head head" "main rail"; gap: 0 64px; }
+.rv-head { grid-area: head; max-width: 900px; padding: 40px 0 8px; }
+.rv-head .display { margin-top: 18px; }
+.rv-main { grid-area: main; min-width: 0; }
+.rv-main > figure { margin-top: 24px; }
+.rv-main .prose { margin: 32px 0 0; }
+.rv-rail { grid-area: rail; padding-top: 24px; }
+.buy { position: sticky; top: 96px; display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border); border-top: 2px solid var(--rule); }
+.buy-top { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 4px; }
+.buy-score { margin-top: 4px; color: var(--text-muted); font: 700 0.75rem/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.note-aff { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--text-muted); font: 400 0.875rem/1.45 var(--sans); }
+.verdict { margin-top: 24px; }
+.score { padding-bottom: 12px; border-bottom: 1px solid var(--border); font: 700 1.25rem/1.2 var(--sans); }
+.wt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; padding-top: 18px; }
+.wt .sh { letter-spacing: 0.02em; text-transform: uppercase; }
+.wt p { margin-top: 12px; font: 600 1.0625rem/1.35 var(--sans); }
+.pick-item { margin-top: 48px; }
+.product { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; padding: 16px; border: 1px solid var(--border); border-top: 2px solid var(--rule); }
+.product .sh-s { margin: 4px 0 14px; font-size: 1.125rem; }
+.product .btn-pill + .btn-pill { margin-top: 10px; }
+.pick-item .prose { margin-top: 20px; }
+.pop li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.pop .kicker { margin-bottom: 4px; }
+@media (max-width: 1000px) {
+  .rv { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "rail" "main"; }
+  .rv.guide { grid-template-areas: "head" "main" "rail"; }
+  .rv.guide .rv-rail { padding-top: 48px; }
+  .buy { position: static; }
+}
+@media (max-width: 560px) { .wt, .product { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Video: player, up next, a reel with arrows ---------- */
+.vid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+.player { position: relative; background: var(--footer); }
+.player img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.play { position: absolute; left: 20px; bottom: 20px; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 2px solid oklch(100% 0 0); border-radius: 50%; background: oklch(0% 0 0 / 0.55); color: oklch(100% 0 0); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.play:hover { background: oklch(0% 0 0 / 0.85); }
+.play .icon, .play-badge .icon { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.play .i-z, .play[aria-pressed="true"] .i-p { display: none; }
+.play[aria-pressed="true"] .i-z { display: block; }
+.dur { position: absolute; right: 16px; bottom: 20px; padding: 4px 8px; background: oklch(0% 0 0 / 0.7); color: oklch(100% 0 0); }
+.vid-main .kicker { margin-top: 20px; }
+.transcript { max-height: 220px; margin-top: 24px; padding: 16px 18px; overflow-y: auto; border: 1px solid var(--border); font-size: 1rem; line-height: 1.5; }
+.transcript p + p { margin-top: 10px; }
+.transcript .label { margin-right: 8px; color: var(--text-muted); }
+.up-next li + li { border-top: 1px solid var(--border); }
+.up-next a { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+.reel-nav { display: flex; }
+.reel-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.reel { position: relative; display: grid; grid-auto-columns: max(220px, calc((100% - 72px) / 4)); grid-auto-flow: column; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel li { scroll-snap-align: start; }
+.reel .media { position: relative; margin-bottom: 12px; }
+.play-badge { position: absolute; left: 10px; bottom: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: oklch(0% 0 0 / 0.6); color: oklch(100% 0 0); }
+.play-badge .icon { width: 14px; height: 14px; }
+@media (max-width: 900px) { .vid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Search ---------- */
+.search-row { display: flex; max-width: 720px; margin: 0 auto; }
+.search-row .input { flex: 1; min-width: 0; border-right: 0; }
+.search-meta { margin-top: 28px; color: var(--text-muted); }
+
+/* ---------- Author: an always-dark band, then the river ---------- */
+.author-band { background: var(--footer); color: var(--footer-text); }
+.author-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: center; padding-block: 40px; }
+.author-head .initials { background: var(--footer-text); color: var(--footer); font-size: 4rem; }
+.author-head .role { margin-top: 10px; }
+.author-head .role a { color: var(--band-accent); }
+.author-head .bio { max-width: 64ch; margin-top: 14px; color: var(--footer-muted); font: 400 1rem/1.55 var(--sans); }
+.author-head .tip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.author-list { padding-top: 16px; }
 @media (max-width: 760px) {
-  .author-head { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding-top: 40px; }
+  .author-head { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
   .author-head .initials { font-size: 2.5rem; }
-  .row { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px 16px; }
-  .row .when { grid-column: 1 / -1; }
 }
 
 /* ---------- Subscribe ---------- */
@@ -378,7 +488,6 @@ textarea.input { min-height: 160px; resize: vertical; }
 .plan:first-child { padding-left: 0; border-left: 0; }
 .plan:last-child { padding-right: 0; }
 .plan .tab { align-self: flex-start; }
-.plan .label.accent { color: var(--accent); }
 .price { font: 650 clamp(3.5rem, 2.7rem + 2vw, 4.75rem)/0.85 var(--display); }
 .per { color: var(--text-muted); }
 .plan ul { margin-top: 6px; }
@@ -403,21 +512,24 @@ textarea.input { min-height: 160px; resize: vertical; }
 .faq details[open] summary .icon { transform: rotate(45deg); }
 .faq details p { max-width: 64ch; padding-bottom: 22px; color: var(--text-muted); }
 
-/* ---------- Newsletters ---------- */
-.nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 36px; border-top: 2px solid var(--rule); }
-.nl { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 0 26px; border-bottom: 1px solid var(--border); cursor: pointer; }
-.nl input { position: absolute; top: 24px; right: 0; width: 1px; height: 1px; opacity: 0; }
-.nl .kicker { margin: 0; color: var(--text-muted); }
-.nl-title { font: 650 var(--fs-h3)/1 var(--display); }
-.nl-dek { margin-bottom: 6px; font-size: 1rem; line-height: 1.45; }
-.tick { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0 14px; border: 1px solid var(--rule); font: 500 var(--fs-small)/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color var(--dur-fast) var(--ease); }
-.tick .icon { width: 16px; height: 16px; }
+/* ---------- Newsletters: bordered tiles with a round add button ---------- */
+.nl-head .sh-l { max-width: 24ch; margin-inline: auto; }
+.nl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-bottom: 40px; }
+.nl { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 12px; border: 1px solid var(--border); cursor: pointer; transition: border-color var(--dur-fast) var(--ease); }
+.nl:hover, .nl:has(input:checked) { border-color: var(--rule); }
+.nl input { position: absolute; top: 14px; right: 14px; width: 1px; height: 1px; opacity: 0; }
+.nl-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.nl-art { width: 60px; }
+.nl-title { font: 700 1.375rem/1.2 var(--sans); letter-spacing: -0.01em; }
+.nl-dek { font: 400 0.9375rem/1.45 var(--sans); }
+.nl-foot { margin-top: auto; padding-top: 6px; color: var(--text-muted); }
+.tick { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--rule); border-radius: 50%; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.tick .icon { width: 18px; height: 18px; }
 .tick .on { display: none; }
-.nl input:checked ~ .tick { background: var(--rule); color: var(--bg); }
-.nl input:checked ~ .tick .on { display: inline-flex; }
-.nl input:checked ~ .tick .off { display: none; }
-.nl input:focus-visible ~ .tick { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nl:hover .tick { border-width: 2px; padding: 0 13px; }
+.nl input:checked ~ .nl-top .tick { background: var(--rule); color: var(--bg); }
+.nl input:checked ~ .nl-top .tick .on { display: block; }
+.nl input:checked ~ .nl-top .tick .off { display: none; }
+.nl input:focus-visible ~ .nl-top .tick { outline: 2px solid var(--accent); outline-offset: 3px; }
 .group { position: relative; padding-bottom: 30px; }
 .group > .err { bottom: 6px; }
 .nl-send { max-width: 620px; }
@@ -450,7 +562,7 @@ textarea.input { min-height: 160px; resize: vertical; }
 .ways li:first-child { border-top: 2px solid var(--rule); }
 .ways .hed-s { margin: 6px 0; }
 .ways p:not(.label) { color: var(--text-muted); font-size: 1rem; }
-.ways a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ways a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 .legal { max-width: 720px; margin: 0 auto; }
 .legal .prose { margin-top: 0; font-size: 1.0625rem; }
@@ -458,6 +570,29 @@ textarea.input { min-height: 160px; resize: vertical; }
 .notfound .big { font: 700 clamp(8rem, 4rem + 16vw, 16rem)/0.8 var(--display); }
 .notfound .dek { max-width: 40ch; margin: 18px auto 0; }
 .notfound .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+/* ---------- Story tools: a slim column beside the text on wide screens ---------- */
+.tools { display: none; }
+.tool { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; background: var(--bg); color: var(--text); cursor: pointer; }
+.tool + .tool { border-top: 1px solid var(--border); }
+.tool:hover { background: var(--surface); }
+.tool[aria-pressed="true"] { background: var(--rule); color: var(--bg); }
+.tool[aria-pressed="true"] .icon { fill: currentColor; }
+@media (min-width: 1200px) {
+  .story-body { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; }
+  .story-body > .prose { grid-column: 2; }
+  .tools { position: sticky; top: 96px; display: grid; align-self: start; margin-top: 44px; border: 1px solid var(--border); }
+}
+
+/* ---------- The subscribe strip: the one block in the accent color ---------- */
+.sub-strip { --mark-cut: var(--accent); display: flex; align-items: center; gap: 12px 24px; max-width: 880px; margin-top: 72px; padding: 14px 20px; background: var(--accent); color: var(--accent-text); }
+.sub-strip .brand-mark { flex: none; width: 40px; height: 40px; }
+.sub-strip p { flex: 1; font: 400 0.9375rem/1.4 var(--sans); text-align: center; }
+.sub-strip strong { font-weight: 700; }
+.sub-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; font: 700 var(--fs-small)/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.sub-btn:hover { background: var(--accent-text); color: var(--accent); }
+@media (max-width: 640px) { .sub-strip { flex-wrap: wrap; justify-content: center; } .sub-strip p { flex-basis: calc(100% - 64px); text-align: left; } }
+main:has(> .is-active > .sub-strip:last-child) + .site-footer { margin-top: 48px; }
 
 /* ---------- Footer ---------- */
 main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
@@ -472,6 +607,11 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
 .foot-cols a:hover { color: var(--footer-text); text-decoration: underline; text-underline-offset: 3px; }
 .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--footer-border); color: var(--footer-muted); font: 500 var(--fs-small)/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .foot-legal a:hover { color: var(--footer-text); }
+.foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 16px; color: var(--footer-muted); font-size: 0.8125rem; line-height: 1.5; }
+.social { display: flex; flex-wrap: wrap; margin-right: -12px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--footer-muted); }
+.social a:hover { color: var(--footer-text); }
+.social .icon { width: 20px; height: 20px; }
 @media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Reduced motion ---------- */
@@ -493,6 +633,16 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21Z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 19h.01M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -507,10 +657,10 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     <nav class="nav" aria-label="Sections">
       <a href="#/section?c=climate">Climate</a>
       <a href="#/section?c=oceans">Oceans</a>
+      <a href="#/feature">The Long Read</a>
       <a href="#/section?c=science">Science</a>
       <a href="#/section?c=cities">Cities</a>
-      <a href="#/section?c=energy">Energy</a>
-      <a href="#/section?c=culture">Culture</a>
+      <a href="#/review">Reviews</a>
     </nav>
     <div class="hdr-end">
       <button class="icon-btn hide-sm" id="search-open" type="button" aria-label="Search stories" aria-controls="menu"><svg class="icon"><use href="#i-search"/></svg></button>
@@ -560,6 +710,11 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     </nav>
     <div class="menu-links">
       <a class="label" href="#/section">Latest</a>
+      <a class="label" href="#/feature">The long read</a>
+      <a class="label" href="#/review">Reviews</a>
+      <a class="label" href="#/guide">Buying guides</a>
+      <a class="label" href="#/video">Video</a>
+      <a class="label" href="#/search">Search</a>
       <a class="label" href="#/newsletters">Newsletters</a>
       <a class="label sub-link" href="#/subscribe">Subscribe</a>
       <a class="label" href="#/about">About</a>
@@ -635,38 +790,38 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   </section>
 
   <section class="wrap block" aria-labelledby="notes-h">
-    <div class="tab-head"><h2 class="tab" id="notes-h">Field notes</h2><a class="label" href="#/section">More</a></div>
+    <div class="tab-head"><h2 class="tab" id="notes-h">Tested</h2><a class="label" href="#/guide">Buying guides</a></div>
     <div class="notes">
-      <article class="note"><div><a class="kicker" href="#/section?c=oceans">Explainer</a><h3 class="hed-xs"><a href="#/story">What a King Tide Is, and Why You Will Hear About It More</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><a class="kicker" href="#/section?c=science">By the numbers</a><h3 class="hed-xs"><a href="#/story">Sea Level, Measured Three Different Ways</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><a class="kicker" href="#/section?c=cities">How to</a><h3 class="hed-xs"><a href="#/story">Read a Flood Risk Score Before You Sign a Lease</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><a class="kicker" href="#/section?c=culture">Q&amp;A</a><h3 class="hed-xs"><a href="#/story">A Harbor Pilot on Fog, Freight and Rising Docks</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/review">Review</a><h3 class="hed-xs"><a href="#/review">Driftline Home Flood Sensor: Fast Alerts, Slow App</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/guide">Buying guide</a><h3 class="hed-xs"><a href="#/guide">The Best Flood Gear for Low-Lying Streets</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/section?c=cities">How to</a><h3 class="hed-xs"><a href="#/story">Read a Flood Risk Score Before You Sign a Lease</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/section?c=culture">Q&amp;A</a><h3 class="hed-xs"><a href="#/story">A Harbor Pilot on Fog, Freight and Rising Docks</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></a></article>
     </div>
   </section>
 
   <section class="wrap block" aria-labelledby="long-h">
     <div class="tab-head"><h2 class="tab" id="long-h">The long read</h2></div>
     <div class="feature">
-      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="Illustration of reeds standing in dark water under a pale moon" loading="lazy" decoding="async"></a>
+      <a class="media" href="#/feature" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="Illustration of reeds standing in dark water under a pale moon" decoding="async"></a>
       <div class="feature-text">
         <a class="kicker" href="#/section?c=climate">Drowned forests</a>
-        <h3 class="hed-l"><a href="#/story">The Ghost Forests Walking Inland</a></h3>
+        <h3 class="hed-l"><a href="#/feature">The Ghost Forests Walking Inland</a></h3>
         <p class="dek">Salt water is creeping up rivers and killing trees from the roots. Along one coast, the dead trunks now mark where the sea will be.</p>
         <p class="byline">By <a href="#/author">Hana Sorensen</a></p>
       </div>
     </div>
     <div class="notes">
-      <article class="note"><div><span class="kicker">Rivers</span><h3 class="hed-xs"><a href="#/story">Salt Is Moving Upstream Faster Than Planned For</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><span class="kicker">Trees</span><h3 class="hed-xs"><a href="#/story">The Few Species That Can Live With Salt</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><span class="kicker">Maps</span><h3 class="hed-xs"><a href="#/story">Drawing the Next Century's Coastline</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
-      <article class="note"><div><span class="kicker">Podcast</span><h3 class="hed-xs"><a href="#/story">Walking a Ghost Forest at Low Tide</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></article>
+      <article class="note"><div><span class="kicker">Rivers</span><h3 class="hed-xs"><a href="#/story">Salt Is Moving Upstream Faster Than Planned For</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><span class="kicker">Trees</span><h3 class="hed-xs"><a href="#/story">The Few Species That Can Live With Salt</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><span class="kicker">Maps</span><h3 class="hed-xs"><a href="#/story">Drawing the Next Century's Coastline</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><span class="kicker">Podcast</span><h3 class="hed-xs"><a href="#/story">Walking a Ghost Forest at Low Tide</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a></article>
     </div>
   </section>
 
   <section class="wrap block trio" aria-label="From the sections">
     <div class="desk">
-      <div class="tab-head"><h2 class="tab"><a href="#/section?c=climate">Climate</a></h2></div>
-      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
+      <h2 class="tab"><a href="#/section?c=climate">Climate</a></h2>
+      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"></a>
       <ul>
         <li><a href="#/story"><span class="hed-xs">Heat Pumps Survived the Coldest Week on Record. Mostly</span></a></li>
         <li><a href="#/story"><span class="hed-xs">The Carbon Budget, Explained With a Bathtub</span></a></li>
@@ -674,8 +829,8 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
       </ul>
     </div>
     <div class="desk">
-      <div class="tab-head"><h2 class="tab"><a href="#/section?c=oceans">Oceans</a></h2></div>
-      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
+      <h2 class="tab"><a href="#/section?c=oceans">Oceans</a></h2>
+      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a>
       <ul>
         <li><a href="#/story"><span class="hed-xs">The Quiet Return of the Oyster Reef</span></a></li>
         <li><a href="#/story"><span class="hed-xs">Inside the Lab That Grows Coral in Hot Water</span></a></li>
@@ -683,8 +838,8 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
       </ul>
     </div>
     <div class="desk">
-      <div class="tab-head"><h2 class="tab"><a href="#/section?c=cities">Cities</a></h2></div>
-      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
+      <h2 class="tab"><a href="#/section?c=cities">Cities</a></h2>
+      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></a>
       <ul>
         <li><a href="#/story"><span class="hed-xs">Why Your Flood Map Is Probably Out of Date</span></a></li>
         <li><a href="#/story"><span class="hed-xs">The Bus Stop Designed to Flood</span></a></li>
@@ -693,9 +848,20 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     </div>
   </section>
 
+  <section class="wrap block" aria-labelledby="watch-h">
+    <div class="tab-head"><h2 class="tab" id="watch-h">Watch</h2><div class="reel-nav"><button type="button" data-reel="-1" aria-label="Scroll back"><svg class="icon"><use href="#i-left"/></svg></button><button type="button" data-reel="1" aria-label="Scroll forward"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <ul class="reel" tabindex="0" aria-label="Episodes">
+      <li><a href="#/video"><span class="media wide"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 11:42</span><span class="sh-s">A Kelp Farmer Answers Your Questions About Seaweed</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/ice.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 16:05</span><span class="sh-s">An Ice-Core Scientist Answers Questions About Old Air</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 13:20</span><span class="sh-s">A Wind Technician Answers Questions About Working at Height</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 18:31</span><span class="sh-s">A Coastal Engineer Explains Every Kind of Sea Wall</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 4:12</span><span class="sh-s">Why Cities Stay Hot at Night, in Four Minutes</span></a></li>
+    </ul>
+  </section>
+
   <section class="band" aria-labelledby="band-h">
     <p class="label">The Low Tide</p>
-    <h2 class="hed-l" id="band-h">The Week's Water News, Every Thursday</h2>
+    <h2 class="sh-l" id="band-h">The Week's Water News, Every Thursday</h2>
     <p class="dek">Five stories, one chart and one thing to read slowly. Free, and easy to leave.</p>
     <form class="inline-form" data-form="newsletter" novalidate>
       <label class="sr-only" for="n-email">Email address</label>
@@ -710,22 +876,22 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     </div>
     <p class="fine">By signing up you agree to our <a href="#/terms">terms</a> and <a href="#/privacy">privacy notice</a>.</p>
   </section>
+  <aside class="wrap sub-strip" aria-label="Subscribe">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><rect x="5" y="10" width="22" height="3"/><path d="M5 20c3.5-3 7-3 11 0s7.5 3 11 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p><strong>Every story, plus four print issues a year.</strong> From $5 a month; cancel online any time.</p>
+    <a class="sub-btn" href="#/subscribe">Subscribe <span aria-hidden="true">&rsaquo;</span></a>
+  </aside>
 </div>
 
 <!-- ==================== Section (also "Latest") ==================== -->
 <div data-view="section">
   <header class="wrap page-head">
-    <p class="kicker">Section</p>
     <h1 class="display" id="sec-title">Latest</h1>
     <p class="dek" id="sec-dek">Everything we published this week, newest first.</p>
   </header>
-  <div class="wrap nl-strip">
-    <p><strong>The Low Tide:</strong> the week's water news in one email, every Thursday.</p>
-    <a class="btn" href="#/newsletters">Sign up</a>
-  </div>
   <section class="wrap sec-top" aria-label="Top stories">
     <article class="big">
-      <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="Illustration of stilt houses over a harbor" decoding="async"></a>
+      <a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a>
       <a class="kicker" href="#/section?c=oceans">Managed retreat</a>
       <h2 class="hed-l"><a href="#/story">The Harbor Town That Voted to Move Back From the Sea</a></h2>
       <p class="dek">After three floods in four winters, Port Ellery chose to hand its waterfront to the tide.</p>
@@ -733,21 +899,30 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     </article>
     <div class="side">
       <article>
-        <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a>
-        <a class="kicker" href="#/section?c=climate">Drowned forests</a>
-        <h2 class="hed-s"><a href="#/story">The Ghost Forests Walking Inland</a></h2>
+        <a class="media wide" href="#/feature" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a>
+        <a class="kicker" href="#/feature">Drowned forests</a>
+        <h2 class="sh"><a href="#/feature">The Ghost Forests Walking Inland</a></h2>
         <p class="byline">By <a href="#/author">Hana Sorensen</a></p>
       </article>
       <article>
-        <a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a>
+        <a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a>
         <a class="kicker" href="#/section?c=science">Satellites</a>
-        <h2 class="hed-s"><a href="#/story">Counting the World's Wetlands From 700 Kilometers Up</a></h2>
+        <h2 class="sh"><a href="#/story">Counting the World's Wetlands From 700 Kilometers Up</a></h2>
         <p class="byline">By <a href="#/author">Dev Achterberg</a></p>
       </article>
     </div>
   </section>
+  <section class="wrap block" aria-labelledby="week-h">
+    <div class="tab-head"><h2 class="tab" id="week-h">This week</h2><a class="label" href="#/guide">Buying guides</a></div>
+    <div class="cards">
+      <article class="card"><a class="media wide" href="#/review" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Review</span><h3 class="sh"><a href="#/review">Review: Driftline Home Flood Sensor</a></h3><p class="dek">Fast alerts, a long battery and an app that hides its best feature.</p><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
+      <article class="card"><a class="media wide" href="#/guide" tabindex="-1" aria-hidden="true"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Buying guide</span><h3 class="sh"><a href="#/guide">The Best Flood Gear for Low-Lying Streets</a></h3><p class="dek">Sensors, pumps and door barriers we kept after a wet autumn.</p><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
+      <article class="card"><a class="media wide" href="#/video" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Video</span><h3 class="sh"><a href="#/video">A Harbor Pilot Answers Your Questions About Fog</a></h3><p class="dek">Fourteen minutes on radar, foghorns and why ships slow down near shore.</p><p class="byline">By <a href="#/author">Maren Holt</a></p></article>
+      <article class="card"><a class="media wide" href="#/feature" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">The long read</span><h3 class="sh"><a href="#/feature">The Ghost Forests Walking Inland</a></h3><p class="dek">Salt water is moving up rivers and killing trees from the roots.</p><p class="byline">By <a href="#/author">Hana Sorensen</a></p></article>
+    </div>
+  </section>
   <section class="wrap block" aria-labelledby="latest-h">
-    <div class="tab-head"><h2 class="tab" id="latest-h">Latest stories</h2></div>
+    <div class="tab-head"><h2 class="tab" id="latest-h">Latest</h2></div>
     <div class="chips" role="group" aria-label="Filter by topic">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-filter="climate" aria-pressed="false">Climate</button>
@@ -757,47 +932,51 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
       <button class="chip" type="button" data-filter="energy" aria-pressed="false">Energy</button>
       <button class="chip" type="button" data-filter="culture" aria-pressed="false">Culture</button>
     </div>
-    <div class="cards" data-filterable>
-      <article class="card" data-kind="oceans"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Oceans</span><h3 class="hed-m"><a href="#/story">The Kelp Farmers Racing a Warming Current</a></h3><p class="dek">Growers are moving their lines north a few kilometers each season, and the buyers are following.</p><p class="byline">By <a href="#/author">Dev Achterberg</a></p></article>
-      <article class="card" data-kind="climate"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Climate</span><h3 class="hed-m"><a href="#/story">Why Night-Time Heat Is the Number to Watch</a></h3><p class="dek">Bodies recover overnight. When the night stays hot, they do not, and hospitals notice first.</p><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
-      <article class="card" data-kind="energy"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/turbines.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Energy</span><h3 class="hed-m"><a href="#/story">Offshore Wind Has a Port Problem</a></h3><p class="dek">The turbines are ready. The quays that can carry them are booked for years.</p><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
-      <article class="card" data-kind="science"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/ice.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Science</span><h3 class="hed-m"><a href="#/story">What Ancient Ice Remembers About Fast Change</a></h3><p class="dek">Bubbles of old air, trapped in a core as long as a street, are a record of the last time things moved quickly.</p><p class="byline">By <a href="#/author">Hana Sorensen</a></p></article>
-      <article class="card" data-kind="cities"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Cities</span><h3 class="hed-m"><a href="#/story">The Seawall Everyone Wanted, and the Beach It Erased</a></h3><p class="dek">A concrete wall saved the promenade and starved the sand in front of it.</p><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
-      <article class="card" data-kind="science"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Science</span><h3 class="hed-m"><a href="#/story">Counting the World's Wetlands From 700 Kilometers Up</a></h3><p class="dek">A new map finds marshes nobody had surveyed, and loses some everyone assumed were safe.</p><p class="byline">By <a href="#/author">Dev Achterberg</a></p></article>
-      <article class="card" data-kind="culture"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Culture</span><h3 class="hed-m"><a href="#/story">A Novel Set Entirely at Low Tide</a></h3><p class="dek">Six hours, one estuary and a family that has to cross it before the water comes back.</p><p class="byline">By <a href="#/author">Hana Sorensen</a></p></article>
-      <article class="card" data-kind="cities"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Cities</span><h3 class="hed-m"><a href="#/story">Why Your Flood Map Is Probably Out of Date</a></h3><p class="dek">Most maps are drawn from past floods. The next one will not read them.</p><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
-      <article class="card" data-kind="energy" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Energy</span><h3 class="hed-m"><a href="#/story">Heat Pumps Survived the Coldest Week on Record. Mostly</a></h3><p class="dek">What failed, what did not, and what installers changed the following spring.</p><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
-      <article class="card" data-kind="oceans" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Oceans</span><h3 class="hed-m"><a href="#/story">A Field Guide to Reading the Tide Tables</a></h3><p class="dek">Four numbers, two tides a day, and the one column most people skip.</p><p class="byline">By <a href="#/author">Maren Holt</a></p></article>
-      <article class="card" data-kind="culture" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/issues.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Culture</span><h3 class="hed-m"><a href="#/story">The Photographers Documenting Vanishing Beaches</a></h3><p class="dek">Same spot, same lens, every year. The sand does the rest.</p><p class="byline">By <a href="#/author">Maren Holt</a></p></article>
-      <article class="card" data-kind="climate" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Climate</span><h3 class="hed-m"><a href="#/story">The Carbon Budget, Explained With a Bathtub</a></h3><p class="dek">A tap, a drain and a rim. Everything else is detail.</p><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
-    </div>
+    <ol class="river" data-filterable>
+      <li data-kind="oceans"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=oceans">Aquaculture</a><h3 class="sh"><a href="#/story">The Kelp Farmers Racing a Warming Current</a></h3><p class="byline">By <a href="#/author">Dev Achterberg</a> / Nov 22</p></div></li>
+      <li data-kind="climate"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=climate">Night heat</a><h3 class="sh"><a href="#/story">Why Night-Time Heat Is the Number to Watch</a></h3><p class="byline">By <a href="#/author">Lucía Ferrand</a> / Nov 21</p></div></li>
+      <li data-kind="energy"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=energy">Ports</a><h3 class="sh"><a href="#/story">Offshore Wind Has a Port Problem</a></h3><p class="byline">By <a href="#/author">Okon Briggs</a> / Nov 21</p></div></li>
+      <li data-kind="science"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/ice.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=science">Ice cores</a><h3 class="sh"><a href="#/story">What Ancient Ice Remembers About Fast Change</a></h3><p class="byline">By <a href="#/author">Hana Sorensen</a> / Nov 20</p></div></li>
+      <li data-kind="cities"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=cities">Seawalls</a><h3 class="sh"><a href="#/story">The Seawall Everyone Wanted, and the Beach It Erased</a></h3><p class="byline">By <a href="#/author">Okon Briggs</a> / Nov 19</p></div></li>
+      <li data-kind="science"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=science">Satellites</a><h3 class="sh"><a href="#/story">Counting the World's Wetlands From 700 Kilometers Up</a></h3><p class="byline">By <a href="#/author">Dev Achterberg</a> / Nov 18</p></div></li>
+      <li data-kind="culture"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=culture">Books</a><h3 class="sh"><a href="#/story">A Novel Set Entirely at Low Tide</a></h3><p class="byline">By <a href="#/author">Hana Sorensen</a> / Nov 17</p></div></li>
+      <li data-kind="cities"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=cities">Flood maps</a><h3 class="sh"><a href="#/story">Why Your Flood Map Is Probably Out of Date</a></h3><p class="byline">By <a href="#/author">Lucía Ferrand</a> / Nov 16</p></div></li>
+      <li data-kind="energy" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=energy">Heat pumps</a><h3 class="sh"><a href="#/story">Heat Pumps Survived the Coldest Week on Record. Mostly</a></h3><p class="byline">By <a href="#/author">Okon Briggs</a> / Nov 14</p></div></li>
+      <li data-kind="oceans" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=oceans">Explainer</a><h3 class="sh"><a href="#/story">A Field Guide to Reading the Tide Tables</a></h3><p class="byline">By <a href="#/author">Maren Holt</a> / Nov 9</p></div></li>
+      <li data-kind="culture" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/issues.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=culture">Photography</a><h3 class="sh"><a href="#/story">The Photographers Documenting Vanishing Beaches</a></h3><p class="byline">By <a href="#/author">Maren Holt</a> / Oct 28</p></div></li>
+      <li data-kind="climate" data-more><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=climate">Carbon</a><h3 class="sh"><a href="#/story">The Carbon Budget, Explained With a Bathtub</a></h3><p class="byline">By <a href="#/author">Lucía Ferrand</a> / Oct 21</p></div></li>
+    </ol>
     <p class="empty dek" data-empty hidden>No stories in this topic yet this week. <a href="#/section">See everything</a>.</p>
-    <div class="more-wrap"><button class="btn ghost" id="more" type="button">Load more stories</button></div>
+    <div class="more-wrap"><button class="btn" id="more" type="button">More stories</button></div>
   </section>
+  <aside class="wrap sub-strip" aria-label="Subscribe">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><rect x="5" y="10" width="22" height="3"/><path d="M5 20c3.5-3 7-3 11 0s7.5 3 11 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p><strong>Every story, plus four print issues a year.</strong> From $5 a month; cancel online any time.</p>
+    <a class="sub-btn" href="#/subscribe">Subscribe <span aria-hidden="true">&rsaquo;</span></a>
+  </aside>
 </div>
 
 <!-- ==================== Story ==================== -->
 <article data-view="story">
   <header class="wrap story-head">
-    <a class="kicker" href="#/section?c=oceans">Oceans / Managed retreat</a>
-    <h1 class="hed-xl">The Harbor Town That Voted to Move Back From the Sea</h1>
-    <p class="dek">After three floods in four winters, Port Ellery chose to hand its waterfront to the tide. The vote took one evening. The move will take a generation.</p>
-    <div class="story-meta">
-      <p class="meta">By <a href="#/author">Maren Holt</a></p>
-      <span class="dot" aria-hidden="true">/</span>
-      <p class="meta"><time datetime="2026-11-23">Nov 23, 2026</time></p>
-      <span class="dot" aria-hidden="true">/</span>
-      <p class="meta">12 min read</p>
-      <button class="save label" type="button" data-save aria-pressed="false"><svg class="icon"><use href="#i-save"/></svg><span>Save</span></button>
+    <div>
+      <p class="tags"><a class="name-tag" href="#/author">Maren Holt</a><a class="label" href="#/section?c=oceans">Oceans</a><time class="label" datetime="2026-11-23">Nov 23, 2026</time></p>
+      <h1 class="display">The Harbor Town That Voted to Move Back From the Sea</h1>
+      <p class="dek-sans">After three floods in four winters, Port Ellery chose to hand its waterfront to the tide. The vote took one evening. The move will take a generation.</p>
+      <div class="story-meta">
+        <p class="meta">12 min read</p>
+        <button class="save label" type="button" data-save aria-pressed="false"><svg class="icon"><use href="#i-save"/></svg><span>Save</span></button>
+      </div>
     </div>
+    <figure class="story-art">
+      <div class="media"><img src="images/harbor.svg" width="1200" height="800" alt="Illustration of stilt houses over a harbor, with a bright line marking the height of the last flood" decoding="async"></div>
+      <figcaption class="caption"><span>The old fish market stands on stilts above the winter high-water line.</span><span>Illustration: Tidemark staff</span></figcaption>
+    </figure>
   </header>
-  <figure class="wrap story-hero">
-    <div class="media"><img src="images/harbor.svg" width="1200" height="800" alt="Illustration of stilt houses over a harbor, with a bright line marking the height of the last flood" decoding="async"></div>
-    <figcaption class="caption"><span>The old fish market stands on stilts above the winter high-water line.</span><span>Illustration: Tidemark staff</span></figcaption>
-  </figure>
-  <div class="wrap">
+  <div class="wrap story-body">
+    <div class="tools" role="group" aria-label="Story tools"><a class="tool" href="#/contact?topic=letter" aria-label="Write a letter about this story"><svg class="icon"><use href="#i-chat"/></svg></a><button class="tool" type="button" data-save aria-pressed="false" aria-label="Save story"><svg class="icon"><use href="#i-save"/></svg></button></div>
     <div class="prose">
-      <p class="lede">The meeting ran past midnight, which nobody in Port Ellery found surprising. What surprised people was the count. Of the 412 residents who filled the school gym on a wet Tuesday in March, 301 raised a hand for a plan that, a decade earlier, would have ended a political career: stop rebuilding the lower harbor, and start moving it uphill.</p>
+      <p><span class="lead-in">The meeting ran past midnight,</span> which nobody in Port Ellery found surprising. What surprised people was the count. Of the 412 residents who filled the school gym on a wet Tuesday in March, 301 raised a hand for a plan that, a decade earlier, would have ended a political career: stop rebuilding the lower harbor, and start moving it uphill.</p>
       <p>“We did the math out loud,” says Ada Corrigan, who has run the chandlery on Quay Street for twenty-six years. “Three floods, three repairs, three insurance letters. The fourth letter was the one that said they would not send a fifth.”</p>
       <h2>A Line on Every Wall</h2>
       <p>Every building on the lower harbor carries the same stripe of salt and silt, about a meter up the wall, left by the flood of the second winter. Some owners painted over it. Most did not. On the ferry office, someone has written the date beside it in marker, and below that, smaller, a question mark.</p>
@@ -806,7 +985,7 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
       <h2>Who Pays to Move a Town</h2>
       <p>Moving is expensive, and the money arrives slowly. The first phase, a new quay and twenty-four homes, is funded. The rest depends on grants that are awarded one year at a time. Planners say the order matters more than the speed: the families with the least room to absorb another flood move first.</p>
       <figure class="figure">
-        <div class="media"><img src="images/seawall.svg" width="1200" height="800" alt="Illustration of a stepped sea wall with a white wave breaking against it" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="images/seawall.svg" width="1200" height="800" alt="Illustration of a stepped sea wall with a white wave breaking against it" decoding="async"></div>
         <figcaption class="caption"><span>The section of sea wall that will be lowered, so winter water can spread into the new park.</span><span>Illustration: Tidemark staff</span></figcaption>
       </figure>
       <p>Not everyone is going. A handful of owners on the waterfront have said they will stay and raise their houses on new piles. The plan allows it, on one condition: after a storm, the town will no longer rebuild the road in front of them. One of them told me she had made peace with being, in her words, the last house on the map.</p>
@@ -828,44 +1007,323 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
       </div>
       <div class="topics">
         <span class="label">Topics</span>
-        <a class="topic" href="#/section?c=oceans">Coasts</a>
-        <a class="topic" href="#/section?c=cities">Flooding</a>
-        <a class="topic" href="#/section?c=cities">Housing</a>
-        <a class="topic" href="#/section?c=climate">Adaptation</a>
+        <a class="topic label" href="#/section?c=oceans">Coasts</a>
+        <a class="topic label" href="#/section?c=cities">Flooding</a>
+        <a class="topic label" href="#/section?c=cities">Housing</a>
+        <a class="topic label" href="#/section?c=climate">Adaptation</a>
       </div>
     </div>
   </div>
+  <section class="band signup" aria-labelledby="st-sign-h">
+    <p class="label">The Low Tide</p>
+    <h2 class="sh-l" id="st-sign-h">Know Where the Water Is Going Before It Gets There</h2>
+    <p class="dek">The week's coast and climate stories in one Thursday email, picked and explained by our editors.</p>
+    <form class="inline-form" data-form="newsletter" novalidate>
+      <label class="sr-only" for="st-email">Email address</label>
+      <input class="input" id="st-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required aria-describedby="st-email-err">
+      <button class="btn" type="submit">Sign up</button>
+      <span class="err" id="st-email-err" aria-live="polite"></span>
+    </form>
+    <div class="success" data-success="newsletter" hidden>
+      <p class="label">You are on the list</p>
+      <h3 class="hed-m">See You Thursday</h3>
+      <p>The next issue lands Thursday morning. Every email has a one-click unsubscribe.</p>
+    </div>
+    <p class="fine">By signing up you agree to our <a href="#/terms">terms</a> and <a href="#/privacy">privacy notice</a>.</p>
+  </section>
   <section class="wrap block" aria-labelledby="more-h">
     <div class="tab-head"><h2 class="tab" id="more-h">Read more</h2><a class="label" href="#/section">Latest</a></div>
     <div class="cards">
-      <article class="card"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Cities</span><h3 class="hed-m"><a href="#/story">Why Your Flood Map Is Probably Out of Date</a></h3><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
-      <article class="card"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Climate</span><h3 class="hed-m"><a href="#/story">The Ghost Forests Walking Inland</a></h3><p class="byline">By <a href="#/author">Hana Sorensen</a></p></article>
-      <article class="card"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Cities</span><h3 class="hed-m"><a href="#/story">The Seawall Everyone Wanted, and the Beach It Erased</a></h3><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
-      <article class="card"><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a><span class="kicker">Oceans</span><h3 class="hed-m"><a href="#/story">The Kelp Farmers Racing a Warming Current</a></h3><p class="byline">By <a href="#/author">Dev Achterberg</a></p></article>
+      <article class="card"><a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Cities</span><h3 class="sh"><a href="#/story">Why Your Flood Map Is Probably Out of Date</a></h3><p class="byline">By <a href="#/author">Lucía Ferrand</a></p></article>
+      <article class="card"><a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Climate</span><h3 class="sh"><a href="#/story">The Ghost Forests Walking Inland</a></h3><p class="byline">By <a href="#/author">Hana Sorensen</a></p></article>
+      <article class="card"><a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Cities</span><h3 class="sh"><a href="#/story">The Seawall Everyone Wanted, and the Beach It Erased</a></h3><p class="byline">By <a href="#/author">Okon Briggs</a></p></article>
+      <article class="card"><a class="media wide" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a><span class="kicker">Oceans</span><h3 class="sh"><a href="#/story">The Kelp Farmers Racing a Warming Current</a></h3><p class="byline">By <a href="#/author">Dev Achterberg</a></p></article>
     </div>
   </section>
 </article>
 
-<!-- ==================== Author ==================== -->
-<div data-view="author">
-  <header class="wrap author-head">
-    <span class="initials" aria-hidden="true">MH</span>
-    <div>
-      <p class="kicker">Senior writer, oceans</p>
-      <h1 class="display">Maren Holt</h1>
-      <p class="dek">Maren covers coasts, fisheries and the towns deciding what to protect from the sea. Before joining the magazine she spent eight years at a harbor-town newspaper, where she learned to read a tide table before a press release.</p>
-      <p class="meta"><a href="#/contact?topic=tip">Send a tip</a></p>
+<!-- ==================== Feature (the long read) ==================== -->
+<article data-view="feature">
+  <header class="feature-head">
+    <div class="wrap">
+      <p class="tags"><a class="name-tag" href="#/author">Hana Sorensen</a><a class="label" href="#/section?c=climate">The long read</a><time class="label" datetime="2026-11-18">Nov 18, 2026</time></p>
+      <h1 class="hed-xl">The Ghost Forests Walking Inland</h1>
+      <p class="dek-sans">Salt water is creeping up rivers and killing trees from the roots. Along one coast, the dead trunks now mark where the sea will be.</p>
     </div>
   </header>
-  <section class="wrap" aria-labelledby="by-h">
-    <div class="tab-head"><h2 class="tab" id="by-h">Latest from Maren</h2></div>
-    <ol class="rows">
-      <li class="row"><p class="label when"><time datetime="2026-11-23">Nov 23, 2026</time></p><div><a class="kicker" href="#/section?c=oceans">Managed retreat</a><h3 class="hed-m"><a href="#/story">The Harbor Town That Voted to Move Back From the Sea</a></h3><p class="dek">After three floods in four winters, a fishing town chose to hand its waterfront to the tide.</p></div><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a></li>
-      <li class="row"><p class="label when"><time datetime="2026-11-09">Nov 9, 2026</time></p><div><a class="kicker" href="#/section?c=oceans">Explainer</a><h3 class="hed-m"><a href="#/story">A Field Guide to Reading the Tide Tables</a></h3><p class="dek">Four numbers, two tides a day, and the one column most people skip.</p></div><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></li>
-      <li class="row"><p class="label when"><time datetime="2026-10-28">Oct 28, 2026</time></p><div><a class="kicker" href="#/section?c=culture">Photography</a><h3 class="hed-m"><a href="#/story">The Photographers Documenting Vanishing Beaches</a></h3><p class="dek">Same spot, same lens, every year. The sand does the rest.</p></div><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/issues.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></li>
-      <li class="row"><p class="label when"><time datetime="2026-10-12">Oct 12, 2026</time></p><div><a class="kicker" href="#/section?c=oceans">Restoration</a><h3 class="hed-m"><a href="#/story">The Quiet Return of the Oyster Reef</a></h3><p class="dek">Volunteers, recycled shells and a bay that is slowly filtering itself again.</p></div><a class="media" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" loading="lazy" decoding="async"></a></li>
-    </ol>
+  <figure class="bleed">
+    <div class="media"><img src="images/marsh.svg" width="1200" height="800" alt="Illustration of reeds standing in dark water under a pale moon" decoding="async"></div>
+    <figcaption class="caption wrap"><span>Dead cedars along a tidal creek, two kilometers from the nearest beach.</span><span>Illustration: Tidemark staff</span></figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="prose">
+      <p><span class="lead-in">At low tide the creek</span> is barely ankle deep, and the forest on either side looks almost ordinary. Then you notice that nothing is green. The cedars still stand, straight and silver, but their bark has peeled away and their roots sit in water that tastes faintly of the sea.</p>
+      <p>Foresters call these stands ghost forests. They have been spreading along low coasts for decades, but the pace has changed. On this stretch of shoreline, the line of dead trees has moved inland by about a kilometer in twenty years, faster than the maps drawn to predict it.</p>
+      <h2>Salt Moves Faster Than Trees</h2>
+      <p>The cause is not a single storm. Higher tides push salt water further up creeks and ditches, and droughts let it linger in the soil. Trees that have stood for a century cannot move, so they wait, and the salt waits longer.</p>
+      <blockquote class="pull">“The forest is not dying of anything new. It is dying of the sea arriving early.”<cite>A wetland ecologist on the survey team</cite></blockquote>
+      <p>What replaces the forest is not empty. Marsh grass follows the salt, and with it come the birds and fish that need marsh. The question for landowners is whether to fight the change with dikes and pumps, or to let the marsh in and move the farm fields back.</p>
+      <h2>What Grows Back</h2>
+      <p>A few species tolerate salt better than others, and some growers are already planting them at the edge of the dead zone. They are not saving the old forest. They are trying to decide what the next one will be.</p>
+      <div class="author-box">
+        <span class="initials" aria-hidden="true">HS</span>
+        <div>
+          <a class="name" href="#/author">Hana Sorensen</a>
+          <p class="label">Culture editor</p>
+          <p>Hana writes about the places where water and land trade places, and the people who live in between.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="wrap block" aria-labelledby="feat-more-h">
+    <div class="tab-head"><h2 class="tab" id="feat-more-h">More from the long read</h2><a class="label" href="#/section?c=climate">All</a></div>
+    <div class="notes">
+      <article class="note"><div><a class="kicker" href="#/section?c=climate">Rivers</a><h3 class="hed-xs"><a href="#/story">Salt Is Moving Upstream Faster Than Planned For</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/section?c=science">Trees</a><h3 class="hed-xs"><a href="#/story">The Few Species That Can Live With Salt</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/section?c=science">Maps</a><h3 class="hed-xs"><a href="#/story">Drawing the Next Century's Coastline</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+      <article class="note"><div><a class="kicker" href="#/video">Video</a><h3 class="hed-xs"><a href="#/story">Walking a Ghost Forest at Low Tide</a></h3></div><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></a></article>
+    </div>
   </section>
+</article>
+
+<!-- ==================== Review (one tested product) ==================== -->
+<article data-view="review">
+  <nav class="wrap subnav" aria-label="Gear">
+    <span class="label">Tested</span>
+    <a class="chip" href="#/guide">Best flood gear</a>
+    <a class="chip" href="#/guide?at=pick-2">Sump pumps</a>
+    <a class="chip" href="#/section?c=energy">Home batteries</a>
+    <a class="chip" href="#/section?c=climate">Heat sensors</a>
+  </nav>
+  <div class="wrap rv">
+    <header class="rv-head">
+      <p class="tags"><a class="name-tag" href="#/author">Okon Briggs</a><a class="label" href="#/section?c=energy">Gear</a><time class="label" datetime="2026-11-20">Nov 20, 2026</time></p>
+      <h1 class="display">Review: Driftline Home Flood Sensor</h1>
+      <p class="dek-sans b">A small sensor that hears water before you do. The alerts are fast; the app needs work.</p>
+    </header>
+    <div class="rv-main">
+      <figure>
+        <div class="media"><img src="images/gauge.svg" width="1200" height="800" alt="Illustration of a striped water gauge rising out of blue water" decoding="async"></div>
+        <figcaption class="caption"><span>The sensor sits on the floor; the probe hangs into the drain.</span><span>Illustration: Tidemark staff</span></figcaption>
+      </figure>
+      <p class="note-aff" id="buy-note">Every product in our reviews is chosen and tested by our editors. If you buy through a retail link, we may earn a commission.</p>
+      <div class="verdict" id="verdict">
+        <p class="score">Rating: 8/10</p>
+        <div class="wt">
+          <div><h2 class="sh">Afloat</h2><p>Alerts arrive in under five seconds. One battery lasts a whole winter. Mounts without tools. A loud built-in siren works even when the internet is down.</p></div>
+          <div><h2 class="sh">Adrift</h2><p>The app hides the water-level history three menus deep. No way to share alerts with a neighbor. The probe cable is short.</p></div>
+        </div>
+      </div>
+      <div class="prose">
+        <p><span class="lead-in">A flood sensor has one job:</span> to tell you about water while there is still time to move things. I tested the Driftline in a basement that takes on water two or three times a year, next to a cheaper sensor and a bucket I checked by hand.</p>
+        <p>In six weeks it never missed. The first alert reached my phone four seconds after the probe got wet, and the siren on the base was loud enough to hear two floors up. The cheaper sensor caught the same water, but nearly a minute later.</p>
+        <h2>Fast Alerts, Slow App</h2>
+        <p>The app is where the Driftline loses points. The most useful thing it records, a graph of how fast the water rose, is buried in a settings page. Sharing alerts with a neighbor who has a key is not possible at all, which matters if you are often away.</p>
+        <h2>Who Should Buy It</h2>
+        <p>If your home has flooded before, this is the sensor I would put by the drain. If it never has, a simple battery alarm will do, and the money is better spent on a door barrier from our <a href="#/guide">flood gear guide</a>.</p>
+      <div class="author-box">
+        <span class="initials" aria-hidden="true">OB</span>
+        <div>
+          <a class="name" href="#/author">Okon Briggs</a>
+          <p class="label">Energy reporter</p>
+          <p>Okon tests the gear people buy when the weather turns, from heat pumps to flood barriers.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+    <aside class="rv-rail" aria-label="Where to buy">
+      <div class="buy" id="buy">
+        <div class="buy-top"><span class="media sq"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></span><div><p class="sh-s">Driftline Home Flood Sensor</p><p class="buy-score">Rating: 8/10</p></div></div>
+        <a class="btn-pill" href="#/review?at=buy-note"><s>$129</s> $109 at Harbor Supply</a>
+        <a class="btn-pill" href="#/review?at=buy-note">$129 at Driftline</a>
+        <a class="btn-pill" href="#/review?at=buy-note">$125 at Quayside Hardware</a>
+      </div>
+    </aside>
+  </div>
+  <section class="band signup" aria-labelledby="rv-sign-h">
+    <p class="label">Tested</p>
+    <h2 class="sh-l" id="rv-sign-h">Gear That Survived the Weather, Every Tuesday</h2>
+    <p class="dek">New reviews, the picks we changed our minds about and the deals worth waiting for. One email a week.</p>
+    <form class="inline-form" data-form="newsletter" novalidate>
+      <label class="sr-only" for="rv-email">Email address</label>
+      <input class="input" id="rv-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required aria-describedby="rv-email-err">
+      <button class="btn" type="submit">Sign up</button>
+      <span class="err" id="rv-email-err" aria-live="polite"></span>
+    </form>
+    <div class="success" data-success="newsletter" hidden>
+      <p class="label">You are on the list</p>
+      <h3 class="hed-m">See You Tuesday</h3>
+      <p>The next gear email lands Tuesday morning. Every email has a one-click unsubscribe.</p>
+    </div>
+    <p class="fine">By signing up you agree to our <a href="#/terms">terms</a> and <a href="#/privacy">privacy notice</a>.</p>
+  </section>
+  <aside class="wrap sub-strip" aria-label="Subscribe">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><rect x="5" y="10" width="22" height="3"/><path d="M5 20c3.5-3 7-3 11 0s7.5 3 11 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p><strong>Every story, plus four print issues a year.</strong> From $5 a month; cancel online any time.</p>
+    <a class="sub-btn" href="#/subscribe">Subscribe <span aria-hidden="true">&rsaquo;</span></a>
+  </aside>
+</article>
+
+<!-- ==================== Buying guide ==================== -->
+<article data-view="guide">
+  <div class="wrap rv guide">
+    <header class="rv-head">
+      <p class="tags"><a class="name-tag" href="#/author">Lucía Ferrand</a><a class="name-tag" href="#/author">Okon Briggs</a><a class="label" href="#/section?c=cities">Gear</a><time class="label" datetime="2026-11-26">Nov 26, 2026</time></p>
+      <h1 class="display">The Best Flood Gear for Low-Lying Streets</h1>
+      <p class="dek-sans b">We tested sensors, pumps and door barriers through a wet autumn to find what is worth keeping by the door.</p>
+    </header>
+    <div class="rv-main">
+      <p class="note-aff" id="buy-note-g">Every product in our guides is chosen and tested by our editors. If you buy through a retail link, we may earn a commission.</p>
+      <div class="prose">
+        <p><span class="lead-in">A flood rarely arrives</span> as a wall of water. Usually it is a few centimeters under the door at two in the morning. The gear below is what helped most in the homes where we tested it, from the cheapest fix to the most complete.</p>
+        <h2>Our Top Picks</h2>
+        <ul>
+          <li><strong>Best sensor:</strong> <a href="#/guide?at=pick-1">Driftline Home Flood Sensor for $109</a></li>
+          <li><strong>Best pump:</strong> <a href="#/guide?at=pick-2">Kestrel SP2 Submersible Pump for $219</a></li>
+          <li><strong>Best door barrier:</strong> <a href="#/guide?at=pick-3">Sillguard Flex Barrier for $164</a></li>
+        </ul>
+      </div>
+      <section class="pick-item" id="pick-1" aria-labelledby="pick-1-h">
+        <h2 class="sh-l" id="pick-1-h">Best Sensor</h2>
+        <div class="product"><span class="media"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></span><div><p class="label">Driftline</p><p class="sh-s">Home Flood Sensor</p><a class="btn-pill" href="#/guide?at=buy-note-g">$109 at Harbor Supply</a><a class="btn-pill" href="#/review">Read our review</a></div></div>
+        <div class="prose"><p>Fast alerts, a siren that works offline and a battery that lasts a winter. The app could be better, but the sensor itself never missed a drop in six weeks.</p></div>
+      </section>
+      <section class="pick-item" id="pick-2" aria-labelledby="pick-2-h">
+        <h2 class="sh-l" id="pick-2-h">Best Pump</h2>
+        <div class="product"><span class="media"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"></span><div><p class="label">Kestrel</p><p class="sh-s">SP2 Submersible Pump</p><a class="btn-pill" href="#/guide?at=buy-note-g">$219 at Quayside Hardware</a><a class="btn-pill" href="#/guide?at=buy-note-g">$229 at Kestrel</a></div></div>
+        <div class="prose"><p>It cleared a flooded stairwell in eleven minutes and switched itself off when the water was gone. It is heavy, so keep it where the water collects first.</p></div>
+      </section>
+      <section class="pick-item" id="pick-3" aria-labelledby="pick-3-h">
+        <h2 class="sh-l" id="pick-3-h">Best Door Barrier</h2>
+        <div class="product"><span class="media"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></span><div><p class="label">Sillguard</p><p class="sh-s">Flex Barrier, 90 cm</p><a class="btn-pill" href="#/guide?at=buy-note-g">$164 at Harbor Supply</a></div></div>
+        <div class="prose"><p>A rubber-edged panel that presses into the door frame without screws. Two of us fitted it in under a minute, in the dark, which is when you will need to.</p></div>
+      </section>
+    </div>
+    <aside class="rv-rail" aria-labelledby="pop-h">
+      <div class="rule-head"><h2 class="label" id="pop-h">Most popular</h2></div>
+      <ol class="pop">
+        <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a><div><span class="kicker">Oceans</span><a class="sh-s" href="#/story">A Field Guide to Reading the Tide Tables</a></div></li>
+        <li><a class="media sq" href="#/review" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><div><span class="kicker">Review</span><a class="sh-s" href="#/review">Driftline Home Flood Sensor: Fast Alerts, Slow App</a></div></li>
+        <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"></a><div><span class="kicker">Climate</span><a class="sh-s" href="#/story">Why Night-Time Heat Is the Number to Watch</a></div></li>
+        <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a><div><span class="kicker">Oceans</span><a class="sh-s" href="#/story">The Quiet Return of the Oyster Reef</a></div></li>
+      </ol>
+    </aside>
+  </div>
+  <section class="band signup" aria-labelledby="gd-sign-h">
+    <p class="label">Tested</p>
+    <h2 class="sh-l" id="gd-sign-h">Gear That Survived the Weather, Every Tuesday</h2>
+    <p class="dek">New reviews, the picks we changed our minds about and the deals worth waiting for. One email a week.</p>
+    <form class="inline-form" data-form="newsletter" novalidate>
+      <label class="sr-only" for="gd-email">Email address</label>
+      <input class="input" id="gd-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required aria-describedby="gd-email-err">
+      <button class="btn" type="submit">Sign up</button>
+      <span class="err" id="gd-email-err" aria-live="polite"></span>
+    </form>
+    <div class="success" data-success="newsletter" hidden>
+      <p class="label">You are on the list</p>
+      <h3 class="hed-m">See You Tuesday</h3>
+      <p>The next gear email lands Tuesday morning. Every email has a one-click unsubscribe.</p>
+    </div>
+    <p class="fine">By signing up you agree to our <a href="#/terms">terms</a> and <a href="#/privacy">privacy notice</a>.</p>
+  </section>
+</article>
+
+<!-- ==================== Video ==================== -->
+<div data-view="video">
+  <section class="wrap vid" aria-label="Now playing">
+    <div class="vid-main">
+      <div class="player">
+        <img src="images/harbor.svg" width="1200" height="800" alt="Still from the episode: stilt houses over a harbor at dusk" decoding="async">
+        <button class="play" type="button" aria-pressed="false" aria-label="Play episode"><svg class="icon i-p"><use href="#i-play"/></svg><svg class="icon i-z"><use href="#i-pause"/></svg></button>
+        <span class="label dur">14:06</span>
+      </div>
+      <a class="kicker" href="#/video">Tide Tables / Episode 4</a>
+      <h1 class="display">A Harbor Pilot Answers Your Questions About Fog</h1>
+      <p class="dek">A pilot who guides cargo ships into a foggy port answers questions from readers: how radar sees what eyes cannot, why foghorns sound different, and why ships slow down near shore.</p>
+      <p class="byline">Released Nov 21, 2026</p>
+      <div class="transcript" tabindex="0" role="region" aria-label="Transcript">
+        <p><span class="label">00:00</span>I have been bringing ships into this harbor for nineteen years, and fog is still the part of the job I think about most.</p>
+        <p><span class="label">00:14</span>The first question: can you see anything at all? Usually not much. The bridge windows might show you fifty meters of water.</p>
+        <p><span class="label">00:31</span>So we work from the radar, the chart and the radio, and from knowing exactly how this ship turns.</p>
+        <p><span class="label">00:52</span>Next question: why do foghorns sound different from each other? Each one has its own pattern, so you can tell which point of land you are passing.</p>
+        <p><span class="label">01:20</span>And why we slow down: a ship this size needs more than a kilometer to stop. In fog, that distance is longer than you can see.</p>
+      </div>
+    </div>
+    <aside class="up-next" aria-labelledby="up-h">
+      <div class="rule-head"><h2 class="label" id="up-h">Up next</h2></div>
+      <ol>
+        <li><a href="#/video"><span class="media wide"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></span><span class="sh-s">A Kelp Farmer Answers Your Questions About Seaweed</span></a></li>
+        <li><a href="#/video"><span class="media wide"><img src="images/ice.svg" width="1200" height="800" alt="" decoding="async"></span><span class="sh-s">An Ice-Core Scientist Answers Questions About Old Air</span></a></li>
+        <li><a href="#/video"><span class="media wide"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"></span><span class="sh-s">A Wind Technician Answers Questions About Working at Height</span></a></li>
+        <li><a href="#/video"><span class="media wide"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></span><span class="sh-s">A Coastal Engineer Explains Every Kind of Sea Wall</span></a></li>
+      </ol>
+    </aside>
+  </section>
+  <section class="wrap block" aria-labelledby="reel-h">
+    <div class="tab-head"><h2 class="tab" id="reel-h">More episodes</h2><div class="reel-nav"><button type="button" data-reel="-1" aria-label="Scroll back"><svg class="icon"><use href="#i-left"/></svg></button><button type="button" data-reel="1" aria-label="Scroll forward"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <ul class="reel" tabindex="0" aria-label="More episodes">
+      <li><a href="#/video"><span class="media wide"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 11:42</span><span class="sh-s">A Kelp Farmer Answers Your Questions About Seaweed</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/ice.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 16:05</span><span class="sh-s">An Ice-Core Scientist Answers Questions About Old Air</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 13:20</span><span class="sh-s">A Wind Technician Answers Questions About Working at Height</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 18:31</span><span class="sh-s">A Coastal Engineer Explains Every Kind of Sea Wall</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 4:12</span><span class="sh-s">Why Cities Stay Hot at Night, in Four Minutes</span></a></li>
+      <li><a href="#/video"><span class="media wide"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"><span class="play-badge"><svg class="icon"><use href="#i-play"/></svg></span></span><span class="kicker">Tide Tables / 9:48</span><span class="sh-s">How a Satellite Measures the Sea to the Centimeter</span></a></li>
+    </ul>
+  </section>
+</div>
+
+<!-- ==================== Author ==================== -->
+<div data-view="author">
+  <header class="author-band">
+    <div class="wrap author-head">
+      <span class="initials" aria-hidden="true">MH</span>
+      <div>
+        <h1 class="sh-xl">Maren Holt</h1>
+        <p class="label role"><a href="#/section?c=oceans">Senior writer / Oceans</a></p>
+        <p class="bio">Maren covers coasts, fisheries and the towns deciding what to protect from the sea. Before joining the magazine she spent eight years at a harbor-town newspaper, where she learned to read a tide table before a press release.</p>
+        <p class="label"><a class="tip" href="#/contact?topic=tip">Send a tip</a></p>
+      </div>
+    </div>
+  </header>
+  <section class="wrap author-list" aria-labelledby="by-h">
+    <h2 class="sr-only" id="by-h">Latest from Maren</h2>
+    <ol class="river sq">
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=oceans">Managed retreat</a><h3 class="sh"><a href="#/story">The Harbor Town That Voted to Move Back From the Sea</a></h3><p class="byline"><time datetime="2026-11-23">Nov 23, 2026</time></p></div></li>
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/gauge.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=oceans">Explainer</a><h3 class="sh"><a href="#/story">A Field Guide to Reading the Tide Tables</a></h3><p class="byline"><time datetime="2026-11-09">Nov 9, 2026</time></p></div></li>
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/issues.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=culture">Photography</a><h3 class="sh"><a href="#/story">The Photographers Documenting Vanishing Beaches</a></h3><p class="byline"><time datetime="2026-10-28">Oct 28, 2026</time></p></div></li>
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=oceans">Restoration</a><h3 class="sh"><a href="#/story">The Quiet Return of the Oyster Reef</a></h3><p class="byline"><time datetime="2026-10-12">Oct 12, 2026</time></p></div></li>
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/seawall.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=cities">Coasts</a><h3 class="sh"><a href="#/story">What a Lowered Sea Wall Lets In</a></h3><p class="byline"><time datetime="2026-09-30">Sep 30, 2026</time></p></div></li>
+      <li><a class="media sq" href="#/story" tabindex="-1" aria-hidden="true"><img src="images/satellite.svg" width="1200" height="800" alt="" decoding="async"></a><div><a class="kicker" href="#/section?c=science">Data</a><h3 class="sh"><a href="#/story">Mapping Every Harbor That Floods at King Tide</a></h3><p class="byline"><time datetime="2026-09-14">Sep 14, 2026</time></p></div></li>
+    </ol>
+    <div class="more-wrap"><a class="btn" href="#/section?c=oceans">More stories</a></div>
+  </section>
+  <aside class="wrap sub-strip" aria-label="Subscribe">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><rect x="5" y="10" width="22" height="3"/><path d="M5 20c3.5-3 7-3 11 0s7.5 3 11 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p><strong>Every story, plus four print issues a year.</strong> From $5 a month; cancel online any time.</p>
+    <a class="sub-btn" href="#/subscribe">Subscribe <span aria-hidden="true">&rsaquo;</span></a>
+  </aside>
+</div>
+
+<!-- ==================== Search ==================== -->
+<div data-view="search">
+  <header class="wrap page-head">
+    <h1 class="display">Search Stories</h1>
+  </header>
+  <section class="wrap" aria-label="Search results">
+    <div class="search-row" role="search">
+      <label class="sr-only" for="sq">Search stories</label>
+      <input class="input" id="sq" type="search" placeholder="A place, a topic or a writer" autocomplete="off">
+      <button class="btn" id="sq-go" type="button">Search</button>
+    </div>
+    <p class="label search-meta" id="sq-count" aria-live="polite">Type a word to search this week's stories</p>
+    <ol class="river" id="sq-results"></ol>
+    <p class="empty dek" id="sq-empty" hidden>No stories match that search. Try a place, a topic or a writer's name.</p>
+  </section>
+  <aside class="wrap sub-strip" aria-label="Subscribe">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><rect x="5" y="10" width="22" height="3"/><path d="M5 20c3.5-3 7-3 11 0s7.5 3 11 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <p><strong>Every story, plus four print issues a year.</strong> From $5 a month; cancel online any time.</p>
+    <a class="sub-btn" href="#/subscribe">Subscribe <span aria-hidden="true">&rsaquo;</span></a>
+  </aside>
 </div>
 
 <!-- ==================== Subscribe (plans, sign-up, FAQ) ==================== -->
@@ -918,7 +1376,7 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   </section>
   <section class="wrap block join" id="join" aria-labelledby="join-h">
     <div class="join-art">
-      <div class="media"><img src="images/issues.svg" width="1200" height="800" alt="Illustration of three print issues fanned out on a blue table" loading="lazy" decoding="async"></div>
+      <div class="media"><img src="images/issues.svg" width="1200" height="800" alt="Illustration of three print issues fanned out on a blue table" decoding="async"></div>
       <p>Print issues ship in March, June, September and December.</p>
     </div>
     <div>
@@ -971,22 +1429,25 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
 
 <!-- ==================== Newsletters ==================== -->
 <div data-view="newsletters">
-  <header class="wrap page-head">
-    <p class="kicker">Free</p>
-    <h1 class="display">Newsletters</h1>
-    <p class="dek">Pick the ones you want. Every newsletter is free, and every email has a one-click unsubscribe.</p>
+  <header class="wrap page-head nl-head">
+    <h1 class="sh-l">Get the Week's Water News in Your Inbox</h1>
+    <p class="dek">Pick the ones you want. Every email has a one-click unsubscribe.</p>
   </header>
   <section class="wrap" aria-label="Choose newsletters">
     <form class="form" data-form="newsletters" novalidate>
       <fieldset class="group" data-group aria-describedby="nl-err">
         <legend class="sr-only">Newsletters</legend>
+        <div class="rule-head"><h2 class="label">Every week</h2></div>
         <div class="nl-grid">
-          <label class="nl"><input type="checkbox" name="lists" value="low-tide" checked><span class="kicker">Weekly / Thursday</span><span class="nl-title">The Low Tide</span><span class="nl-dek">The week's water news in five minutes, with one chart worth keeping.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
-          <label class="nl"><input type="checkbox" name="lists" value="heat-check"><span class="kicker">Weekly / Monday</span><span class="nl-title">Heat Check</span><span class="nl-dek">The climate science behind the week's forecast, without the panic.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
-          <label class="nl"><input type="checkbox" name="lists" value="grid-watch"><span class="kicker">Weekly / Tuesday</span><span class="nl-title">Grid Watch</span><span class="nl-dek">Energy, storage and the grid, for people who pay the bill.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
-          <label class="nl"><input type="checkbox" name="lists" value="dispatches"><span class="kicker">Twice a month</span><span class="nl-title">Dispatches</span><span class="nl-dek">Short notes from our reporters on the coast, before the story runs.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
-          <label class="nl"><input type="checkbox" name="lists" value="long-read"><span class="kicker">Monthly</span><span class="nl-title">The Long Read</span><span class="nl-dek">One feature a month, with the reporting notes that did not fit.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
-          <label class="nl"><input type="checkbox" name="lists" value="sunday"><span class="kicker">Weekly / Sunday</span><span class="nl-title">Sunday Edition</span><span class="nl-dek">The best of the week, picked by the editors, for a slow morning.</span><span class="tick"><span class="off">Add</span><span class="on"><svg class="icon"><use href="#i-check"/></svg>Added</span></span></label>
+          <label class="nl"><input type="checkbox" name="lists" value="low-tide" checked><span class="nl-top"><span class="media sq nl-art"><img src="images/harbor.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">Free</span><span class="nl-title"><em>The Low Tide</em> with Maren Holt</span><span class="nl-dek">The week's water news in five minutes, with one chart worth keeping.</span><span class="nl-foot label">Weekly / Thursday</span></label>
+          <label class="nl"><input type="checkbox" name="lists" value="heat-check"><span class="nl-top"><span class="media sq nl-art"><img src="images/heat.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">Free</span><span class="nl-title"><em>Heat Check</em> with Lucía Ferrand</span><span class="nl-dek">The climate science behind the week's forecast, without the panic.</span><span class="nl-foot label">Weekly / Monday</span></label>
+          <label class="nl"><input type="checkbox" name="lists" value="grid-watch"><span class="nl-top"><span class="media sq nl-art"><img src="images/turbines.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">Free</span><span class="nl-title"><em>Grid Watch</em> with Okon Briggs</span><span class="nl-dek">Energy, storage and the grid, for people who pay the bill.</span><span class="nl-foot label">Weekly / Tuesday</span></label>
+          <label class="nl"><input type="checkbox" name="lists" value="sunday"><span class="nl-top"><span class="media sq nl-art"><img src="images/issues.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">Free</span><span class="nl-title"><em>Sunday Edition</em> from the editors</span><span class="nl-dek">The best of the week, picked by the editors, for a slow morning.</span><span class="nl-foot label">Weekly / Sunday</span></label>
+        </div>
+        <div class="rule-head"><h2 class="label">For subscribers</h2></div>
+        <div class="nl-grid">
+          <label class="nl"><input type="checkbox" name="lists" value="dispatches"><span class="nl-top"><span class="media sq nl-art"><img src="images/kelp.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">For subscribers</span><span class="nl-title"><em>Dispatches</em> from the coast desk</span><span class="nl-dek">Short notes from our reporters on the coast, before the story runs.</span><span class="nl-foot label">Twice a month</span></label>
+          <label class="nl"><input type="checkbox" name="lists" value="long-read"><span class="nl-top"><span class="media sq nl-art"><img src="images/marsh.svg" width="1200" height="800" alt="" decoding="async"></span><span class="tick" aria-hidden="true"><svg class="icon off"><use href="#i-plus"/></svg><svg class="icon on"><use href="#i-check"/></svg></span></span><span class="pill">For subscribers</span><span class="nl-title"><em>The Long Read</em> with Hana Sorensen</span><span class="nl-dek">One feature a month, with the reporting notes that did not fit.</span><span class="nl-foot label">Monthly</span></label>
         </div>
         <span class="err" id="nl-err" aria-live="polite"></span>
       </fieldset>
@@ -1142,11 +1603,12 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     </div>
     <div class="foot-cols">
       <div><h2>Sections</h2><ul><li><a href="#/section?c=climate">Climate</a></li><li><a href="#/section?c=oceans">Oceans</a></li><li><a href="#/section?c=science">Science</a></li><li><a href="#/section?c=cities">Cities</a></li><li><a href="#/section?c=energy">Energy</a></li><li><a href="#/section?c=culture">Culture</a></li></ul></div>
-      <div><h2>Read</h2><ul><li><a href="#/section">Latest</a></li><li><a href="#/story">The long read</a></li><li><a href="#/newsletters">Newsletters</a></li><li><a href="#/subscribe">Subscribe</a></li></ul></div>
+      <div><h2>Read</h2><ul><li><a href="#/section">Latest</a></li><li><a href="#/feature">The long read</a></li><li><a href="#/review">Reviews</a></li><li><a href="#/guide">Buying guides</a></li><li><a href="#/video">Video</a></li><li><a href="#/newsletters">Newsletters</a></li></ul></div>
       <div><h2>Magazine</h2><ul><li><a href="#/about">About</a></li><li><a href="#/about?at=standards">Editorial standards</a></li><li><a href="#/author">Writers</a></li><li><a href="#/contact">Contact</a></li></ul></div>
-      <div><h2>Help</h2><ul><li><a href="#/contact?topic=tip">Send a tip</a></li><li><a href="#/contact?topic=correction">Corrections</a></li><li><a href="#/subscribe?at=faq-h">Subscription help</a></li><li><a href="#/privacy">Privacy</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="#/contact?topic=tip">Send a tip</a></li><li><a href="#/contact?topic=correction">Corrections</a></li><li><a href="#/subscribe?at=faq-h">Subscription help</a></li><li><a href="#/search">Search</a></li></ul></div>
     </div>
     <div class="foot-legal"><p>&copy; 2026 Tidemark Media</p><p><a href="#/privacy">Privacy</a> / <a href="#/terms">Terms</a></p></div>
+    <div class="foot-base"><p>Reported on the coast, edited in a small newsroom and paid for by readers. Stories may be shared with a link and credit.</p><ul class="social" aria-label="Elsewhere"><li><a href="#/newsletters" aria-label="Newsletters"><svg class="icon"><use href="#i-mail"/></svg></a></li><li><a href="#/section" aria-label="Latest stories feed"><svg class="icon"><use href="#i-rss"/></svg></a></li><li><a href="#/video" aria-label="Video"><svg class="icon"><use href="#i-video"/></svg></a></li><li><a href="#/video" aria-label="Podcast"><svg class="icon"><use href="#i-mic"/></svg></a></li><li><a href="#/section?c=culture" aria-label="Photo stories"><svg class="icon"><use href="#i-camera"/></svg></a></li><li><a href="#/contact" aria-label="Write to us"><svg class="icon"><use href="#i-chat"/></svg></a></li></ul></div>
   </div>
 </footer>
 
@@ -1155,6 +1617,7 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  try {
   const BRAND = "Tidemark";
 
   /* ---------- Storage (sandbox-safe) ---------- */
@@ -1185,7 +1648,12 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   const titles = {
     home: `${BRAND}: climate, oceans and the people living with both`,
     story: "The Harbor Town That Voted to Move Back From the Sea",
+    feature: "The Ghost Forests Walking Inland",
+    review: "Review: Driftline Home Flood Sensor",
+    guide: "The Best Flood Gear for Low-Lying Streets",
+    video: "A Harbor Pilot Answers Your Questions About Fog",
     author: "Maren Holt",
+    search: "Search",
     subscribe: "Subscribe",
     newsletters: "Newsletters",
     about: "About",
@@ -1225,6 +1693,7 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     });
     if (name === "contact") preselect("c-topic", route.params.get("topic"));
     if (name === "subscribe") preselect("s-plan", route.params.get("plan"));
+    if (name === "search") runSearch(route.params.get("q") ?? "");
     const at = route.params.get("at");
     const target = at && current.querySelector(`#${CSS.escape(at)}`);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
@@ -1309,6 +1778,12 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
     document.getElementById("q-empty").hidden = count > 0;
   }
   query.addEventListener("input", search);
+  query.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    menu.close();
+    go(`#/search?q=${encodeURIComponent(query.value.trim())}`);
+  });
   search();
   document.getElementById("menu-open").addEventListener("click", () => menu.showModal());
   document.getElementById("search-open").addEventListener("click", () => { menu.showModal(); query.focus(); });
@@ -1316,28 +1791,66 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
   menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
 
   /* ---------- Story: save toggle and reading progress ---------- */
-  const save = document.querySelector("[data-save]");
+  const saves = [...document.querySelectorAll("[data-save]")];
   function renderSave(on) {
-    save.setAttribute("aria-pressed", String(on));
-    save.querySelector("span").textContent = on ? "Saved" : "Save";
+    saves.forEach((button) => {
+      button.setAttribute("aria-pressed", String(on));
+      const text = button.querySelector("span");
+      if (text) text.textContent = on ? "Saved" : "Save";
+    });
   }
   renderSave(store.get("tidemark-saved") === "1");
-  save.addEventListener("click", () => {
-    const on = save.getAttribute("aria-pressed") !== "true";
+  saves.forEach((button) => button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") !== "true";
     renderSave(on);
     store.set("tidemark-saved", on ? "1" : "0");
-  });
+  }));
   const progress = document.querySelector(".progress");
+  const longViews = new Set(["story", "feature", "review", "guide"]);
   let ticking = false;
   function updateProgress() {
     ticking = false;
-    if (root.dataset.page !== "story") return;
-    const article = views.get("story");
+    if (!longViews.has(root.dataset.page)) return;
+    const article = views.get(root.dataset.page);
     const total = article.offsetHeight - window.innerHeight;
     const done = Math.min(1, Math.max(0, -article.getBoundingClientRect().top / Math.max(1, total)));
     progress.style.setProperty("--p", done.toFixed(3));
   }
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } }, { passive: true });
+
+  /* ---------- Search page: the matching rows of the section river ---------- */
+  const searchInput = document.getElementById("sq");
+  const searchList = document.getElementById("sq-results");
+  const riverRows = [...document.querySelectorAll("[data-filterable] > li")];
+  function runSearch(term) {
+    if (typeof term === "string") searchInput.value = term;
+    const words = searchInput.value.trim().toLowerCase();
+    const hits = riverRows.filter((row) => !words || row.textContent.toLowerCase().includes(words));
+    searchList.replaceChildren(...hits.map((row) => {
+      const copy = row.cloneNode(true);
+      copy.hidden = false;
+      copy.removeAttribute("data-kind");
+      copy.removeAttribute("data-more");
+      return copy;
+    }));
+    const count = `${hits.length} ${hits.length === 1 ? "story" : "stories"}`;
+    document.getElementById("sq-count").textContent = words ? `${count} about "${words}"` : `${count} this week`;
+    document.getElementById("sq-empty").hidden = hits.length > 0;
+  }
+  document.getElementById("sq-go").addEventListener("click", () => runSearch());
+  searchInput.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); runSearch(); } });
+
+  /* ---------- Video: play toggle and reels that scroll by arrow ---------- */
+  document.querySelectorAll(".play").forEach((button) => button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", on ? "Pause episode" : "Play episode");
+  }));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-reel]").forEach((button) => button.addEventListener("click", () => {
+    const reel = button.closest("section").querySelector(".reel");
+    reel.scrollBy({ left: Number(button.dataset.reel) * reel.clientWidth * 0.9, behavior: calm.matches ? "auto" : "smooth" });
+  }));
 
   /* ---------- Subscribe: billing switch ---------- */
   const billingSelect = document.getElementById("s-billing");
@@ -1405,6 +1918,11 @@ main:has(> .is-active > .band:last-child) + .site-footer { margin-top: 0; }
 
   /* ---------- Start ---------- */
   show(parse(location.hash), location.hash, { scroll: false });
+  } catch (error) {
+    /* A script error must never blank the page: drop the view switching and show every view */
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

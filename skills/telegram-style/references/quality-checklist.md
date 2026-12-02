@@ -5,16 +5,17 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The home page centres the round mark, the name and a lowercase tagline, with the news rail beside them.
-- [ ] Every action is a blue text link, except form submits and the one mobile pill.
+- [ ] Every action is a blue text link, except the pills the style guide lists (form submits, the platform download, the share card, the article's share pills, the phone "Browse all apps") and the outlined pager.
 - [ ] The header is text tabs with an underline under the current one and no logo.
-- [ ] Inner pages read like documents: a small H1, one pale blue callout, link lists, hairline dividers.
-- [ ] Colour comes from the stickers and covers only; the page itself stays white (or deep blue-grey in dark).
+- [ ] Inner pages read like documents: a 20px H1, pale blue callouts, link lists, hairline dividers; the handbook outline sits on the right.
+- [ ] Colour comes from the stickers, covers and screenshot panels; the page stays white (or deep blue-grey in dark) except the notices wallpaper.
+- [ ] On phones: the home rail is hidden, news pages open with the blue bar, and the footer is one row of small uppercase links.
 - [ ] Sticker grid sentences start with the product name in bold.
 - [ ] Copy is short and exact, with no hype, lorem ipsum, exclamation marks or em dashes.
 
 ## Pictures
 
-- [ ] Stickers have the white edge in dark mode and one idea each; none copies a known mascot.
+- [ ] Stickers have the white edge in dark mode and one idea each; the recurring character is the user's own, original, and not a duck, a bird or anything like a known mascot.
 - [ ] Device screens show the user's own product, not a chat app or anyone else's interface.
 - [ ] Decorative art is `aria-hidden`; meaningful pictures have `role="img"` and a label, or `alt`.
 - [ ] Every raster image has `alt`, `width` and `height`.

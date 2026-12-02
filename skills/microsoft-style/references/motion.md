@@ -18,9 +18,11 @@ Motion in this style is calm and helpful: things arrive once with a gentle rise,
 | `.enter` (greeting, switch, hint, ask box, chips) | fades in and rises 14px, 80ms apart by `--i` | page load, as keyframes |
 | `.reveal` (feature card, tiles, story cards, business split, values) | fades in and rises 14px | entering the viewport, once |
 | `.pcard`, `.card` | lift 4px and take the larger shadow | hover |
-| `.seg` buttons | the navy fill and text color change | click |
+| `.seg` buttons, `.pills` tabs | the navy fill and text color change | click |
+| `.feat-item` | the open row shows its text and a blue bar, the chevron turns, the art panel switches to that row's view | click, one row open at a time |
+| `.qa` plus square | the vertical stroke fades, leaving a minus | open |
+| `.local` | stays at the top of the viewport while the product view scrolls | scroll (sticky, no animation) |
 | `.more::after` chevron | moves 3px right | hover on the link |
-| `.qa` chevron | turns 180 degrees | open |
 | Rail | scrolls one card per arrow click, smooth unless reduced motion | `#rail-prev`, `#rail-next` |
 | `.toast` | rises in from the bottom, leaves after a few seconds | adding to the cart |
 
