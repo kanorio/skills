@@ -5,9 +5,10 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The page alternates full-bleed photographs with black, white and grey bands; there are no boxed heroes and no coloured bands.
-- [ ] Headlines are Host Grotesk at weight 500, very large and tightly spaced; nothing is set in uppercase and there are no eyebrow labels.
-- [ ] Home keeps at least four signatures: the photo hero with the glass frame, pill tabs that swap a picture or mockup, an ink band with one huge line, a card or phone mockup, the trust band of figures.
-- [ ] The accent color appears only as a signal (switch on, progress, ticks, the badge, focus), never as a band or a large fill.
+- [ ] Headlines are Host Grotesk at weight 500 (the article title 600): the display size only in the home hero, H1 about 60px and H2 about 52px at 1440, tracking no tighter than -0.025em; inner pages carry a sentence-case eyebrow, and nothing is set in uppercase.
+- [ ] Home keeps at least four signatures: the photo hero with the glass frame, pill tabs that swap a picture or mockup, an ink showcase whose product runs off the band's bottom edge under its tabs, a card or phone mockup, the trust row.
+- [ ] The accent color appears only as a signal (switch on, progress, focus, success, one highlighted phrase) or as the pale wash behind the giant figure, never as a solid band or a large fill.
+- [ ] Every page ends on the charcoal footer with the three plan cards, in both themes.
 - [ ] Pills are solid black on light bands, solid white on photographs and ink, outline for the second action.
 - [ ] Copy is short and specific, with no exclamation marks, no superlatives and no lorem ipsum.
 
@@ -30,7 +31,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Every nav, footer, card and pill link reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] The header is transparent over photo and ink heroes and solid everywhere else and after scrolling.
-- [ ] The menu opens and closes with the button, Escape and a link, and closes when the window grows past 1080px.
+- [ ] The menu covers the screen below 1080px with groups that open on a down arrow, opens and closes with the button, Escape and a link, stops the page behind it from scrolling, and closes when the window grows past 1080px.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] Every tab group changes what is above it and marks the chosen tab with `aria-pressed`; the billing tabs swap every price and period.
 - [ ] Session chips and search update the list and the live count, with an empty state; every "Book a place" fills the form and scrolls to it; the guest stepper stays within its limits.
@@ -65,6 +66,6 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Real brief
 
 - [ ] Every sample string from the Replace checklist is gone, including the venues, neighbourhoods, people, addresses and email addresses.
-- [ ] Prices, plan limits, figures in the trust band and the frames, opening hours and the story's dates come from the owner; anything you drafted is listed in your reply.
+- [ ] Prices, plan limits, facts in the trust row and the frames, opening hours and the story's dates come from the owner; anything you drafted is listed in your reply.
 - [ ] No invented ratings, member counts, awards, press quotes or regulator badges; nothing promises returns, savings, health results or safety.
 - [ ] If the user needs forms that really deliver, sign-ups or member login, bookings, payments, editable content or a newsletter, you have read `references/kanorio.md`.

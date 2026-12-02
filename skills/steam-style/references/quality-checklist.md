@@ -6,9 +6,10 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] The page is deep navy (or pale blue in light) with a blue light falling from the top, under a near-black bar and a lighter blue store bar with a long search field and a square blue button.
 - [ ] Every item shows its cover art, and the covers carry the color; panels and rows stay blue-gray.
-- [ ] Every price uses the price block: lime percentage, dark box, old price struck through over the new price; no discount without an old price.
-- [ ] Lime appears only in discount percentages; green only on buying and committing buttons; blue for links, tabs, secondary buttons and search.
-- [ ] The home page has the featured carousel, a ribboned deal rail, category tiles and the tabbed list with its preview panel.
+- [ ] Every price uses the price block: lime percentage, dark box, old price struck through beside the new price (over it in browse rows, cart lines and the buy panel); no discount without an old price.
+- [ ] The lime box appears only on discount percentages (green only as small status marks); the green gradient only on buying and committing buttons; bright blue for the main action that spends nothing; dark blue for secondary buttons; outlined only for small "Browse All" links.
+- [ ] The home page has the featured carousel, the discounts mosaic with labels, featured tag pairs, the tabbed list with its preview panel and category tiles.
+- [ ] Browse, category and sale pages open on a hub banner: heavy capitals title and subtitle over dimmed art. Charts show rank, cover, title, price, change and weeks, from real data only.
 - [ ] Corners are 4px or less except category tiles; no emoji, no icon fonts, no stock photos behind text.
 - [ ] Copy is short and factual: no exclamation marks, "epic", "ultimate", lorem ipsum or em dashes.
 

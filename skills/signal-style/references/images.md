@@ -24,7 +24,8 @@ Three kinds of picture carry this style: **outlined flat illustrations** in past
 |---|---|---|---|
 | Panel illustration | 320 by 240 inside a 680 by 560 panel | `.panel` | Reason rows, mission rows, 404. |
 | Card illustration | 320 by 240, up to 330px wide | `.card`, `.success`, `.empty` | One per feature card, success state or empty state. |
-| Blog cover | 16:8 panel with a centred illustration or a photograph | `.cover` | Rotate the panel color: periwinkle, slate, lilac. |
+| Blog cover | 16:9, square corners, narrower than the card | `.cover` | A drawing on a periwinkle, slate or lilac panel, or the owner's photograph or artwork filling it. |
+| Band-head collage | 660 by 460: a large frame and a small overlapping one | `.collage` | Drawings on pastel frames, or the owner's photographs filling the frames; a halftone patch between them. |
 | Strip drawing | 200 by 100 | `.strip` | Tiny scene, sits on the strip's bottom edge. |
 | Phone screen | 300 by 620 | `.screen` | HTML or a real screenshot. |
 | Avatars | 1:1 circle | `svg.av` | Drawn; replace with circular photographs when the owner supplies them. |
@@ -44,6 +45,6 @@ Reuse and recolor the drawings in the template: they cover maps, routes, buildin
 
 When the owner supplies photographs (volunteers, a venue, the team):
 
-- Put them inside a panel (`.panel` with `padding: 0` and the image covering it, 12px corners), a blog cover or a phone screen, never loose on the page.
+- Put them inside a panel (`.panel` with `padding: 0` and the image covering it, 12px corners), a band-head frame (8px corners and a soft shadow, two photos overlapping), a blog cover (square) or a phone screen, never loose on the page.
 - Team portraits go in the avatar circles, cropped square with the face centred.
 - People photos need the owner's consent.

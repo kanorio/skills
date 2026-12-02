@@ -21,6 +21,9 @@ The template's pictures are original placeholder illustrations in that language:
 | Second story, feed rows | 16:9 | 800 x 450 | `.pair .media`, `.rows .media` | Decorative next to their own headline. |
 | Video cards | 16:9 | 640 x 360 | `.vcard .media` | Always with `.play` and `.dur`. |
 | Article hero | 16:9 | 2000 x 1125 | `.art-hero .media` | The same picture as the lead when they match; caption under it. Put a real `<video>` here on a site that has footage. |
+| Game page picture | 16:9 | 1600 x 900 | `[data-gpanel="cast"] .media` | The deciding moment of that game, with the highlight length. |
+| Watch hero | about 3:1 on wide screens | 2400 x 1000 | `.whero > img` | Full width, cropped from the right; keep the subject in the right half, because the left fades into the dark page under the headline. |
+| Watch tiles | 16:9 | 640 x 360 | `.tile .media` | A Live chip, a start time or a duration in the lower left corner; 10px corners. |
 | People | none | none | `.av` | Initials in a team-coloured circle. Real headshots (square, cropped to a circle) only when the user supplies them. |
 | Crests | none | none | `.crest` | One letter on a team-coloured shield. Use the user's real team badges as SVG or PNG at 2x when they have them, at the same sizes. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The bar with the name block over a white card with one line and one score. Export as PNG for production. |

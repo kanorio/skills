@@ -4,14 +4,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The header is white with one saturated pill per kids' section (icon plus label), the Grown-ups link and the theme toggle; the current pill has its ring.
-- [ ] Each kids' section has its own colour, and that colour is its pill, its canvas, its badges and its friend band. No two sections share a colour.
-- [ ] Canvases are full-bleed with small, still, sparse confetti; the home page is yellow.
-- [ ] Every kids' card is white-framed with a round badge on the picture's bottom-right corner; new items have the tilted red sticker.
-- [ ] Portraits are round with a frame-coloured ring.
-- [ ] Grown-ups pages are white and calm, with the tab bar and a green kicker.
-- [ ] Headings and labels are Baloo 2 in sentence case; body text is Andika; no uppercase anywhere.
-- [ ] Labels on fills are white; text on canvases is ink.
+- [ ] The header is white with a soft shadow, one saturated pill per kids' section (solid white icon and label; section icons are never outlines), and the uppercase links (shortcut │ GROWN-UPS ≡) with the theme toggle; the current pill has its downward tail.
+- [ ] Each kids' section has its own colour, and that colour is its pill, its saturated canvas, its deeper band, its badges and its player strip. No two sections share a colour.
+- [ ] Canvases are full-bleed with faint, still, sparse confetti; the home page is yellow; no body text sits straight on a canvas.
+- [ ] Every kids' tile is a 4px white frame with 4px corners, a small grey one-line name and a 44px round badge on the picture's bottom-right corner; new items have the blue "New!" flag; the first tile of each list is the big one.
+- [ ] Titles are Figtree 300, names are small Andika 700, and bold is kept for pills and buttons; uppercase appears only in the header links and footer heads.
+- [ ] Games and stories open in the player, which covers the site header: section strip with a light white title, heart and round ✕ that returns to the previous page, the framed stage centred with big white chevrons either side.
+- [ ] In dark mode every canvas keeps its own saturated hue (home a dark mustard), so each section is still its colour.
+- [ ] Grown-ups pages are grey with white panels, light green titles, green pills and green outline pills; GROWN-UPS ≡ opens the drawer; the footer is green under the white "made at" strip.
+- [ ] Labels on fills are white; readable text sits in white frames or panels.
 - [ ] No gradients, glass, blur, emoji, icon fonts or stock photos of children.
 
 ## Characters and images
@@ -24,32 +25,36 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Motion
 
-- [ ] Tiles lift and tilt, badges turn, pills and buttons lift; nothing loops or plays on its own.
+- [ ] Tiles lift and tilt, badges turn, pills and buttons lift, the drawer slides in; nothing loops or plays on its own, and the shelves move only when asked.
 - [ ] With reduced motion everything appears complete and still.
 - [ ] Content is visible with JavaScript turned off, including the first tiles of every list and the first story.
 
 ## Completeness and interactions
 
-- [ ] Every pill, tile, portrait, tab and footer link reaches a view, a section or a real page; the 404 view catches the rest.
+- [ ] Every pill, tile, portrait, drawer row, shelf card and footer link reaches a view, a section or a real page; the 404 view catches the rest.
+- [ ] The drawer opens from GROWN-UPS ≡, keeps focus inside, closes with Esc, the shade or ✕, and its search pill opens the search view.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
-- [ ] The friend band, topic chips and day chips filter, update the count and show an empty state.
+- [ ] The portrait bands (games and stories) and the day select filter, update the count, move the big tile to the first match and show an empty state.
+- [ ] The heart in the player saves to Favourites (kept through the `store` wrapper); the empty favourites page shows the ringed heart.
+- [ ] Search matches titles and friends' names, counts each kind and shows an empty state.
+- [ ] Tapping a friend in the street picks their card; `?at=` does the same.
 - [ ] The game plays to the end (wrong answers shake and say "Not that one", right ones pop and fill a star) and Play again resets it.
 - [ ] The colour-in fills each part with the chosen colour and Start over clears it.
-- [ ] The story reader turns pages with the arrows, a tap and the arrow keys; dots and the page label follow.
+- [ ] The story reader turns pages with the side arrows, a tap and the arrow keys; dots and the page label follow. The play arrows step to the previous and next activity.
 - [ ] Book buttons preselect the class and day; the booking and contact forms show errors under each field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">`.
 - [ ] Document titles change per view, including the name of the game or story.
 
 ## Responsiveness
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px; the header never wraps at 1440, 1024 and 768.
-- [ ] Below 640px the pills form their own row of round buttons, evenly spaced, and the brand, Grown-ups and toggle fit on the first row.
-- [ ] No horizontal scrolling at any width (`document.documentElement.scrollWidth <= innerWidth` in a normal 390px window); the friend band and the tab bar scroll inside themselves.
+- [ ] Below 1320px the pills are round icons; below 640px they form their own evenly spaced row, and the brand, GROWN-UPS ≡ and the toggle fit on the first row.
+- [ ] No horizontal scrolling at any width (`document.documentElement.scrollWidth <= innerWidth` in a normal 390px window); the band and the friends street scroll inside themselves.
 - [ ] Touch targets are at least 44px; answer buttons, arrows and age buttons are bigger.
 
 ## Accessibility
 
-- [ ] Landmarks: header, nav (pills, tab bar, footer columns), main, footer; one `h1` per view.
-- [ ] Contrast meets WCAG 2.2 AA in both themes: white on every fill, ink on every canvas, inputs and chips outlined at 3:1.
+- [ ] Landmarks: header, nav (pills, drawer list, footer columns), main, footer; one `h1` per view (visually hidden on kids' canvases).
+- [ ] Contrast meets WCAG 2.2 AA in both themes: white on every fill, ink on every canvas, inputs and radios outlined at 3:1.
 - [ ] Focus rings are visible on every interactive element, on every canvas, in both themes.
 - [ ] Filters use `aria-pressed`; the count, the game prompt and the story pages are live regions; badges carry a hidden type; swatches and age buttons are labelled radios.
 

@@ -15,10 +15,10 @@ This style is drawn, not photographed. Every picture on the site, from the wall 
 
 | Symbol | Subject | Used for |
 |---|---|---|
-| `a-tree` | round tree with three fruit | logo, hero, the about tile, memory-card backs |
-| `a-owl`, `a-snail`, `a-whale` | the sample brand's three characters | books, game, films, events band, 404, empty states |
+| `a-tree` | round tree with three fruit | logo, hero, memory-card backs |
+| `a-owl`, `a-snail`, `a-whale` | the sample brand's three characters | books, game, films, the about page's framed drawings, events band, 404, empty states |
 | `a-pear`, `a-tulip`, `a-house`, `a-kite`, `a-umbrella`, `a-teapot`, `a-lighthouse`, `a-fish`, `a-sun` | objects | books, wall tiles, page art, bands |
-| `a-book`, `a-cards`, `a-letter`, `a-bag` | interface subjects | the books, play, contact and bag bands, menu tiles, success panels |
+| `a-book`, `a-cards`, `a-letter`, `a-bag` | interface subjects | the books, play, contact and bag bands, wall tiles for books, play and news, success panels |
 | `s-sea`, `s-path` | scenes | wide tiles and films |
 
 The characters are original to the sample brand. Rename or redraw them for the user's brand; never keep them as the user's characters.
@@ -28,7 +28,7 @@ The characters are original to the sample brand. Rename or redraw them for the u
 1. Pick a subject from the brief that a three-year-old can name: the brand's product, a place, an animal, a tool of the trade (a pair of scissors for a craft shop, a cup for a café, a slide for a play space).
 2. Draw it in the 120 box with the group above: one outline shape first, then one or two inner shapes, then open strokes. Keep the black line the outermost edge.
 3. Fill from the palette with at most three colours per drawing, and never the colour of the tile it will sit on.
-4. Check it at 64px (menu tile) and 280px (wall tile): it must read at both.
+4. Check it at 64px (an icon-sized use) and 280px (wall tile): it must read at both.
 5. Add it to the sprite and to any data arrays (`BOOKS[].art`, `spreads`, `PAIRS`, `FILMS`).
 
 **Never draw an existing character** or anything that could be mistaken for one: no famous picture-book animals, no licensed cartoon shapes, no brand mascots, no lookalikes. If the user owns characters, rebuild them in this line only with their permission. Generic animals (an owl, a whale, a snail, a hen) drawn from scratch are fine.
@@ -43,7 +43,7 @@ Then trace or redraw the result as an SVG symbol if you can; a raster drawing go
 
 ## Photos
 
-Only for facts a drawing cannot show: the real shop front, the actual classroom, a product the user sells. Place them inside a rounded tile or page-art frame (`border-radius: var(--r-block)`), never full-bleed, never on the wall next to drawings in the same row. Use the user's own photos. No stock photos of children, and no photos of identifiable children without the owner confirming consent. Without a photo, draw the subject.
+For facts a drawing cannot show (the real shop front, the actual classroom, a product the user sells) and for stills from the brand's own films. On the wall a photo or film still fills a tile edge to edge with the tile's 10px corners, like a drawing does; mix them in sparingly so the wall stays mostly drawn, and give film stills the round play button. Elsewhere photos sit in 6px frames inside the content width, never full-bleed behind text. Use the user's own photos. No stock photos of children, and no photos of identifiable children without the owner confirming consent. Without a photo, draw the subject.
 
 ## Without any image tool
 

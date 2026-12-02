@@ -13,7 +13,11 @@ Sprites live in the `PIX` object in the template's script as character maps: one
 5. Icons (the theme toggle, menu, close, search, copy, plus, down) are 8 by 8 maps with `x`, which takes the text color. The chevron and check are CSS masks (`--i-chev`, `--i-check`) because they appear dozens of times.
 6. In a framework project, keep the maps and the drawing function as a small `Pixel` component that renders the SVG at build time.
 
-Do not draw a mascot or character to stand for the brand, and do not copy sprites or characters from games or other sites. Objects, plants, tools and buildings are the safe vocabulary.
+One small creature from the brief's world may recur across the site (the sample's lark stands on a hero block, rides a product card and walks on the footer stripes). Never make it the logo, and never copy a sprite or character from a game or another site. Objects, plants, tools and buildings are the rest of the vocabulary.
+
+## The article cover
+
+Each article opens on a dark band with one large sprite drawn as a two-tone checker of warm tiles: `PIX.cover` derives it from the drop in the script. Derive yours from the brief's main object, keep it at whole-number scales (640px, 256px and 192px in the template) and keep it clear of the title and the meta row.
 
 ## Mosaic panels and covers
 
@@ -28,7 +32,7 @@ Do not draw a mascot or character to stand for the brand, and do not copy sprite
 
 ## Photos
 
-The style works without photos. When the user insists on real images (a team, a product, a place):
+Product and feature pictures stay drawn. Company, careers and customer pages may use real photographs of people, places and work when the user supplies them (the template ships none, so it uses mosaics there too):
 
 - Put them in square cells (`.cover` without tiles, or a `.card` image slot) with no rounded corners, at 4:3 or 1:1, under a hairline border. Give every image `alt`, `width` and `height`, and do not lazy-load images in the first screen.
 - Keep them flat and bright: daylight, plain backgrounds, no filters. A row of photos replaces a row of mosaic covers; it never goes behind text.

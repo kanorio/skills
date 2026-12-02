@@ -4,8 +4,8 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
+- **Red Hat Display**: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
 - **Red Hat Text**: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
-- **Saira**: Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

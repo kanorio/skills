@@ -1,6 +1,6 @@
 # Motion
 
-Motion in this style is like light coming up at dusk: the hero photo settles, sparks drift up, sections rise into view once, and a torn photo slides into its band. Then the page is still, except for the countdown ticking.
+Motion in this style is like light coming up at dusk: the home photograph settles, sparks drift up, sections rise into view once, and a torn photo slides into its band. Then the page is still, except for the countdown ticking.
 
 ## Tokens
 
@@ -24,8 +24,9 @@ The hero photo settles over 1.8s. Sparks take 6 to 10 seconds to rise.
 | Card photos | scale to 1.04 inside their frame | hover on the card |
 | Text links | the arrow moves 3px right | hover |
 | `.btn` | colors change; presses sink 1px | hover, press |
-| `.sheet` | slides 24px in from the right | opening the menu |
-| `.faq summary .icon` | the plus turns 45 degrees into a cross | opening a question |
+| `.nav .sub` | appears under its link | hover or keyboard focus on a header link |
+| `.sheet` | drops 12px down from the header | opening the menu |
+| `.faq summary .icon` | the chevron turns to point up | opening a question |
 | `.slides` | smooth scroll to the next slide | arrows and dots |
 | Countdown digits | the numbers change every second | always; not an animation |
 

@@ -5,15 +5,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The page alternates painted night scenes with pale stone sections (light theme) or night-blue sections (dark theme); the header and footer are near-black in both.
-- [ ] Every headline is Faustina italic in capitals, and section headings use the kicker pair: a small upright line over one huge word.
-- [ ] Buttons are square gold with night-blue capitals; the hero button has the detached outer frame; arcane blue appears at most once per screen.
-- [ ] Home keeps at least five signatures: the scene hero with the gold logotype, the lattice news strip, the crest watermark, a hero breaking out of the ring, a hero in the double diamond, the class picker, the ways-to-play disc.
-- [ ] Copy is short and concrete, with no exclamation marks, no countdowns and no lorem ipsum.
+- [ ] Every display headline is Faustina italic in capitals; section headlines stay at 56px or less (80px only for a sign-up on a scene), and section openers use the kicker pair.
+- [ ] Buttons are square gold with night-blue capitals; the hero button has the detached outer frame; arcane blue appears once per section at most, plus the header.
+- [ ] Home keeps at least five signatures: the scene hero with the gold logotype, the news strip, the crest watermark, a hero breaking out of the ring, a hero in the double diamond, the class picker, the ways-to-play disc.
+- [ ] Copy is short and concrete, with exclamation marks only in a rare news headline, no countdowns and no lorem ipsum.
 
 ## Pictures
 
 - [ ] Scenes share one night palette with one light each; the text side of every scene is calm and dark.
-- [ ] Every hero figure is cut out (transparent background), full body, and taller than its frame.
+- [ ] Every hero figure is cut out (transparent background), full body, taller than the ring or diamond, and stands inside its scene in cards, the hero page and the gallery.
 - [ ] Every image has `alt`, `width` and `height`; decorative mode thumbnails use `alt=""`.
 - [ ] No art, characters, icons or logos from existing games, films or books; every remaining placeholder is listed in your reply.
 
@@ -27,13 +27,14 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Completeness and interactions
 
 - [ ] Every nav, footer, card and button link reaches a view, a section or a real page; the 404 view catches the rest.
-- [ ] The menu opens and closes with the button, Escape and a link, and closes when the window grows past 1180px.
+- [ ] Dropdowns open on hover and keyboard focus. The full-screen menu opens with the menu button, closes with its close button, Escape and a link, and closes when the window grows past 1280px; its search filters the roster.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] The class picker and its arrows change the hero, name, title and link; the ways-to-play buttons change the disc and text.
 - [ ] Roster chips, search (names and titles) and sort update the grid and the live count; the empty state can clear the search.
-- [ ] Every hero card opens its own detail with its own scene, difficulty, lore, four abilities and three more heroes.
+- [ ] Every hero card opens its own detail with its own scene, class, difficulty, lore, four abilities with the preview, the art gallery and three more heroes.
 - [ ] News chips filter the stories; every story opens its own article with its own picture, byline and body.
-- [ ] Rules chips filter changes and hide versions with nothing left; the version select jumps.
+- [ ] Rules chips filter the change boxes and hide sections with nothing left.
+- [ ] Guide toggles move the marker and swap the caption; "Show more" reveals the rest of the news; the promo strip closes and stays closed.
 - [ ] Every "Save a seat" fills the date in the form and scrolls to it; the seats stepper stays between 1 and 5.
 - [ ] Edition buttons preselect the edition on the join form.
 - [ ] Every form shows an error under each invalid field without moving the submit button, then a success state, also inside `<iframe sandbox="allow-scripts">` and with Enter.
@@ -42,7 +43,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Responsiveness
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
-- [ ] The header never wraps at 1440, 1024 or 768; below 1180px the links move into the menu.
+- [ ] The header never wraps at 1440, 1280, 1024 or 768; below 1280px the links move into the menu.
 - [ ] No horizontal scrolling at any width (`scrollWidth <= innerWidth` in a normal 390px window); the news strip scrolls inside itself on phones.
 - [ ] Split sections stack; the ring and diamond stay square and the figures are not cut off.
 - [ ] Touch targets are at least 40px.

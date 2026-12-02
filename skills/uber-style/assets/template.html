@@ -39,21 +39,21 @@
   --ink-field-text: oklch(0% 0 0);
   --signal: oklch(50% 0.13 155);         /* availability and success only */
   --danger: oklch(52% 0.2 27);
-  --tint: oklch(84% 0.06 230);           /* the one coloured panel per page */
+  --soft: oklch(97% 0 0);                /* light grey bands and the book-ahead panel */
   --shadow-card: 0 4px 16px oklch(0% 0 0 / 0.16);
   --shadow-overlay: 0 12px 40px oklch(0% 0 0 / 0.32);
 
   --font: "Albert Sans", system-ui, "Helvetica Neue", Arial, sans-serif;
-  --fs-display: clamp(2.5rem, 1.7rem + 2.6vw, 3.5rem);
-  --fs-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
   --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
-  --fs-h3: 1.25rem;
+  --fs-h3: 1.125rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
 
   --r-control: 8px;
   --r-card: 8px;
-  --r-media: 8px;
+  --r-media: 0px;                        /* pictures are square; only home pictures and cards round */
   --r-pill: 999px;
   --r-panel: 16px;
   --r-block: 32px;
@@ -84,7 +84,7 @@
   --ink-field-text: oklch(98% 0 0);
   --signal: oklch(76% 0.15 155);
   --danger: oklch(72% 0.17 25);
-  --tint: oklch(36% 0.06 230);
+  --soft: oklch(21% 0 0);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -101,7 +101,7 @@
     --ink-field-text: oklch(98% 0 0);
     --signal: oklch(76% 0.15 155);
     --danger: oklch(72% 0.17 25);
-    --tint: oklch(36% 0.06 230);
+    --soft: oklch(21% 0 0);
   }
 }
 /* Inside a black band every token flips, so components work unchanged on either colour */
@@ -145,10 +145,10 @@ button { cursor: pointer; }
 
 /* ---------- Type ---------- */
 .display, .h1, .h2 { font-weight: 700; text-wrap: balance; }
-.display { font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.03em; }
-.h1 { font-size: var(--fs-h1); line-height: 1.08; letter-spacing: -0.025em; }
-.h2 { font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.02em; }
-.h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+.display { font-size: var(--fs-display); line-height: 1.2; }
+.h1 { font-size: var(--fs-h1); line-height: 1.2; }
+.h2 { font-size: var(--fs-h2); line-height: 1.22; }
+.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.33; }
 .lead { font-size: 1.125rem; line-height: 1.55; }
 .muted { color: var(--text-muted); }
 .small { font-size: var(--fs-small); }
@@ -160,16 +160,35 @@ button { cursor: pointer; }
 .band.flush-top { padding-top: 0; }
 .band.flush-bottom { padding-bottom: 0; }
 .ink { background: var(--bg); color: var(--text); }
+.soft { --bg: var(--soft); --surface: var(--paper); --chip: var(--paper); }
 .seam { --from: var(--ink); --to: var(--paper); background: linear-gradient(var(--from) 50%, var(--to) 50%); }
 .seam.up { --from: var(--paper); --to: var(--ink); }
 .seam img { width: 100%; aspect-ratio: 32 / 9; object-fit: cover; border-radius: var(--r-block); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; margin-bottom: 32px; }
 .sec-head .tlink { white-space: nowrap; }
+.vline { width: 4px; height: clamp(48px, 7vw, 96px); margin: 0 auto clamp(40px, 5vw, 64px); background: var(--signal); }
+/* Cover: a full-bleed picture with the title on its lower left (about pages, mid-page feature bands) */
+.cover { position: relative; display: grid; align-items: end; min-height: clamp(380px, 52vw, 680px); overflow: hidden; }
+.cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, oklch(0% 0 0 / 0.72), oklch(0% 0 0 / 0) 66%); }
+.cover.mid::after { background: linear-gradient(to right, oklch(0% 0 0 / 0.78), oklch(0% 0 0 / 0.5) 45%, oklch(0% 0 0 / 0) 75%); }
+.cover > .wrap { position: relative; z-index: 1; padding-block: clamp(40px, 5vw, 64px); }
+.cover p { max-width: 520px; margin-top: 16px; }
+.cover .btn { margin-top: 28px; }
+.cover.mid { min-height: clamp(340px, 38vw, 520px); }
+/* Statement band: one centred line with two buttons */
+.statement { text-align: center; }
+.statement .h2 { max-width: 720px; margin-inline: auto; }
+.statement p { max-width: 600px; margin: 16px auto 0; }
+.statement .actions { justify-content: center; margin-top: 32px; }
+/* Closing band: a big question, a grey line, one text link */
+.closing .h1 { margin-bottom: 12px; }
+.closing .sub { font-size: 1.5rem; font-weight: 500; line-height: 1.33; color: var(--text-muted); margin-bottom: 32px; }
 
 /* ---------- Header: black bar, pill links ---------- */
 .top { position: sticky; top: 0; z-index: 30; }
 .top-in { width: min(1280px, 100% - 2 * var(--gutter)); margin-inline: auto; height: 64px; display: flex; align-items: center; gap: 4px; }
-.brand { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; margin-right: 20px; white-space: nowrap; }
+.brand { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.01em; text-decoration: none; margin-right: 20px; white-space: nowrap; }
 .nav { display: flex; gap: 4px; }
 .top-end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 #menu-open { display: none; }
@@ -202,6 +221,9 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .field::placeholder { color: color-mix(in oklch, var(--field-text) 58%, transparent); }
 .field:focus, .field:focus-visible { outline: none; border-color: var(--field-text); }
 .field[aria-invalid="true"] { border-color: var(--danger); }
+.field.dim { background: var(--surface); color: var(--text); }
+.field.dim::placeholder { color: var(--text-muted); }
+.field.dim:focus { border-color: var(--text); }
 .sel { position: relative; }
 .sel .field { padding-right: 44px; cursor: pointer; }
 .sel > .icon { position: absolute; right: 16px; top: 18px; pointer-events: none; color: var(--field-text); }
@@ -249,7 +271,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .svc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px 12px; min-height: 160px; padding: 16px; border-radius: var(--r-card); background: var(--surface); transition: background-color var(--dur-fast) var(--ease); }
 .svc:hover { background: var(--surface-2); }
-.svc h3 { font-size: 1.0625rem; font-weight: 600; }
+.svc h3 { font-size: 1rem; font-weight: 500; }
 .svc p { font-size: 0.8125rem; line-height: 1.45; margin-top: 6px; }
 .svc .pill { align-self: end; justify-self: start; margin-top: 12px; }
 .svc .pill::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
@@ -260,8 +282,8 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 24px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; position: relative; }
 .track::-webkit-scrollbar { display: none; }
 .track > * { scroll-snap-align: start; }
-.step img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 20px; }
-.step h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+.step > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 20px; }
+.step h3 { font-size: 1.125rem; font-weight: 500; margin-bottom: 8px; }
 .pager { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 32px; font-size: var(--fs-small); font-weight: 600; }
 .pager .pill { width: 52px; min-height: 52px; --chip: var(--accent); color: var(--accent-text); }
 .pager .pill:disabled { opacity: 0.45; cursor: default; }
@@ -269,16 +291,25 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 
 /* ---------- Columns, splits and picture cards ---------- */
 .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 36px; }
-.col img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 24px; }
+.col > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 24px; }
+/* Picture set to the right with a square on its lower left: white with a line icon (steps), grey with a spot drawing (more ways) */
+.pic { position: relative; padding: 0 0 32px 48px; margin-bottom: 20px; }
+.pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.pic .sq { position: absolute; left: 0; bottom: 0; width: 72px; height: 72px; display: grid; place-items: center; background: oklch(100% 0 0); color: oklch(0% 0 0); }
+.pic .sq .icon { width: 28px; height: 28px; }
+.pic.lg { padding: 0 0 40px 64px; }
+.pic .sq.grey { width: 96px; height: 96px; border-radius: var(--r-card); background: oklch(93% 0 0); }
+.pic .sq.grey svg { width: 72px; height: 72px; }
 .col h3 { margin-bottom: 12px; }
+.col .ico { width: 48px; height: 48px; margin-bottom: 16px; }
 .col p { margin-bottom: 20px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 96px; align-items: center; }
 .split img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-media); }
 .split .h2 { margin-bottom: 20px; }
 .split p + .actions, .split p + .btn, .split p + .pill { margin-top: 32px; }
 .pics2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-.pics2 img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-media); margin-bottom: 24px; }
-.pics2 h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+.pics2 img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 3px solid var(--signal); border-radius: 12px; margin-bottom: 24px; }
+.pics2 h3 { font-size: 1.125rem; font-weight: 500; margin-bottom: 8px; }
 .pics2 .btn { margin-top: 24px; }
 .orb { position: relative; max-width: 520px; padding-bottom: 56px; }
 .orb > img { width: 82%; margin-inline: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
@@ -291,15 +322,42 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .lcard { display: flex; align-items: center; gap: 24px; padding: 24px 24px 24px 28px; background: oklch(100% 0 0); color: oklch(0% 0 0); text-decoration: none; min-height: 140px; }
 .lcard .tile { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 20px; background: oklch(0% 0 0); color: oklch(100% 0 0); flex: none; }
 .lcard .tile .icon { width: 36px; height: 36px; }
-.lcard b { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.lcard b { display: block; font-size: 1.5rem; }
 .lcard > .icon { margin-left: auto; }
 .lcard:hover > .icon { transform: translateX(4px); }
 .lcard > .icon { transition: transform var(--dur-fast) var(--ease); }
 
+/* ---------- Link cards (thin frame, picture or icon, bold title, arrow) and big arrow rows ---------- */
+.links2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+.xcard { display: flex; align-items: center; gap: 24px; min-height: 144px; padding: 20px 28px 20px 20px; border: 1px solid var(--border); text-decoration: none; transition: border-color var(--dur-fast) var(--ease); }
+.xcard:hover { border-color: var(--text); }
+.xcard img, .xcard .spot { width: 104px; height: 104px; object-fit: cover; flex: none; }
+.xcard b { font-size: 1.25rem; line-height: 1.3; }
+.xcard > .icon, .go-rows .icon { margin-left: auto; transition: transform var(--dur-fast) var(--ease); }
+.xcard:hover > .icon, .go-rows a:hover .icon { transform: translateX(4px); }
+.go-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 64px; }
+.go-rows a { display: flex; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--text); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: var(--fs-small); color: var(--text-muted); }
+.crumbs li + li::before { content: ">"; margin-right: 8px; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.listblock { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 36px; }
+.listblock h3 { font-size: 1.5rem; font-weight: 700; }
+.linkcols { columns: 3; column-gap: 36px; }
+.linkcols li { margin-bottom: 12px; break-inside: avoid; }
+.linkcols a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 48px; }
+.topic { display: grid; place-items: center; align-content: center; gap: 8px; width: 108px; min-height: 104px; padding: 12px 8px; border: 0; border-radius: var(--r-card); background: var(--surface); font-size: 0.8125rem; font-weight: 500; line-height: 1.25; transition: background-color var(--dur-fast) var(--ease); }
+.topic:hover { background: var(--surface-2); }
+.topic[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.center-head { text-align: center; }
+.center-head .search { margin-inline: auto; }
+
 /* ---------- Sub-nav (section pages) ---------- */
 .subnav { background: var(--paper); border-bottom: 1px solid var(--border); }
 .subnav .top-in { gap: 24px; overflow-x: auto; scrollbar-width: none; position: relative; }
-.subnav b { font-size: 1.5rem; letter-spacing: -0.03em; margin-right: auto; white-space: nowrap; }
+.subnav b { font-size: 1.5rem; margin-right: auto; white-space: nowrap; }
+.subnav-toggle { display: none; }
 .subnav a { font-size: var(--fs-small); color: var(--text-muted); text-decoration: none; white-space: nowrap; }
 .subnav a:hover { color: var(--text); }
 
@@ -323,21 +381,13 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .faq-group + .faq-group { margin-top: 40px; }
 .faq-group > h2 { margin-bottom: 8px; }
 
-/* ---------- Plans ---------- */
-.seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: var(--r-pill); background: var(--chip); margin-bottom: 40px; }
-.seg .pill { --chip: transparent; min-height: 40px; padding: 0 18px; }
-.seg .pill[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 900px; }
-.plan { display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: var(--r-panel); background: var(--surface); }
-.plan .amount { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.plan .ticks { margin-block: 8px 16px; }
-.plan .btn { margin-top: auto; }
-.plan .btn.alt { background: var(--surface-2); }
-.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--text); color: var(--bg); font-size: 0.75rem; font-weight: 600; align-self: flex-start; }
+/* ---------- Membership line ---------- */
+.member { margin-block: 24px 32px; padding-block: 16px; border-block: 1px solid var(--border); font-size: 1.125rem; }
+.member b { font-weight: 700; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); display: inline-block; flex: none; }
 
-/* ---------- Coloured panel (plan ahead) ---------- */
-.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: var(--r-panel); background: var(--tint); }
+/* ---------- Grey panel (book ahead) ---------- */
+.panel { --surface: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: var(--r-panel); background: var(--soft); }
 .panel > div { padding: clamp(28px, 4vw, 40px); }
 .panel img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
 .panel .h2 { margin-bottom: 24px; }
@@ -345,7 +395,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 /* ---------- Booking ---------- */
 .book { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px 64px; align-items: start; }
 .book fieldset { margin-bottom: 40px; }
-.book legend { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 16px; padding: 0; }
+.book legend { font-size: 1.25rem; font-weight: 700; margin-bottom: 16px; padding: 0; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .opt { position: relative; }
 .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -384,26 +434,31 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .post-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .meta { font-size: 0.8125rem; color: var(--text-muted); }
 .article > * + * { margin-top: 20px; }
-.article h2 { font-size: 1.5rem; letter-spacing: -0.015em; margin-top: 40px; }
+.article h2 { font-size: 1.5rem; margin-top: 40px; }
+.post-head { text-align: center; }
+.post-head > * + * { margin-top: 16px; }
+.post-head .h1, .post-head .lead { max-width: 820px; margin-inline: auto; }
+.post-fig { margin-block: 40px; }
+.post-fig img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-media); }
 .article img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-media); margin-block: 32px; }
 .article .ticks { margin-top: 20px; }
-
-/* ---------- Big numbers ---------- */
-.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.nums b { display: block; font-size: clamp(2.5rem, 2rem + 2vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 12px; }
 
 /* ---------- Footer ---------- */
 .foot { padding-block: 64px 40px; }
 .foot .brand { display: inline-block; margin-bottom: 32px; }
-.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 32px; margin-block: 48px; }
-.foot-cols h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 20px; }
+.foot-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; margin-block: 48px; }
+.foot-cols h2 { font-size: 1.125rem; font-weight: 500; margin-bottom: 20px; }
 .foot-cols li { margin-bottom: 14px; }
 .foot-cols a { font-size: var(--fs-small); text-decoration: none; }
 .foot-cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot-news .f { margin-bottom: 12px; }
 .foot-news .field { min-height: 48px; }
-.foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 32px; font-size: 0.8125rem; color: var(--text-muted); }
+.foot-base { display: grid; gap: 24px; padding-top: 32px; font-size: 0.8125rem; color: var(--text-muted); }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .foot-base nav { display: flex; gap: 24px; }
+.foot-base .social { gap: 4px; }
+.social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-pill); color: var(--text); }
+.social a:hover { background: var(--surface); }
 .foot-base a { text-decoration: none; }
 
 /* ---------- Menu (phones and tablets) ---------- */
@@ -412,7 +467,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 .menu::backdrop { background: transparent; }
 .menu .top-in { justify-content: space-between; }
 .menu-links { display: grid; gap: 4px; padding: 24px var(--gutter) 40px; }
-.menu-links a { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; padding-block: 6px; }
+.menu-links a { font-size: 1.75rem; font-weight: 600; text-decoration: none; padding-block: 6px; }
 .menu .actions { padding: 0 var(--gutter); }
 
 /* ---------- Reveal and keyframes (content stays visible without JS; timed fallback) ---------- */
@@ -439,7 +494,27 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   .split .orb { margin-inline: auto; }
 }
 @media (max-width: 720px) {
-  .svc-grid, .posts, .cols3, .pics2, .cards2, .plans, .nums { grid-template-columns: minmax(0, 1fr); }
+  .svc-grid, .posts, .cols3, .pics2, .cards2, .links2, .go-rows, .listblock { grid-template-columns: minmax(0, 1fr); }
+  .linkcols { columns: 2; }
+  .xcard { min-height: 112px; gap: 16px; padding: 16px 20px 16px 16px; }
+  .xcard img, .xcard .spot { width: 80px; height: 80px; }
+  .closing .sub { font-size: 1.25rem; }
+  /* Home service cards shrink to tiles: drawing on top, title below, the whole tile is the link */
+  .svc-grid.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tiles .svc { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 6px; min-height: 0; padding: 12px 6px; text-align: center; }
+  .tiles .svc .spot { grid-column: 1; grid-row: 1; width: 56px; height: 56px; }
+  .tiles .svc > div { grid-row: 2; }
+  .tiles .svc h3 { font-size: 0.8125rem; }
+  .tiles .svc p { display: none; }
+  .tiles .svc .pill { position: absolute; inset: 0; min-height: 0; margin: 0; padding: 0; opacity: 0; }
+  .tiles .svc:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+  /* Sub-nav collapses to the section name with a chevron */
+  .subnav .top-in { flex-wrap: wrap; height: auto; min-height: 56px; gap: 0; overflow: visible; }
+  .subnav b, .subnav a { display: none; }
+  .subnav-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 56px; padding: 0; border: 0; background: none; font-size: 1.125rem; font-weight: 700; }
+  .subnav-toggle .icon { transition: transform var(--dur-base) var(--ease); }
+  .subnav.open a { display: block; width: 100%; padding-block: 12px; font-size: 1rem; color: var(--text); }
+  .subnav.open .subnav-toggle .icon { transform: rotate(180deg); }
   .track { grid-auto-columns: 86%; gap: 16px; }
   .seam img { aspect-ratio: 16 / 9; border-radius: 24px; }
   .ticks.two { columns: 1; }
@@ -450,8 +525,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   .lcard b { font-size: 1.25rem; }
   .brand { margin-right: auto; }
   .top .solid { padding: 0 14px; }
-  .float-card { position: static; margin-top: 32px; grid-column: 1 / -1; }
-  .mosaic img:nth-child(odd) { transform: none; }
+  .hero .mosaic { display: none; }
 }
 @media (max-width: 420px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
@@ -477,6 +551,12 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8 7 1.5-3h5L16 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
   <symbol id="s-spray" viewBox="0 0 64 64"><path d="M22 26h20l2 30H20Z" fill="#2d5bd7"/><path d="M22 26h20l2 30H32Z" fill="#1f44b0"/><path d="M24 14h18v12H24Z" fill="#f2c230"/><path d="M42 16h10v5H42Z" fill="#111"/><circle cx="57" cy="13" r="2" fill="#9cc8ee"/><circle cx="58" cy="21" r="2" fill="#9cc8ee"/><circle cx="61" cy="17" r="2" fill="#9cc8ee"/><path d="M30 34h6v10h-6Z" fill="#f3ecdf"/></symbol>
   <symbol id="s-bucket" viewBox="0 0 64 64"><path d="M12 26h40l-5 30H17Z" fill="#2e7d5b"/><path d="M32 26h20l-5 30H32Z" fill="#256a4c"/><ellipse cx="32" cy="26" rx="20" ry="5" fill="#9cc8ee"/><rect x="24" y="12" width="22" height="12" rx="3" fill="#f2c230" transform="rotate(-12 35 18)"/><path d="M12 26q20-26 40 0" fill="none" stroke="#111" stroke-width="3"/></symbol>
@@ -556,7 +636,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   <section class="band ink flush-top" aria-labelledby="explore-title">
     <div class="wrap">
       <div class="sec-head"><h2 class="h2" id="explore-title">Explore what we can do</h2><a class="tlink" href="#/services">All services</a></div>
-      <div class="svc-grid">
+      <div class="svc-grid tiles">
         <article class="svc"><div><h3>Regular clean</h3><p class="muted">Weekly or fortnightly, the same pro each time.</p></div><a class="pill solid" href="#/service?s=regular-clean">Details</a><svg class="spot" aria-hidden="true"><use href="#s-bucket"/></svg></article>
         <article class="svc"><div><h3>Deep clean</h3><p class="muted">Inside the oven, behind the sofa, top to bottom.</p></div><a class="pill solid" href="#/service?s=deep-clean">Details</a><svg class="spot" aria-hidden="true"><use href="#s-spray"/></svg></article>
         <article class="svc"><div><h3>Handy hour</h3><p class="muted">One pro, one hour, your list of small fixes.</p></div><a class="pill solid" href="#/service?s=handy-hour">Details</a><svg class="spot" aria-hidden="true"><use href="#s-wrench"/></svg></article>
@@ -569,12 +649,13 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 
   <section class="band ink flush-top" aria-labelledby="how-title">
     <div class="wrap">
+      <div class="vline" role="presentation"></div>
       <h2 class="h2 sec-head" id="how-title">How booking works</h2>
       <div class="track" id="steps" tabindex="0" aria-label="Steps">
-        <article class="step"><img src="illustrations/plan.svg" alt="A hand picking a day in a booking app" width="800" height="600"><h3>Tell us the job</h3><p class="muted">Add your address and what needs doing. You see the price before you book.</p></article>
-        <article class="step"><img src="illustrations/clean.svg" alt="A tidy living room in afternoon light" width="800" height="600"><h3>Pick a two-hour window</h3><p class="muted">Choose a day and a window that suits you, from today up to 60 days ahead.</p></article>
-        <article class="step"><img src="illustrations/pro.svg" alt="Portrait of a smiling pro in a cap" width="800" height="600"><h3>Meet your pro</h3><p class="muted">You get their name and photo the evening before, and a text when they are on the way.</p></article>
-        <article class="step"><img src="illustrations/build.svg" alt="A finished bookshelf next to an empty box" width="800" height="600"><h3>Pay when it is done</h3><p class="muted">Check the work together, then pay by card. Not right? We come back for free.</p></article>
+        <article class="step"><div class="pic"><img src="illustrations/plan.svg" alt="A hand picking a day in a booking app" width="800" height="600"><span class="sq"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span></div><h3>Tell us the job</h3><p class="muted">Add your address and what needs doing. You see the price before you book.</p></article>
+        <article class="step"><div class="pic"><img src="illustrations/clean.svg" alt="A tidy living room in afternoon light" width="800" height="600"><span class="sq"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg></span></div><h3>Pick a two-hour window</h3><p class="muted">Choose a day and a window that suits you, from today up to 60 days ahead.</p></article>
+        <article class="step"><div class="pic"><img src="illustrations/pro.svg" alt="Portrait of a smiling pro in a cap" width="800" height="600"><span class="sq"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span></div><h3>Meet your pro</h3><p class="muted">You get their name and photo the evening before, and a text when they are on the way.</p></article>
+        <article class="step"><div class="pic"><img src="illustrations/build.svg" alt="A finished bookshelf next to an empty box" width="800" height="600"><span class="sq"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span></div><h3>Pay when it is done</h3><p class="muted">Check the work together, then pay by card. Not right? We come back for free.</p></article>
       </div>
       <div class="pager" data-pager="steps"><span class="count" aria-live="polite">1/2</span><button class="pill round" type="button" data-dir="-1" aria-label="Previous step"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="pill round" type="button" data-dir="1" aria-label="Next step"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
     </div>
@@ -582,11 +663,12 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 
   <section class="band ink flush-top" aria-labelledby="more-title">
     <div class="wrap">
+      <div class="vline" role="presentation"></div>
       <h2 class="h2 sec-head" id="more-title">More ways to use Tendwell</h2>
       <div class="cols3">
-        <article class="col reveal"><img src="illustrations/move.svg" alt="Boxes being loaded into a van outside a house" width="800" height="600"><h3 class="h3">Moving day, handled</h3><p class="muted">Two pros and a van for as many hours as you need. Book up to 60 days ahead.</p><a class="tlink" href="#/service?s=moving">Plan a move</a></article>
-        <article class="col reveal"><img src="illustrations/garden.svg" alt="A gardener trimming a hedge on a sunny day" width="800" height="600"><h3 class="h3">Garden ready by Saturday</h3><p class="muted">Hedges cut, lawn mowed and clippings gone, usually in one visit.</p><a class="tlink" href="#/service?s=garden">Book a tidy</a></article>
-        <article class="col reveal"><img src="illustrations/fix.svg" alt="A pro fixing the pipe under a sink" width="800" height="600"><h3 class="h3">The fix-it list</h3><p class="muted">Dripping taps, sticky doors, a shelf that never went up. One hour clears most lists.</p><a class="tlink" href="#/service?s=handy-hour">See the handy hour</a></article>
+        <article class="col reveal"><div class="pic lg"><img src="illustrations/move.svg" alt="Boxes being loaded into a van outside a house" width="800" height="600"><span class="sq grey"><svg aria-hidden="true"><use href="#s-boxes"/></svg></span></div><h3 class="h3">Moving day, handled</h3><p class="muted">Two pros and a van for as many hours as you need. Book up to 60 days ahead.</p><a class="tlink" href="#/service?s=moving">Plan a move</a></article>
+        <article class="col reveal"><div class="pic lg"><img src="illustrations/garden.svg" alt="A gardener trimming a hedge on a sunny day" width="800" height="600"><span class="sq grey"><svg aria-hidden="true"><use href="#s-plant"/></svg></span></div><h3 class="h3">Garden ready by Saturday</h3><p class="muted">Hedges cut, lawn mowed and clippings gone, usually in one visit.</p><a class="tlink" href="#/service?s=garden">Book a tidy</a></article>
+        <article class="col reveal"><div class="pic lg"><img src="illustrations/fix.svg" alt="A pro fixing the pipe under a sink" width="800" height="600"><span class="sq grey"><svg aria-hidden="true"><use href="#s-wrench"/></svg></span></div><h3 class="h3">The fix-it list</h3><p class="muted">Dripping taps, sticky doors, a shelf that never went up. One hour clears most lists.</p><a class="tlink" href="#/service?s=handy-hour">See the handy hour</a></article>
       </div>
     </div>
   </section>
@@ -666,15 +748,18 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       <img src="illustrations/fix.svg" alt="A pro fixing a pipe under a sink" width="800" height="600">
     </div>
   </section>
+  <section class="band" aria-label="Next steps">
+    <div class="wrap go-rows"><a href="#/book">Book a visit<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#/join">Join as a pro<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </section>
 </div>
 
 <!-- ===================== SERVICE (one page, filled from SERVICES by ?s=) ===================== -->
 <div data-view="service">
-  <nav class="subnav" aria-label="On this page"><div class="top-in"><b data-s="name">Deep clean</b><a href="#s-top">Overview</a><a href="#s-inc">What's included</a><a href="#s-prices">Prices</a><a href="#s-faq">Questions</a></div></nav>
+  <nav class="subnav" aria-label="On this page"><div class="top-in"><b data-s="name">Deep clean</b><button class="subnav-toggle" type="button" aria-expanded="false"><span data-s="name">Deep clean</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><a href="#s-top">Overview</a><a href="#s-inc">What's included</a><a href="#s-prices">Prices</a><a href="#s-faq">Questions</a></div></nav>
   <section class="band hero" id="s-top" aria-labelledby="s-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Northside, Riverbend and Old Port <a class="tlink" href="#/about?at=areas">Change area</a></p>
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li aria-current="page" data-s="name">Deep clean</li></ol>
         <h1 class="h1" id="s-title" data-s="name">Deep clean</h1>
         <p class="lead" data-s="line" style="margin-bottom:28px">Inside the oven, behind the sofa, top to bottom.</p>
         <form data-form="quote" novalidate>
@@ -689,7 +774,10 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       <div class="hero-art"><img data-s="img" src="illustrations/clean.svg" alt="A cleaner mopping a sunny living room" width="800" height="600"></div>
     </div>
   </section>
-  <section class="band flush-top" id="s-inc" aria-labelledby="inc-title">
+  <section class="band ink statement" aria-labelledby="st-title">
+    <div class="wrap"><h2 class="h2" id="st-title">One visit, done properly</h2><p class="muted">Your pro arrives with the tools, works through the list with you and checks every item before leaving.</p><div class="actions"><a class="btn" href="#/book?s=deep-clean" data-s="book">Book this service</a><a class="btn alt" href="#/pricing">Compare prices</a></div></div>
+  </section>
+  <section class="band" id="s-inc" aria-labelledby="inc-title">
     <div class="wrap"><h2 class="h2 sec-head" id="inc-title">What's included</h2><ul class="ticks two" data-s="inc"><li>Kitchen: inside the oven, fridge and cupboards</li><li>Bathroom: descaled, grout scrubbed</li><li>Every room: skirting, doors, switches and behind furniture</li><li>Windows on the inside, sills and frames</li></ul></div>
   </section>
   <section class="band flush-top" id="s-prices" aria-labelledby="prices-title">
@@ -729,13 +817,23 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 <!-- ===================== PRICING ===================== -->
 <div data-view="pricing">
   <section class="band ink" aria-labelledby="pr-title">
+    <div class="wrap split">
+      <div>
+        <h1 class="h1" id="pr-title">Know the price before we knock</h1>
+        <p class="lead muted" style="margin-top:16px">Pay per visit at the listed price, or join Tendwell Plus for member prices on everything. No call-out fees, no surprises at the door.</p>
+        <p class="member"><b>Tendwell Plus</b> · $12 a month, cancel any time</p>
+        <div class="actions"><a class="btn" href="#/book?plan=plus">Join Plus and book</a><a class="tlink" href="#/services">Browse services</a></div>
+      </div>
+      <img src="illustrations/plan.svg" alt="A phone showing a booked visit in a calendar" width="800" height="600">
+    </div>
+  </section>
+  <section class="band ink flush-top" aria-labelledby="perks-title">
     <div class="wrap">
-      <h1 class="h1" id="pr-title">Know the price before we knock</h1>
-      <p class="lead muted" style="margin-block:16px 32px;max-width:560px">Pay per visit, or join Plus for member prices on everything. No call-out fees, no surprises at the door.</p>
-      <div class="seg" role="group" aria-label="Billing"><button class="pill" type="button" data-bill="month" aria-pressed="true">Monthly</button><button class="pill" type="button" data-bill="year" aria-pressed="false">Yearly, 2 months free</button></div>
-      <div class="plans">
-        <article class="plan"><h2 class="h3">Pay per visit</h2><p class="amount">$0</p><p class="muted">No membership. Prices as listed.</p><ul class="ticks"><li>Prices set before you book</li><li>Free to change up to 24 hours before</li><li>Pay by card after the visit</li></ul><a class="btn alt" href="#/services">Browse services</a></article>
-        <article class="plan"><span class="tag">Most booked</span><h2 class="h3">Tendwell Plus</h2><p class="amount" data-plan-price>$12</p><p class="muted" data-plan-note>per month, cancel any time</p><ul class="ticks"><li>15% off every visit</li><li>First pick of weekend slots</li><li>Free re-do within 48 hours</li></ul><a class="btn" href="#/book?plan=plus">Join and book</a></article>
+      <h2 class="h2 sec-head" id="perks-title">What Plus gives you</h2>
+      <div class="cols3">
+        <article class="col reveal"><svg class="ico" aria-hidden="true"><use href="#s-bucket"/></svg><h3 class="h3">15% off every visit</h3><p class="muted">Member prices show next to every service, in the list below and when you book.</p></article>
+        <article class="col reveal"><svg class="ico" aria-hidden="true"><use href="#s-screen"/></svg><h3 class="h3">First pick of weekend slots</h3><p class="muted">Saturday and Sunday windows open to members two days before everyone else.</p></article>
+        <article class="col reveal"><svg class="ico" aria-hidden="true"><use href="#s-wrench"/></svg><h3 class="h3">Free re-do within 48 hours</h3><p class="muted">Tell us something is not right and a pro comes back at no cost, usually the next day.</p></article>
       </div>
     </div>
   </section>
@@ -811,14 +909,14 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 
 <!-- ===================== WORK WITH US ===================== -->
 <div data-view="join">
-  <nav class="subnav" aria-label="On this page"><div class="top-in"><b>Work with us</b><a href="#j-why">Why Tendwell</a><a href="#j-req">Requirements</a><a href="#j-roles">Open areas</a><a href="#j-faq">Questions</a></div></nav>
-  <section class="band ink hero" aria-labelledby="join-title">
+  <nav class="subnav" aria-label="On this page"><div class="top-in"><b>Work with us</b><button class="subnav-toggle" type="button" aria-expanded="false">Work with us<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><a href="#j-why">Why Tendwell</a><a href="#j-req">Requirements</a><a href="#j-roles">Open areas</a><a href="#j-faq">Questions</a></div></nav>
+  <section class="band ink hero" id="j-top" aria-labelledby="join-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 class="display" id="join-title">Your trade, your hours, our bookings</h1>
         <p class="lead" style="margin-bottom:28px">Earn on your own schedule.</p>
         <form data-form="signup" novalidate>
-          <div class="f"><label for="j-phone">Phone number</label><input class="field" id="j-phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000" required pattern="[0-9 +\(\)\-]{7,}" aria-describedby="j-phone-err"><p class="err" id="j-phone-err"></p></div>
+          <div class="f"><label for="j-phone">Phone number</label><input class="field dim" id="j-phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000" required pattern="[0-9 +\(\)\-]{7,}" aria-describedby="j-phone-err"><p class="err" id="j-phone-err"></p></div>
           <div class="actions"><button class="btn" type="submit">Get started</button><a class="tlink" href="#/help?at=contact">Already with us? Get in touch</a></div>
           <p class="tiny muted" style="margin-top:20px">We will text you a link to finish your application. Message rates may apply.</p>
         </form>
@@ -862,10 +960,11 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       </div>
     </div>
   </section>
-  <section class="band ink" aria-labelledby="start-title">
+  <section class="band soft" aria-labelledby="start-title">
     <div class="wrap">
       <h2 class="h2 sec-head" id="start-title">How to start</h2>
-      <ol class="nums"><li class="reveal"><b>1</b><h3 class="h3">Apply in ten minutes</h3><p class="muted">Your trade, your areas, your experience.</p></li><li class="reveal"><b>2</b><h3 class="h3">A short call</h3><p class="muted">Twenty minutes with someone from our team.</p></li><li class="reveal"><b>3</b><h3 class="h3">Your first job</h3><p class="muted">Shadow an experienced pro, then go solo.</p></li></ol>
+      <ol class="cols3"><li class="col"><h3 class="h3">1. Apply in ten minutes</h3><p class="muted">Your trade, your areas, your experience. Have your ID and one reference ready.</p></li><li class="col"><h3 class="h3">2. A short call</h3><p class="muted">Twenty minutes with someone from our team about the jobs you like and the hours you want.</p></li><li class="col"><h3 class="h3">3. Your first job</h3><p class="muted">Shadow an experienced pro for a day, then take bookings on your own.</p></li></ol>
+      <p style="margin-top:8px"><a class="tlink" href="#j-top">Start your application</a></p>
     </div>
   </section>
   <section class="band" id="j-faq" aria-labelledby="jfaq-title">
@@ -876,31 +975,55 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       <details><summary>Am I insured on the job?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><div>Yes. Every booking carries liability cover for accidental damage, at no cost to you.</div></details>
     </div>
   </section>
+  <section class="band soft closing" aria-labelledby="jend-title">
+    <div class="wrap"><h2 class="h1" id="jend-title">Ready to take bookings?</h2><p class="sub">Applications take about ten minutes.</p><a class="tlink" href="#j-top">Apply now</a></div>
+  </section>
 </div>
 
 <!-- ===================== ABOUT ===================== -->
 <div data-view="about">
-  <section class="band ink" aria-labelledby="about-title">
-    <div class="wrap"><h1 class="display" id="about-title" style="max-width:860px">We started with one van and a long list of small jobs</h1><p class="lead muted" style="margin-top:24px;max-width:620px">Tendwell began in 2019 when two neighbours kept being asked to help with the same things: a leaking tap, a wardrobe in pieces, a flat to clean before the deposit came back.</p></div>
+  <section class="cover ink" aria-labelledby="about-title">
+    <img src="illustrations/street.svg" alt="" width="1600" height="480" fetchpriority="high">
+    <div class="wrap"><h1 class="display" id="about-title">About us</h1></div>
   </section>
-  <div class="seam" role="presentation"><div class="wrap"><img src="illustrations/street.svg" alt="" width="1600" height="480"></div></div>
-  <section class="band" aria-labelledby="values-title">
+  <section class="band" aria-labelledby="story-title">
+    <div class="wrap"><h2 class="h2" id="story-title" style="max-width:760px">We started with one van and a long list of small jobs</h2><p style="margin-top:20px;max-width:760px">Tendwell began in 2019 when two neighbours kept being asked to help with the same things: a leaking tap, a wardrobe in pieces, a flat to clean before the deposit came back. Today 240 pros cover nine neighbourhoods, and the list is still mostly small jobs.</p></div>
+  </section>
+  <section class="cover ink mid" aria-labelledby="note-title">
+    <img src="illustrations/rooms.svg" alt="" width="1600" height="480">
+    <div class="wrap"><h2 class="h1" id="note-title">A note from our founders</h2><p>Why we still answer the phone ourselves, and the three things we will never charge you for.</p><a class="btn" href="#/post">Read the note</a></div>
+  </section>
+  <section class="band" aria-labelledby="door-title">
+    <div class="wrap split reveal"><img src="illustrations/plan.svg" alt="A phone showing a booked visit in a calendar" width="800" height="600"><div><h2 class="h2" id="door-title">Prices before the door</h2><p>If the job turns out bigger, we ask before doing more. You never sign off on a surprise, and you pay only after you have checked the work.</p><p style="margin-top:24px"><a class="tlink" href="#/pricing">See how pricing works</a></p></div></div>
+  </section>
+  <section class="band flush-top" aria-labelledby="fair-title">
+    <div class="wrap split reveal"><div><h2 class="h2" id="fair-title">Pros paid fairly</h2><p>Pros keep every tip and earn above the local living wage on every booking. Regular customers get the same pro wherever we can, because trust takes more than one visit.</p><p style="margin-top:24px"><a class="tlink" href="#/join">Work with us</a></p></div><img src="illustrations/pro.svg" alt="A pro in a blue work jacket" width="800" height="600"></div>
+  </section>
+  <section class="band flush-top" aria-labelledby="latest-title">
     <div class="wrap">
-      <h2 class="h2 sec-head" id="values-title">What we hold on to</h2>
-      <div class="cols3"><article class="col"><h3 class="h3">Prices before the door</h3><p class="muted">If the job turns out bigger, we ask before doing more. You never sign off on a surprise.</p></article><article class="col"><h3 class="h3">The same faces</h3><p class="muted">Regular customers get the same pro wherever we can, because trust takes more than one visit.</p></article><article class="col"><h3 class="h3">Pros paid fairly</h3><p class="muted">Pros keep their tips and earn above the local living wage on every booking.</p></article></div>
+      <h2 class="h2 sec-head" id="latest-title">Keep up with us</h2>
+      <div class="cols3"><article class="col"><svg class="ico" aria-hidden="true"><use href="#s-screen"/></svg><h3 class="h3">Journal</h3><p class="muted">Seasonal checklists and notes from our pros.</p><a class="tlink" href="#/journal">Read the journal</a></article><article class="col"><svg class="ico" aria-hidden="true"><use href="#s-boxes"/></svg><h3 class="h3">Open areas</h3><p class="muted">Where we are hiring and which trades we need.</p><a class="tlink" href="#/join?at=j-roles">See open areas</a></article><article class="col"><svg class="ico" aria-hidden="true"><use href="#s-wrench"/></svg><h3 class="h3">Help centre</h3><p class="muted">Bookings, payments and safety, answered.</p><a class="tlink" href="#/help">Get help</a></article></div>
     </div>
-  </section>
-  <section class="band flush-top" aria-labelledby="nums-title">
-    <div class="wrap"><h2 class="sr-only" id="nums-title">Tendwell in numbers</h2><div class="nums"><p><b>2019</b><span class="muted">First van on the road</span></p><p><b>9</b><span class="muted">Neighbourhoods covered</span></p><p><b>240</b><span class="muted">Pros on the team</span></p></div></div>
   </section>
   <section class="band flush-top" id="areas" aria-labelledby="areas-title">
     <div class="wrap">
-      <h2 class="h2" id="areas-title" style="margin-bottom:24px">Where we work</h2>
-      <ul class="chips"><li class="pill">Northside</li><li class="pill">Riverbend</li><li class="pill">Old Port</li><li class="pill">Millfield</li><li class="pill">Harbour Hill</li><li class="pill">Eastgate</li><li class="pill">Linden Park</li><li class="pill">Southbank</li><li class="pill">Westcroft</li></ul>
-      <p class="muted" style="margin-top:20px">Not on the list? <a class="tlink" href="#/help?at=contact">Tell us where you are</a> and we will let you know when we arrive.</p>
+      <h2 class="h2 sec-head" id="areas-title">Where we work</h2>
+      <div class="listblock"><h3>Neighbourhoods</h3><ul class="linkcols"><li><a href="#/services">Northside</a></li><li><a href="#/services">Riverbend</a></li><li><a href="#/services">Old Port</a></li><li><a href="#/services">Millfield</a></li><li><a href="#/services">Harbour Hill</a></li><li><a href="#/services">Eastgate</a></li><li><a href="#/services">Linden Park</a></li><li><a href="#/services">Southbank</a></li><li><a href="#/services">Westcroft</a></li></ul></div>
+      <p class="muted" style="margin-top:24px">Not on the list? <a class="tlink" href="#/help?at=contact">Tell us where you are</a> and we will let you know when we arrive.</p>
     </div>
   </section>
-  <section class="band ink" aria-labelledby="about-cta">
+  <section class="band flush-top" aria-labelledby="more-about-title">
+    <div class="wrap">
+      <h2 class="h2 sec-head" id="more-about-title">More from Tendwell</h2>
+      <div class="links2">
+        <a class="xcard" href="#/join"><img src="illustrations/pro.svg" alt="" width="800" height="600"><b>Working with us</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="xcard" href="#/pricing"><img src="illustrations/plan.svg" alt="" width="800" height="600"><b>Prices and Plus</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="xcard" href="#/help"><svg class="spot" aria-hidden="true"><use href="#s-bucket"/></svg><b>Safety and trust</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="xcard" href="#/legal"><svg class="spot" aria-hidden="true"><use href="#s-flatpack"/></svg><b>Privacy and terms</b><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="band soft" aria-labelledby="about-cta">
     <div class="wrap split"><div><h2 class="h2" id="about-cta">Need a hand this week?</h2><p>Most jobs can be booked for tomorrow.</p><div class="actions" style="margin-top:32px"><a class="btn" href="#/book">Book a visit</a><a class="tlink" href="#/join">Work with us</a></div></div><img src="illustrations/move.svg" alt="A mover carrying a box to a van" width="800" height="600"></div>
   </section>
 </div>
@@ -909,13 +1032,15 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 <div data-view="help">
   <section class="band" aria-labelledby="help-title">
     <div class="wrap">
-      <h1 class="h1" id="help-title">How can we help?</h1>
+      <div class="center-head"><h1 class="h1" id="help-title">How can we help?</h1>
+      <p class="muted" style="margin:12px auto 0;max-width:560px">Search the answers, pick a topic or send us a message. A person replies within the hour.</p>
       <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="faq-q">Search answers</label><input class="field" type="search" id="faq-q" placeholder="Search answers" autocomplete="off"></div>
-      <div class="chips" role="group" aria-label="Topics" style="margin-bottom:40px">
-        <button class="pill chip" type="button" data-topic="all" aria-pressed="true">All topics</button>
-        <button class="pill chip" type="button" data-topic="bookings" aria-pressed="false">Bookings</button>
-        <button class="pill chip" type="button" data-topic="payments" aria-pressed="false">Payments</button>
-        <button class="pill chip" type="button" data-topic="safety" aria-pressed="false">Safety</button>
+      </div>
+      <div class="topics" role="group" aria-label="Topics">
+        <button class="topic" type="button" data-topic="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>All topics</button>
+        <button class="topic" type="button" data-topic="bookings" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Bookings</button>
+        <button class="topic" type="button" data-topic="payments" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Payments</button>
+        <button class="topic" type="button" data-topic="safety" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Safety</button>
       </div>
       <div class="faq">
         <div class="faq-group" data-faq-group="bookings"><h2 class="h3">Bookings</h2>
@@ -991,12 +1116,14 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
 <!-- ===================== POST ===================== -->
 <div data-view="post">
   <article class="band">
-    <div class="narrow article">
+    <header class="wrap post-head">
       <a class="tlink small" href="#/journal">Journal</a>
       <p class="meta">Cleaning · 12 Nov 2026 · 4 min read</p>
       <h1 class="h1">The twenty-minute reset our cleaners swear by</h1>
       <p class="lead muted">Five rooms, one timer, and the order that stops you cleaning the same surface twice.</p>
-      <img src="illustrations/clean.svg" alt="A cleaner mopping a sunny living room" width="800" height="600">
+    </header>
+    <figure class="wrap post-fig"><img src="illustrations/clean.svg" alt="A cleaner mopping a sunny living room" width="800" height="600"></figure>
+    <div class="narrow article">
       <p>Ask any of our cleaners how they get a flat back in shape between deep cleans and you will hear the same thing: work top to bottom, dry to wet, and never go back into a room you have finished.</p>
       <h2>Start with the bin bag</h2>
       <p>Walk the whole home once with a bag and a basket. Rubbish in the bag, things in the wrong room in the basket. Do not stop to put anything away yet.</p>
@@ -1050,19 +1177,23 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       <nav aria-labelledby="f3"><h2 id="f3">Plans</h2><ul><li><a href="#/pricing">Pricing</a></li><li><a href="#/pricing">Tendwell Plus</a></li><li><a href="#/help?at=contact">Landlords</a></li></ul></nav>
       <nav aria-labelledby="f4"><h2 id="f4">Help</h2><ul><li><a href="#/help">Help centre</a></li><li><a href="#/help?at=manage">Manage a booking</a></li><li><a href="#/help?at=contact">Contact</a></li></ul></nav>
       <div class="foot-news">
-        <h2 class="h3" style="margin-bottom:8px">Small fixes, once a month</h2>
-        <p class="muted small" style="margin-bottom:16px">Seasonal checklists and member offers. No spam.</p>
+        <h2 id="f5">Small fixes, monthly</h2>
         <form data-form="newsletter" novalidate>
           <div class="f"><label class="sr-only" for="n-email">Email</label><input class="field" id="n-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="n-email-err"><p class="err" id="n-email-err"></p></div>
-          <button class="pill solid lg" type="submit">Subscribe</button>
+          <button class="pill solid" type="submit">Subscribe</button>
         </form>
         <p class="small" data-success="newsletter" hidden><span class="dot" aria-hidden="true"></span> You are on the list. The next issue arrives on the first of the month.</p>
       </div>
     </div>
     <div class="foot-base">
-      <div class="chips"><span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English</span><a class="pill" href="#/about?at=areas"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Northside</a></div>
-      <nav aria-label="Legal"><a href="#/legal">Privacy</a><a href="#/legal">Terms</a><a href="#/help?at=contact">Accessibility</a></nav>
-      <p>© 2026 Tendwell. A fictional company.</p>
+      <div class="foot-row">
+        <nav class="social" aria-label="Follow us"><a href="#/journal" aria-label="Videos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a><a href="#/journal" aria-label="Photos"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></a><a href="#/help" aria-label="Community"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a><a href="#/help?at=contact" aria-label="Email us"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></nav>
+        <div class="chips"><span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English</span><a class="pill" href="#/about?at=areas"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Northside</a></div>
+      </div>
+      <div class="foot-row">
+        <p>© 2026 Tendwell. A fictional company.</p>
+        <nav aria-label="Legal"><a href="#/legal">Privacy</a><a href="#/legal">Terms</a><a href="#/help?at=contact">Accessibility</a></nav>
+      </div>
     </div>
   </div>
 </footer>
@@ -1092,9 +1223,11 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  // A script error must never blank the page: without the js class every view shows in order
+  try {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const one = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
   const money = (n) => "$" + n;
   const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
 
@@ -1106,13 +1239,13 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   };
 
   /* ---------- Theme: light by default following the system setting, dark behind the toggle ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colors" : "Switch to dark colors");
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const savedTheme = store.get("tendwell-theme");
   applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : currentTheme());
@@ -1141,14 +1274,14 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     const s = SERVICES[id];
     return `<article class="svc"><div><h3>${s.name}</h3><p class="muted">${s.line}</p><p class="price">From ${money(fromPrice(s))}</p></div><a class="pill solid" href="#/service?s=${id}">Details</a><svg class="spot" aria-hidden="true"><use href="#${s.spot}"/></svg></article>`;
   };
-  $$("[data-service-options]").forEach((select) => {
+  all("[data-service-options]").forEach((select) => {
     select.innerHTML = `<option value="">What needs doing?</option>` + Object.entries(SERVICES).map(([id, s]) => `<option value="${id}">${s.name}</option>`).join("");
   });
-  $("#price-list").insertAdjacentHTML("beforeend", Object.entries(SERVICES).map(([id, s]) =>
+  one("#price-list").insertAdjacentHTML("beforeend", Object.entries(SERVICES).map(([id, s]) =>
     `<a href="#/service?s=${id}" style="text-decoration:none"><span>${s.name}</span><span class="num hide-xs">${money(fromPrice(s))}</span><span class="num">${money(Math.round(fromPrice(s) * PLUS))}</span></a>`).join(""));
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = {
     home: "Tendwell: home help, booked in minutes",
     services: "Services · Tendwell",
@@ -1176,7 +1309,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     current.classList.add("is-active");
     document.title = titles[name];
     const section = { service: "services", post: "journal" }[name] || name;
-    $$(".nav a, .top-end a.pill:not(.solid)").forEach((a) => {
+    all(".nav a, .top-end a.pill:not(.solid)").forEach((a) => {
       if (parse(a.getAttribute("href")).view === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (name === "services") filterServices(route.params.get("cat") || "all");
@@ -1210,28 +1343,28 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Menu (phones and tablets) ---------- */
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
 
   /* ---------- Reveal (content stays visible without JS; timed fallback) ---------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  function observeReveals(scope) { $$(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
+  function observeReveals(scope) { all(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
 
   /* ---------- Steps carousel: scroll-snap track (works without JS), counter and round arrows ---------- */
   const stepsPager = (() => {
-    const track = $("#steps");
-    const pager = $("[data-pager='steps']");
-    const [prev, next] = $$("button", pager);
+    const track = one("#steps");
+    const pager = one("[data-pager='steps']");
+    const [prev, next] = all("button", pager);
     const pages = () => Math.ceil(track.children.length / Math.max(1, Math.round(track.clientWidth / (track.children[0].offsetWidth || 1)) || 1));
     function update() {
       const n = pages();
       const end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
       const p = end ? n : Math.min(n, Math.round(track.scrollLeft / (track.clientWidth || 1)) + 1);
-      $(".count", pager).textContent = `${p}/${n}`;
+      one(".count", pager).textContent = `${p}/${n}`;
       prev.disabled = p <= 1;
       next.disabled = p >= n;
     }
@@ -1245,7 +1378,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   })();
 
   /* ---------- "Use my location": a real site asks the browser for the position; here it fills a label ---------- */
-  $$("[data-locate]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-locate]").forEach((b) => b.addEventListener("click", () => {
     const field = document.getElementById(b.dataset.locate);
     field.value = "Current location";
     field.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1253,28 +1386,28 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
   }));
 
   /* ---------- Services list: search and category chips ---------- */
-  const svcList = $("#svc-list");
+  const svcList = one("#svc-list");
   svcList.innerHTML = Object.keys(SERVICES).map(svcCard).join("");
   const svcCards = [...svcList.children].map((el, i) => ({ el, id: Object.keys(SERVICES)[i] }));
   let svcCat = "all";
   function renderServices() {
-    const q = $("#svc-q").value.trim().toLowerCase();
+    const q = one("#svc-q").value.trim().toLowerCase();
     let shown = 0;
     svcCards.forEach(({ el, id }) => {
       const s = SERVICES[id];
       el.hidden = (svcCat !== "all" && s.cat !== svcCat) || (q && !`${s.name} ${s.line} ${s.inc.join(" ")}`.toLowerCase().includes(q));
       if (!el.hidden) shown += 1;
     });
-    $("[data-svc-count]").textContent = `${shown} ${shown === 1 ? "service" : "services"}`;
-    $("[data-empty='svc']").hidden = shown > 0;
+    one("[data-svc-count]").textContent = `${shown} ${shown === 1 ? "service" : "services"}`;
+    one("[data-empty='svc']").hidden = shown > 0;
   }
   function filterServices(cat) {
-    svcCat = $$("[data-cat-filter]").some((c) => c.dataset.catFilter === cat) ? cat : "all";
-    $$("[data-cat-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.catFilter === svcCat)));
+    svcCat = all("[data-cat-filter]").some((c) => c.dataset.catFilter === cat) ? cat : "all";
+    all("[data-cat-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.catFilter === svcCat)));
     renderServices();
   }
-  $$("[data-cat-filter]").forEach((chip) => chip.addEventListener("click", () => filterServices(chip.dataset.catFilter)));
-  $("#svc-q").addEventListener("input", renderServices);
+  all("[data-cat-filter]").forEach((chip) => chip.addEventListener("click", () => filterServices(chip.dataset.catFilter)));
+  one("#svc-q").addEventListener("input", renderServices);
 
   /* ---------- Service page: filled from SERVICES by ?s= ---------- */
   let serviceId = "deep-clean";
@@ -1282,85 +1415,78 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     serviceId = SERVICES[id] ? id : "deep-clean";
     const s = SERVICES[serviceId];
     const view = views.get("service");
-    $$("[data-s='name']", view).forEach((el) => { el.textContent = s.name; });
-    $("[data-s='line']", view).textContent = s.line;
-    $("[data-s='from']", view).textContent = money(fromPrice(s));
-    $("[data-s='hours']", view).textContent = s.hours;
-    const img = $("[data-s='img']", view);
+    all("[data-s='name']", view).forEach((el) => { el.textContent = s.name; });
+    one("[data-s='book']", view).setAttribute("href", `#/book?s=${serviceId}`);
+    one("[data-s='line']", view).textContent = s.line;
+    one("[data-s='from']", view).textContent = money(fromPrice(s));
+    one("[data-s='hours']", view).textContent = s.hours;
+    const img = one("[data-s='img']", view);
     img.src = IMAGES[s.img];
     img.alt = ALTS[s.img];
-    $("[data-s='inc']", view).innerHTML = s.inc.map((x) => `<li>${x}</li>`).join("");
-    const rows = $("[data-s='sizes']", view);
-    $$("p:not(.head)", rows).forEach((p) => p.remove());
+    one("[data-s='inc']", view).innerHTML = s.inc.map((x) => `<li>${x}</li>`).join("");
+    const rows = one("[data-s='sizes']", view);
+    all("p:not(.head)", rows).forEach((p) => p.remove());
     rows.insertAdjacentHTML("beforeend", s.sizes.map(([label, price]) => `<p><span>${label}</span><span class="num">${money(price)}</span><span class="num">${money(Math.round(price * PLUS))}</span></p>`).join(""));
     const related = Object.keys(SERVICES).filter((k) => k !== serviceId).sort((a, b) => (SERVICES[b].cat === s.cat) - (SERVICES[a].cat === s.cat)).slice(0, 3);
-    $("#related").innerHTML = related.map(svcCard).join("");
+    one("#related").innerHTML = related.map(svcCard).join("");
     document.title = `${s.name} · Tendwell`;
   }
 
-  /* ---------- Pricing: monthly or yearly ---------- */
-  $$("[data-bill]").forEach((b) => b.addEventListener("click", () => {
-    $$("[data-bill]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const yearly = b.dataset.bill === "year";
-    $("[data-plan-price]").textContent = yearly ? "$120" : "$12";
-    $("[data-plan-note]").textContent = yearly ? "per year, two months free" : "per month, cancel any time";
-  }));
-
   /* ---------- Booking: days from today, live summary, route stop for moves ---------- */
-  const booking = $("[data-form='booking']");
+  const booking = one("[data-form='booking']");
   const dayFmt = new Intl.DateTimeFormat("en-US", { weekday: "short", day: "numeric", month: "short" });
-  $("#b-days").innerHTML = Array.from({ length: 8 }, (_, i) => {
+  one("#b-days").innerHTML = Array.from({ length: 8 }, (_, i) => {
     const d = new Date(); d.setDate(d.getDate() + i);
     const label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayFmt.format(d).split(",")[0];
     return `<label class="opt"><input type="radio" name="day" value="${dayFmt.format(d)}"><span>${label}<small>${dayFmt.format(d).replace(/^\w+, /, "")}</small></span></label>`;
   }).join("");
   function summarise() {
-    const s = SERVICES[$("#b-svc").value];
-    const routeStop = $("[data-route-only]");
+    const s = SERVICES[one("#b-svc").value];
+    const routeStop = one("[data-route-only]");
     routeStop.hidden = !s?.route;
-    $("#b-to").disabled = !s?.route;
-    const addr = $("#b-addr").value.trim();
-    const to = $("#b-to").value.trim();
-    $("[data-sum='svc']").textContent = s ? s.name : "Choose a service";
-    $("[data-sum='day']").textContent = $("input[name='day']:checked", booking)?.value || "Choose a day";
-    $("[data-sum='time']").textContent = $("input[name='time']:checked", booking)?.value || "Choose a window";
-    $("[data-sum='addr']").textContent = addr ? (s?.route && to ? `${addr} to ${to}` : addr) : "Add your address";
-    $("[data-sum='price']").textContent = s ? money(fromPrice(s)) : "$0";
+    one("#b-to").disabled = !s?.route;
+    const addr = one("#b-addr").value.trim();
+    const to = one("#b-to").value.trim();
+    one("[data-sum='svc']").textContent = s ? s.name : "Choose a service";
+    one("[data-sum='day']").textContent = one("input[name='day']:checked", booking)?.value || "Choose a day";
+    one("[data-sum='time']").textContent = one("input[name='time']:checked", booking)?.value || "Choose a window";
+    one("[data-sum='addr']").textContent = addr ? (s?.route && to ? `${addr} to ${to}` : addr) : "Add your address";
+    one("[data-sum='price']").textContent = s ? money(fromPrice(s)) : "$0";
   }
   booking.addEventListener("input", summarise);
   booking.addEventListener("change", summarise);
   function startBooking(params) {
-    if (SERVICES[params.get("s")]) $("#b-svc").value = params.get("s");
-    if (params.get("addr")) $("#b-addr").value = params.get("addr");
+    if (SERVICES[params.get("s")]) one("#b-svc").value = params.get("s");
+    if (params.get("addr")) one("#b-addr").value = params.get("addr");
     const when = params.get("when");
-    const days = $$("input[name='day']", booking);
+    const days = all("input[name='day']", booking);
     if (when === "today") days[0].checked = true;
     if (when === "tomorrow") days[1].checked = true;
     summarise();
   }
-  $("[data-again]").addEventListener("click", () => {
+  one("[data-again]").addEventListener("click", () => {
     booking.reset();
     booking.hidden = false;
-    $("[data-success='booking']").hidden = true;
+    one("[data-success='booking']").hidden = true;
     summarise();
-    $("#b-addr").focus();
+    one("#b-addr").focus();
   });
 
   /* ---------- Work with us: trade chips ---------- */
-  $$("[data-role-filter]").forEach((chip) => chip.addEventListener("click", () => {
+  all("[data-role-filter]").forEach((chip) => chip.addEventListener("click", () => {
     const cat = chip.dataset.roleFilter;
-    $$("[data-role-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-    $$("#roles [data-cat]").forEach((row) => { row.hidden = cat !== "all" && row.dataset.cat !== cat; });
+    all("[data-role-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    all("#roles [data-cat]").forEach((row) => { row.hidden = cat !== "all" && row.dataset.cat !== cat; });
   }));
 
   /* ---------- Help: topics and search ---------- */
   let topic = "all";
   function filterFaq() {
-    const q = $("#faq-q").value.trim().toLowerCase();
+    const q = one("#faq-q").value.trim().toLowerCase();
     let shown = 0;
-    $$("[data-faq-group]").forEach((group) => {
+    all("[data-faq-group]").forEach((group) => {
       let inGroup = 0;
-      $$("details", group).forEach((item) => {
+      all("details", group).forEach((item) => {
         const match = (topic === "all" || group.dataset.faqGroup === topic) && (!q || item.textContent.toLowerCase().includes(q));
         item.hidden = !match;
         if (match) { inGroup += 1; if (q) item.open = true; }
@@ -1368,14 +1494,14 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       group.hidden = inGroup === 0;
       shown += inGroup;
     });
-    $("[data-empty='faq']").hidden = shown > 0;
+    one("[data-empty='faq']").hidden = shown > 0;
   }
-  $$("[data-topic]").forEach((chip) => chip.addEventListener("click", () => {
+  all("[data-topic]").forEach((chip) => chip.addEventListener("click", () => {
     topic = chip.dataset.topic;
-    $$("[data-topic]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    all("[data-topic]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
     filterFaq();
   }));
-  $("#faq-q").addEventListener("input", filterFaq);
+  one("#faq-q").addEventListener("input", filterFaq);
 
   /* ---------- Journal: stories drawn from data, filtered by topic ---------- */
   const POSTS = [
@@ -1386,21 +1512,21 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     { cat: "Repairs", date: "30 Sep 2026", title: "Which wall plug for which wall", img: "build" },
     { cat: "Moving", date: "18 Sep 2026", title: "A day in the van with our moving crew", img: "street" },
   ];
-  $("#posts").innerHTML = POSTS.map((p) => `<a class="post-card" href="#/post" data-cat="${p.cat}"><img src="${IMAGES[p.img]}" alt="" width="800" height="600"><p class="meta">${p.cat} · ${p.date}</p><h3>${esc(p.title)}</h3></a>`).join("");
+  one("#posts").innerHTML = POSTS.map((p) => `<a class="post-card" href="#/post" data-cat="${p.cat}"><img src="${IMAGES[p.img]}" alt="" width="800" height="600"><p class="meta">${p.cat} · ${p.date}</p><h3>${esc(p.title)}</h3></a>`).join("");
   function filterPosts(cat) {
     let shown = 0;
-    $$("[data-post-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.postFilter === cat)));
-    $$("#posts > a").forEach((a) => { a.hidden = cat !== "all" && a.dataset.cat !== cat; if (!a.hidden) shown += 1; });
-    $("[data-empty='posts']").hidden = shown > 0;
+    all("[data-post-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.postFilter === cat)));
+    all("#posts > a").forEach((a) => { a.hidden = cat !== "all" && a.dataset.cat !== cat; if (!a.hidden) shown += 1; });
+    one("[data-empty='posts']").hidden = shown > 0;
   }
-  $$("[data-post-filter]").forEach((chip) => chip.addEventListener("click", () => filterPosts(chip.dataset.postFilter)));
+  all("[data-post-filter]").forEach((chip) => chip.addEventListener("click", () => filterPosts(chip.dataset.postFilter)));
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
      The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
      blocks submission before the submit event fires, while the click still arrives, including the one Enter triggers. ---------- */
   const messages = { valueMissing: "Please fill this in.", typeMismatch: "Enter a valid email address.", tooShort: "Please write at least 20 characters.", patternMismatch: "Check the format and try again." };
   function problemOf(field) {
-    if (field.matches("fieldset")) return $("input:checked", field) ? "" : "Please choose one.";
+    if (field.matches("fieldset")) return one("input:checked", field) ? "" : "Please choose one.";
     if (field.disabled || field.closest("[hidden]")) return "";
     const key = Object.keys(messages).find((k) => field.validity[k]);
     if (!key) return "";
@@ -1415,31 +1541,31 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     const problem = problemOf(field);
     field.setAttribute("aria-invalid", String(Boolean(problem)));
     // fields that share one message (the route stops) keep the first problem shown
-    const shared = $$(`[aria-describedby="${error.id}"]`).map(problemOf).find(Boolean) || "";
+    const shared = all(`[aria-describedby="${error.id}"]`).map(problemOf).find(Boolean) || "";
     error.textContent = shared;
     return !problem;
   }
   const onValid = {
     quote(form) {
       const params = new URLSearchParams();
-      const svc = $("select[name='service']", form)?.value || (form.closest("[data-view='service']") ? serviceId : "");
+      const svc = one("select[name='service']", form)?.value || (form.closest("[data-view='service']") ? serviceId : "");
       if (svc) params.set("s", svc);
-      const addr = $("input[autocomplete='street-address']", form)?.value.trim();
+      const addr = one("input[autocomplete='street-address']", form)?.value.trim();
       if (addr) params.set("addr", addr);
-      const when = $("select[id$='when']", form)?.value;
+      const when = one("select[id$='when']", form)?.value;
       if (when) params.set("when", when);
       go(`#/book?${params}`);
       return false;
     },
-    booking() { $("[data-ref]").textContent = `TW-${String(Date.now()).slice(-5)}`; return true; },
-    contact() { $("[data-case]").textContent = `C-${String(Date.now()).slice(-5)}`; return true; },
+    booking() { one("[data-ref]").textContent = `TW-${String(Date.now()).slice(-5)}`; return true; },
+    contact() { one("[data-case]").textContent = `C-${String(Date.now()).slice(-5)}`; return true; },
   };
-  $$("form[data-form]").forEach((form) => {
-    const fields = () => $$("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = () => all("input[aria-describedby], textarea[aria-describedby], select[aria-describedby], fieldset[data-group-required]", form);
     fields().forEach((field) => field.addEventListener(field.matches("fieldset, [type=checkbox], select") ? "change" : "blur", () => checkField(field)));
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.textContent;
     const kind = form.dataset.form;
     button.addEventListener("click", (event) => {
@@ -1447,7 +1573,7 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
       const list = fields();
       if (!list.map(checkField).every(Boolean)) {
         const first = list.find((f) => f.getAttribute("aria-invalid") === "true");
-        (first?.matches("fieldset") ? $("input", first) : first)?.focus();
+        (first?.matches("fieldset") ? one("input", first) : first)?.focus();
         return;
       }
       if (kind === "quote") { onValid.quote(form); return; }
@@ -1467,8 +1593,23 @@ textarea.field { min-height: 128px; padding-block: 14px; resize: vertical; }
     });
   });
 
+  /* ---------- Sub-nav on phones: the section name opens the anchor links ---------- */
+  all(".subnav-toggle").forEach((button) => button.addEventListener("click", () => {
+    const open = button.closest(".subnav").classList.toggle("open");
+    button.setAttribute("aria-expanded", String(open));
+  }));
+  all(".subnav a").forEach((a) => a.addEventListener("click", () => {
+    const nav = a.closest(".subnav");
+    nav.classList.remove("open");
+    one(".subnav-toggle", nav)?.setAttribute("aria-expanded", "false");
+  }));
+
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  } catch (error) {
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

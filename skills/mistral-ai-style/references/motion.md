@@ -26,7 +26,7 @@ The stepped timing is the point: smooth easing makes the pixel art look like vec
 | FAQ plus | turns 45 degrees in two steps | open |
 | Header cells, cards, rows, buttons | background color changes | hover |
 
-Entrances use `@keyframes`, not transitions on a class added at load: a class added in the same frame as the first paint never transitions. No parallax, no scroll-jacking, no carousels, no typing effects, no animated gradients.
+Entrances use `@keyframes`, not transitions on a class added at load: a class added in the same frame as the first paint never transitions. No parallax, no scroll-jacking, no autoplaying carousels, no typing effects, no animated gradients. A row of cards may scroll sideways under two arrow buttons when the visitor moves it.
 
 ## Fallbacks
 

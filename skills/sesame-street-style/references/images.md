@@ -1,6 +1,6 @@
 # Characters, scenes and images
 
-This style is illustrated, not photographed. A small cast of friends built from simple geometric shapes stands in little scenes; the same drawings fill tiles, portraits, games, stories and the footer. Photos are the exception, and only on grown-ups pages.
+This style is illustrated, not photographed. A small cast of friends built from simple geometric shapes stands in little scenes; the same drawings fill tiles, portraits, games, stories, the friends street and the grown-ups banners. Photos are the exception, and only on grown-ups pages.
 
 ## The cast
 
@@ -44,14 +44,22 @@ To add a prop for a new subject (a piano, a microscope, a fossil, a bus), draw f
 | Tiles, mosaic, "more" rows | 320 by 200, 16:10 | one scene per item |
 | Home big tile | fills two rows (`preserveAspectRatio="xMidYMid slice"`) | the featured scene with two friends |
 | Round portraits | the friend alone on its tint, legs cropped | mosaic, avatars, filters, game answers, friend cards |
-| Circle pictures (`.circle-art`) | a 200 by 200 crop of a scene, ringed in yellow | grown-ups page heads, about |
+| Circle pictures (`.circle-art`) | a 200 by 200 crop of a scene, no ring | the home promo split |
+| Home shelves (`.promo`) | 320 by 240, slice | one friend in a scene; a two-word title in heavy ink type sits on the pale tint |
+| Banner cast (`.banner-cast`) | 360 by 230 | two friends standing, cut off by the banner's bottom edge |
 | Stage | 320 by 180 | the shadow game (one friend as a silhouette with `filter: brightness(0)`) or the colour-in picture (outlined parts with `data-part`) |
 | Story pages | 320 by 200 per page | one scene per page |
-| Footer | 640 by 64 crop | four friends peeking over the edge |
+| Friends street (`.scene-art`) | 1600 by 500 | the wide street scene with the whole cast standing on the path |
 | `illustrations/mark.svg` | 64 square | favicon: the three-shape mark on yellow |
 | `illustrations/og.svg` | 1200 by 630 | Open Graph image: yellow, wordmark, headline, the cast in a circle |
 
 An image-generation tool can help explore a new character or prop: ask for "flat vector shapes for a children's website, one simple geometric body, two dot eyes, pink cheeks, a small smile, two short legs, saturated toy colours, no outline, no shading, no text, plain background", then rebuild the result as SVG shapes with the shared face and legs so it stays crisp, small and consistent. Never ask for a style named after an existing show or brand.
+
+## The street
+
+The friends page is one wide scene, 1600 by 500, under the purple band: a pale sky, a sun and clouds, a low hill, then the places the cast lives along a path (a tree, a slide, the studio with round windows, bunting and the brand mark on a white sign, a lamp, a pond, a bench, another tree), a pale path and a strip of grass with dots of flowers. The friends stand on the path at about 120 units tall, spaced so each one has room for a name tag above. A transparent round button sits over each friend (`.spot`, positioned in percentages of the scene), so the scene stays one picture and the buttons stay keyboard-reachable.
+
+Build the street for the user's own world: a library, a farm, a harbour, a school corridor. Keep the construction (flat shapes, edge props, a path, the cast standing in a row) and never draw a recognisable real street, building or another show's set.
 
 ## Photos
 
@@ -59,4 +67,4 @@ Use photos only on grown-ups pages and only when the owner supplies them: the st
 
 ## Brand mark
 
-The mark is three overlapping shapes from the cast (circle, triangle, square) with two dots; in the header it sits beside the lowercase wordmark in Baloo 2 800. Replace it with the user's own mark, or keep the construction with their colours.
+The mark is three overlapping shapes from the cast (circle, triangle, square) with two dots; in the header it sits beside the lowercase wordmark in Figtree 800. Replace it with the user's own mark, or keep the construction with their colours.

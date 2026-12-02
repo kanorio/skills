@@ -5,7 +5,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 ## SIL Open Font License 1.1
 
 - **Andika**: Copyright (c) 2004-2022 SIL International (https://software.sil.org/andika/)
-- **Baloo 2**: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+- **Figtree**: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

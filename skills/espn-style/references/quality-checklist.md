@@ -4,10 +4,11 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] A white score strip sits above a near-black bar; the bar carries the name in condensed italic capitals on a red block cut at an angle, flush left.
-- [ ] The page is cool grey and everything sits in white 8px cards; in dark the cards are dark grey with a faint outline.
+- [ ] A white score strip (pickers on the left, "Full scoreboard" on the right) sits above a 44px dark grey bar; the bar carries the name in condensed italic capitals on a red block cut at an angle, flush left, and Watch and Tickets on the right. Phones show a Scores link instead of the strip and the menu button inside the red block; the phone front page has the row of round shortcuts; the watch page has no strip.
+- [ ] Scores, standings, news and stories open with the white context bar; team, player and game pages open with a white page head and tabs.
+- [ ] The page is cool grey and everything sits in white 10px cards; in dark the cards are dark grey with a faint outline. The footer is a white card, not a dark band. The watch page is dark in both themes.
 - [ ] The front page has the three columns (link lists, the feed, headlines and a table) and the lead card with the banner, a 16:9 picture, a bold headline, a "2h • Author" line, a second story, the video row and bullets.
-- [ ] Every score, record, rank, price and table number is in the condensed face with tabular figures; headlines and body text are not condensed.
+- [ ] Table and strip numbers are small sans with tabular figures; big scores, stat numbers, prices and section heads use the condensed face; headlines and body text are not condensed; story text is the serif.
 - [ ] Red is only the name block, live clocks, the current underline and the quote bar; buttons and links are blue.
 - [ ] Line scores show the winner's total in ink with the small arrow; standings tint the sorted column pale blue and colour differences green and red.
 - [ ] Copy leads with results and names; no exclamation marks, no lorem ipsum.
@@ -29,7 +30,9 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every link reaches a view, a section ID, a `mailto:` address or a real page; no `href="#"`.
 - [ ] The strip is built from `GAMES` and every cell opens that day on the scores page; the day buttons and arrows switch days, and an empty day says so.
 - [ ] Standings sort by each underlined column and switch between league and division, with ranks and games behind recomputed.
-- [ ] The team picker, roster, schedule, team news and Follow all follow `?id=`.
+- [ ] The team page (head, tabs, roster, schedule, news, division table, Follow) follows `?id=`; roster names open the player page, which follows `?id=<team>-<number>`.
+- [ ] The game page switches between Gamecast and Box score (`?tab=box`) and between scoring and all plays; every final on the scores page links to it.
+- [ ] The watch rows are built from `GAMES` and `STORIES`; the search page filters by chip and says when nothing matches; the menu's "See all results" opens it with the query.
 - [ ] News tabs filter and "Show more stories" adds rows; the home feed does too.
 - [ ] The ticket toggle switches prices, the tier links preselect the form, the sample player plays and pauses.
 - [ ] Search in the menu finds teams by town, code or player and stories by headline, and says so when nothing matches.
@@ -53,7 +56,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Performance
 
-- [ ] Two font families, the two main files preloaded, `font-display: swap`; nothing loads from another host.
+- [ ] Three font families, the two main files preloaded, `font-display: swap`; nothing loads from another host.
 - [ ] Pictures are sized to their slot; a built site lazy-loads pictures below the first screen.
 
 ## Real brief

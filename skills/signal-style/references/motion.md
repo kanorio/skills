@@ -23,8 +23,9 @@ Motion in this style is calm and brief. The phones swing into their tilt once wh
 | Success states | rise and fade in | a form succeeds |
 | Buttons | darken on hover, scale to 0.98 while pressed | hover, press |
 | Chips, tiles, outline buttons | fill or tint | hover, select |
+| Scene pill | the dot fills and the panel swaps its picture instantly | clicking a dot |
 
-No parallax, no carousels, no looping illustrations, no counting numbers, no confetti on a donation.
+No parallax, no autoplaying carousels (the scene pill changes the picture only when clicked), no looping illustrations, no counting numbers, no confetti on a donation.
 
 ## Fallbacks
 

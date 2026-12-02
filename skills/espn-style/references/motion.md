@@ -19,10 +19,13 @@ Motion in this style says one thing: the scores are current. The only thing that
 | Live dot (`.live::before`) | fades to 25% and back every 1.6s | always, while a game is live |
 | Menu (`.menu[open]`) | fades in and slides 24px from the left | opening the dialog |
 | Score strip and video row | scroll sideways by most of their width | the arrow buttons; smooth unless reduced motion is on |
+| Score strip | scrolls to the first game of a round | the round picker; smooth unless reduced motion is on |
+| Live chip on the watch page | its dot pulses like the live clock | always, while a game is live |
 | Play button (`.play`) | scales to 1.08 | hover on the picture link |
 | Sample player (`#story-bar`) | the red bar grows with `transform: scaleX()`, the chip counts down | play |
 | Nav links, pills, rows | background and colour change | hover |
-| Current tab, date, nav link | a 3px red underline (an inset box-shadow, no layout shift) | route change, filter |
+| Current tab, date, context-bar link | a 3px red underline (an inset box-shadow, no layout shift) | route change, filter |
+| Current section in the dark bar | a small white caret under the link | route change |
 | FAQ chevron | rotates 180 degrees | open |
 
 No parallax, no carousels that move by themselves, no tickers that crawl, no count-up numbers, no scroll-triggered reveals, no picture zoom. Scores change by being re-rendered, never by animating digits.

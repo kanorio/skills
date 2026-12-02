@@ -17,9 +17,9 @@ This style is carried by big photographs: whole-screen scenes of real places and
 |---|---|---|---|---|
 | Hero | 16:10, cropped to the viewport | 1600 x 1000 or larger | `.hero > .bgimg` | `object-fit: cover`. Keep the subject inside the middle 40 percent: on phones the crop is tall and narrow. |
 | Photo band panes | 16:10 | 1600 x 1000 | `.scene-band > .bgimg[data-pane]` | One per tab, same horizon and exposure. A dark gradient is added at the top and bottom in CSS. |
-| Closing and company heroes | 16:10 | 1600 x 1000 | `.closing > .bgimg`, company `.scene` | Darker pictures (night, dusk, interiors) so white type reads at any width. |
+| Journal and company heroes | 16:10 | 1600 x 1000 | `.photo-hero > .bgimg` | Darker pictures (night, dusk, interiors) with a calm lower left, where the eyebrow, H1 and lead sit. |
 | Join scene | 16:10, cropped to a tall half | 1600 x 1000 | `.join-scene > .bgimg` | The frame sits in the middle; keep the middle calm. |
-| Journal card and article | 16:11 (card), 16:10 (article) | 1200 x 800 | `.post-card img`, `#post-img` | The same file serves both crops. |
+| Journal card and article | 16:9 (card), 2:1 (article) | 1600 x 1000 | `.post-card img`, `#post-img` | The same file serves both crops; keep the subject in the middle band. The article picture runs up to 1250px wide with square corners, wider than the text. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The hero picture, the headline and the frame outline. Export as PNG for production. |
 
 Every `<img>` has `alt`, `width` and `height`. Alt text says what is in the picture ("A sea pool wall at sunset with a swimmer looking out over the water"). Mockups that repeat what the copy says are `aria-hidden`. Do not add `loading="lazy"` in a single-file delivery (the pictures are embedded anyway, and full-page captures skip lazy images); on a deployed site, lazy-load pictures below the first screen. Export WebP or AVIF under 200 KB each.

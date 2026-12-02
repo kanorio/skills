@@ -46,24 +46,27 @@
   --focus: light-dark(oklch(56% 0.21 38), oklch(80% 0.16 70));
   --err: light-dark(oklch(50% 0.2 28), oklch(75% 0.16 32));
   --ok: light-dark(oklch(48% 0.13 150), oklch(78% 0.15 150));
+  /* The signature bright orange: closing band, popular tab, quote card. Small text on it is ink; white only at 24px and up (about 3.2:1, AA large) */
+  --cta: oklch(67% 0.21 37);
   /* Pixel palette: the letters in the PIX maps (see the script) */
   --pk: oklch(22% 0.015 282); --pw: oklch(99% 0.003 95); --pl: oklch(86% 0.008 282); --ps: oklch(62% 0.012 282);
   --pb: oklch(72% 0.13 236); --pn: oklch(50% 0.15 258); --pg: oklch(72% 0.16 145); --pd: oklch(52% 0.13 150); --pt: oklch(55% 0.075 58);
   --shadow: 0 1px 2px oklch(20% 0.02 282 / 0.06), 0 14px 32px -14px oklch(20% 0.02 282 / 0.28);
   --fs-display: clamp(2.75rem, 1rem + 5.4vw, 6rem);
   --fs-h1: clamp(2.5rem, 1.1rem + 3.9vw, 4.5rem);
-  --fs-h2: clamp(2rem, 1.25rem + 2.3vw, 3.25rem);
+  --fs-h2: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
   --fs-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
   --cell: clamp(48px, 8.334vw, 120px);
   --ps: 64px;
-  --wrap: 1200px;
+  --wrap: 1728px;
+  --inset: 1200px;
   --pad: clamp(16px, 3.4vw, 40px);
   --sec: clamp(56px, 8vw, 112px);
   --hh: 48px;
   /* Pixel chevron and check as masks: they take the text color and need no markup */
   --i-chev: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27%3E%3Cpath d=%27M1 1h1v1h1v1h1v2h-1v1h-1v1h-1v-1h1v-1h1v-2h-1v-1h-1z%27/%3E%3C/svg%3E");
   --i-check: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27%3E%3Cpath d=%27M7 1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1v1h1v-1h1v-1h1v-1h1z%27/%3E%3C/svg%3E");
-  --r-control: 4px; --r-card: 6px; --r-panel: 8px;
+  --r-control: 6px; --r-card: 6px; --r-panel: 8px;
   --fast: 120ms; --base: 240ms; --slow: 560ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 [data-theme="light"] { color-scheme: light; }
@@ -88,46 +91,59 @@ fieldset { padding: 0; border: 0; min-width: 0; }
 .skip:focus { top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .i { width: 16px; height: 16px; flex: none; shape-rendering: crispEdges; }
-.go::after, .ch-nav a::after, .sheet nav a::after, .feat li::before, .rows li::before, td.y::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-chev) center / 16px no-repeat; mask: var(--i-chev) center / 16px no-repeat; }
-.feat li::before, .rows li::before, td.y::before { -webkit-mask-image: var(--i-check); mask-image: var(--i-check); }
+.back::before, .go::after, .ch-nav a::after, .sheet nav a::after, .rows li::before, td.y::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-chev) center / 16px no-repeat; mask: var(--i-chev) center / 16px no-repeat; }
+.rows li::before, td.y::before { -webkit-mask-image: var(--i-check); mask-image: var(--i-check); }
+.back::before { transform: scaleX(-1); }
 .px { shape-rendering: crispEdges; flex: none; }
 
 /* ---------- Type ---------- */
 .display, .h1, .h2, .h3 { font-weight: 500; text-wrap: balance; }
-.display { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.045em; }
-.h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.04em; }
-.h2 { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.035em; }
-.h3 { font-size: var(--fs-h3); line-height: 1.16; letter-spacing: -0.02em; }
+.display { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.025em; }
+.h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.07; letter-spacing: -0.01em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.005em; }
 .lead { max-width: 46ch; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .muted { color: var(--text-2); }
 .small { font-size: 0.875rem; color: var(--text-2); }
 .mono, .eyebrow, .tag, code, kbd, pre { font-family: "Azeret Mono", ui-monospace, monospace; font-variant-ligatures: none; }
-.eyebrow { font-size: 0.6875rem; font-weight: 500; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
-.tag { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border: 0; border-radius: 2px; background: var(--soft); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+.eyebrow { font-size: 0.6875rem; font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-2); }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 7px; border: 0; border-radius: 2px; background: var(--soft); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
 button.tag { cursor: pointer; }
 button.tag:hover { background: var(--soft-2); }
 button.tag[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.tag-c { background: var(--pg); color: var(--pk); }
 .center { text-align: center; margin-inline: auto; }
 
 /* ---------- The ruled canvas: rails, hairlines and square nodes ---------- */
-.frame { position: relative; width: min(var(--wrap), 100% - 24px); margin-inline: auto; border-inline: 1px solid var(--line); }
+.frame { position: relative; width: min(var(--wrap), 100%); margin-inline: auto; border-inline: 1px solid var(--line); }
+/* The hero and the 404 keep an inset column, its rails one cell from the edges, so the blocks stand outside it */
+.frame-in { width: min(var(--inset), 100% - 24px); }
 .line { border-top: 1px solid var(--line); }
 .node::before, .node::after { content: ""; position: absolute; top: -3px; width: 5px; height: 5px; background: var(--text); z-index: 2; }
 .node::before { left: -3px; }
 .node::after { right: -3px; }
+@media (max-width: 1760px) { .frame:not(.frame-in).node::before, .frame:not(.frame-in).node::after { display: none; } }
 .pad { padding: var(--sec) var(--pad); }
 .pad-s { padding: clamp(32px, 4vw, 48px) var(--pad); }
 .split { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-control); font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-control); font-size: 1rem; font-weight: 400; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--fast) var(--ease); }
 .go::after { transition: transform var(--fast) steps(2, end); }
 .go:hover::after, .sheet nav a:hover::after { transform: translateX(2px); }
 .btn-ink { background: var(--ink); color: var(--on-ink); }
 .btn-ink:hover { background: var(--ink-2); }
 .btn-soft { background: var(--soft); color: var(--text); }
 .btn-soft:hover { background: var(--soft-2); }
-.btn-sm { height: 36px; padding: 0 12px; font-size: 0.875rem; gap: 10px; }
+.btn-sm { height: 40px; padding: 0 12px; font-size: 0.9375rem; gap: 10px; }
+.btn-xs { height: 28px; padding: 0 8px; font-size: 0.8125rem; gap: 6px; }
+.btn-glass { background: oklch(100% 0 0 / 0.1); color: inherit; }
+.btn-glass:hover { background: oklch(100% 0 0 / 0.18); }
+/* On the orange closing band: one light and one dark button in both themes */
+.btn-on { background: oklch(99% 0.003 95); color: oklch(19.5% 0.012 282); }
+.btn-on:hover { background: oklch(93% 0.02 70); }
+.btn-dk { background: oklch(19.5% 0.012 282); color: oklch(98.6% 0.004 95); }
+.btn-dk:hover { background: oklch(31% 0.014 282); }
 .btn-wide { width: 100%; justify-content: space-between; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -135,7 +151,7 @@ button.tag[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); 
 /* ---------- Header: one row of boxed cells, edge to edge ---------- */
 .hd { position: sticky; top: 0; z-index: 40; display: flex; height: var(--hh); background: var(--bg); border-bottom: 1px solid var(--line); }
 .hd-nav { display: flex; }
-.hc { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 16px; border: 0; border-right: 1px solid var(--line); background: none; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.hc { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 16px; border: 0; border-right: 1px solid var(--line); background: none; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--fast) var(--ease); }
 a.hc:hover, button.hc:hover, .hc[aria-current="page"] { background: var(--bg-2); }
 .hc-r { border-right: 0; border-left: 1px solid var(--line); }
 .hc-icon { justify-content: center; width: var(--hh); padding: 0; }
@@ -145,20 +161,35 @@ a.hc:hover, button.hc:hover, .hc[aria-current="page"] { background: var(--bg-2);
 .hd-cta { border-left: 0; background: var(--ink); color: var(--on-ink); }
 a.hd-cta:hover { background: var(--ink-2); }
 .hd-menu, html:not(.js) #theme-toggle { display: none; }
-@media (max-width: 899px) { .hd-nav, .hd-sec { display: none; } .hd-menu { display: flex; } }
+@media (max-width: 899px) { .hd-nav, .hd-fill { display: none; } .hd-menu { display: flex; } .hd-sec { order: 1; flex: 1; justify-content: center; border-left: 0; } #theme-toggle { order: 2; } .hd-cta { order: 3; } .hd-menu { order: 4; } }
+@media (min-width: 900px) { .hd-sec.go::after { display: none; } }
 @media (max-width: 559px) { .hd-cta { display: none; } }
 .sheet { margin: 0; padding: 0; border: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; background: var(--bg); color: var(--text); }
 .sheet::backdrop { background: oklch(0% 0 0 / 0.4); }
 .sheet-top { display: flex; height: var(--hh); border-bottom: 1px solid var(--line); }
-.sheet nav a { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.sheet nav a { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
 .sheet nav a[aria-current="page"] { background: var(--bg-2); }
 .sheet-cta { padding: 24px 16px; }
 
 /* ---------- Views: all render in order without JS ---------- */
 .js [data-view]:not(.is-active) { display: none; }
-.phead .pad { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); }
-.phead .frame:not(.split) { display: grid; gap: 20px; justify-items: start; }
-.phead .split .h1 { max-width: 16ch; }
+.phead .frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 30%); }
+.phead .frame.one { grid-template-columns: 1fr; }
+.ph-main { display: grid; align-content: end; justify-items: start; gap: 18px; min-height: clamp(200px, 22vw, 320px); padding: clamp(40px, 5vw, 64px) var(--pad) clamp(28px, 3vw, 40px); }
+.one .ph-main { min-height: 0; padding-top: clamp(48px, 6vw, 80px); }
+.ph-main .h1 { max-width: 18ch; }
+.ph-side { display: grid; align-content: end; justify-items: start; gap: 16px; padding: clamp(24px, 3vw, 40px) var(--pad); border-left: 1px solid var(--line); }
+.ph-side p { max-width: 34ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+.ph-media .frame { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); }
+.ph-media .ph-main { display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(360px, 36vw, 520px); }
+.ph-media .ph-lead { margin-top: auto; padding-top: 24px; max-width: 40ch; color: var(--text-2); }
+.ph-media .mosaic { min-height: 0; border-left: 1px solid var(--line); }
+@media (max-width: 759px) {
+  .phead .frame, .ph-media .frame { grid-template-columns: 1fr; }
+  .ph-main, .ph-media .ph-main { min-height: 0; }
+  .ph-side { border-left: 0; border-top: 1px solid var(--line); }
+  .ph-media .mosaic { min-height: 260px; border-left: 0; border-top: 1px solid var(--line); }
+}
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.6875rem; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
@@ -166,8 +197,14 @@ a.hd-cta:hover { background: var(--ink-2); }
 
 /* ---------- Hero: centered headline over a floor of stepped blocks ---------- */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.hero-in { display: grid; justify-items: center; gap: 28px; padding: clamp(64px, 10vw, 136px) var(--pad) calc(var(--cell) * 2 + clamp(40px, 5vw, 64px)); text-align: center; }
-.hero .lead { margin-inline: auto; }
+.hero-in { display: grid; justify-items: center; gap: clamp(40px, 8vw, 112px); padding: clamp(72px, 11vw, 152px) var(--pad) calc(var(--cell) * 2 + clamp(40px, 5vw, 64px)); text-align: center; }
+.pill { display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 500; text-decoration: none; transition: border-color var(--fast) var(--ease); }
+.pill:hover { border-color: var(--line-2); }
+.pill-i, .pill-go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; }
+.pill-i { background: var(--ink); }
+.pill-go { background: var(--soft); }
+.pill:hover .pill-go::after { transform: translateX(2px); }
+.orbit { position: absolute; left: calc(var(--cell) * -3.9); top: calc(var(--cell) * -6.2); width: calc(var(--cell) * 7.9); aspect-ratio: 1; border: 1px solid var(--line-2); border-radius: 50%; }
 .display .px { display: inline-block; width: 0.74em; height: 0.74em; margin: 0 0.06em; vertical-align: -0.04em; }
 .terrain { position: absolute; inset: 0; pointer-events: none; }
 .b { position: absolute; bottom: calc(var(--y, 0) * var(--cell)); width: calc(var(--cell) * var(--s, 1)); aspect-ratio: 1; background: var(--c); }
@@ -195,7 +232,7 @@ a.hd-cta:hover { background: var(--ink-2); }
 .thr .frame { display: grid; gap: clamp(40px, 5vw, 64px); }
 .thr .h2 { max-width: 24ch; }
 .chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; max-width: 880px; margin-inline: auto; }
-.chip { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px; border: 1px solid var(--line); background: var(--surface); font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.625rem); letter-spacing: -0.02em; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 18px; border: 1px solid var(--line); background: var(--surface); font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.625rem); letter-spacing: -0.01em; }
 .chip::before, .chip::after { content: ""; position: absolute; top: calc(50% - 2px); width: 4px; height: 4px; background: var(--text); }
 .chip::before { left: -9px; }
 .chip::after { right: -9px; }
@@ -217,6 +254,8 @@ a.hd-cta:hover { background: var(--ink-2); }
 .ch-t p { color: var(--text-2); font-size: 1.0625rem; }
 .ch-t .btn { margin-top: 16px; }
 @media (max-width: 1099px) { .chapters { grid-template-columns: 1fr; } .ch-nav { display: none; } .ch-list { border-left: 0; } .ch { grid-template-columns: 1fr; padding: 32px var(--pad); } }
+.ch-sel { display: none; }
+@media (max-width: 1099px) { .ch-sel { position: sticky; top: var(--hh); z-index: 5; display: block; padding: 10px var(--pad); border-bottom: 1px solid var(--line); background: var(--bg); } html { scroll-padding-top: 136px; } }
 
 /* Mosaic panel: a field of pixel tiles in one hue, with a small interface card floating on it */
 .mosaic { position: relative; display: grid; place-items: center; min-height: 340px; padding: clamp(24px, 4vw, 48px); overflow: hidden; background: var(--m0); }
@@ -238,7 +277,7 @@ a.hd-cta:hover { background: var(--ink-2); }
 .rows li:first-child { border-top: 0; padding-top: 0; }
 .rows .mono { margin-left: auto; font-size: 0.6875rem; color: var(--text-2); }
 .rows li::before { color: var(--ok); }
-.big { font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.big { font-size: 2rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.015em; }
 
 /* Code: always a dark panel; strings in sun yellow, keys in sky blue, comments muted */
 .code { position: relative; border-radius: var(--r-card); background: var(--code); color: oklch(94% 0.006 95); overflow: hidden; }
@@ -257,7 +296,7 @@ pre { margin: 0; padding: 18px; overflow-x: auto; font-size: 0.8125rem; line-hei
 /* ---------- Stories: tabs on the left, a fact and a solid red quote on the right ---------- */
 .stories { display: grid; grid-template-columns: 300px 1fr; }
 .st-tabs { display: grid; align-content: start; border-right: 1px solid var(--line); }
-.st-tabs [role="tab"] { position: relative; display: grid; gap: 20px; justify-items: start; min-height: 168px; padding: 28px 32px; border: 0; border-bottom: 1px solid var(--line); background: var(--bg-2); color: var(--text-3); font-size: var(--fs-h3); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
+.st-tabs [role="tab"] { position: relative; display: grid; gap: 20px; justify-items: start; min-height: 168px; padding: 28px 32px; border: 0; border-bottom: 1px solid var(--line); background: var(--bg-2); color: var(--text-3); font-size: var(--fs-h3); letter-spacing: -0.005em; text-align: left; cursor: pointer; }
 .st-tabs [role="tab"] .px { width: 32px; height: 32px; opacity: 0.55; }
 .st-tabs [aria-selected="true"] { background: var(--bg); color: var(--text); }
 .st-tabs [aria-selected="true"] .px { opacity: 1; }
@@ -265,9 +304,9 @@ pre { margin: 0; padding: 18px; overflow-x: auto; font-size: 0.8125rem; line-hei
 .st-p { display: grid; grid-template-columns: 1fr 1.35fr; gap: 20px; padding: 32px; }
 .st-fact { display: grid; align-content: space-between; gap: 48px; padding: 24px; border: 1px solid var(--line); background: var(--surface); }
 .st-fact .px { width: 48px; height: 48px; }
-.st-q { display: grid; align-content: space-between; gap: 40px; padding: clamp(24px, 3vw, 32px); background: var(--s4); color: oklch(99% 0.003 95); }
-.st-q blockquote { font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: pretty; }
-.st-q figcaption { display: grid; font-size: 0.9375rem; }
+.st-q { display: grid; align-content: space-between; gap: 40px; padding: clamp(24px, 3vw, 32px); background: var(--cta); color: oklch(99% 0.003 95); }
+.st-q blockquote { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.2; letter-spacing: -0.01em; text-wrap: pretty; }
+.st-q figcaption { display: grid; font-size: 0.9375rem; color: oklch(19.5% 0.012 282); }
 .st-q figcaption span { opacity: 0.85; }
 @media (max-width: 1099px) { .st-p { grid-template-columns: 1fr; } }
 @media (max-width: 759px) {
@@ -290,7 +329,17 @@ pre { margin: 0; padding: 18px; overflow-x: auto; font-size: 0.8125rem; line-hei
 .cells3 a:hover { background: oklch(100% 0 0 / 0.04); }
 .cells3 .px { width: 32px; height: 32px; }
 .cells3 p { align-self: end; max-width: 36ch; opacity: 0.8; }
-@media (max-width: 899px) { .cells3 { grid-template-columns: 1fr; } .cells3 > li { border-right: 0; border-bottom: 1px solid var(--line); } .deep .cells3 > li { border-bottom-color: var(--band-2); } .cells3 > li:last-child { border-bottom: 0; } .cells3 a, .cells3 > li > div { min-height: 0; padding: 28px var(--pad); gap: 14px; } }
+.cells3.c4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1099px) and (min-width: 900px) { .cells3.c4 { grid-template-columns: 1fr 1fr; } .c4 > li:nth-child(2n) { border-right: 0; } .c4 > li:nth-child(n + 3) { border-top: 1px solid var(--band-2); } }
+/* Value cells on solid tints: they keep their light colors in both themes */
+.cells3.tint > li { background: var(--m0); color-scheme: light; color: var(--text); border-color: oklch(20% 0.02 282 / 0.12); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.stats li { display: grid; align-content: end; gap: 8px; min-height: clamp(160px, 16vw, 220px); padding: 32px var(--pad); border-right: 1px solid var(--line); }
+.stats li:last-child { border-right: 0; }
+.stats b { font-size: var(--fs-h1); font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+.stats span { color: var(--text-2); }
+@media (max-width: 759px) { .stats { grid-template-columns: 1fr; } .stats li { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); } .stats li:last-child { border-bottom: 0; } }
+@media (max-width: 899px) { .cells3, .cells3.c4 { grid-template-columns: 1fr; } .cells3 > li { border-right: 0; border-bottom: 1px solid var(--line); } .deep .cells3 > li { border-bottom-color: var(--band-2); } .cells3 > li:last-child { border-bottom: 0; } .cells3 a, .cells3 > li > div { min-height: 0; padding: 28px var(--pad); gap: 14px; } }
 
 /* ---------- Grids of joined cards (models, posts, team) ---------- */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -307,9 +356,14 @@ a.card:hover { background: var(--bg-2); }
 .more { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
 .cover { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; background: var(--m0); }
 .cover .px { position: relative; z-index: 1; width: var(--ps); height: var(--ps); }
-.post-card { padding: 0 0 28px; }
-.post-card > :not(.cover) { margin-inline: 28px; }
+.post-card { padding: 0; grid-template-rows: auto auto auto 1fr auto; align-content: stretch; }
+.post-card > :not(.cover, .pc-f) { margin-inline: 20px; }
 .post-card .cover { margin-bottom: 8px; }
+.pc-f { display: grid; grid-template-columns: 1fr 1fr 48px; margin-top: 8px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--text-2); }
+.pc-f > * { display: flex; align-items: center; height: 44px; padding: 0 14px; }
+.pc-f > * + * { border-left: 1px solid var(--line); }
+.pc-f .go { justify-content: center; }
+.post-card:hover .pc-f .go::after { transform: translateX(2px); }
 
 /* Toolbar: label, live count, filter tags and a search field */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px var(--pad); }
@@ -328,7 +382,7 @@ a.card:hover { background: var(--bg-2); }
 .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 40px; background: var(--line); border-block: 1px solid var(--line); }
 .plan { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 28px 24px; background: var(--bg); }
 .plan.is-pop { background: var(--surface); }
-.pop { position: absolute; left: -1px; right: -1px; bottom: 100%; display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 12px; background: var(--s4); color: oklch(99% 0.003 95); font-size: 0.9375rem; }
+.pop { position: absolute; left: -1px; right: -1px; bottom: 100%; display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 12px; background: var(--cta); color: oklch(19.5% 0.012 282); font-size: 0.9375rem; }
 .pop .px { width: 16px; height: 16px; }
 .plan-hd { display: flex; align-items: center; gap: 12px; }
 .pi { display: grid; place-items: center; width: 36px; height: 36px; background: var(--c, var(--soft)); }
@@ -336,11 +390,11 @@ a.card:hover { background: var(--bg-2); }
 .plan > p:not(.price) { color: var(--text-2); }
 @media (min-width: 1100px) { .plan-hd + p { min-height: 4.65em; } }
 .price { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; }
-.price b { font-size: clamp(2.5rem, 2rem + 1.4vw, 3.25rem); font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.price b { font-size: clamp(2.5rem, 2rem + 1.4vw, 3.25rem); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .price span { color: var(--text-2); font-size: 1.125rem; }
 .feat { display: grid; gap: 10px; margin-top: 8px; font-size: 0.9375rem; }
 .feat li { display: flex; gap: 10px; }
-.feat li::before { margin-top: 4px; }
+.feat li .i { margin-top: 4px; color: var(--text-2); }
 .plan .btn { margin-top: auto; }
 @media (max-width: 1099px) { .plans { grid-template-columns: 1fr 1fr; } .plan.is-pop { margin-top: 40px; } }
 @media (max-width: 639px) { .plans { grid-template-columns: 1fr; } }
@@ -349,14 +403,14 @@ a.card:hover { background: var(--bg-2); }
 td.y { font-size: 0; }
 td.y::before { display: block; font-size: 1rem; }
 .cmp th, .cmp td { height: 60px; padding: 0 20px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
-.cmp thead th { height: 72px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; }
+.cmp thead th { height: 72px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.005em; }
 .cmp td:nth-child(even), .cmp thead th:nth-child(even) { background: var(--bg-2); }
 .cmp th[scope="row"] { width: 28%; background: none; }
-.cmp .grp th { height: 88px; padding-top: 28px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; background: none; vertical-align: bottom; }
+.cmp .grp th { height: 88px; padding-top: 28px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.005em; background: none; vertical-align: bottom; }
 .no { color: var(--text-3); }
 .qa { border-top: 1px solid var(--line); }
 .qa:last-child { border-bottom: 1px solid var(--line); }
-.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.015em; cursor: pointer; list-style: none; }
+.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 1.1875rem; font-weight: 500; cursor: pointer; list-style: none; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa summary .i { transition: rotate var(--base) steps(2, end); }
 .qa[open] summary .i { rotate: 45deg; }
@@ -378,7 +432,7 @@ td.y::before { display: block; font-size: 1rem; }
 .d-grp a.is-on { background: var(--soft); color: var(--text); }
 kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; font-size: 0.6875rem; color: var(--text-2); }
 .doc { display: grid; gap: 22px; align-content: start; min-width: 0; padding: 40px clamp(16px, 4vw, 56px) 64px; }
-.doc h2 { margin-top: 20px; font-size: 1.625rem; font-weight: 500; letter-spacing: -0.025em; }
+.doc h2 { margin-top: 20px; font-size: 1.625rem; font-weight: 500; letter-spacing: -0.01em; }
 .doc p, .doc li { color: var(--text-2); max-width: 68ch; }
 .doc :not(pre) > code { padding: 1px 5px; border-radius: 3px; background: var(--soft); font-size: 0.875em; color: var(--text); }
 .note { display: flex; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--s2); background: var(--bg-2); }
@@ -415,17 +469,34 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; font-
 .feature-post:hover > div:first-child { background: var(--bg-2); }
 @media (max-width: 899px) { .feature-post { grid-template-columns: 1fr; } .feature-post > div:first-child { padding: 28px var(--pad); } .feature-post .cover { min-height: 240px; } }
 
-/* Article */
-.art { display: grid; justify-items: start; gap: 24px; max-width: 760px; margin-inline: auto; padding: var(--sec) var(--pad); }
-.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--text-2); font-size: 0.9375rem; }
+/* Article: a dark full-bleed cover with the title on it, then the prose beside a sticky fact card */
+.cover-hd { position: relative; overflow: hidden; background: var(--band); color: oklch(96.6% 0.005 95); }
+.cover-hd::before, .feat-c::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--band-2) 1px, transparent 0) 0 0 / 100% 25%, linear-gradient(90deg, var(--band-2) 1px, transparent 0) 0 0 / 12.5% 100%; }
+.cv-art { position: absolute; right: 6%; bottom: -64px; width: 640px; height: 640px; }
+.cv-in { display: grid; align-content: end; justify-items: start; gap: 32px; min-height: clamp(440px, 44vw, 640px); padding: 64px var(--pad) 20px; border-color: transparent; }
+.cv-t { max-width: 15ch; font-size: var(--fs-h1); font-weight: 500; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.cv-t span { display: block; color: var(--s2); }
+.cv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; width: 100%; font-size: 0.875rem; color: oklch(84% 0.01 282); }
+.cv-meta .eyebrow { color: inherit; }
+.cv-meta .share { margin-left: auto; }
+@media (max-width: 899px) { .cv-art { top: 24px; right: -16px; bottom: auto; width: 256px; height: 256px; } .cv-in { min-height: 0; padding-top: 296px; } }
+@media (max-width: 599px) { .cv-art { width: 192px; height: 192px; } .cv-in { padding-top: 232px; } .cv-meta .share { margin-left: 0; } }
+.art-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+.art-body { max-width: 760px; padding: var(--sec) var(--pad); }
+.art-aside { padding: var(--sec) var(--pad) var(--sec) 0; }
+.acard { position: sticky; top: calc(var(--hh) + 24px); display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); background: var(--bg-2); }
+.acard-h { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; }
+.acard-h b { font-weight: 500; }
+.acard .px { width: 32px; height: 32px; }
+@media (max-width: 999px) { .art-grid { grid-template-columns: 1fr; } .art-aside { padding: 0 var(--pad) var(--sec); } }
 .av { display: grid; place-items: center; width: 40px; height: 40px; background: var(--c, var(--s2)); color: var(--pk); font: 600 0.75rem "Azeret Mono", monospace; }
 .prose { display: grid; justify-items: stretch; gap: 20px; font-size: 1.125rem; line-height: 1.65; }
-.prose h2 { margin-top: 24px; font-size: 1.75rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; }
+.prose h2 { margin-top: 24px; font-size: 1.75rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 .prose p, .prose li { color: var(--text-2); }
 .prose ul { display: grid; gap: 8px; padding-left: 0; }
 .prose ul li { position: relative; padding-left: 22px; }
 .prose ul li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; background: var(--s3); }
-.prose blockquote { padding: 4px 0 4px 22px; border-left: 4px solid var(--s2); font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; }
+.prose blockquote { padding: 4px 0 4px 22px; border-left: 4px solid var(--s2); font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.01em; }
 .prose a { color: var(--link); }
 .fig { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--line); background: var(--surface); }
 .fig figcaption { font-size: 0.875rem; color: var(--text-2); }
@@ -447,7 +518,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; font-
 .person p { color: var(--text-2); font-size: 0.9375rem; }
 .roles li a { display: grid; grid-template-columns: 1fr 140px 210px 16px; align-items: center; gap: 16px; padding: 20px var(--pad); border-bottom: 1px solid var(--line); text-decoration: none; }
 .roles li a:hover { background: var(--bg-2); }
-.roles b { font-weight: 500; font-size: 1.1875rem; letter-spacing: -0.015em; }
+.roles b { font-weight: 500; font-size: 1.1875rem; }
 .roles span + span { color: var(--text-2); }
 @media (max-width: 759px) { .roles li a { grid-template-columns: 1fr 16px; } .roles span + span { display: none; } .roles small { display: block; color: var(--text-2); } }
 @media (min-width: 760px) { .roles small { display: none; } }
@@ -458,14 +529,13 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; font-
 .two > * { min-width: 0; padding: clamp(28px, 4vw, 48px) var(--pad); }
 .two > * + * { border-left: 1px solid var(--line); }
 @media (max-width: 899px) { .two { grid-template-columns: 1fr; } .two > * + * { border-left: 0; border-top: 1px solid var(--line); } }
-.fcard { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow); }
 .form { display: grid; gap: 6px; }
 .fld { display: grid; gap: 6px; }
 .fld label, .fld legend { font-size: 0.875rem; font-weight: 500; }
 .fld .opt { color: var(--text-3); font-weight: 400; }
-.in { width: 100%; height: 46px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-control); background: var(--bg); }
+.in { width: 100%; height: 52px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-control); background: var(--bg); }
 textarea.in { height: auto; min-height: 132px; padding: 10px 12px; resize: vertical; }
-select.in { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right 18px top 20px, right 13px top 20px; background-size: 5px 5px; background-repeat: no-repeat; }
+select.in { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right 18px top 23px, right 13px top 23px; background-size: 5px 5px; background-repeat: no-repeat; }
 .in:hover { border-color: var(--text-3); }
 .in[aria-invalid="true"] { border-color: var(--err); }
 .hint { font-size: 0.8125rem; color: var(--text-3); }
@@ -484,9 +554,11 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 .done { display: grid; gap: 14px; justify-items: start; }
 .done .px { width: 48px; height: 48px; }
 .done p { color: var(--text-2); }
-.chan li { display: grid; grid-template-columns: 32px 1fr; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.chan li:first-child { padding-top: 0; }
+.help { display: grid; align-content: start; gap: 28px; background: var(--bg-2); }
+.chan li { display: grid; grid-template-columns: 32px 1fr; gap: 6px 16px; padding: 24px; border: 1px solid var(--line); background: var(--bg-2); }
+.chan li + li { border-top: 0; }
 .chan .px { grid-row: span 2; width: 32px; height: 32px; }
+.chan .btn { grid-column: 2; justify-self: start; margin-top: 8px; }
 .chan p { color: var(--text-2); }
 .chan a { color: var(--link); }
 .lg { display: grid; grid-template-columns: 220px 1fr; }
@@ -508,14 +580,116 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 .ft-cols a:hover { text-decoration: underline; }
 .nl { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .nl .err { grid-column: 1 / -1; }
-.nl .btn { height: 46px; }
-.ft-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--text-2); }
+.nl .btn { height: 52px; }
+.ft-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 24px; border-top: 1px solid var(--line); }
+.soc { display: flex; gap: 4px; }
+.soc a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-control); color: var(--text); }
+.soc a:hover { background: var(--bg-2); }
+.apps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ft-bot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 16px 24px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--text-2); }
+.ft-ctl { display: flex; align-items: center; gap: 12px; }
+.tsw { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-control); }
+.tsw button { display: grid; place-items: center; width: 34px; height: 30px; border: 0; border-radius: 4px; background: none; color: var(--text-2); cursor: pointer; }
+.tsw button[aria-pressed="true"] { background: var(--soft); color: var(--text); }
+html:not(.js) .tsw { display: none; }
+.lang .sel { height: 38px; }
 .ft-land { position: relative; display: grid; justify-items: center; padding-top: 48px; overflow: hidden; }
-.ft-mark { width: clamp(144px, 18vw, 224px); height: auto; aspect-ratio: 1; shape-rendering: crispEdges; }
-.ft-sp { position: absolute; left: 18%; bottom: 160px; width: var(--ps); height: var(--ps); }
-.stripes { width: 100%; height: 160px; background: linear-gradient(var(--s1) 0 20%, var(--s2) 0 40%, var(--s3) 0 60%, var(--s4) 0 80%, var(--s5) 0); }
+.ft-mark { width: clamp(112px, 12vw, 176px); height: auto; aspect-ratio: 1; shape-rendering: crispEdges; }
+.ft-sp { position: absolute; left: 18%; bottom: 50%; width: var(--ps); height: var(--ps); }
+.stripes { position: relative; width: 100%; height: 160px; background: linear-gradient(var(--s2) 0 25%, var(--s3) 0 50%, var(--s4) 0 75%, var(--s5) 0); }
+/* A faint wash of light and shade over the stripes, like printed color */
+.stripes::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 160% at 22% 0%, oklch(100% 0 0 / 0.16), transparent 70%), radial-gradient(60% 140% at 82% 100%, oklch(0% 0 0 / 0.14), transparent 70%); }
+.ft-sp { z-index: 1; }
 @media (max-width: 899px) { .ft-cols { grid-template-columns: repeat(3, 1fr); } .ft-cols > div { padding: 24px 16px 32px; } .ft-cols > div:nth-child(3) { border-right: 0; } .ft-cols > .ft-news { grid-column: 1 / -1; border-top: 1px solid var(--line); } }
-@media (max-width: 599px) { .stripes { height: 100px; } .ft-sp { bottom: 100px; } }
+@media (max-width: 599px) { .stripes { height: 100px; } }
+
+/* ---------- Closing band: orange-red, before the footer on inner pages ---------- */
+.cta { background: var(--cta); color: oklch(19.5% 0.012 282); }
+.cta .frame { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 40px; min-height: clamp(280px, 26vw, 380px); padding: 40px var(--pad) clamp(40px, 5.5vw, 80px); border-color: oklch(20% 0.02 282 / 0.14); }
+.cta .eyebrow { grid-column: 1 / -1; align-self: start; color: inherit; }
+.cta .h2 { max-width: 22ch; color: oklch(99% 0.003 95); font-size: clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem); line-height: 1.12; }
+@media (max-width: 759px) { .cta .frame { grid-template-columns: 1fr; } }
+
+/* ---------- Product page: intro with a panel, chapters of feature cells ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.intro-t { display: grid; align-content: end; justify-items: start; gap: 28px; padding: 32px var(--pad); }
+.intro-t p { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); font-weight: 500; line-height: 1.33; letter-spacing: -0.005em; }
+.intro .mosaic { min-height: clamp(320px, 34vw, 500px); border-left: 1px solid var(--line); }
+@media (max-width: 899px) { .intro { grid-template-columns: 1fr; } .intro .mosaic { border-left: 0; border-top: 1px solid var(--line); } }
+.pch { border-bottom: 1px solid var(--line); }
+.pch:last-child { border-bottom: 0; }
+.pch-h { display: grid; justify-items: start; gap: 14px; padding: clamp(40px, 6vw, 88px) 40px 32px; }
+.pch-h .px { width: 32px; height: 32px; }
+.pch-h p { max-width: 52ch; color: var(--text-2); }
+.fcells { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.fc { display: grid; align-content: start; gap: 10px; padding: 28px 40px 40px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fcells > .fc:nth-child(2n), .fc.wide { border-right: 0; }
+.fc.wide { grid-column: 1 / -1; }
+.fc.wide ~ .fc:nth-child(2n) { border-right: 1px solid var(--line); }
+.fc.wide ~ .fc:nth-child(2n + 1) { border-right: 0; }
+.fcells > .fc:nth-last-child(-n + 2):not(.wide) { border-bottom: 0; }
+.fc-t { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.005em; }
+.fc p { max-width: 56ch; color: var(--text-2); }
+.fc .mosaic { min-height: 260px; margin-top: 18px; }
+.fc.wide .mosaic { min-height: 360px; }
+.fcells.three { grid-template-columns: repeat(3, 1fr); }
+.three > .fc:nth-child(n) { border-right: 1px solid var(--line); border-bottom: 0; }
+.three > .fc:nth-child(3n) { border-right: 0; }
+@media (max-width: 759px) { .fcells, .fcells.three { grid-template-columns: 1fr; } .fcells > .fc { padding: 24px var(--pad) 32px; border-right: 0 !important; border-bottom: 1px solid var(--line) !important; } .fcells > .fc:last-child { border-bottom: 0 !important; } .pch-h { padding-inline: var(--pad); } }
+
+/* Product cards: a colored panel with a label chip, a caption under it */
+.pcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 32px var(--pad) 40px; }
+.pcard { display: grid; align-content: start; height: 100%; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--bg); text-decoration: none; transition: background-color var(--fast) var(--ease); }
+.pcard:hover { background: var(--bg-2); }
+.pcard .mosaic { min-height: 0; aspect-ratio: 16 / 9; padding: 0; border-radius: 4px; }
+.pcard .mosaic > .px { position: relative; z-index: 1; width: var(--ps); height: var(--ps); }
+.pc-l { position: absolute; left: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 4px; background: var(--surface); font-size: 0.875rem; font-weight: 500; }
+.pcard p { padding: 14px 8px 8px; }
+@media (max-width: 899px) { .pcards { grid-template-columns: 1fr; } }
+
+/* ---------- Customers: a sticky filter column and a grid of name tiles ---------- */
+.lib { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; }
+.lib-side { border-right: 1px solid var(--line); }
+.lib-in { position: sticky; top: var(--hh); display: grid; align-content: start; gap: 20px; padding: 32px var(--pad); }
+.lib-in .search { margin: 0; }
+.lib-in .search input { width: 100%; }
+.lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px var(--pad) 48px; }
+.ccard { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 1px solid var(--line); background: var(--bg-2); text-decoration: none; transition: background-color var(--fast) var(--ease); }
+.ccard:hover { background: var(--soft); }
+.ctile { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--ct); color: oklch(99% 0.003 95); }
+.ct-leaf { --ct: oklch(55% 0.13 155); } .ct-red { --ct: oklch(55% 0.21 27); } .ct-sky { --ct: oklch(55% 0.15 250); } .ct-ember { --ct: oklch(60% 0.2 35); }
+/* Wordmarks set as type, never logos: 24px and up keeps white at AA large on every tile */
+.ctile b { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+.ctile .w2 { font: 600 1.5rem "Azeret Mono", monospace; letter-spacing: 0.02em; text-transform: uppercase; }
+.ctile .w3 { font-weight: 800; letter-spacing: -0.05em; }
+.ctile .w4 { font-weight: 400; letter-spacing: 0.08em; text-transform: lowercase; }
+.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px var(--pad); }
+.feat-c { position: relative; display: grid; align-content: end; justify-items: start; gap: 16px; height: 100%; min-height: clamp(280px, 26vw, 380px); padding: 24px; overflow: hidden; background: var(--band); color: oklch(96.6% 0.005 95); text-decoration: none; }
+.feat-c > * { position: relative; }
+.feat-c > .px { position: absolute; right: 8%; top: 14%; width: 128px; height: 128px; }
+.feat-c b { max-width: 22ch; font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+.feat-c .tag { background: var(--surface); }
+.feat-c:hover .go::after { transform: translateX(2px); }
+@media (max-width: 759px) { .feats { grid-template-columns: 1fr; } .feat-c > .px { width: 64px; height: 64px; } }
+.ctile .tag { position: absolute; left: 12px; top: 12px; z-index: 1; background: var(--surface); }
+.ccard-b { display: grid; align-content: space-between; gap: 24px; padding: 20px; }
+.ccard-b p { font-size: 1.0625rem; }
+.ccard:hover .go::after { transform: translateX(2px); }
+@media (max-width: 899px) { .lib { grid-template-columns: 1fr; } .lib-side { border-right: 0; border-bottom: 1px solid var(--line); } .lib-in { position: static; } }
+@media (max-width: 559px) { .lib-grid { grid-template-columns: 1fr; } }
+
+/* Customer story */
+.sto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.sto-n { display: grid; align-content: space-between; gap: 24px; padding: 32px var(--pad); border-right: 1px solid var(--line); }
+.sto-n b { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.sto .mosaic { min-height: clamp(300px, 30vw, 440px); }
+.sto-b { display: grid; justify-items: center; gap: 32px; padding: 32px var(--pad) var(--sec); }
+.sto-m { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.sto-q { max-width: 46rem; text-align: center; }
+.sto-q blockquote { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-style: italic; line-height: 1.5; color: var(--text-2); }
+.sto-q figcaption { margin-top: 12px; font-size: 0.875rem; color: var(--text-3); }
+.sto-p { width: 100%; max-width: 720px; }
+@media (max-width: 899px) { .sto { grid-template-columns: 1fr; } .sto-n { border-right: 0; border-bottom: 1px solid var(--line); } }
 
 /* ---------- 404 ---------- */
 .nf { position: relative; overflow: hidden; }
@@ -545,22 +719,22 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 <header class="hd">
   <a class="hc brand" href="#/" aria-label="Fieldlark home"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg>Fieldlark</a>
   <nav class="hd-nav" aria-label="Main">
+    <a class="hc" href="#/product">Product</a>
     <a class="hc" href="#/models">Models</a>
     <a class="hc" href="#/pricing">Pricing</a>
-    <a class="hc" href="#/docs">Docs</a>
-    <a class="hc" href="#/research">Research</a>
+    <a class="hc" href="#/customers">Customers</a>
     <a class="hc" href="#/company">Company</a>
   </nav>
   <span class="hd-fill"></span>
   <button class="hc hc-r hc-icon" type="button" id="theme-toggle" aria-label="Switch to dark theme"><svg class="i" data-i="moon"></svg></button>
-  <a class="hc hc-r hd-sec" href="#/contact">Get in touch</a>
+  <a class="hc hc-r hd-sec go" href="#/contact">Get in touch</a>
   <a class="hc hd-cta go" href="#/signup">Start building</a>
   <button class="hc hc-r hc-icon hd-menu" type="button" id="menu-open" aria-label="Open menu" aria-controls="menu"><svg class="i" data-i="menu"></svg></button>
 </header>
 
 <dialog class="sheet" id="menu" aria-label="Menu">
   <div class="sheet-top"><span class="hc brand"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg>Fieldlark</span><span class="hd-fill"></span><button class="hc hc-r hc-icon" type="button" id="menu-close" aria-label="Close menu"><svg class="i" data-i="x"></svg></button></div>
-  <nav aria-label="Menu"><a href="#/">Home</a><a href="#/models">Models</a><a href="#/pricing">Pricing</a><a href="#/docs">Docs</a><a href="#/research">Research</a><a href="#/company">Company</a><a href="#/careers">Careers</a><a href="#/contact">Get in touch</a></nav>
+  <nav aria-label="Menu"><a href="#/">Home</a><a href="#/product">Product</a><a href="#/models">Models</a><a href="#/pricing">Pricing</a><a href="#/customers">Customers</a><a href="#/docs">Docs</a><a href="#/research">Research</a><a href="#/company">Company</a><a href="#/careers">Careers</a><a href="#/contact">Get in touch</a></nav>
   <div class="sheet-cta"><a class="btn btn-ink btn-wide go" href="#/signup">Start building</a></div>
 </dialog>
 
@@ -570,6 +744,7 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 <div data-view="home">
   <section class="hero" aria-labelledby="hero-h">
     <div class="terrain" aria-hidden="true">
+      <i class="orbit"></i>
       <i class="b l" style="--x:0;--y:0;--c:var(--s4)"></i>
       <i class="b l" style="--x:0;--y:1;--c:var(--s2)"></i>
       <i class="b l" style="--x:1;--y:0;--s:0.5;--c:var(--s1)"></i>
@@ -580,15 +755,14 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
       <i class="b r" style="--x:1;--y:1;--c:var(--s2)"></i>
       <i class="b r" style="--x:2;--y:0;--c:var(--s1)"></i>
       <i class="b r dia" style="--x:2.6;--y:1.5;--c:var(--s3)"></i>
-      <svg class="sp px" data-px="sprout" style="left:calc((var(--cell) - var(--ps)) / 2);bottom:calc(var(--cell) * 2)"></svg>
+      <svg class="sp px" data-px="lark" style="left:calc((var(--cell) - var(--ps)) / 2);bottom:calc(var(--cell) * 2)"></svg>
       <svg class="sp px" data-px="barn" style="left:calc(var(--cell) * 1.8);bottom:0"></svg>
       <svg class="sp px" data-px="panel" style="right:calc(var(--cell) + (var(--cell) - var(--ps)) / 2);bottom:calc(var(--cell) * 2)"></svg>
       <svg class="sp px wide" data-px="cloud" style="left:7%;top:12%"></svg>
     </div>
-    <div class="frame node hero-in">
+    <div class="frame frame-in node hero-in">
       <h1 class="display" id="hero-h">Know the sky <svg class="px" data-px="sun"></svg> before you plant.</h1>
-      <p class="lead">Fieldlark builds small, open forecasting models for growers and solar sites: rain, frost and sun for your own field, hour by hour, on our cloud or on a box in your shed.</p>
-      <div class="actions"><a class="btn btn-ink go" href="#/signup">Start building</a><a class="btn btn-soft go" href="#/models">Explore the models</a></div>
+      <a class="pill" href="#/product"><span class="pill-i"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span>The field app for crews<span class="pill-go go" aria-hidden="true"></span></a>
     </div>
   </section>
   <section class="frame" aria-label="Planning with Fieldlark">
@@ -622,6 +796,7 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
         <a href="#ch-3">Field app</a>
         <a href="#ch-4">Run it offline</a>
       </nav>
+      <label class="ch-sel"><span class="sr">Jump to</span><select class="in"><option value="#ch-1">Open models</option><option value="#ch-2">Forecast API</option><option value="#ch-3">Field app</option><option value="#ch-4">Run it offline</option></select></label>
       <div class="ch-list">
         <article class="ch" id="ch-1">
           <div class="ch-t"><h3 class="h3">We publish the models. You keep them.</h3><p>Download open-weight forecasting models under Apache 2.0, fine-tune them on your own station data and run them wherever you like. No account needed to try.</p><a class="btn btn-soft go" href="#/models">Browse the models</a></div>
@@ -647,7 +822,7 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
           </div>
         </article>
         <article class="ch" id="ch-3">
-          <div class="ch-t"><h3 class="h3">A forecast your crew can read in the rain.</h3><p>The field app turns forecasts into plain decisions: spray, irrigate, cover, harvest. It works offline and syncs when the signal comes back.</p><a class="btn btn-soft go" href="#/pricing">See the plans</a></div>
+          <div class="ch-t"><h3 class="h3">A forecast your crew can read in the rain.</h3><p>The field app turns forecasts into plain decisions: spray, irrigate, cover, harvest. It works offline and syncs when the signal comes back.</p><a class="btn btn-soft go" href="#/product">Meet the field app</a></div>
           <div class="mosaic m-ember"><svg class="tiles"></svg>
             <svg class="mspr px" data-px="flake" style="right:9%;top:12%"></svg>
             <div class="mcard"><p class="eyebrow">Tonight · north block</p><p class="big">Frost risk: low</p>
@@ -691,9 +866,85 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
   </section>
 </div>
 
+<!-- ===================== PRODUCT ===================== -->
+<div data-view="product">
+  <section class="phead"><div class="frame one"><div class="ph-main"><ol class="crumbs eyebrow"><li><a href="#/models">Product</a></li><li>Field app</li></ol><h1 class="h1">The forecast, turned into the day's plan.</h1></div></div></section>
+  <section class="line"><div class="frame intro">
+    <div class="intro-t"><p>One app for the whole crew: read the forecast, plan the jobs and get warned before frost, rain or wind, with or without signal.</p><a class="btn btn-ink go" href="#/signup">Try the field app</a></div>
+    <div class="mosaic m-sky"><svg class="tiles"></svg>
+      <svg class="mspr px" data-px="cloud" style="left:6%;top:9%"></svg>
+      <div class="mcard"><p class="eyebrow">Today · north block</p><p class="big">Good day to spray.</p>
+        <ul class="rows"><li>Spray before 11:00<span class="mono">wind 6 km/h</span></li><li>Irrigate after sunset<span class="mono">soil 18%</span></li><li>Cover the seed trays<span class="mono">rain 14:00</span></li></ul></div>
+    </div>
+  </div></section>
+  <section class="line"><div class="frame chapters">
+    <nav class="ch-nav" aria-label="Field app chapters"><a href="#pc-1" class="is-on">Plan</a><a href="#pc-2">Warn</a><a href="#pc-3">Share</a><a href="#pc-4">Run offline</a></nav>
+    <label class="ch-sel"><span class="sr">Jump to</span><select class="in"><option value="#pc-1">Plan</option><option value="#pc-2">Warn</option><option value="#pc-3">Share</option><option value="#pc-4">Run offline</option></select></label>
+    <div class="ch-list">
+      <section class="pch" id="pc-1" aria-labelledby="pc-1-h">
+        <div class="pch-h"><svg class="px" data-px="chart"></svg><h2 class="h2" id="pc-1-h">Plan.</h2><p>Hourly forecasts become a short list of jobs, each with its best window.</p></div>
+        <div class="fcells">
+          <div class="fc wide"><h3 class="fc-t">Day planner.</h3><p>Drag a job onto the day and the app shows the hours that suit it, with the reason in plain words.</p>
+            <div class="mosaic m-ember"><svg class="tiles"></svg><svg class="mspr px" data-px="lark" style="right:7%;top:12%"></svg>
+              <div class="mcard"><p class="eyebrow">Rain chance · next 12 h</p><div class="bars" aria-hidden="true"><i style="--h:10%"></i><i style="--h:14%"></i><i style="--h:18%"></i><i style="--h:30%"></i><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:74%"></i><i style="--h:60%"></i><i style="--h:38%"></i><i style="--h:22%"></i><i style="--h:12%"></i><i style="--h:8%"></i></div><p class="mcard-f"><span>06:00</span><span class="mono">Dry until 12:00</span><span>18:00</span></p></div>
+            </div></div>
+          <div class="fc"><h3 class="fc-t">Spray windows.</h3><p>Wind, rain and dew in one bar, so the crew knows when the spray will stay on the leaf.</p></div>
+          <div class="fc"><h3 class="fc-t">Irrigation.</h3><p>Soil moisture and the next rain decide whether tonight's water is worth it.</p></div>
+        </div>
+      </section>
+      <section class="pch" id="pc-2" aria-labelledby="pc-2-h">
+        <div class="pch-h"><svg class="px" data-px="flake"></svg><h2 class="h2" id="pc-2-h">Warn.</h2><p>Alerts arrive early enough to act on, and stay quiet when nothing will happen.</p></div>
+        <div class="fcells three">
+          <div class="fc"><h3 class="fc-t">Frost.</h3><p>Overnight minimums for the lowest corner of each block, with a call at the hour you choose.</p></div>
+          <div class="fc"><h3 class="fc-t">Rain.</h3><p>A nudge an hour before the first drops, and how long the shower will last.</p></div>
+          <div class="fc"><h3 class="fc-t">Wind.</h3><p>Gusts above your own limits for spraying, covers and tall machinery.</p></div>
+        </div>
+      </section>
+      <section class="pch" id="pc-3" aria-labelledby="pc-3-h">
+        <div class="pch-h"><svg class="px" data-px="mail"></svg><h2 class="h2" id="pc-3-h">Share.</h2><p>Everyone sees the same plan, from the office to the far end of the orchard.</p></div>
+        <div class="fcells">
+          <div class="fc"><h3 class="fc-t">Crews.</h3><p>Assign jobs by person or by block. Marking one done is a single tap, even with gloves on.</p>
+            <div class="mosaic m-sun"><svg class="tiles"></svg><div class="mcard"><p class="eyebrow">Crew · Tuesday</p><ul class="rows"><li>Prune rows 4 to 9<span class="mono">2 people</span></li><li>Check the frost fans<span class="mono">before 18:00</span></li></ul></div></div></div>
+          <div class="fc"><h3 class="fc-t">Co-ops.</h3><p>Share fields, alerts and spray records across farms, while each farm keeps its own data.</p>
+            <div class="mosaic m-leaf"><svg class="tiles"></svg><svg class="mspr px" data-px="barn" style="left:12%;bottom:14%"></svg><svg class="mspr px" data-px="sprout" style="right:14%;top:16%"></svg></div></div>
+        </div>
+      </section>
+      <section class="pch" id="pc-4" aria-labelledby="pc-4-h">
+        <div class="pch-h"><svg class="px" data-px="term"></svg><h2 class="h2" id="pc-4-h">Run offline.</h2><p>The forecast keeps coming when the line goes down.</p></div>
+        <div class="fcells three">
+          <div class="fc"><h3 class="fc-t">Phones.</h3><p>Two days of forecasts stay on every phone and refresh when the signal returns.</p></div>
+          <div class="fc"><h3 class="fc-t">Shed box.</h3><p>A small box on your own network runs the models and serves the app on site.</p></div>
+          <div class="fc"><h3 class="fc-t">Controllers.</h3><p>Glasshouse vents and screens read the box directly, with no cloud in between.</p></div>
+        </div>
+      </section>
+    </div>
+  </div></section>
+  <section class="deep" aria-labelledby="pd-h">
+    <div class="frame pad-s"><h2 class="h2" id="pd-h">Go further.</h2></div>
+    <ul class="frame cells3 c4">
+      <li><a href="#/docs"><svg class="px" data-px="book"></svg><h3 class="h3">Docs.</h3><p>Set up the app, the alerts and the shed box.</p></a></li>
+      <li><a href="#/models"><svg class="px" data-px="cloud"></svg><h3 class="h3">Models.</h3><p>The open models behind every forecast.</p></a></li>
+      <li><a href="#/pricing"><svg class="px" data-px="chart"></svg><h3 class="h3">Pricing.</h3><p>Plans for one farm, a co-op or your own hardware.</p></a></li>
+      <li><a href="#/contact?topic=support"><svg class="px" data-px="mail"></svg><h3 class="h3">Support.</h3><p>A person answers within one working day.</p></a></li>
+    </ul>
+  </section>
+  <section class="cta" aria-labelledby="cta-p"><div class="frame"><p class="eyebrow">Your field, your model</p><h2 class="h2" id="cta-p">Run the forecast on your own ground, from one shed to a whole co-op.</h2><div class="actions"><a class="btn btn-on go" href="#/signup">Start building</a><a class="btn btn-dk go" href="#/contact?topic=onsite">Talk to us</a></div></div></section>
+</div>
+
 <!-- ===================== MODELS ===================== -->
 <div data-view="models">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Models</p><h1 class="h1">Open models, sized for the field.</h1><p class="lead">Every model is open-weight under Apache 2.0. Run it on our API, on a laptop or on a small board in the shed.</p></div></section>
+  <section class="phead ph-media"><div class="frame">
+    <div class="ph-main"><p class="eyebrow">Models</p><h1 class="h1">Open models, sized for the field.</h1><p class="ph-lead">Every model is open-weight under Apache 2.0. Run it on our API, on a laptop or on a small board in the shed.</p><a class="btn btn-ink btn-sm go" href="#/docs">Read the quickstart</a></div>
+    <div class="mosaic m-leaf"><svg class="tiles"></svg><svg class="mspr px" data-px="sprout" style="left:16%;bottom:14%"></svg><svg class="mspr px" data-px="drop" style="left:34%;bottom:34%"></svg><svg class="mspr px" data-px="panel" style="right:14%;top:16%"></svg></div>
+  </div></section>
+  <section class="line" aria-labelledby="pk-h"><div class="frame">
+    <div class="pad-s split"><h2 class="h2" id="pk-h">Three ways to run them.</h2><a class="btn btn-soft go" href="#/pricing">Compare plans</a></div>
+    <ul class="pcards line">
+      <li><a class="pcard" href="#/docs"><div class="mosaic m-sky"><svg class="tiles"></svg><span class="pc-l"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg>Forecast API</span><svg class="px" data-px="key"></svg></div><p>One call for any field on Earth, with an honest uncertainty band.</p></a></li>
+      <li><a class="pcard" href="#/product"><div class="mosaic m-ember"><svg class="tiles"></svg><span class="pc-l"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg>Field app</span><svg class="px" data-px="lark"></svg></div><p>Plans, alerts and crew lists that keep working out of signal.</p></a></li>
+      <li><a class="pcard" href="#/contact?topic=onsite"><div class="mosaic m-sun"><svg class="tiles"></svg><span class="pc-l"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg>Shed box</span><svg class="px" data-px="barn"></svg></div><p>The same models on your own network, with no cloud in between.</p></a></li>
+    </ul>
+  </div></section>
   <section class="line"><div class="frame bar">
     <b>Filter by task</b><span class="count" id="m-count" aria-live="polite"></span>
     <div class="tags" role="group" aria-label="Task"><button class="tag" type="button" data-task="all" aria-pressed="true">All</button><button class="tag" type="button" data-task="nowcast" aria-pressed="false">Nowcast</button><button class="tag" type="button" data-task="seasonal" aria-pressed="false">Seasonal</button><button class="tag" type="button" data-task="solar" aria-pressed="false">Solar</button><button class="tag" type="button" data-task="frost" aria-pressed="false">Frost</button></div>
@@ -710,17 +961,68 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 fieldlark pull nowcast-2
 fieldlark run nowcast-2 --lat 52.09 --lon 5.12 --hours 6</code></pre></div></div>
   </div></section>
+  <section class="cta" aria-labelledby="cta-m"><div class="frame"><p class="eyebrow">Open weights, Apache 2.0</p><h2 class="h2" id="cta-m">Download a model today, or let us run it for you.</h2><div class="actions"><a class="btn btn-on go" href="#/signup">Start building</a><a class="btn btn-dk go" href="#/pricing">See the plans</a></div></div></section>
+</div>
+
+<!-- ===================== CUSTOMERS ===================== -->
+<div data-view="customers">
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Customers</p><h1 class="h1">Growers who plan with the sky.</h1></div><div class="ph-side"><p>Orchards, solar sites, glasshouses and co-ops that run their days on Fieldlark forecasts.</p></div></div></section>
+  <section class="line" aria-label="Featured stories"><ul class="frame feats">
+    <li><a class="feat-c" href="#/story"><svg class="px" data-px="flake"></svg><span class="tag">Orchards</span><b>Haverlea Orchards turns frost nights into a quiet night's sleep.</b><span class="btn btn-xs btn-glass go">Learn more</span></a></li>
+    <li><a class="feat-c" href="#/story"><svg class="px" data-px="panel"></svg><span class="tag">Solar</span><b>Bramblecote Solar bids tomorrow's output with a range it trusts.</b><span class="btn btn-xs btn-glass go">Learn more</span></a></li>
+  </ul></section>
+  <section class="line"><div class="frame lib">
+    <aside class="lib-side" aria-label="Filter stories"><div class="lib-in">
+      <h2 class="h3">Field stories.</h2>
+      <label class="search"><span class="sr">Search stories</span><svg class="i" data-i="search"></svg><input id="k-q" type="search" placeholder="Search" autocomplete="off"></label>
+      <p><b>Filter by type</b> <span class="count" id="k-count" aria-live="polite"></span></p>
+      <div class="tags" role="group" aria-label="Type"><button class="tag" type="button" data-sector="all" aria-pressed="true">All</button><button class="tag" type="button" data-sector="orchards" aria-pressed="false">Orchards</button><button class="tag" type="button" data-sector="solar" aria-pressed="false">Solar</button><button class="tag" type="button" data-sector="glass" aria-pressed="false">Glasshouses</button><button class="tag" type="button" data-sector="coops" aria-pressed="false">Co-ops</button><button class="tag" type="button" data-sector="research" aria-pressed="false">Research</button></div>
+    </div></aside>
+    <div>
+      <ul class="lib-grid" id="k-list">
+      <li data-sector="orchards" data-text="haverlea orchards eleven frost nights warned in one spring, with the sprinklers on in time."><a class="ccard" href="#/story"><div class="ctile ct-leaf"><span class="tag">Orchards</span><b>Haverlea Orchards</b></div><div class="ccard-b"><p>Eleven frost nights warned in one spring, with the sprinklers on in time.</p><span class="more go">Read the story</span></div></a></li>
+      <li data-sector="solar" data-text="bramblecote solar day-ahead output within four percent on nine days out of ten."><a class="ccard" href="#/story"><div class="ctile ct-red"><span class="tag">Solar</span><b class="w2">Bramblecote Solar</b></div><div class="ccard-b"><p>Day-ahead output within four percent on nine days out of ten.</p><span class="more go">Read the story</span></div></a></li>
+      <li data-sector="glass" data-text="sallowmere glasshouses shade screens closed on the forecast through the july heat."><a class="ccard" href="#/story"><div class="ctile ct-sky"><span class="tag">Glasshouses</span><b class="w4">Sallowmere Glasshouses</b></div><div class="ccard-b"><p>Shade screens closed on the forecast through the July heat.</p><span class="more go">Read the story</span></div></a></li>
+      <li data-sector="coops" data-text="kettlewick growers forty growers share one set of fields, crews and alerts."><a class="ccard" href="#/story"><div class="ctile ct-ember"><span class="tag">Co-ops</span><b class="w3">Kettlewick Growers</b></div><div class="ccard-b"><p>Forty growers share one set of fields, crews and alerts.</p><span class="more go">Read the story</span></div></a></li>
+      <li data-sector="coops" data-text="tarrin vale co-op spray windows planned a week ahead across 1,200 hectares."><a class="ccard" href="#/story"><div class="ctile ct-leaf"><span class="tag">Co-ops</span><b>Tarrin Vale Co-op</b></div><div class="ccard-b"><p>Spray windows planned a week ahead across 1,200 hectares.</p><span class="more go">Read the story</span></div></a></li>
+      <li data-sector="research" data-text="lowmoor field station a shared station network that feeds the frost model every night."><a class="ccard" href="#/story"><div class="ctile ct-sky"><span class="tag">Research</span><b class="w2">Lowmoor Field Station</b></div><div class="ccard-b"><p>A shared station network that feeds the frost model every night.</p><span class="more go">Read the story</span></div></a></li>
+      </ul>
+      <div class="empty" id="k-empty" hidden><p>No story matches that search.</p><button class="btn btn-soft btn-sm" type="button" data-reset="customers">Clear filters</button></div>
+    </div>
+  </div></section>
+  <section class="cta" aria-labelledby="cta-c"><div class="frame"><p class="eyebrow">Your field next</p><h2 class="h2" id="cta-c">Plan the next season with a forecast for your own field.</h2><div class="actions"><a class="btn btn-on go" href="#/signup">Start building</a><a class="btn btn-dk go" href="#/contact?topic=plans">Talk to us</a></div></div></section>
+</div>
+
+<!-- ===================== STORY ===================== -->
+<div data-view="story">
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Customer story</p><h1 class="h1">Haverlea Orchards and Fieldlark.</h1><span class="tag tag-c">Orchards</span></div><div class="ph-side"><p>Frost warnings that wake the crew only when it matters.</p></div></div></section>
+  <section class="line"><div class="frame sto">
+    <div class="sto-n"><b>Haverlea Orchards</b><span class="small">Apple and pear grower, three blocks along one valley floor.</span></div>
+    <div class="mosaic m-leaf"><svg class="tiles"></svg><svg class="mspr px" data-px="flake" style="right:8%;top:12%"></svg>
+      <div class="mcard"><p class="eyebrow">Spring 2026 · all blocks</p><ul class="rows"><li>Frost nights warned<span class="mono">11</span></li><li>Sprinklers started late<span class="mono">0</span></li><li>Alarms at 3 a.m.<span class="mono">retired</span></li></ul></div>
+    </div>
+  </div></section>
+  <section class="line"><div class="frame sto-b">
+    <div class="sto-m"><a class="btn btn-soft btn-xs back" href="#/customers">Back to customers</a><span class="eyebrow">3 min read</span></div>
+    <figure class="sto-q"><blockquote>“We used to set an alarm for three in the morning and go out to look at the sky. Now the app wakes us only when it matters.”</blockquote><figcaption>Ines Achterberg, Haverlea Orchards</figcaption></figure>
+    <div class="prose sto-p">
+      <h2>One cold corner</h2>
+      <p>The lowest block sits where cold air settles on still nights. The regional forecast rarely saw it, so someone walked out to a thermometer every night from March to May.</p>
+      <h2>What changed</h2>
+      <p>A sensor at the bottom of the block now feeds Frostline-1, and the field app calls the crew only when the minimum will cross their own threshold. The sprinklers went on in time on all eleven frost nights.</p>
+    </div>
+  </div></section>
 </div>
 
 <!-- ===================== PRICING ===================== -->
 <div data-view="pricing">
-  <section class="phead"><div class="frame node pad split"><h1 class="h1">Pricing</h1><div class="seg" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly <span class="tag">-20%</span></button></div></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Plans</p><h1 class="h1">Pricing</h1></div><div class="ph-side"><p>The open models are free. Plans pay for the hosted API, the field app and support.</p><div class="seg" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly <span class="tag">-20%</span></button></div></div></div></section>
   <section class="line"><div class="frame">
     <ul class="plans">
-      <li class="plan"><div class="plan-hd"><span class="pi"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Open</h2></div><p>The weights and the command-line tool. Run everything yourself.</p><p class="price"><b>$0</b></p><p class="small">Free forever</p><ul class="feat"><li>Every open-weight model</li><li>Command-line tool</li><li>Community forum</li></ul><a class="btn btn-ink btn-wide go" href="#/models">Download</a></li>
-      <li class="plan is-pop"><span class="pop">Most chosen<svg class="px" data-px="sun"></svg></span><div class="plan-hd"><span class="pi" style="--c:var(--s2)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Grower</h2></div><p>The field app and the API for one farm or one site.</p><p class="price"><b data-month="$24" data-year="$19">$24</b><span>/mo</span></p><p class="small" data-month="Billed monthly, excluding tax" data-year="Billed $228 yearly, excluding tax">Billed monthly, excluding tax</p><ul class="feat"><li>5 fields</li><li>50,000 API calls a month</li><li>Field app with offline sync</li><li>Frost and rain alerts</li></ul><a class="btn btn-ink btn-wide go" href="#/signup">Start building</a></li>
-      <li class="plan"><div class="plan-hd"><span class="pi" style="--c:var(--s3)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Co-op</h2></div><p>Shared fields, crews and alerts for groups of growers.</p><p class="price"><b data-month="$89" data-year="$71">$89</b><span>/mo</span></p><p class="small" data-month="Billed monthly, excluding tax" data-year="Billed $852 yearly, excluding tax">Billed monthly, excluding tax</p><ul class="feat"><li>50 fields and 20 members</li><li>500,000 API calls a month</li><li>Alerts by text message</li><li>Fine-tune on your station data</li></ul><a class="btn btn-ink btn-wide go" href="#/signup">Start building</a></li>
-      <li class="plan"><div class="plan-hd"><span class="pi" style="--c:var(--text)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">On-site</h2></div><p>Private deployment on your own hardware, with custom models and support.</p><p class="price"><b>Custom</b></p><p class="small">Annual agreement</p><ul class="feat"><li>Runs fully offline</li><li>Models trained on your history</li><li>Named engineer</li></ul><a class="btn btn-ink btn-wide go" href="#/contact?topic=onsite">Talk to us</a></li>
+      <li class="plan"><div class="plan-hd"><span class="pi"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Open</h2></div><p>The weights and the command-line tool. Run everything yourself.</p><p class="price"><b>$0</b></p><p class="small">Free forever</p><ul class="feat"><li><svg class="i" data-i="dl"></svg>Every open-weight model</li><li><svg class="i" data-i="term8"></svg>Command-line tool</li><li><svg class="i" data-i="chat"></svg>Community forum</li></ul><a class="btn btn-ink btn-wide go" href="#/models">Download</a></li>
+      <li class="plan is-pop"><span class="pop">Most chosen<svg class="px" data-px="sun"></svg></span><div class="plan-hd"><span class="pi" style="--c:var(--s2)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Grower</h2></div><p>The field app and the API for one farm or one site.</p><p class="price"><b data-month="$24" data-year="$19">$24</b><span>/mo</span></p><p class="small" data-month="Billed monthly, excluding tax" data-year="Billed $228 yearly, excluding tax">Billed monthly, excluding tax</p><ul class="feat"><li><svg class="i" data-i="pin"></svg>5 fields</li><li><svg class="i" data-i="bolt"></svg>50,000 API calls a month</li><li><svg class="i" data-i="phone"></svg>Field app with offline sync</li><li><svg class="i" data-i="bell"></svg>Frost and rain alerts</li></ul><a class="btn btn-ink btn-wide go" href="#/signup">Start building</a></li>
+      <li class="plan"><div class="plan-hd"><span class="pi" style="--c:var(--s3)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">Co-op</h2></div><p>Shared fields, crews and alerts for groups of growers.</p><p class="price"><b data-month="$89" data-year="$71">$89</b><span>/mo</span></p><p class="small" data-month="Billed monthly, excluding tax" data-year="Billed $852 yearly, excluding tax">Billed monthly, excluding tax</p><ul class="feat"><li><svg class="i" data-i="people"></svg>50 fields and 20 members</li><li><svg class="i" data-i="bolt"></svg>500,000 API calls a month</li><li><svg class="i" data-i="chat"></svg>Alerts by text message</li><li><svg class="i" data-i="sliders"></svg>Fine-tune on your station data</li></ul><a class="btn btn-ink btn-wide go" href="#/signup">Start building</a></li>
+      <li class="plan"><div class="plan-hd"><span class="pi" style="--c:var(--text)"><svg class="mark" viewBox="0 0 8 8" aria-hidden="true"><use href="#mark"/></svg></span><h2 class="h3">On-site</h2></div><p>Private deployment on your own hardware, with custom models and support.</p><p class="price"><b>Custom</b></p><p class="small">Annual agreement</p><ul class="feat"><li><svg class="i" data-i="box"></svg>Runs fully offline</li><li><svg class="i" data-i="clock"></svg>Models trained on your history</li><li><svg class="i" data-i="person"></svg>Named engineer</li></ul><a class="btn btn-ink btn-wide go" href="#/contact?topic=onsite">Talk to us</a></li>
     </ul>
   </div></section>
   <section class="line"><div class="frame tbl-wrap">
@@ -802,7 +1104,7 @@ print(forecast.hours[0].rain)</code></pre></div>
 
 <!-- ===================== RESEARCH ===================== -->
 <div data-view="research">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Research</p><h1 class="h1">Notes from the lab.</h1></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Research</p><h1 class="h1">Notes from the lab.</h1></div><div class="ph-side"><p>Research, engineering and field notes from the people who build the models.</p></div></div></section>
   <section class="line"><div class="frame bar">
     <b>Filter by topic</b><span class="count" id="p-count" aria-live="polite"></span>
     <div class="tags" role="group" aria-label="Topic"><button class="tag" type="button" data-topic="all" aria-pressed="true">All</button><button class="tag" type="button" data-topic="research" aria-pressed="false">Research</button><button class="tag" type="button" data-topic="engineering" aria-pressed="false">Engineering</button><button class="tag" type="button" data-topic="field" aria-pressed="false">Field notes</button><button class="tag" type="button" data-topic="company" aria-pressed="false">Company</button></div>
@@ -818,15 +1120,15 @@ print(forecast.hours[0].rain)</code></pre></div>
 <!-- ===================== POST ===================== -->
 <div data-view="post">
   <article>
-    <header class="frame node pad-s"><ol class="crumbs mono"><li><a href="#/research">Research</a></li><li>Notes</li></ol></header>
-    <div class="line"><div class="frame">
-      <div class="art">
-        <span class="tag">Research</span>
-        <h1 class="h1">Why a small model beats a global one in your own field</h1>
-        <div class="byline"><span class="av" aria-hidden="true">NH</span><span>Noor Halvorsen</span><span aria-hidden="true">·</span><time datetime="2026-11-12">12 November 2026</time><span aria-hidden="true">·</span><span>8 min read</span></div>
+    <header class="cover-hd">
+      <svg class="cv-art px" data-px="cover"></svg>
+      <div class="frame cv-in">
+        <h1 class="cv-t"><span>Small beats global.</span> Why a small model wins in your own field</h1>
+        <div class="cv-meta"><a class="btn btn-xs btn-glass back" href="#/research">Back to notes</a><span class="eyebrow">8 min read</span><time datetime="2026-11-12">12 November 2026</time><span>By Noor Halvorsen</span><button class="btn btn-xs btn-glass share" type="button" id="share">Copy link</button></div>
       </div>
-      <div class="cover m-sun" style="aspect-ratio:21/8"><svg class="tiles"></svg><svg class="px" data-px="chart"></svg></div>
-      <div class="art prose">
+    </header>
+    <div class="frame art-grid">
+      <div class="prose art-body">
         <p>Global weather models are built for a grid cell the size of a town, and an orchard block is not a town. For a year we ran Nowcast-2 next to two global forecasts on 41 farms and compared both with what actually fell.</p>
         <h2>What we measured</h2>
         <p>We scored the chance of rain for each of the next six hours against station gauges, and the overnight minimum against a sensor at the lowest point of each field.</p>
@@ -838,7 +1140,14 @@ print(forecast.hours[0].rain)</code></pre></div>
         <h2>Where it still misses</h2>
         <p>Past two days the global models catch up and then pull ahead. That is why our seasonal outlooks start from them and only adjust for your field. Read the <a href="#/docs">quickstart</a> to try both on your own coordinates.</p>
       </div>
-    </div></div>
+      <aside class="art-aside" aria-label="The model in this note"><div class="acard">
+        <p class="acard-h"><svg class="px" data-px="cloud"></svg><b>Nowcast-2</b></p>
+        <div class="tags"><span class="tag">Nowcast</span><span class="tag">1.2B</span><span class="tag">Apache 2.0</span></div>
+        <p class="small">Rain, hail and wind for the next six hours, refreshed every five minutes.</p>
+        <dl class="specs"><dt>Horizon</dt><dd>6 hours</dd><dt>Grid</dt><dd>500 m</dd><dt>Runs on</dt><dd>Laptop</dd></dl>
+        <a class="btn btn-ink btn-sm btn-wide go" href="#/models?task=nowcast">See the model</a>
+      </div></aside>
+    </div>
     <section class="line" aria-labelledby="more-h"><div class="frame">
       <div class="pad-s"><h2 class="h3" id="more-h">Keep reading</h2></div>
       <ul class="grid3 line" data-render="more"></ul>
@@ -848,7 +1157,7 @@ print(forecast.hours[0].rain)</code></pre></div>
 
 <!-- ===================== COMPANY ===================== -->
 <div data-view="company">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Company</p><h1 class="h1">A small lab for people who work outside.</h1><p class="lead">Twenty people in two countries, building forecasts that a grower can act on before breakfast.</p></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Company</p><h1 class="h1">A small lab for people who work outside.</h1></div><div class="ph-side"><p>Twenty people in two countries, building forecasts that a grower can act on before breakfast.</p><a class="btn btn-soft btn-sm go" href="#/careers">Open roles</a></div></div></section>
   <section class="line"><ul class="frame cells3">
     <li><div><svg class="px" data-px="sprout"></svg><h2 class="h3">Small on purpose</h2><p>A model that fits in a shed can be checked, fixed and owned by the people who use it.</p></div></li>
     <li><div><svg class="px" data-px="key"></svg><h2 class="h3">Open by default</h2><p>Weights, evaluation sets and failures are published. Customers can always leave with their data.</p></div></li>
@@ -867,16 +1176,21 @@ print(forecast.hours[0].rain)</code></pre></div>
     <div class="pad-s split"><h2 class="h2" id="team-h">The people.</h2><a class="btn btn-soft go" href="#/careers">Open roles</a></div>
     <ul class="grid3 line" data-render="team"></ul>
   </div></section>
+  <section class="cta" aria-labelledby="cta-co"><div class="frame"><p class="eyebrow">Work with us</p><h2 class="h2" id="cta-co">Small team, long seasons. Come and plan with us.</h2><div class="actions"><a class="btn btn-on go" href="#/careers">Open roles</a><a class="btn btn-dk go" href="#/contact">Get in touch</a></div></div></section>
 </div>
 
 <!-- ===================== CAREERS ===================== -->
 <div data-view="careers">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Careers</p><h1 class="h1">Build forecasts people act on.</h1><p class="lead">We hire people who like hard problems with muddy boots: research, engineering, design and fieldwork.</p></div></section>
-  <section class="line"><ul class="frame cells3">
-    <li><div><svg class="px" data-px="barn"></svg><h2 class="h3">Two offices, many fields</h2><p>Work from either office or remotely within three hours of them. Everyone spends a week a season on a farm.</p></div></li>
-    <li><div><svg class="px" data-px="sun"></svg><h2 class="h3">Seasons, not sprints</h2><p>We plan around planting and harvest, with quiet weeks in between to write things down.</p></div></li>
-    <li><div><svg class="px" data-px="book"></svg><h2 class="h3">Time to learn</h2><p>A yearly budget for courses and conferences, and one Friday a month for your own research.</p></div></li>
-  </ul></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Careers</p><h1 class="h1">Build forecasts people act on.</h1></div><div class="ph-side"><p>We hire people who like hard problems with muddy boots: research, engineering, design and fieldwork.</p><a class="btn btn-ink btn-sm go" href="#roles-h">See open roles</a></div></div></section>
+  <section class="line" aria-label="Fieldlark in numbers"><ul class="frame stats"><li><b>20</b><span>people in two countries</span></li><li><b>60</b><span>shed boxes running on farms</span></li><li><b>1 week</b><span>on a farm every season, for everyone</span></li></ul></section>
+  <section class="line" aria-labelledby="val-h"><div class="frame">
+    <div class="pad-s"><h2 class="h2" id="val-h">How we work.</h2></div>
+    <ul class="cells3 tint">
+      <li class="m-ember"><div><svg class="px" data-px="barn"></svg><h3 class="h3">Two offices, many fields</h3><p>Work from either office or remotely within three hours of them.</p></div></li>
+      <li class="m-sky"><div><svg class="px" data-px="sun"></svg><h3 class="h3">Seasons, not sprints</h3><p>We plan around planting and harvest, with quiet weeks in between to write things down.</p></div></li>
+      <li class="m-leaf"><div><svg class="px" data-px="book"></svg><h3 class="h3">Time to learn</h3><p>A yearly budget for courses and conferences, and one Friday a month for your own research.</p></div></li>
+    </ul>
+  </div></section>
   <section class="line" aria-labelledby="roles-h"><div class="frame">
     <div class="bar"><h2 class="h3" id="roles-h">Open roles</h2><span class="count" id="r-count" aria-live="polite"></span>
       <label class="sr" for="r-team">Team</label><select class="sel" id="r-team"><option value="all">All teams</option><option>Research</option><option>Engineering</option><option>Design</option><option>Field</option></select>
@@ -884,39 +1198,40 @@ print(forecast.hours[0].rain)</code></pre></div>
     <ul class="roles line" id="r-list" data-render="roles"></ul>
     <div class="empty" id="r-empty" hidden><p>No open role matches. Write to us anyway; we read every letter.</p><button class="btn btn-soft btn-sm" type="button" data-reset="roles">Clear filters</button></div>
   </div></section>
+  <section class="cta" aria-labelledby="cta-k"><div class="frame"><p class="eyebrow">Not on the list?</p><h2 class="h2" id="cta-k">Write to us anyway. We read every letter.</h2><div class="actions"><a class="btn btn-on go" href="#/contact?topic=careers">Get in touch</a></div></div></section>
 </div>
 
 <!-- ===================== CONTACT ===================== -->
 <div data-view="contact">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Contact</p><h1 class="h1">Get in touch.</h1><p class="lead">Tell us about your fields. A person reads every message, usually within one working day.</p></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Contact</p><h1 class="h1">Get in touch.</h1></div><div class="ph-side"><p>Tell us about your fields. A person reads every message, usually within one working day.</p></div></div></section>
   <section class="line"><div class="frame two">
-    <ul class="chan">
-      <li><svg class="px" data-px="chart"></svg><b>Plans and on-site boxes</b><p><a href="#c-form">Use the form</a>, or write to sales@fieldlark.example.</p></li>
-      <li><svg class="px" data-px="term"></svg><b>Help with the API</b><p>Start with the <a href="#/docs">quickstart</a>, then write to help@fieldlark.example.</p></li>
-      <li><svg class="px" data-px="mail"></svg><b>Press and research</b><p>press@fieldlark.example for interviews, data requests and talks.</p></li>
-    </ul>
+    <div class="help"><h2 class="h2">Looking for help?</h2>
+      <ul class="chan">
+        <li><svg class="px" data-px="chart"></svg><b>Plans and on-site boxes</b><p><a href="#c-form">Use the form</a>, or write to sales@fieldlark.example.</p></li>
+        <li><svg class="px" data-px="term"></svg><b>Help with the API</b><p>Start with the quickstart, then write to help@fieldlark.example.</p><a class="btn btn-soft btn-xs go" href="#/docs">Open the quickstart</a></li>
+        <li><svg class="px" data-px="mail"></svg><b>Press and research</b><p>press@fieldlark.example for interviews, data requests and talks.</p></li>
+      </ul>
+    </div>
     <div id="c-form">
-      <div class="fcard">
-        <form class="form" data-form="contact" novalidate>
-          <div class="row2">
-            <div class="fld"><label for="c-name">Name</label><input class="in" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-e"><p class="err" id="c-name-e"></p></div>
-            <div class="fld"><label for="c-email">Email</label><input class="in" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-e"><p class="err" id="c-email-e"></p></div>
-          </div>
-          <div class="fld"><label for="c-org">Farm or company <span class="opt">(optional)</span></label><input class="in" id="c-org" name="organisation" autocomplete="organization"><p class="err"></p></div>
-          <div class="fld"><label for="c-topic">Topic</label><select class="in" id="c-topic" name="topic" required aria-describedby="c-topic-e"><option value="">Choose a topic</option><option value="plans">Plans and pricing</option><option value="onsite">On-site deployment</option><option value="support">Help with the API</option><option value="research">Research partnership</option><option value="careers">Careers</option><option value="press">Press</option></select><p class="err" id="c-topic-e"></p></div>
-          <div class="fld"><label for="c-msg">Message</label><textarea class="in" id="c-msg" name="message" required minlength="20" aria-describedby="c-msg-e"></textarea><p class="err" id="c-msg-e"></p></div>
-          <label class="check"><input type="checkbox" name="consent" required aria-describedby="c-ok-e"><span>You may use these details to answer my message.</span></label><p class="err" id="c-ok-e"></p>
-          <button class="btn btn-ink btn-wide go" type="submit">Send message</button>
-        </form>
-        <div class="done" data-success="contact" role="status" hidden><svg class="px" data-px="mail"></svg><h2 class="h3">Message sent.</h2><p>Thank you. We will answer within one working day.</p><button class="btn btn-soft" type="button" data-again>Send another</button></div>
-      </div>
+      <form class="form" data-form="contact" novalidate>
+        <div class="row2">
+          <div class="fld"><label for="c-name">Name</label><input class="in" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-e"><p class="err" id="c-name-e"></p></div>
+          <div class="fld"><label for="c-email">Email</label><input class="in" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-e"><p class="err" id="c-email-e"></p></div>
+        </div>
+        <div class="fld"><label for="c-org">Farm or company <span class="opt">(optional)</span></label><input class="in" id="c-org" name="organisation" autocomplete="organization"><p class="err"></p></div>
+        <div class="fld"><label for="c-topic">Topic</label><select class="in" id="c-topic" name="topic" required aria-describedby="c-topic-e"><option value="">Choose a topic</option><option value="plans">Plans and pricing</option><option value="onsite">On-site deployment</option><option value="support">Help with the API</option><option value="research">Research partnership</option><option value="careers">Careers</option><option value="press">Press</option></select><p class="err" id="c-topic-e"></p></div>
+        <div class="fld"><label for="c-msg">Message</label><textarea class="in" id="c-msg" name="message" required minlength="20" aria-describedby="c-msg-e"></textarea><p class="err" id="c-msg-e"></p></div>
+        <label class="check"><input type="checkbox" name="consent" required aria-describedby="c-ok-e"><span>You may use these details to answer my message.</span></label><p class="err" id="c-ok-e"></p>
+        <button class="btn btn-ink btn-wide go" type="submit">Send message</button>
+      </form>
+      <div class="done" data-success="contact" role="status" hidden><svg class="px" data-px="mail"></svg><h2 class="h3">Message sent.</h2><p>Thank you. We will answer within one working day.</p><button class="btn btn-soft" type="button" data-again>Send another</button></div>
     </div>
   </div></section>
 </div>
 
 <!-- ===================== SIGN UP ===================== -->
 <div data-view="signup">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Start building</p><h1 class="h1">Get a key, ask the sky.</h1></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Start building</p><h1 class="h1">Get a key, ask the sky.</h1></div><div class="ph-side"><p>Your first forecast is one call away.</p></div></div></section>
   <section class="line"><div class="frame two">
     <div>
       <form class="form" data-form="signup" novalidate>
@@ -938,7 +1253,7 @@ print(forecast.hours[0].rain)</code></pre></div>
 
 <!-- ===================== LEGAL ===================== -->
 <div data-view="legal">
-  <section class="phead"><div class="frame node pad"><p class="eyebrow">Legal</p><h1 class="h1">Privacy and terms.</h1><p class="small">Last updated 1 November 2026</p></div></section>
+  <section class="phead"><div class="frame"><div class="ph-main"><p class="eyebrow">Legal</p><h1 class="h1">Privacy and terms.</h1></div><div class="ph-side"><p class="small">Last updated 1 November 2026</p></div></div></section>
   <section class="line"><div class="frame lg">
     <nav aria-label="Sections"><ol><li><a href="#privacy">Privacy notice</a></li><li><a href="#terms">Terms of service</a></li></ol></nav>
     <div class="prose">
@@ -960,9 +1275,9 @@ print(forecast.hours[0].rain)</code></pre></div>
       <i class="b l" style="--x:0;--y:0;--c:var(--s3)"></i>
       <i class="b r" style="--x:0;--y:0;--c:var(--s4)"></i>
       <i class="b r" style="--x:0;--y:1;--c:var(--s2)"></i>
-      <svg class="sp px" data-px="sprout" style="right:calc((var(--cell) - var(--ps)) / 2);bottom:calc(var(--cell) * 2)"></svg>
+      <svg class="sp px" data-px="lark" style="right:calc((var(--cell) - var(--ps)) / 2);bottom:calc(var(--cell) * 2)"></svg>
     </div>
-    <div class="frame node">
+    <div class="frame frame-in node">
       <p class="eyebrow">Error 404</p>
       <h1 class="h1">Nothing grows here.</h1>
       <p class="lead">This page has moved or never existed. Try the home page or the models.</p>
@@ -975,16 +1290,23 @@ print(forecast.hours[0].rain)</code></pre></div>
 
 <footer class="ft">
   <div class="ft-cols">
-    <div><h2 class="ft-h">Product</h2><ul><li><a href="#/models">Models</a></li><li><a href="#/pricing">Pricing</a></li><li><a href="#/docs">Docs</a></li><li><a href="#/signup">Start building</a></li></ul></div>
-    <div><h2 class="ft-h">Lab</h2><ul><li><a href="#/research">Research</a></li><li><a href="#/company">Company</a></li><li><a href="#/careers">Careers</a></li><li><a href="#/contact">Get in touch</a></li></ul></div>
+    <div><h2 class="ft-h">Product</h2><ul><li><a href="#/product">Field app</a></li><li><a href="#/models">Models</a></li><li><a href="#/pricing">Pricing</a></li><li><a href="#/docs">Docs</a></li><li><a href="#/signup">Start building</a></li></ul></div>
+    <div><h2 class="ft-h">Lab</h2><ul><li><a href="#/customers">Customers</a></li><li><a href="#/research">Research</a></li><li><a href="#/company">Company</a></li><li><a href="#/careers">Careers</a></li><li><a href="#/contact">Get in touch</a></li></ul></div>
     <div><h2 class="ft-h">Legal</h2><ul><li><a href="#privacy">Privacy notice</a></li><li><a href="#terms">Terms of service</a></li></ul></div>
     <div class="ft-news"><h2 class="ft-h">Field notes, once a month</h2>
       <form class="nl" data-form="newsletter" novalidate><label class="sr" for="n-email">Email</label><input class="in" id="n-email" name="email" type="email" autocomplete="email" placeholder="you@farm.example" required aria-describedby="n-email-e"><button class="btn btn-ink" type="submit">Subscribe</button><p class="err" id="n-email-e"></p></form>
       <div class="done" data-success="newsletter" role="status" hidden><p>Subscribed. The next note arrives at the start of the month.</p><button class="btn btn-soft btn-sm" type="button" data-again>Add another email</button></div>
     </div>
   </div>
-  <div class="ft-bot"><p>© 2026 Fieldlark Labs</p><p>Forecasts are guidance, not guarantees. Look up now and then.</p></div>
-  <div class="ft-land" aria-hidden="true"><svg class="ft-mark" viewBox="0 0 8 8"><use href="#mark"/></svg><svg class="px ft-sp" data-px="sprout"></svg><div class="stripes"></div></div>
+  <div class="ft-row">
+    <ul class="soc" aria-label="Fieldlark elsewhere"><li><a href="#/research" aria-label="Field notes feed"><svg class="i" data-i="rss"></svg></a></li><li><a href="#/research?topic=field" aria-label="Field videos"><svg class="i" data-i="play"></svg></a></li><li><a href="#/docs" aria-label="Community forum"><svg class="i" data-i="chat"></svg></a></li><li><a href="#/contact?topic=press" aria-label="Write to us"><svg class="i" data-i="at"></svg></a></li></ul>
+    <div class="apps"><span class="small">Get the field app</span><a class="btn btn-ink btn-sm" href="#/product"><svg class="i" data-i="phone"></svg>iPhone</a><a class="btn btn-ink btn-sm" href="#/product"><svg class="i" data-i="phone"></svg>Android</a></div>
+  </div>
+  <div class="ft-bot"><p>© 2026 Fieldlark Labs. Forecasts are guidance, not guarantees.</p>
+    <div class="ft-ctl"><div class="tsw" role="group" aria-label="Theme"><button type="button" data-theme-set="system" aria-pressed="true" aria-label="Follow the system theme"><svg class="i" data-i="screen"></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light theme"><svg class="i" data-i="sun8"></svg></button><button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme"><svg class="i" data-i="moon"></svg></button></div>
+      <label class="lang"><span class="sr">Language</span><select class="sel"><option>English</option><option>Nederlands</option><option>Español</option></select></label></div>
+  </div>
+  <div class="ft-land" aria-hidden="true"><svg class="ft-mark" viewBox="0 0 8 8"><use href="#mark"/></svg><div class="stripes"><svg class="px ft-sp" data-px="lark"></svg></div></div>
 </footer>
 
 <script>
@@ -992,8 +1314,9 @@ print(forecast.hours[0].rain)</code></pre></div>
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  try {
+  const one = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -1196,6 +1519,23 @@ kkkkkkkkkkkkkkkk
 ................
 ................
 ................`,
+    lark: `
+................
+................
+................
+................
+..........kk....
+.........kttk...
+........kttktkoo
+.......ktttttk..
+....kkkktttttk..
+kk.kttttsttttk..
+kttkttsstttllk..
+.kkkttssttlllk..
+....ktttllllk...
+.....kkkkkkk....
+.......k..k.....
+......kk.kk.....`,
     mail: `
 ................
 ................
@@ -1285,6 +1625,150 @@ x.xxxx.x
 ..xxxx..
 .x....x.
 ...xx...`,
+    dl: `
+...xx...
+...xx...
+...xx...
+.xxxxxx.
+..xxxx..
+...xx...
+........
+xxxxxxxx`,
+    term8: `
+xxxxxxxx
+x......x
+x.x....x
+x..x...x
+x.x.xx.x
+x......x
+xxxxxxxx
+........`,
+    chat: `
+xxxxxxxx
+x......x
+x.xx.x.x
+x......x
+xxxxxxxx
+.xx.....
+.x......
+........`,
+    pin: `
+..xxxx..
+.x....x.
+.x.xx.x.
+.x....x.
+..x..x..
+...xx...
+........
+.xxxxxx.`,
+    bolt: `
+....xx..
+...xx...
+..xx....
+.xxxxxx.
+....xx..
+...xx...
+..xx....
+........`,
+    phone: `
+.xxxxx..
+.x...x..
+.x...x..
+.x...x..
+.x...x..
+.xxxxx..
+.x.x.x..
+.xxxxx..`,
+    bell: `
+...xx...
+..xxxx..
+.x....x.
+.x....x.
+.x....x.
+xxxxxxxx
+........
+...xx...`,
+    people: `
+.xx..xx.
+.xx..xx.
+........
+xxxxxxxx
+x..xx..x
+x..xx..x
+........
+........`,
+    sliders: `
+.x......
+xxxxxxxx
+.x......
+.....x..
+xxxxxxxx
+.....x..
+..x.....
+xxxxxxxx`,
+    box: `
+xxxxxxxx
+x......x
+x.xx...x
+xxxxxxxx
+x......x
+x.xx...x
+xxxxxxxx
+........`,
+    clock: `
+..xxxx..
+.x....x.
+x...x..x
+x...x..x
+x...xx.x
+x......x
+.x....x.
+..xxxx..`,
+    person: `
+...xx...
+..x..x..
+..x..x..
+...xx...
+........
+.xxxxxx.
+x......x
+x......x`,
+    rss: `
+xxx.....
+...xx...
+.....x..
+xx....x.
+..x...x.
+...x...x
+xx..x..x
+xx..x..x`,
+    play: `
+xxxxxxxx
+x......x
+x.xx...x
+x.xxxx.x
+x.xx...x
+x......x
+xxxxxxxx
+........`,
+    at: `
+xxxxxxxx
+xx....xx
+x.x..x.x
+x..xx..x
+x......x
+x......x
+xxxxxxxx
+........`,
+    screen: `
+xxxxxxxx
+x......x
+x......x
+x......x
+xxxxxxxx
+...xx...
+.xxxxxx.
+........`,
     moon: `
 ..xxx...
 .xx.....
@@ -1295,6 +1779,8 @@ xxx....x
 .xxxxxx.
 ..xxxx..`,
   };
+  /* The article cover: the drop redrawn as a two-tone checker of warm tiles */
+  PIX.cover = PIX.drop.trim().split("\n").map((row, y) => [...row].map((c, x) => (c === "b" ? ((x + y) % 2 ? "o" : "r") : c === "n" ? "c" : c === "w" ? "a" : c)).join("")).join("\n");
   const cache = new Map();
   function pixelSvg(name) {
     if (cache.has(name)) return cache.get(name);
@@ -1342,28 +1828,35 @@ xxx....x
   }
   let tileSeed = 0;
   const paint = (scope = document) => {
-    $$("svg[data-px], svg[data-i]", scope).forEach(draw);
-    $$("svg.tiles:empty", scope).forEach((svg) => drawTiles(svg, tileSeed++));
+    all("svg[data-px], svg[data-i]", scope).forEach(draw);
+    all("svg.tiles:empty", scope).forEach((svg) => drawTiles(svg, tileSeed++));
   };
 
   /* ---------- Theme: follows the system until the visitor picks one ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
+  /* One state for both controls: the header toggle flips light and dark, the footer switch adds "system" */
+  function syncTheme() {
+    const theme = currentTheme();
     themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
     const icon = themeButton.firstElementChild;
     icon.dataset.i = theme === "dark" ? "sun8" : "moon";
     draw(icon);
+    const mode = root.dataset.theme || "system";
+    all("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === mode)));
+  }
+  function setTheme(mode) {
+    if (mode === "light" || mode === "dark") root.dataset.theme = mode; else delete root.dataset.theme;
+    store.set("fieldlark-theme", mode);
+    syncTheme();
   }
   const saved = store.get("fieldlark-theme");
-  applyTheme(saved === "light" || saved === "dark" ? saved : currentTheme());
-  themeButton.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    applyTheme(next);
-    store.set("fieldlark-theme", next);
-  });
+  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  syncTheme();
+  systemDark.addEventListener("change", syncTheme);
+  themeButton.addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
+  all("[data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
 
   /* ---------- Data: replace with the brief's own; the lists below are drawn from it ---------- */
   const TASK = { nowcast: "Nowcast", seasonal: "Seasonal", solar: "Solar", frost: "Frost" };
@@ -1406,7 +1899,7 @@ xxx....x
     { px: "term", fact: "Shade screens closed on the forecast, not on the alarm, through the July heat.", quote: "It runs on a box next to the boiler. When the internet went down for two days, nothing changed for us.", who: "Maren Holt", org: "Sallowmere Glasshouses" },
   ];
   const initials = (name) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
-  const postCard = (p) => `<li data-topic="${p.topic}" data-text="${esc(p.title.toLowerCase())}"><a class="card post-card" href="#/post"><div class="cover ${p.hue}"><svg class="tiles"></svg><svg class="px" data-px="${p.px}"></svg></div><div class="tags"><span class="tag">${TOPIC[p.topic]}</span></div><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.text)}</p><p class="small mono">${p.date}</p></a></li>`;
+  const postCard = (p) => `<li data-topic="${p.topic}" data-text="${esc(p.title.toLowerCase())}"><a class="card post-card" href="#/post"><div class="cover ${p.hue}"><svg class="tiles"></svg><svg class="px" data-px="${p.px}"></svg></div><div class="tags"><span class="tag">${TOPIC[p.topic]}</span></div><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.text)}</p><p class="pc-f"><span class="mono">${p.date}</span><span>Fieldlark lab</span><span class="go" aria-hidden="true"></span></p></a></li>`;
   const RENDER = {
     models: () => MODELS.map((m) => `<li data-task="${m.task}" data-text="${esc((m.name + " " + m.text).toLowerCase())}"><a class="card" href="#/docs"><svg class="px" data-px="${m.px}"></svg><h2 class="h3">${esc(m.name)}</h2><div class="tags"><span class="tag">${TASK[m.task]}</span><span class="tag">${m.size}</span><span class="tag">Apache 2.0</span></div><p>${esc(m.text)}</p><dl class="specs"><dt>Horizon</dt><dd>${m.horizon}</dd><dt>Grid</dt><dd>${m.grid}</dd><dt>Runs on</dt><dd>${m.runs}</dd></dl><span class="more go">Use it</span></a></li>`),
     posts: () => POSTS.map(postCard),
@@ -1414,7 +1907,7 @@ xxx....x
     team: () => TEAM.map((t) => `<li class="person"><span class="av" style="--c:var(${t.c})" aria-hidden="true">${initials(t.name)}</span><h3 class="h3">${esc(t.name)}</h3><p>${esc(t.role)}</p></li>`),
     roles: () => ROLES.map((r) => `<li data-team="${r.team}" data-loc="${r.loc}"><a class="go" href="#/contact?topic=careers"><span><b>${esc(r.title)}</b><small>${r.team} · ${r.loc}</small></span><span>${r.team}</span><span>${r.loc} · ${r.type}</span></a></li>`),
   };
-  $$("[data-render]").forEach((list) => { list.innerHTML = RENDER[list.dataset.render]().join(""); });
+  all("[data-render]").forEach((list) => { list.innerHTML = RENDER[list.dataset.render]().join(""); });
   paint();
 
   /* ---------- Filters: every list shows a live count and an empty state ---------- */
@@ -1424,82 +1917,93 @@ xxx....x
     countEl.textContent = `${shown} ${shown === 1 ? noun[0] : noun[1]}`;
     emptyEl.hidden = shown > 0;
   }
-  const state = { task: "all", topic: "all" };
-  const mq = $("#m-q");
+  const state = { task: "all", topic: "all", sector: "all" };
+  const mq = one("#m-q");
   function filterModels() {
     const q = mq.value.trim().toLowerCase();
-    $$("button[data-task]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.task === state.task)));
-    filterList($("#m-list"), (li) => (state.task === "all" || li.dataset.task === state.task) && (!q || li.dataset.text.includes(q)), $("#m-count"), ["model", "models"], $("#m-empty"));
+    all("button[data-task]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.task === state.task)));
+    filterList(one("#m-list"), (li) => (state.task === "all" || li.dataset.task === state.task) && (!q || li.dataset.text.includes(q)), one("#m-count"), ["model", "models"], one("#m-empty"));
   }
-  $$("button[data-task]").forEach((b) => b.addEventListener("click", () => { state.task = b.dataset.task; filterModels(); }));
+  all("button[data-task]").forEach((b) => b.addEventListener("click", () => { state.task = b.dataset.task; filterModels(); }));
   mq.addEventListener("input", filterModels);
 
-  const pq = $("#p-q");
-  const feat = $("#p-feat");
+  const pq = one("#p-q");
+  const feat = one("#p-feat");
   function filterPosts() {
     const q = pq.value.trim().toLowerCase();
     const test = (el) => (state.topic === "all" || el.dataset.topic === state.topic) && (!q || el.dataset.text.includes(q));
-    $$("button[data-topic]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === state.topic)));
+    all("button[data-topic]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === state.topic)));
     feat.hidden = !test(feat);
-    filterList($("#p-list"), test, $("#p-count"), ["note", "notes"], $("#p-empty"), feat.hidden ? 0 : 1);
+    filterList(one("#p-list"), test, one("#p-count"), ["note", "notes"], one("#p-empty"), feat.hidden ? 0 : 1);
   }
-  $$("button[data-topic]").forEach((b) => b.addEventListener("click", () => { state.topic = b.dataset.topic; filterPosts(); }));
+  all("button[data-topic]").forEach((b) => b.addEventListener("click", () => { state.topic = b.dataset.topic; filterPosts(); }));
   pq.addEventListener("input", filterPosts);
 
-  const rTeam = $("#r-team");
-  const rLoc = $("#r-loc");
+  const kq = one("#k-q");
+  function filterCustomers() {
+    const q = kq.value.trim().toLowerCase();
+    all("button[data-sector]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sector === state.sector)));
+    filterList(one("#k-list"), (li) => (state.sector === "all" || li.dataset.sector === state.sector) && (!q || li.dataset.text.includes(q)), one("#k-count"), ["story", "stories"], one("#k-empty"));
+  }
+  all("button[data-sector]").forEach((b) => b.addEventListener("click", () => { state.sector = b.dataset.sector; filterCustomers(); }));
+  kq.addEventListener("input", filterCustomers);
+
+  const rTeam = one("#r-team");
+  const rLoc = one("#r-loc");
   function filterRoles() {
-    filterList($("#r-list"), (li) => (rTeam.value === "all" || li.dataset.team === rTeam.value) && (rLoc.value === "all" || li.dataset.loc === rLoc.value), $("#r-count"), ["open role", "open roles"], $("#r-empty"));
+    filterList(one("#r-list"), (li) => (rTeam.value === "all" || li.dataset.team === rTeam.value) && (rLoc.value === "all" || li.dataset.loc === rLoc.value), one("#r-count"), ["open role", "open roles"], one("#r-empty"));
   }
   [rTeam, rLoc].forEach((s) => s.addEventListener("change", filterRoles));
-  $$("[data-reset]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-reset]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.reset === "models") { state.task = "all"; mq.value = ""; filterModels(); }
     if (b.dataset.reset === "posts") { state.topic = "all"; pq.value = ""; filterPosts(); }
     if (b.dataset.reset === "roles") { rTeam.value = rLoc.value = "all"; filterRoles(); }
+    if (b.dataset.reset === "customers") { state.sector = "all"; kq.value = ""; filterCustomers(); }
   }));
   filterModels();
   filterPosts();
   filterRoles();
+  filterCustomers();
 
   /* ---------- Tabs (code samples and customer stories): arrow keys move between tabs ---------- */
   function tabs(list, onSelect) {
-    const all = $$("[role=tab]", list);
+    const tabList = all("[role=tab]", list);
     const select = (tab) => {
-      all.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      tabList.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       onSelect(tab);
     };
-    all.forEach((tab, i) => {
+    tabList.forEach((tab, i) => {
       tab.addEventListener("click", () => select(tab));
       tab.addEventListener("keydown", (event) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
         if (!step) return;
         event.preventDefault();
-        const next = all[(i + step + all.length) % all.length];
+        const next = tabList[(i + step + tabList.length) % tabList.length];
         select(next);
         next.focus();
       });
     });
   }
-  $$("[data-tabs]").forEach((box) => tabs($(".code-bar", box), (tab) => {
-    $$("[role=tab]", box).forEach((t) => { $("#" + t.getAttribute("aria-controls")).hidden = t !== tab; });
+  all("[data-tabs]").forEach((box) => tabs(one(".code-bar", box), (tab) => {
+    all("[role=tab]", box).forEach((t) => { one("#" + t.getAttribute("aria-controls")).hidden = t !== tab; });
   }));
-  tabs($(".st-tabs"), (tab) => {
+  tabs(one(".st-tabs"), (tab) => {
     const s = STORIES[tab.dataset.story];
-    const panel = $("#st-p");
+    const panel = one("#st-p");
     panel.setAttribute("aria-labelledby", tab.id);
-    $("#st-px").dataset.px = s.px;
-    draw($("#st-px"));
-    $("#st-fact").textContent = s.fact;
-    $("#st-q").textContent = `“${s.quote}”`;
-    $("#st-who").textContent = s.who;
-    $("#st-org").textContent = s.org;
+    one("#st-px").dataset.px = s.px;
+    draw(one("#st-px"));
+    one("#st-fact").textContent = s.fact;
+    one("#st-q").textContent = `“${s.quote}”`;
+    one("#st-who").textContent = s.who;
+    one("#st-org").textContent = s.org;
     if (!reduced.matches) { panel.classList.remove("reveal", "is-in"); void panel.offsetWidth; panel.classList.add("reveal", "is-in"); }
   });
 
   /* ---------- Copy buttons ---------- */
-  $$(".copy").forEach((button) => button.addEventListener("click", async () => {
-    const pre = $$("pre", button.closest(".code")).find((p) => !p.hidden);
-    const icon = $("svg", button);
+  all(".copy").forEach((button) => button.addEventListener("click", async () => {
+    const pre = all("pre", button.closest(".code")).find((p) => !p.hidden);
+    const icon = one("svg", button);
     try { await navigator.clipboard.writeText(pre.textContent); } catch { /* sandboxed frame: no clipboard */ }
     icon.dataset.i = "check";
     draw(icon);
@@ -1507,27 +2011,34 @@ xxx....x
     setTimeout(() => { icon.dataset.i = "copy"; draw(icon); button.setAttribute("aria-label", "Copy code"); }, 1600);
   }));
 
+  one("#share").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    try { await navigator.clipboard.writeText(location.href); } catch { /* sandboxed frame: no clipboard */ }
+    button.textContent = "Link copied";
+    setTimeout(() => { button.textContent = "Copy link"; }, 1600);
+  });
+
   /* ---------- Pricing: billing switch ---------- */
-  $$("[data-bill]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-bill]").forEach((b) => b.addEventListener("click", () => {
     const period = b.dataset.bill;
-    $$("[data-bill]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    $$("[data-month]").forEach((el) => { el.textContent = el.dataset[period]; });
+    all("[data-bill]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    all("[data-month]").forEach((el) => { el.textContent = el.dataset[period]; });
   }));
 
   /* ---------- Docs: search the sidebar, "/" focuses it, mark the section in view, feedback ---------- */
-  const dq = $("#d-q");
-  const dMenu = $("#d-menu");
+  const dq = one("#d-q");
+  const dMenu = one("#d-menu");
   if (innerWidth < 900) dMenu.open = false;
   dq.addEventListener("input", () => {
     const q = dq.value.trim().toLowerCase();
     let shown = 0;
-    $$(".d-grp", dMenu).forEach((grp) => {
+    all(".d-grp", dMenu).forEach((grp) => {
       let inGroup = 0;
-      $$("a", grp).forEach((a) => { a.hidden = q && !a.textContent.toLowerCase().includes(q); if (!a.hidden) inGroup++; });
+      all("a", grp).forEach((a) => { a.hidden = q && !a.textContent.toLowerCase().includes(q); if (!a.hidden) inGroup++; });
       grp.hidden = inGroup === 0;
       shown += inGroup;
     });
-    $("#d-none").hidden = shown > 0;
+    one("#d-none").hidden = shown > 0;
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "/" || current?.dataset.view !== "docs" || event.target.closest("input, textarea, select")) return;
@@ -1535,7 +2046,7 @@ xxx....x
     dMenu.open = true;
     dq.focus();
   });
-  $$("[data-fb]").forEach((b) => b.addEventListener("click", () => { $("#d-fb").hidden = true; $("#d-thanks").hidden = false; }));
+  all("[data-fb]").forEach((b) => b.addEventListener("click", () => { one("#d-fb").hidden = true; one("#d-thanks").hidden = false; }));
 
   /* ---------- Scroll spy: the chapter index and the docs sidebar follow the section in view ---------- */
   function spy(links, targets) {
@@ -1544,16 +2055,19 @@ xxx....x
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === `#${entry.target.id}`));
+        all(".ch-sel select").forEach((sel) => { if ([...sel.options].some((o) => o.value === `#${entry.target.id}`)) sel.value = `#${entry.target.id}`; });
       }
     }, { rootMargin: "-30% 0px -60% 0px" });
     targets.forEach((t) => watch.observe(t));
   }
-  spy($$(".ch-nav a"), $$(".ch"));
-  spy($$(".d-grp a[href^='#d-']"), $$(".doc h2[id]"));
+  spy(all(".ch-nav a"), all(".ch, .pch"));
+  /* On smaller screens the chapter index is a jump menu */
+  all(".ch-sel select").forEach((sel) => sel.addEventListener("change", () => document.getElementById(sel.value.slice(1))?.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" })));
+  spy(all(".d-grp a[href^='#d-']"), all(".doc h2[id]"));
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
-  const titles = { home: "Fieldlark: forecasts for the field you farm", models: "Models · Fieldlark", pricing: "Pricing · Fieldlark", docs: "Quickstart · Fieldlark docs", research: "Research · Fieldlark", post: "Why a small model beats a global one · Fieldlark", company: "Company · Fieldlark", careers: "Careers · Fieldlark", contact: "Get in touch · Fieldlark", signup: "Start building · Fieldlark", legal: "Privacy and terms · Fieldlark", "404": "Page not found · Fieldlark" };
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = { home: "Fieldlark: forecasts for the field you farm", product: "Field app · Fieldlark", customers: "Customers · Fieldlark", story: "Haverlea Orchards · Fieldlark customers", models: "Models · Fieldlark", pricing: "Pricing · Fieldlark", docs: "Quickstart · Fieldlark docs", research: "Research · Fieldlark", post: "Why a small model beats a global one · Fieldlark", company: "Company · Fieldlark", careers: "Careers · Fieldlark", contact: "Get in touch · Fieldlark", signup: "Start building · Fieldlark", legal: "Privacy and terms · Fieldlark", "404": "Page not found · Fieldlark" };
   let current = null;
   function parse(hash) {
     if (!hash.startsWith("#/")) return { view: "home", params: new URLSearchParams(), anchor: hash.length > 1 ? hash : "" };
@@ -1566,15 +2080,15 @@ xxx....x
     current = views.get(name);
     current.classList.add("is-active");
     document.title = titles[name] || titles.home;
-    $$(".hd-nav a, .sheet nav a").forEach((a) => {
+    all(".hd-nav a, .sheet nav a").forEach((a) => {
       const target = parse(a.getAttribute("href")).view;
-      const on = target === name || (target === "research" && name === "post") || (target === "company" && name === "careers");
+      const on = target === name || (target === "research" && name === "post") || (target === "company" && name === "careers") || (target === "customers" && name === "story");
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const p = route.params;
     if (name === "models" && p.get("task") && TASK[p.get("task")]) { state.task = p.get("task"); filterModels(); }
     if (name === "research" && p.get("topic") && TOPIC[p.get("topic")]) { state.topic = p.get("topic"); filterPosts(); }
-    if (name === "contact" && p.get("topic")) { const s = $("#c-topic"); if (s.querySelector(`option[value="${CSS.escape(p.get("topic"))}"]`)) s.value = p.get("topic"); }
+    if (name === "contact" && p.get("topic")) { const s = one("#c-topic"); if (s.querySelector(`option[value="${CSS.escape(p.get("topic"))}"]`)) s.value = p.get("topic"); }
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     observeReveals(current);
   }
@@ -1600,9 +2114,9 @@ xxx....x
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Mobile menu ---------- */
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
   menu.addEventListener("click", (event) => { if (event.target === menu) menu.close(); });
 
   /* ---------- Reveal: keyframes on entry; content stays visible without JS; timed fallback ---------- */
@@ -1610,9 +2124,9 @@ xxx....x
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observeReveals(scope) {
-    $$(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    all(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
   }
-  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver. ---------- */
   const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please enter a valid email address.", tooShort: "Please add a little more." };
@@ -1621,12 +2135,12 @@ xxx....x
     const error = document.getElementById(field.getAttribute("aria-describedby").split(" ")[0]);
     const problem = Object.keys(messages).find((key) => field.validity[key]);
     error.textContent = problem ? (problem === "valueMissing" && missing[field.type]) || (problem === "tooShort" && field.type === "password" ? "Use at least 10 characters." : messages[problem]) : "";
-    const group = field.type === "radio" ? $$(`[name="${field.name}"]`, field.form) : [field];
+    const group = field.type === "radio" ? all(`[name="${field.name}"]`, field.form) : [field];
     group.forEach((f) => f.setAttribute("aria-invalid", String(Boolean(problem))));
     return !problem;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("input, select, textarea", form).filter((f) => f.hasAttribute("aria-describedby"));
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input, select, textarea", form).filter((f) => f.hasAttribute("aria-describedby"));
     const unique = fields.filter((f, i) => f.type !== "radio" || fields.findIndex((g) => g.name === f.name) === i);
     fields.forEach((field) => {
       field.addEventListener("blur", () => { if (field.value && field.type !== "radio" && field.type !== "checkbox") checkField(field); });
@@ -1634,7 +2148,7 @@ xxx....x
     });
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     /* Sandboxed frames block native submission before "submit" fires, so the button's click runs it too (Enter clicks it). */
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.innerHTML;
     const success = form.parentElement.querySelector(`[data-success="${form.dataset.form}"]`);
     const send = () => {
@@ -1651,10 +2165,10 @@ xxx....x
     };
     form.addEventListener("submit", (event) => { event.preventDefault(); send(); });
     button.addEventListener("click", (event) => { event.preventDefault(); send(); });
-    $("[data-again]", success)?.addEventListener("click", () => {
+    one("[data-again]", success)?.addEventListener("click", () => {
       form.reset();
       fields.forEach((f) => f.removeAttribute("aria-invalid"));
-      $$(".err", form).forEach((e) => { e.textContent = ""; });
+      all(".err", form).forEach((e) => { e.textContent = ""; });
       success.hidden = true;
       form.hidden = false;
       fields[0].focus();
@@ -1665,6 +2179,11 @@ xxx....x
   const start = parse(location.hash);
   show(start, { scroll: false });
   if (start.anchor) document.getElementById(start.anchor.slice(1))?.scrollIntoView();
+  } catch (error) {
+    /* a script error must never blank the page: drop the js class so every view shows */
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

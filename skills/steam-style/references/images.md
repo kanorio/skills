@@ -1,6 +1,6 @@
 # Images
 
-This style is sold by cover art. Every item has one wide cover, and every slot on the site (carousel, deal card, row, library, news) shows a crop of it, so the store reads as a wall of distinct, colorful titles framed by a calm blue interface.
+This style is sold by cover art. Every item has one wide cover, and every slot on the site (carousel, discount cards, rows, charts, library, news, the hub banner) shows a crop of it, so the store reads as a wall of distinct, colorful titles framed by a calm blue interface.
 
 ## One art language
 
@@ -10,7 +10,7 @@ This style is sold by cover art. Every item has one wide cover, and every slot o
 
 ## The sample art
 
-The template draws each sample cover as an inline symbol (`<symbol id="cv-<id>" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice">`), flat shapes with no lettering, and letters the title over it in Saira capitals (`.cv-t`). The gallery crops the same drawing at four `VIEWS` and lays a simple interface overlay (`.hud`) on two of them. Keep the drawings while drafting; replace them with the user's art before launch.
+The template draws each sample cover as an inline symbol (`<symbol id="cv-<id>" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice">`), flat shapes with no lettering, and letters the title over it in Red Hat Display capitals (`.cv-t`). The gallery crops the same drawing at four `VIEWS` and lays a simple interface overlay (`.hud`) on two of them. Keep the drawings while drafting; replace them with the user's art before launch.
 
 ## Using real images
 
@@ -23,8 +23,10 @@ The template draws each sample cover as an inline symbol (`<symbol id="cv-<id>" 
 
 | Slot | Ratio | Source |
 |---|---|---|
-| Carousel, deal cards, rows, mini cards, game page side, cart lines | 460:215 | cover |
+| Carousel, wide discount cards, featured tags, rows, charts, mini cards, game page side, cart lines | 460:215 | cover |
+| Tall discount card | about 5:6 | cover, center crop (`DE_CROP`); with real art, supply a portrait cover |
 | Library capsule | 2:3 | cover, center crop (`LIB_CROP`); with real art, supply a portrait cover |
+| Hub banner, game page backdrop | full width, about 220 and 640px tall | the cover, blurred and dimmed under a dark vignette; any wide key art works |
 | Gallery stage and thumbnails, carousel and preview screenshots | 16:9 | screenshots, or cover crops |
 | News card and article | about 2.1:1 | cover of the related item, cropped |
 | Open Graph | 1200 by 630 | `illustrations/og.svg`, redraw for the brand |

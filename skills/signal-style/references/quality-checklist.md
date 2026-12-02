@@ -6,21 +6,22 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Light by default following the system setting; the dark theme is complete behind the toggle and remembered.
 - [ ] The home page keeps at least five signature elements: the white header with one blue button, the strip with a tiny drawing, the periwinkle hero with two tilted phones breaking out of its bottom edge, the centred "Why …?" question, outlined illustrations with halftone dots in pastel panels that step across the page, the two-by-two cards on the grey band, the charcoal footer.
-- [ ] Headlines are Rethink Sans 800 in Title Case; body copy is plain and short.
+- [ ] Headlines are Rethink Sans 800 at letter-spacing 0 (post titles 600), sized by page type: display on the hero and band heads, 32px on donate, contact, legal and 404, 30px for posts.
+- [ ] Inner marketing pages open with a tinted band head; the blog opens straight into square framed cards; legal text is left-aligned with a short table of contents.
 - [ ] Blue is the only strong color, used for actions, links and one shape per drawing.
 - [ ] Buttons and inputs are 8px rounded rectangles; only chips, tabs, tags and searches are round.
 - [ ] Copy is plain and warm, with no hype, no exclamation marks in headlines, no emoji and no lorem ipsum.
 
 ## Images
 
-- [ ] Every drawing uses ink outlines, flat pastel fills and a halftone patch; none uses gradients or 3D.
+- [ ] Every drawing uses ink outlines, flat pastel fills and a halftone patch; none uses gradients or 3D. Photographs sit in frames, covers or screens.
 - [ ] Phone screens show the owner's product (or a photograph, flyer or receipt for a site without an app), never a fake messaging app or someone else's product.
 - [ ] Every `<img>` has `alt`, `width` and `height`; nothing uses `loading="lazy"`.
 - [ ] No logos, mascots, characters, screenshots or photographs the owner does not own.
 
 ## Motion
 
-- [ ] The phones swing into their tilt once; reveals rise once; nothing loops.
+- [ ] The phones swing into their tilt once; reveals rise once; nothing loops; the scene pill changes pictures only when clicked.
 - [ ] Reveals use keyframes with the 2.5 second fallback; content is visible with JavaScript turned off.
 - [ ] With reduced motion everything appears in place.
 

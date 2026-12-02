@@ -4,19 +4,20 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The page is warm off-white in light and deep blue-black in dark, held between two hairline rails with small square nodes where section lines cross them.
+- [ ] The page is warm off-white in light and deep blue-black in dark. Sections run full width (up to 1728px) as joined hairline cells; only the hero and the 404 sit in an inset column with rails and small square nodes.
 - [ ] The header is one row of boxed cells, edge to edge, ending in the solid ink action cell.
-- [ ] Display, H1 and H2 are weight 500 with tight negative letter-spacing, in the text color; the home headline is centered.
+- [ ] Display, H1 and H2 are weight 500 with slight negative letter-spacing (about -0.01 to -0.025em), in the text color; the home headline is centered above one outlined pill link.
+- [ ] Inner pages open with the tall split head (the H1 at the bottom left, a ruled side cell) and the product, catalog, customer, company and careers pages close with the bright orange band; small text on the orange is ink, white only at 24px and up.
 - [ ] Eyebrows and tags are uppercase Azeret Mono in small gray boxes; body text is never mono.
-- [ ] The warm ramp appears as stepped blocks in the hero, the stripes and mark in the footer, the popular tab and one red quote card, and nowhere as button or headline color.
-- [ ] Corners: 4px controls, 6px floating cards, 8px the chapter index and switch; blocks, cells, panels and covers are square.
-- [ ] No emoji, gradient text, glows, stock photos, smooth vector illustrations or a mascot.
+- [ ] The warm ramp appears as stepped blocks in the hero, the stripes and mark in the footer, the popular tab and one orange quote card, and nowhere as button or headline color.
+- [ ] Corners: 6px buttons, inputs and floating cards, 8px product cards, the chapter index and the switch; blocks, cells, panels and covers are square.
+- [ ] No emoji, gradient text, glows, stock photos or smooth vector illustrations; at most one small recurring creature, drawn for the brief.
 - [ ] Copy is plain and specific: short headlines ending with a period, no exclamation marks, hype words, em dashes or lorem ipsum.
 
 ## Sprites and mosaics
 
 - [ ] Every sprite is drawn on the 16 by 16 grid, rows of equal length, and shown at 32, 48, 64 or 128px with crisp edges.
-- [ ] Sprites come from the brief's world; none is a character standing for the brand.
+- [ ] Sprites come from the brief's world; at most one small creature recurs, never as the logo and never a copy of a known character.
 - [ ] Each mosaic panel carries one interface card in the brief's own vocabulary and units; neighboring rows use different hues.
 - [ ] The mark is redrawn for the user's brand, in the sprite sheet and in `assets/illustrations/`.
 - [ ] Every raster image has `alt`, `width` and `height`, and none is lazy-loaded in the first screen.

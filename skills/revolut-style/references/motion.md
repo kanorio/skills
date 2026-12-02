@@ -26,6 +26,7 @@ Motion in this style is slow, large and cinematic, then gets out of the way: the
 | Journal photographs | scale to 1.03 inside their rounded frame | hover |
 | Plan strip cards | lift 3px | hover |
 | Header | from transparent to the page color with a hairline | scrolling past 8px |
+| Menu (below 1080px) | appears over the page in place, no slide | the menu button; Escape, a link or a wider window closes it |
 
 No autoplaying carousels, no scroll-jacking, no parallax, no video backgrounds, no counting numbers, no 3D tilts. The tabs only change when the visitor chooses one.
 
@@ -36,4 +37,4 @@ No autoplaying carousels, no scroll-jacking, no parallax, no video backgrounds, 
 - A timer marks every `.reveal` as shown after 2.5 seconds, in case the observer never fires (sandboxed frames, print, screenshots).
 - `prefers-reduced-motion: reduce` removes every animation and transition: the hero and bands appear in place, and tabs switch instantly.
 - Animate only `opacity` and `transform` (the card colour and the header background are the two exceptions, both short).
-- Do not rely on `position: fixed`, `position: sticky; bottom: 0` or `background-attachment: fixed`; full-page screenshots and some phones only paint them on the first screen. The menu opens in the flow under the header for that reason, and the scene photographs scroll with the page.
+- Only two things are fixed: the full-screen menu (open only after a tap) and the phone dock on the plans view, which carries `data-capture-hide` so full-page captures leave it out. Nothing else uses `position: fixed` or `sticky; bottom: 0`, and nothing uses `background-attachment: fixed`; the scene photographs scroll with the page.

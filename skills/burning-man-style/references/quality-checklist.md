@@ -4,18 +4,20 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The header is black in both themes, with the brand, the wide search, the outlined Donate button and the theme toggle on one row and the links on the second.
-- [ ] Home opens on a night photograph with a slab display headline, and a peach torn band cuts across its bottom edge.
-- [ ] Every big change of surface between sections uses a torn edge; small cards and text blocks never do.
-- [ ] Headlines are Bitter 800 in title case without periods; everything else is Work Sans.
-- [ ] Peach appears only in bands, primary buttons, the donate outline, countdown digits and quote marks; small peach-colored text on sand uses `--ember` instead.
+- [ ] A yellow note strip with a small black button sits above the header on every view.
+- [ ] The header is black in both themes, with the brand, the wide grey search, the outlined Donate button and the theme toggle on one row and five links with chevrons and dropdowns on the second.
+- [ ] Home is night in both themes and opens on a photograph with no words on it; a peach torn band cuts across its bottom edge and carries the H1 and the buttons.
+- [ ] Every inner view starts with a short photo strip (about 320px) with a white slab H1 and a straight bottom edge, then white (or night) content.
+- [ ] Torn edges belong to bands (peach, yellow or black); photo strips and the footer have straight edges; small cards and text blocks never tear.
+- [ ] Headlines are Bitter 700 (card titles and questions 500) in title case, H1 no larger than 48px; everything else is Work Sans. No uppercase kickers.
+- [ ] Primary buttons are black on white pages and peach on night; peach fills bands, the countdown digits and the donate outline; links and questions are violet; yellow is the note strip and the yellow band; lavender is only for small labels.
 - [ ] The countdown panel and footer stay night in the light theme.
-- [ ] No emoji, illustrations as decoration, glass, gradients other than photo scrims, or neon text effects.
+- [ ] Line ornaments only where they carry meaning (principles, the newsletter link); no emoji, glass, gradients other than photo scrims, or neon text effects.
 - [ ] Copy is plain, warm and specific; no hype words, exclamation marks, em dashes or lorem ipsum.
 
 ## Photographs
 
-- [ ] Every photograph is at night or blue hour, in one language: low horizon, starry sky, warm light from the art, small silhouettes.
+- [ ] Every photograph belongs to one language: wide open ground, dusty daylight, low sun or lit art at night, people small in the frame.
 - [ ] Headlines on photos sit over the dark scrim and pass contrast in both themes.
 - [ ] Every image has `alt`, `width` and `height`; none uses `loading="lazy"` in the single file.
 - [ ] Remaining placeholders are listed in your reply.
@@ -31,13 +33,14 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every nav, footer, card and button link reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] Search works from the header, the menu sheet and the search view, by button and by Enter, and shows an empty state.
 - [ ] The menu sheet opens, closes with Escape, the close button, the backdrop and a link.
-- [ ] The theme toggle works and remembers the choice; night is the default whatever the system says.
+- [ ] The theme follows the system until the toggle is used, then remembers the choice; home, header, footer and the countdown stay night in both.
 - [ ] Day tabs work with clicks and arrow keys; kind chips filter; bookmarks, the saved count and "Show only saved" work.
 - [ ] Art chips and the name filter narrow the grid, update the count and show an empty state with a reset.
 - [ ] Every work page shows its own title, photo, facts and three other works.
 - [ ] The giving widget updates the impact line and the button label for amount, other amount and frequency.
 - [ ] Every form shows an error under each invalid field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">`.
 - [ ] The slider's arrows and dots work and the current dot is filled.
+- [ ] Expand all and Collapse all open and close every question in their group; the event finder filters by keyword, kind and town and shows an empty state.
 - [ ] Document titles change per view.
 
 ## Responsiveness

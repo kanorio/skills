@@ -1,23 +1,26 @@
 # Pictures and images
 
-Photographs carry this style, and they are always taken after dark. Every picture should look as if one photographer shot the whole set on the same few nights.
+Photographs carry this style: dusty daylight on wide open ground, low sun, and art lit up after dark. Every picture should look as if one photographer covered the same week from first build to last night.
 
 ## The photographic language
 
-- **Time:** night or blue hour. Long exposures, so lights draw trails and the sky fills with stars. Never daylight, except the cold blue minute before sunrise.
+- **Time:** any hour of the week. Dusty, bright daylight and haze for builds, crowds and wide views; golden hour and blue hour for art; long exposures at night so lights draw trails and the sky fills with stars.
 - **Place:** a wide, empty, flat ground (dry lakebed, salt flat, desert floor, open field, beach or car park at night) with a low horizon, a faint ridge or skyline and a lot of sky.
-- **Light:** the art is the light source. Warm amber, ember orange and soft pink against a cold blue-violet sky; one or two cooler accents (cyan, violet) at most. Glow and a little haze around lights are welcome.
+- **Light:** by day, a pale, dusty sky and warm sand; at night the art is the light source, warm amber, ember orange and soft pink against a cold blue-violet sky. Glow and haze are welcome at any hour.
 - **People:** small silhouettes for scale, seen from behind or in profile, often rim-lit by the art. Never posed at the camera, never close-up faces unless the user supplies photos of their own people with permission.
 - **Grade:** deep blacks, gentle grain, no HDR, no teal-and-orange crush, no added vignettes or borders in CSS.
-- **Never:** text, logos or watermarks inside photos; daytime crowd shots as decoration; stock smiles; photographs of real artworks, artists or events the user did not supply.
+- **Never:** text, logos or watermarks inside photos; stock smiles; studio or city backdrops; photographs of real artworks, artists or events the user did not supply.
 
 ## Slots and ratios
 
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
-| Home hero | 16:9 on desktop, cropped tall on phones | 2000 x 1125 | `.hero > img` | Put the subject in the right half and the middle third, so the headline on the left and the phone crop both work. |
+| Home hero | 16:9 on desktop, short on phones | 2000 x 1125 | `.hero > img` | No words go on it. Keep the subject in the upper two thirds: the peach band covers the bottom edge. |
 | Band photo | any, cropped tall | 1600 x 1000 | `.band-photo` | Shown with a torn right edge, rising into the hero; hidden below 760px. A long path or field of lights works best. |
-| Banner | wide | 1600 x 1000 | `.banner > img` | Keep the left third dark and calm for the headline. |
+| Photo strip | wide, shown about 320px tall | 1600 x 1000 | `.banner > img` | Keep the left third calm for the white H1. |
+| Pass card | 16:10, shown in grey | 1600 x 1000 | `.pass .ph` | The template turns it grey with a filter. |
+| Intro card | any | 1600 x 1000 | `.intro img` | The black card at the top of the FAQ. |
+| Black card | 16:10 | 1600 x 1000 | `.dcard img` | The card title sits below the photo, not on it. |
 | Card | 4:3 | 1600 x 1000 | `.card .ph` | Subject centered; the crop takes the sides. |
 | Feature, slider | 1:1 and 16:7 | 1600 x 1000 | `.feature .ph`, `.slide` | The slider caption covers the bottom third; keep the subject above it. |
 | Work page | wide | 1600 x 1000 | `.work-hero` | The same file as the work's card. |
@@ -40,11 +43,12 @@ Subjects that suit the style: a lattice tower glowing from inside; thousands of 
 
 ## Without an image tool
 
-Keep the template's stand-ins, or render new ones the same way: a gradient night sky with stars, a dark ridge, a dark ground, one glowing subject drawn with additive light and a soft blur, small silhouettes, saved as files in `images/` and referenced with `<img>` like photographs so they can be swapped later. List every placeholder, slot by slot, in your reply.
+Keep the template's stand-ins (they are all night scenes; daylight scenes fit just as well), or render new ones the same way: a gradient sky, a dark ridge, a flat ground, one subject drawn with soft light and a blur, small silhouettes, saved as files in `images/` and referenced with `<img>` like photographs so they can be swapped later. List every placeholder, slot by slot, in your reply.
 
 Never hotlink stock photos, and never use photographs, logos or artwork from a real festival, artist or organization unless the user supplies them with permission.
 
 ## Brand mark and favicon
 
-- The mark (`#mark` in the sprite) is a ring with a small peach flame and a short base line, drawn in `currentColor` so it works on the black header and in the footer. Replace it with the user's logo at the same 42px height, keeping the name in Bitter 800 and the small uppercase line beside it.
+- The mark (`#mark` in the sprite) is a ring with a small peach flame and a short base line, drawn in `currentColor` so it works on the black header and in the footer. Replace it with the user's logo at the same 40px height, keeping the name in Bitter 700 and the small uppercase line beside it.
+- Line ornaments (`#o-build`, `#o-gift`, `#o-trace`, `#o-care`) and the footer's lantern are single-color strokes in `currentColor`. Draw new ones for the user's own principles in the same weight; never copy another organization's symbols.
 - The favicon (`illustrations/mark.svg`) is the same mark on a dark rounded square.

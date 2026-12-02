@@ -5,6 +5,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 ## SIL Open Font License 1.1
 
 - **M PLUS Rounded 1c**: Copyright 2016 The Rounded M+ Project Authors (https://github.com/google/fonts/tree/main/ofl/mplusrounded1c)
+- **Public Sans**: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

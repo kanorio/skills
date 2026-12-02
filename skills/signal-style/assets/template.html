@@ -23,6 +23,7 @@
   --surface: light-dark(oklch(100% 0 0), oklch(23.5% 0.014 280));
   --band: light-dark(oklch(97.2% 0.004 270), oklch(20.5% 0.012 280));
   --strip: light-dark(oklch(96.4% 0.014 235), oklch(24% 0.03 260));
+  --rose: light-dark(oklch(91.5% 0.01 10), oklch(23.5% 0.016 10));
   --text: light-dark(oklch(20.5% 0.006 280), oklch(95.5% 0.005 280));
   --text-muted: light-dark(oklch(44% 0.012 270), oklch(76% 0.012 280));
   --border: light-dark(oklch(90.5% 0.006 270), oklch(33% 0.014 280));
@@ -32,7 +33,8 @@
   --on-blue: oklch(100% 0 0);
   --link: light-dark(oklch(54% 0.2 264), oklch(76% 0.12 266));
   --tint: light-dark(oklch(95.5% 0.025 264), oklch(29% 0.06 266));
-  --peri: light-dark(oklch(79.5% 0.085 272), oklch(33% 0.075 275));
+  --peri: light-dark(oklch(79.2% 0.093 264), oklch(33% 0.075 266));
+  --meta: light-dark(oklch(55.9% 0.04 266), oklch(74% 0.03 266));
   --on-peri: light-dark(oklch(20.5% 0.006 280), oklch(97% 0.005 280));
   --lilac: light-dark(oklch(80.5% 0.068 318), oklch(52% 0.07 318));
   --slate: light-dark(oklch(81.5% 0.04 222), oklch(50% 0.04 222));
@@ -60,11 +62,12 @@
   --shadow-pop: 0 30px 60px -24px oklch(22% 0.06 270 / 0.55);
 
   --font: "Rethink Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(2.75rem, 1.6rem + 3.4vw, 4.25rem);
-  --fs-h1: clamp(2.375rem, 1.6rem + 2.4vw, 3.5rem);
-  --fs-h2: clamp(1.875rem, 1.4rem + 1.5vw, 2.625rem);
+  --fs-display: clamp(2.5rem, 1.7rem + 2.4vw, 3.75rem);
+  --fs-h1: 2rem;
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.1vw, 2.5rem);
   --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  --fs-body: 1.0625rem;
+  --fs-title: clamp(1.625rem, 1.45rem + 0.5vw, 1.875rem);
+  --fs-body: 1rem;
   --fs-small: 0.9375rem;
   --r-control: 8px; --r-card: 12px; --r-media: 12px; --r-pill: 999px; --r-phone: 46px;
   --dur-fast: 140ms; --dur-base: 260ms; --dur-slow: 640ms;
@@ -78,8 +81,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.55 var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.5 var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.08; letter-spacing: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: var(--link); }
 img, svg { display: block; }
@@ -91,11 +94,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.display { font-size: var(--fs-display); line-height: 1.04; }
+.display { font-size: var(--fs-display); line-height: 1.07; }
+.title { font-size: var(--fs-title); font-weight: 600; line-height: 1.33; }
 .h1 { font-size: var(--fs-h1); }
 .h2 { font-size: var(--fs-h2); }
 .h3 { font-size: var(--fs-h3); line-height: 1.15; }
-.lead { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); line-height: 1.45; }
+.lead { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; }
 .muted { color: var(--text-muted); }
 .center { text-align: center; }
 
@@ -111,7 +115,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .panel .il { max-width: 520px; }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 1.5px solid transparent; border-radius: var(--r-control); font: 600 1.0625rem/1.2 var(--font); text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 2px solid transparent; border-radius: var(--r-control); font: 600 1rem/1.2 var(--font); text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn:active { transform: scale(0.98); }
 .btn-blue { background: var(--blue); color: var(--on-blue); }
 .btn-blue:hover { background: var(--blue-hover); }
@@ -129,19 +133,26 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .more:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Header: white, plain links, one blue button ---------- */
-.site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid light-dark(oklch(93.8% 0.002 326), oklch(27% 0.012 280)); }
 .hdr { display: flex; align-items: center; gap: 8px; height: 88px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--link); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--link); font-size: 1.9rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
 .logo svg { width: 40px; height: 40px; }
 .nav { display: flex; gap: 2px; margin-right: 12px; }
-.nav a { padding: 8px 12px; border-radius: var(--r-control); color: var(--text); font-size: 1.0625rem; text-decoration: none; }
+.nav a { padding: 8px 12px; border-radius: var(--r-control); color: var(--text); font-size: 1rem; text-decoration: none; }
+.lang { display: inline-flex; align-items: center; gap: 4px; padding-left: 10px; color: var(--text); }
+.lang .i { width: 18px; height: 18px; }
+.lang select { width: auto; min-height: 44px; padding: 0 2px; border: 0; background: transparent; font-size: 1rem; cursor: pointer; }
+@media (max-width: 1199px) { .hdr .lang { display: none; } }
 .nav a:hover, .menu a:hover { color: var(--link); }
 .nav a[aria-current="page"] { color: var(--link); text-decoration: underline 2px; text-underline-offset: 10px; }
-.menu-btn { display: none; }
-.menu { display: grid; gap: 2px; padding-block: 8px 24px; }
-.menu a { padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+.menu-btn { display: none; color: var(--link); }
+.menu { display: grid; justify-items: start; gap: 2px; padding-block: 8px 28px; }
+.menu a { padding: 10px 0; color: var(--text); font-size: 1.125rem; text-decoration: none; }
 .menu a[aria-current="page"] { color: var(--link); }
-.menu .btn { margin-top: 16px; border-bottom: 0; color: var(--on-blue); }
+.menu .btn { margin-top: 14px; color: var(--on-blue); }
+.menu .lang { margin-top: 10px; padding-left: 0; }
+.menu .lang select { font-size: 1.125rem; }
+.menu-btn[aria-expanded="true"] { background: var(--tint); color: var(--link); }
 @media (max-width: 1023px) { .nav { display: none; } .menu-btn { display: inline-grid; } }
 @media (min-width: 1024px) { .menu { display: none; } }
 @media (max-width: 520px) { .hdr { height: 68px; } .hdr-give { display: none; } .logo { font-size: 1.6rem; } .logo svg { width: 34px; height: 34px; } }
@@ -152,6 +163,26 @@ main { display: block; min-height: 60vh; }
 .page-head { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); text-align: center; }
 .page-head .lead { color: var(--text-muted); max-width: 38em; margin: 18px auto 0; }
 .sec { padding-block: var(--sec); }
+/* Band head: a tinted band, headline left, a framed picture collage right (volunteer, mission, help) */
+.band-head { background: var(--band); }
+.band-head.rose { background: var(--rose); }
+.band-head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; min-height: 452px; padding-block: 48px; }
+.band-head .lead { margin-top: 24px; max-width: 30em; }
+.band-head .search.big { margin: 28px 0 0; background: var(--bg); }
+.collage { position: relative; width: 100%; max-width: 660px; justify-self: end; aspect-ratio: 660 / 460; }
+.collage .patch { position: absolute; right: 3%; top: 32%; width: 36%; height: 40%; }
+.collage .frame { position: absolute; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-control); background: var(--slate); box-shadow: var(--shadow-card); }
+.collage .frame-a { left: 0; top: 0; width: 80%; height: 76%; padding: 5% 8%; }
+.collage .frame-b { right: 0; bottom: 0; width: 40%; height: 46%; padding: 3% 4%; background: var(--lilac); }
+.collage .frame.peri { background: var(--peri); } .collage .frame.lilac { background: var(--lilac); } .collage .frame.slate { background: var(--slate); }
+.collage.single .frame-a { left: 8%; width: 92%; height: 90%; }
+.collage.single .patch { left: 0; right: auto; top: auto; bottom: 0; width: 30%; height: 40%; }
+.collage .il { max-height: 100%; }
+@media (max-width: 860px) { .band-head .wrap { grid-template-columns: 1fr; min-height: 0; padding-block: 40px 48px; } .collage { justify-self: stretch; } }
+/* Utility pages (donate, contact, legal, 404) use a plain 32px heading */
+.legal-head { padding-block: clamp(40px, 5vw, 64px) 28px; margin-bottom: 36px; border-bottom: 1px solid var(--border); }
+.legal-head p { margin-top: 12px; }
+.toc { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
 .sec-head { text-align: center; margin-bottom: clamp(32px, 4vw, 56px); }
 .sec-head p { margin-top: 14px; font-size: 1.1875rem; }
 .on-band { background: var(--band); }
@@ -177,8 +208,8 @@ main { display: block; min-height: 60vh; }
 .devices { position: relative; align-self: stretch; min-height: 680px; }
 .phone { position: absolute; left: var(--x); top: var(--y); width: 300px; aspect-ratio: 300 / 620; padding: 11px; border-radius: var(--r-phone); background: var(--device); box-shadow: var(--shadow-pop), inset 0 0 0 2px oklch(42% 0.01 280); transform: rotate(var(--r, 24deg)); }
 .phone.silver { background: var(--device-2); box-shadow: var(--shadow-pop), inset 0 0 0 2px oklch(70% 0.006 280); }
-.ph-a { --x: 2%; --y: 120px; z-index: 2; }
-.ph-b { --x: 43%; --y: 40px; }
+.ph-a { --x: 2%; --y: 120px; z-index: 1; }
+.ph-b { --x: 43%; --y: 40px; z-index: 2; }
 .screen { position: relative; height: 100%; overflow: hidden; border-radius: 36px; background: #eef1f6; color: #1c1d22; font-size: 13px; line-height: 1.3; text-align: left; }
 .screen::before { content: ""; position: absolute; z-index: 3; top: 10px; left: 36%; width: 28%; height: 22px; border-radius: 12px; background: #16161b; }
 .screen .map { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -233,6 +264,12 @@ main { display: block; min-height: 60vh; }
 .card .il { max-width: 330px; margin: 0 auto 22px; }
 .card p { max-width: 36em; margin: 8px auto 0; color: var(--text-muted); }
 .band-pad { padding-block: 32px; }
+.scenes { position: relative; }
+.scene-pill { display: none; position: absolute; left: 24px; bottom: 24px; gap: 0; padding: 0 8px; border-radius: var(--r-pill); background: oklch(46% 0.075 215); }
+.js .scene-pill { display: flex; }
+.scene-pill button { display: grid; place-items: center; width: 20px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.scene-pill button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: oklch(100% 0 0 / 0.5); transition: background-color var(--dur-fast) var(--ease); }
+.scene-pill button[aria-pressed="true"]::before { background: oklch(100% 0 0); }
 @media (max-width: 860px) {
   .split-in, .split.flip .split-in { grid-template-columns: 1fr; }
   .split .panel { order: -1; }
@@ -278,7 +315,9 @@ main { display: block; min-height: 60vh; }
 .seg button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
 .seg.small button { min-height: 34px; padding: 4px 14px; }
 .don-grid { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: 32px; }
-.don-card { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.don-card { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.seg.wide { display: flex; width: min(100%, 640px); margin-inline: auto; }
+.seg.wide button { flex: 1; min-height: 36px; font-size: 0.875rem; }
 .don-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: var(--blue); color: var(--on-blue); font-size: 1.25rem; font-weight: 600; }
 .dots { display: flex; gap: 8px; }
 .dots i { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
@@ -355,36 +394,50 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .search input:focus-visible { outline: 0; }
 .search.big { width: min(100%, 640px); margin: 28px auto 0; min-height: 56px; }
 .found { text-align: center; color: var(--text-muted); font-size: var(--fs-small); margin-bottom: 32px; }
-.blog .found { margin-bottom: 60px; }
+.blog .tools { gap: 4px 12px; margin-bottom: 72px; }
+.blog .chips { gap: 0; }
+.blog .chip { padding: 4px 10px; border: 0; background: transparent; color: var(--text-muted); }
+.blog .chip:hover { color: var(--link); }
+.blog .chip[aria-pressed="true"] { background: transparent; color: var(--link); text-decoration: underline 2px; text-underline-offset: 8px; }
+.blog .search { width: min(100%, 240px); background: transparent; }
+.blog .search input { font-size: var(--fs-small); }
 .empty { text-align: center; padding: 48px 16px; color: var(--text-muted); }
 .empty .il { max-width: 200px; margin: 0 auto 16px; }
 
 /* ---------- Blog: one centred column of cards, the avatar sits on the top edge ---------- */
-.blog { padding-bottom: var(--sec); }
-.post-list { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; gap: 64px; }
-.post-card { position: relative; padding: 52px clamp(20px, 5vw, 56px) 36px; border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.blog { padding-block: 48px var(--sec); }
+.post-list { list-style: none; margin: 0 auto; padding: 0; max-width: 890px; display: grid; gap: 104px; }
+.post-card { position: relative; padding: 64px clamp(20px, 11vw, 162px) 48px; border: 1px solid var(--border); background: var(--surface); }
 .av { width: 56px; height: 56px; fill: none; stroke: var(--i-ink); stroke-width: 2.5; }
-.post-card > .av { position: absolute; top: -28px; left: calc(50% - 28px); }
-.post-card h2 { font-size: 1.625rem; text-align: center; }
+.post-card > .av { position: absolute; top: -40px; left: calc(50% - 40px); width: 80px; height: 80px; }
+.post-card h2 { font-size: var(--fs-title); font-weight: 600; line-height: 1.33; text-align: center; }
 .post-card h2 a { color: inherit; text-decoration: none; }
 .post-card h2 a:hover { color: var(--link); }
-.by { margin-top: 8px; text-align: center; color: var(--link); font-size: var(--fs-small); }
-.by span { color: var(--text-muted); }
-.cover { margin: 24px 0; aspect-ratio: 16 / 8; padding: 4% 18%; }
-.post-card .excerpt { color: var(--text-muted); }
+.by { margin-top: 10px; text-align: center; color: var(--link); }
+.by span { color: var(--meta); }
+.cover { margin: 32px 0 24px; aspect-ratio: 16 / 9; padding: 4% 18%; border-radius: 0; }
 .post-card .more { margin-top: 16px; }
 .older { display: flex; justify-content: center; margin-top: 48px; }
 .article { max-width: 760px; margin: 0 auto; padding-block: 72px var(--sec); }
-.article > .av { width: 72px; height: 72px; margin: 0 auto 20px; }
-.article h1 { text-align: center; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.article > .av { width: 80px; height: 80px; margin: 0 auto 20px; }
+.article h1 { text-align: center; font-size: var(--fs-title); font-weight: 600; line-height: 1.33; }
 .article .cover { margin: 36px 0; }
-.prose p, .prose li { font-size: 1.1875rem; line-height: 1.65; }
-.prose p + p, .prose ul, .prose blockquote, .prose h2 { margin-top: 22px; }
-.prose h2 { font-size: 1.75rem; margin-top: 44px; }
+.prose p, .prose li { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); line-height: 1.5; }
+.prose p + p, .prose ul, .prose blockquote, .prose h2 { margin-top: 20px; }
+.prose h2 { font-size: 1.5rem; font-weight: 600; margin-top: 40px; }
+.prose h3 { font-size: 1.25rem; margin-top: 28px; }
+.prose h3 + p { margin-top: 10px; }
 .prose ul { padding-left: 1.2em; }
 .prose blockquote { margin-inline: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue); font-size: 1.375rem; font-weight: 600; line-height: 1.4; }
-.post-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border); }
-.copied { width: min(100%, 360px); font-size: 0.875rem; }
+.post-end { margin-top: 48px; text-align: center; }
+.share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+.share-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: none; cursor: pointer; }
+.share-link .i { width: 18px; height: 18px; }
+.share-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.copied { width: min(100%, 360px); margin: 8px auto 0; font-size: 0.875rem; }
+.try { margin-top: 24px; font-size: 1.25rem; font-weight: 600; }
+.try a { text-decoration: none; }
+.try a:hover { text-decoration: underline; }
 
 /* ---------- Help ---------- */
 .help-wrap { max-width: 860px; margin: 0 auto; }
@@ -413,6 +466,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .cta { background: var(--peri); color: var(--on-peri); }
 .cta .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px; align-items: center; padding-block: clamp(48px, 6vw, 80px); }
 .cta p { margin: 16px 0 28px; max-width: 34em; }
+.perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+.perks .i { width: 32px; height: 32px; margin-bottom: 18px; color: var(--link); stroke-width: 2.6; }
+.perks p { margin-top: 10px; }
+.guides { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
+.guides a { font-weight: 600; text-decoration: none; }
+.guides a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guides p { margin-top: 6px; color: var(--text-muted); font-size: var(--fs-small); }
 .roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .role { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .tag { padding: 3px 10px; border-radius: var(--r-pill); background: var(--tint); color: var(--link); font-size: 0.8125rem; font-weight: 600; }
@@ -429,32 +489,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .ways .i { width: 28px; height: 28px; color: var(--link); margin-bottom: 14px; }
 .ways p { margin: 6px 0 12px; color: var(--text-muted); }
 .narrow { max-width: 760px; margin: 0 auto; }
-.legal .prose h2:first-child { margin-top: 0; }
-.notfound { text-align: center; padding-block: clamp(48px, 7vw, 96px); }
-.notfound .panel { max-width: 560px; aspect-ratio: 16 / 10; margin: 0 auto 40px; }
-.notfound p { margin: 16px auto 32px; max-width: 30em; color: var(--text-muted); }
-.notfound .btn-row { justify-content: center; }
-@media (max-width: 960px) { .people, .ways { grid-template-columns: 1fr 1fr; } .apply, .roles { grid-template-columns: 1fr; } .cta .wrap { grid-template-columns: 1fr; } .cta .il { max-width: 260px; } }
-@media (max-width: 600px) { .people, .ways { grid-template-columns: 1fr; } }
+.legal { max-width: calc(1120px + 2 * var(--gut)); }
+.legal .prose > h2:first-child { margin-top: 0; }
+.legal .prose h2 { font-size: 1.75rem; font-weight: 800; }
+.legal .prose h3 { font-size: 1.5rem; }
+.notfound { text-align: center; padding-block: clamp(64px, 9vw, 128px); }
+.notfound h1 { font-size: 4rem; line-height: 1; }
+.notfound p { margin: 16px auto 0; max-width: 32em; color: var(--text-muted); }
+@media (max-width: 960px) { .people, .ways, .perks { grid-template-columns: 1fr 1fr; } .apply, .roles { grid-template-columns: 1fr; } .cta .wrap { grid-template-columns: 1fr; } .cta .il { max-width: 260px; } }
+@media (max-width: 600px) { .people, .ways, .perks, .guides { grid-template-columns: 1fr; } .post-card { padding-inline: 20px; } }
 
 /* ---------- Footer: charcoal in both themes ---------- */
-.site-footer { background: var(--foot); color: var(--on-foot); padding-block: 56px 72px; }
-.foot { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.site-footer { background: var(--foot); color: var(--on-foot); padding-block: 56px 72px; font-size: 0.9375rem; }
+.foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
 .foot p { color: var(--foot-muted); }
 .foot p + p { margin-top: 16px; }
-.foot h2 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 12px; }
+.foot h2 { font-size: 0.9375rem; font-weight: 700; margin-bottom: 12px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .foot a { color: var(--on-foot); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-.news { display: flex; align-items: flex-start; gap: 8px; max-width: 420px; margin-top: 20px; }
-.news .btn { min-height: 48px; }
-.news .field { flex: 1; padding-bottom: 22px; }
-.news input { background: oklch(100% 0 0 / 0.08); border-color: oklch(100% 0 0 / 0.3); color: var(--on-foot); }
-.news input::placeholder { color: var(--foot-muted); }
-.news .error { color: oklch(82% 0.11 25); }
-.site-footer .success { padding: 16px 0; text-align: left; }
-.site-footer .success p { color: var(--foot-muted); margin: 4px 0 0; }
-@media (max-width: 860px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 960px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
 
 /* ---------- Motion: keyframes only, so entrances play right after load ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -490,6 +544,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
     <symbol id="i-hands" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.7.8-2.7 2s1.1 1.7 2.7 2 2.8 1 2.8 2.2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4M12 6.2V8M12 16v1.8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="map-art" viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice"><rect width="300" height="620" fill="#eef1f6"/><path d="M-20 420c80-30 150 50 340-20" stroke="#bcd5f5" stroke-width="40" fill="none"/><rect x="168" y="168" width="120" height="120" rx="18" fill="#d3ecd9"/><g stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-10 140h320M-10 300h320M70-10v640M220-10v640M-10 540l320-60M140 300v330"/></g><path d="M70 556V300h150V150" stroke="#fff" stroke-width="15" fill="none" stroke-linejoin="round"/><path d="M70 556V300h150V150" stroke="#2f63e1" stroke-width="8" fill="none" stroke-linejoin="round"/><circle cx="70" cy="556" r="11" fill="#2f63e1" stroke="#fff" stroke-width="4"/><path d="M220 152c-14-16-21-25-21-36a21 21 0 0 1 42 0c0 11-7 20-21 36z" fill="#f07b62" stroke="#fff" stroke-width="3"/><circle cx="220" cy="115" r="7" fill="#fff"/></symbol>
     <symbol id="il-kite" viewBox="0 0 200 100"><path class="fp" d="M24 36a10 10 0 0 1 18-5 8 8 0 0 1 13 7H22a6 6 0 0 1 2-2z"/><path class="fs" d="M-2 101c20-30 50-44 82-40s48 24 70 40z"/><path class="fb" d="M58 101c24-22 56-30 82-26s46 14 62 26z"/><path class="ln" d="M132 56c-6 10 6 16-2 28"/><path class="fl" d="M132 8l17 24-17 24-17-24z"/><path d="M115 32h34M132 8v48"/></symbol>
@@ -526,6 +583,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
       <a href="#/mission">Our Mission</a>
     </nav>
     <a class="btn btn-blue hdr-give" href="#/donate">Give Now</a>
+    <label class="lang"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><select aria-label="Language" data-lang><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
     <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
     <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
@@ -535,7 +593,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
     <a href="#/blog">Blog</a>
     <a href="#/volunteer">Volunteer</a>
     <a href="#/mission">Our Mission</a>
-    <a class="btn btn-blue btn-lg" href="#/donate">Give Now</a>
+    <a class="btn btn-blue" href="#/donate">Give Now</a>
+    <label class="lang"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><select aria-label="Language" data-lang><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
   </nav>
 </header>
 
@@ -569,7 +628,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
             <span class="s-share">Share route</span>
           </div>
         </div>
-        <div class="phone ph-a silver">
+        <div class="phone ph-a">
           <div class="screen">
             <svg class="map"><use href="#map-art"/></svg>
             <div class="s-bar"><span>11:24</span><span>5G</span></div>
@@ -594,7 +653,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
         <p>Every route avoids stairs, steep kerbs and broken lifts, and tells you why it chose each turn.</p>
         <p>Volunteers check entrances, ramps and lifts on foot, so the map shows the street as it is today, not as it was drawn years ago.</p>
       </div>
-      <div class="panel rv" style="--i:1"><svg class="il" viewBox="0 0 320 240" aria-hidden="true"><use href="#il-map"/></svg></div>
+      <div class="panel scenes rv" style="--i:1">
+        <svg class="il" viewBox="0 0 320 240" aria-hidden="true" data-scene><use href="#il-map"/></svg>
+        <svg class="il" viewBox="0 0 320 240" aria-hidden="true" data-scene hidden><use href="#il-sign"/></svg>
+        <svg class="il" viewBox="0 0 320 240" aria-hidden="true" data-scene hidden><use href="#il-ramp"/></svg>
+        <div class="scene-pill" role="group" aria-label="Pictures"><button type="button" aria-pressed="true" aria-label="Picture 1 of 3"></button><button type="button" aria-pressed="false" aria-label="Picture 2 of 3"></button><button type="button" aria-pressed="false" aria-label="Picture 3 of 3"></button></div>
+      </div>
     </div>
   </section>
 
@@ -635,20 +699,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
     <h1 id="get-t" class="sr">Get Evenpath</h1>
     <div class="get-grid">
       <div class="get-col">
-        <h2 class="h1">Evenpath for Phones</h2>
+        <h2 class="h2">Evenpath for Phones</h2>
         <div class="get-art" aria-hidden="true">
           <div class="phone ph-b"><div class="screen dark"><div class="s-bar"><span>11:24</span></div><div class="s-title"><svg class="i"><use href="#i-back"/></svg>Route details</div><ul class="s-list"><li><i></i><b>Lift, Market St</b><small>Working</small></li><li><i class="b"></i><b>Ramp, Library</b><small>Gradient 1:14</small></li><li><i class="w"></i><b>Cobbles</b><small>Avoided</small></li></ul></div></div>
-          <div class="phone ph-a silver"><div class="screen"><svg class="map"><use href="#map-art"/></svg><div class="s-bar"><span>11:24</span></div><div class="s-card"><svg class="i"><use href="#i-pin"/></svg>Larkfield Library</div><div class="s-tags"><span>Step-free</span></div></div></div>
+          <div class="phone ph-a"><div class="screen"><svg class="map"><use href="#map-art"/></svg><div class="s-bar"><span>11:24</span></div><div class="s-card"><svg class="i"><use href="#i-pin"/></svg>Larkfield Library</div><div class="s-tags"><span>Step-free</span></div></div></div>
         </div>
-        <div class="btn-row"><a class="btn btn-blue btn-lg" href="#/get?at=install">Android</a><a class="btn btn-blue btn-lg" href="#/get?at=install">iPhone</a></div>
+        <div class="btn-row"><a class="btn btn-blue" href="#/get?at=install">Android</a><a class="btn btn-blue" href="#/get?at=install">iPhone</a></div>
         <p class="small muted">Or open evenpath.example/get on your phone.</p>
       </div>
       <div class="get-col" id="web">
-        <h2 class="h1">Evenpath on the Web</h2>
+        <h2 class="h2">Evenpath on the Web</h2>
         <div class="get-art" aria-hidden="true">
           <div class="window"><div class="window-bar"><i></i><i></i><i></i></div><div class="window-side"><b>Saved routes</b><span class="on">Home to Library</span><span>Station to Clinic</span><span>Riverside loop</span></div><svg class="map"><use href="#map-art"/></svg></div>
         </div>
-        <div class="btn-row"><a class="btn btn-blue btn-lg" href="#/get?at=install">Open the Web Map</a></div>
+        <div class="btn-row"><a class="btn btn-blue" href="#/get?at=install">Open the Web Map</a></div>
         <p class="note-bar">The web map works in any current browser. Saved routes stay in that browser only.</p>
         <h3 id="source">Build It Yourself?</h3>
         <ul class="link-list">
@@ -674,7 +738,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 <div data-view="donate">
   <section class="wrap sec" aria-labelledby="don-t" style="padding-top:clamp(48px,6vw,80px)">
     <h1 id="don-t" class="h1 center">Donate to Evenpath</h1>
-    <div class="center" style="margin-top:28px"><div class="seg" role="group" aria-label="How to give"><button type="button" data-tab="card" aria-pressed="true">Card or Bank</button><button type="button" data-tab="other" aria-pressed="false">Other Ways</button></div></div>
+    <div style="margin-top:28px"><div class="seg wide" role="group" aria-label="How to give"><button type="button" data-tab="card" aria-pressed="true">Card or Bank</button><button type="button" data-tab="other" aria-pressed="false">Other Ways</button></div></div>
     <div class="don-grid">
       <div>
         <div class="don-card" data-panel="card">
@@ -745,10 +809,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 <!-- ===================== BLOG ===================== -->
 <div data-view="blog" class="on-band">
   <div class="wrap blog">
-    <header class="page-head">
-      <h1 class="h1">Evenpath Blog</h1>
-      <p class="lead">News from the map, the volunteers and the nonprofit.</p>
-    </header>
+    <h1 class="sr">Evenpath Blog</h1>
     <div class="tools">
       <div class="chips" data-chips="posts" role="group" aria-label="Filter by topic">
         <button class="chip" type="button" data-chip="all" aria-pressed="true">All</button>
@@ -759,7 +820,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
       </div>
       <label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search posts</span><input id="post-q" type="search" placeholder="Search posts"></label>
     </div>
-    <p class="found" id="post-count" aria-live="polite">6 posts</p>
+    <p class="found sr" id="post-count" aria-live="polite">6 posts</p>
     <ol class="post-list" id="post-list">
       <li class="post-card" data-topic="product" data-post="lift-status">
         <svg class="av p2" viewBox="0 0 64 64" aria-hidden="true"><use href="#av1"/></svg>
@@ -787,7 +848,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
       </li>
       <li class="post-card" data-topic="community" data-post="kerb-heights">
         <svg class="av p4" viewBox="0 0 64 64" aria-hidden="true"><use href="#av1"/></svg>
-        <h2><a href="#/post?p=kerb-heights">Measuring a Kerb, Properly</a></h2>
+        <h2><a href="#/post?p=kerb-heights">Measuring a kerb, properly</a></h2>
         <p class="by">Ade Okafor <span>on 3 Oct 2026</span></p>
         <div class="panel cover"><svg class="il" viewBox="0 0 320 240" aria-hidden="true"><use href="#il-ramp"/></svg></div>
         <p class="excerpt">A dropped kerb is not always low enough. The simple tool our volunteers carry, and the three numbers we record at every crossing.</p>
@@ -803,7 +864,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
       </li>
       <li class="post-card" data-topic="product" data-post="offline">
         <svg class="av p6" viewBox="0 0 64 64" aria-hidden="true"><use href="#av1"/></svg>
-        <h2><a href="#/post?p=offline">Offline Maps for the Underground</a></h2>
+        <h2><a href="#/post?p=offline">Offline maps for the underground</a></h2>
         <p class="by">Sam Whitlock <span>on 29 Aug 2026</span></p>
         <div class="panel peri cover"><svg class="il" viewBox="0 0 320 240" aria-hidden="true"><use href="#il-code"/></svg></div>
         <p class="excerpt">No reception below ground used to mean no route. Downloaded city maps now plan the whole trip before you reach the platform.</p>
@@ -829,21 +890,44 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
       <p>Next, we are adding escalators that run in one direction only, starting with the busiest stations.</p>
     </div>
     <div class="post-end">
-      <a class="more" href="#/blog"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> All posts</a>
-      <button class="btn btn-line" type="button" id="copy-link"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> Copy link</button>
+      <div class="share">
+        <button class="share-link" type="button" id="copy-link"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
+        <a class="share-link" id="mail-link" href="mailto:?subject=Lift%20Status%2C%20Now%20Every%20Five%20Minutes"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+        <a class="share-link" href="#/blog"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>All posts</a>
+      </div>
       <input class="copied" id="post-url" readonly aria-label="Link to this post" hidden>
+      <p class="try">New to Evenpath? <a href="#/get">Plan your first route.</a></p>
     </div>
   </article>
 </div>
 
 <!-- ===================== HELP ===================== -->
 <div data-view="help">
-  <div class="wrap sec" style="padding-top:0">
-    <header class="page-head">
-      <h1 class="h1">How Can We Help?</h1>
-      <label class="search big"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search help</span><input id="faq-q" type="search" placeholder="Search for lifts, privacy, donations…"></label>
-    </header>
-    <div class="help-wrap">
+  <header class="band-head">
+    <div class="wrap">
+      <div>
+        <h1 class="display">How can we help?</h1>
+        <p class="lead">Answers about routes, privacy and donations, written by the people who build the map.</p>
+        <label class="search big"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search help</span><input id="faq-q" type="search" placeholder="Search for lifts, privacy, donations…"></label>
+      </div>
+      <div class="collage single" aria-hidden="true"><svg class="patch"><rect class="hk" width="100%" height="100%"/></svg><div class="frame frame-a peri"><svg class="il" viewBox="0 0 320 240"><use href="#il-sign"/></svg></div></div>
+    </div>
+  </header>
+  <section class="wrap sec" aria-labelledby="gd-t" style="padding-bottom:0">
+    <h2 id="gd-t" class="h2">Guides</h2>
+    <p class="lead" style="margin-top:20px;max-width:34em">Short walk-throughs for the things people ask about most. Each one opens the matching answers below.</p>
+    <ul class="guides">
+      <li><a href="#/help?topic=start&amp;at=faq">Getting started</a><p>Install the app, download your city and set the limits that fit how you move.</p></li>
+      <li><a href="#/help?topic=routes&amp;at=faq">Planning a route</a><p>How routes avoid stairs and broken lifts, and what each colour on the map means.</p></li>
+      <li><a href="#/help?topic=privacy&amp;at=faq">Privacy and data</a><p>What stays on your phone, what we never collect and how to remove a report.</p></li>
+      <li><a href="#/help?topic=donate&amp;at=faq">Donations and receipts</a><p>Monthly gifts, receipts and how each donation is spent.</p></li>
+      <li><a href="#/help?topic=contribute&amp;at=faq">Contributing</a><p>Mapping walks, translations and the source code.</p></li>
+      <li><a href="#/contact?topic=map&amp;at=c-form">Reporting a problem</a><p>Tell us about a wrong step, a closed lift or a missing ramp.</p></li>
+    </ul>
+  </section>
+  <div class="wrap sec">
+    <div class="help-wrap" id="faq">
+      <h2 class="h2 center" style="margin-bottom:28px">Common questions</h2>
       <div class="tools"><div class="chips" data-chips="faq" role="group" aria-label="Filter by topic">
         <button class="chip" type="button" data-chip="all" aria-pressed="true">All</button>
         <button class="chip" type="button" data-chip="start" aria-pressed="false">Getting Started</button>
@@ -874,9 +958,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 <!-- ===================== MISSION ===================== -->
 <div data-view="mission">
-  <header class="wrap page-head">
-    <h1 class="h1">Our Mission</h1>
-    <p class="lead">Everyone should be able to cross their own city without calling ahead. We build the map that makes that possible, keep it free, and never sell the people who use it.</p>
+  <header class="band-head">
+    <div class="wrap">
+      <div>
+        <h1 class="display">Built for the people who use it</h1>
+        <p class="lead">Everyone should be able to cross their own city without calling ahead. We build the map that makes that possible, keep it free, and never sell the people who use it.</p>
+      </div>
+      <div class="collage" aria-hidden="true"><svg class="patch"><rect class="ht" width="100%" height="100%"/></svg><div class="frame frame-a"><svg class="il" viewBox="0 0 320 240"><use href="#il-bench"/></svg></div><div class="frame frame-b peri"><svg class="il" viewBox="0 0 320 240"><use href="#il-share"/></svg></div></div>
+    </div>
   </header>
   <section class="split" aria-labelledby="m1">
     <div class="wrap split-in">
@@ -922,11 +1011,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 <!-- ===================== VOLUNTEER ===================== -->
 <div data-view="volunteer">
-  <header class="wrap page-head">
-    <h1 class="h1">Volunteer With Us</h1>
-    <p class="lead">Walk a street, check a lift, translate a screen or write some code. A couple of hours a month makes the map better for everyone nearby.</p>
+  <header class="band-head rose">
+    <div class="wrap">
+      <div>
+        <h1 class="display">Make the next street easier</h1>
+        <p class="lead">Walk a street, check a lift, translate a screen or write some code. A couple of hours a month makes the map better for everyone nearby.</p>
+      </div>
+      <div class="collage" aria-hidden="true"><svg class="patch"><rect class="ht" width="100%" height="100%"/></svg><div class="frame frame-a peri"><svg class="il" viewBox="0 0 320 240"><use href="#il-map"/></svg></div><div class="frame frame-b"><svg class="il" viewBox="0 0 320 240"><use href="#il-ramp"/></svg></div></div>
+    </div>
   </header>
-  <section class="wrap" aria-label="Open roles">
+  <section class="wrap sec" aria-labelledby="pk-t">
+    <h2 id="pk-t" class="sr">Why volunteer with Evenpath</h2>
+    <ul class="perks">
+      <li><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><h3 class="h3">Learn on the Walk</h3><p>Your first session is with an experienced mapper. Nobody expects you to know what a gradient ratio is.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3 class="h3">Your Own Hours</h3><p>Map on a Saturday morning or check a lift on the way to work. Every hour counts the same.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><h3 class="h3">Close to Home</h3><p>Most roles happen in your own neighbourhood, on streets you already walk.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><h3 class="h3">Open Work</h3><p>Everything volunteers record becomes open data that anyone can check and reuse.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><h3 class="h3">Costs Covered</h3><p>Travel to mapping days and the tools you carry are paid for by the nonprofit.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-hands"/></svg><h3 class="h3">Nobody Profits</h3><p>Your time goes into a map that stays free for the people who need it most.</p></li>
+    </ul>
+  </section>
+  <section class="wrap" aria-labelledby="rl-t">
+    <h2 id="rl-t" class="h2 center" style="margin-bottom:28px">Open roles</h2>
     <div class="tools"><div class="chips" data-chips="roles" role="group" aria-label="Filter roles">
       <button class="chip" type="button" data-chip="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-chip="mapping" aria-pressed="false">Mapping</button>
@@ -1016,25 +1122,33 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 <!-- ===================== LEGAL ===================== -->
 <div data-view="legal">
-  <header class="wrap page-head"><h1 class="h1">Terms &amp; Privacy Policy</h1><p class="lead">Short, plain and the same for everyone. Last updated 1 November 2026.</p></header>
-  <section class="wrap narrow prose legal" style="padding-bottom:var(--sec)">
-    <h2 id="privacy">Privacy</h2>
-    <p>Evenpath plans routes on your device. We do not collect, store or share your location, your saved routes or your search history.</p>
-    <p>If you send a crash report or a map correction, we keep it only as long as we need to fix the problem. Donor names and emails are used for receipts and are never sold or swapped.</p>
-    <h2 id="terms">Terms</h2>
-    <p>Evenpath is offered as is. Streets change, so check conditions on the ground and use your own judgment.</p>
-    <p>The apps are open-source software and the map data is shared under an open license; both licenses come with the source code.</p>
-    <p>Questions? <a href="#/contact">Contact us</a>.</p>
-  </section>
+  <div class="wrap legal" style="padding-bottom:var(--sec)">
+    <header class="legal-head">
+      <h1 class="h1">Terms &amp; Privacy Policy</h1>
+      <p class="muted">Short, plain and the same for everyone. Last updated 1 November 2026.</p>
+      <ul class="toc"><li><a href="#/legal?at=terms">Terms of Service</a></li><li><a href="#/legal?at=privacy">Privacy Policy</a></li></ul>
+    </header>
+    <section class="prose">
+      <h2 id="terms">Terms of Service</h2>
+      <h3>Using Evenpath</h3>
+      <p>Evenpath is offered as is. Streets change, so check conditions on the ground and use your own judgment.</p>
+      <h3>Open source</h3>
+      <p>The apps are open-source software and the map data is shared under an open license; both licenses come with the source code.</p>
+      <h2 id="privacy">Privacy Policy</h2>
+      <h3>What stays on your device</h3>
+      <p>Evenpath plans routes on your device. We do not collect, store or share your location, your saved routes or your search history.</p>
+      <h3>Reports and donations</h3>
+      <p>If you send a crash report or a map correction, we keep it only as long as we need to fix the problem. Donor names and emails are used for receipts and are never sold or swapped.</p>
+      <p>Questions? <a href="#/contact">Contact us</a>.</p>
+    </section>
+  </div>
 </div>
 
 <!-- ===================== 404 ===================== -->
 <div data-view="404">
   <section class="wrap notfound" aria-labelledby="nf-t">
-    <div class="panel peri"><svg class="il" viewBox="0 0 320 240" aria-hidden="true"><use href="#il-sign"/></svg></div>
-    <h1 id="nf-t" class="h1">This Page Took a Wrong Turn</h1>
-    <p>The link may be old, or the page has moved. Here are two routes back.</p>
-    <div class="btn-row"><a class="btn btn-blue btn-lg" href="#/">Back to Home</a><a class="btn btn-line btn-lg" href="#/help">Get Help</a></div>
+    <h1 id="nf-t">404<span class="sr"> Page not found</span></h1>
+    <p>This page took a wrong turn. Head back to the <a href="#/">home page</a> or ask the <a href="#/help">help center</a>.</p>
   </section>
 </div>
 
@@ -1044,15 +1158,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   <div class="wrap foot">
     <div>
       <p>© 2019–2026 Evenpath, a registered nonprofit.</p>
-      <p>Map data is contributed by volunteers and shared under an open license. For press, write to press@evenpath.example.</p>
-      <form class="news" data-form="newsletter" novalidate>
-        <div class="field"><label for="n-email" class="sr">Email for the monthly letter</label><input id="n-email" name="email" type="email" placeholder="Monthly letter: your email" autocomplete="email" required aria-describedby="n-email-err"><span class="error" id="n-email-err" aria-live="polite"></span></div>
-        <button class="btn btn-blue" type="submit">Subscribe</button>
-      </form>
-      <div class="success" data-success="newsletter" hidden><b>You are on the list.</b><p>The next letter goes to <span data-echo="email">you</span>.</p></div>
+      <p>Map data is contributed by volunteers and shared under an open license.</p>
+      <p>For press, write to press@evenpath.example.</p>
     </div>
     <nav aria-labelledby="f1"><h2 id="f1">Organization</h2><ul><li><a href="#/donate">Donate</a></li><li><a href="#/volunteer">Volunteer</a></li><li><a href="#/blog">Blog</a></li><li><a href="#/mission">Our Mission</a></li><li><a href="#/legal">Terms &amp; Privacy Policy</a></li></ul></nav>
     <nav aria-labelledby="f2"><h2 id="f2">Get Evenpath</h2><ul><li><a href="#/get?at=install">Android</a></li><li><a href="#/get?at=install">iPhone</a></li><li><a href="#/get?at=web">Web Map</a></li><li><a href="#/get?at=source">Source Code</a></li></ul></nav>
+    <nav aria-labelledby="f4"><h2 id="f4">Community</h2><ul><li><a href="#/volunteer?team=mapping">Mapping Days</a></li><li><a href="#/volunteer?team=language">Translators</a></li><li><a href="#/blog?topic=product">Release Notes</a></li><li><a href="#/help?topic=contribute">Contribute</a></li></ul></nav>
     <nav aria-labelledby="f3"><h2 id="f3">Help</h2><ul><li><a href="#/help">Help Center</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/contact?topic=map&amp;at=c-form">Report a Map Error</a></li><li><a href="#/contact?topic=press&amp;at=c-form">Press</a></li></ul></nav>
   </div>
 </footer>
@@ -1153,6 +1264,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
     one('[data-p="body"]', view).replaceChildren(...body);
     one("#post-url").hidden = true;
     document.title = `${title} · Evenpath Blog`;
+    one("#mail-link").href = `mailto:?subject=${encodeURIComponent(title)}`;
   }
   /* Copy link: show the address selected (sandboxed frames may refuse the clipboard), then try to copy it */
   one("#copy-link").addEventListener("click", () => {
@@ -1200,6 +1312,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
     one("#apply").scrollIntoView({ behavior: behavior(), block: "start" });
     one("#v-name").focus({ preventScroll: true });
   }));
+
+  /* ---------- Scene pill: the dots swap the picture in a panel; nothing plays on its own ---------- */
+  all(".scenes").forEach((panel) => {
+    const pictures = all("[data-scene]", panel);
+    const dots = all(".scene-pill button", panel);
+    dots.forEach((dot, i) => dot.addEventListener("click", () => {
+      pictures.forEach((pic, j) => { pic.hidden = j !== i; });
+      dots.forEach((d, j) => d.setAttribute("aria-pressed", String(j === i)));
+    }));
+  });
+
+  /* ---------- Language picker: the sample has one language. Send each option to its translated page, or delete the picker. ---------- */
+  const pickers = all("[data-lang]");
+  pickers.forEach((picker) => picker.addEventListener("change", () => pickers.forEach((p) => { p.value = picker.value; })));
 
   /* ---------- Contact: character count ---------- */
   const contactMessage = one("#c-msg");

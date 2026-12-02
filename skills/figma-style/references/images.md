@@ -17,16 +17,22 @@ Pictures are cropped with `object-fit: cover`, so keep the subject in the middle
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
 | Mosaic tiles | from 1.2:1 to 0.8:1 (phones 1:1 and 1:2) | 1600 x 2000 | `.mosaic .tile` | A 4:5 source crops well into every tile. Leave room for a floating control on three of them. |
-| Hero collage, main picture | 0.7:1 | 1600 x 2000 | `.l-art` | Behind the phone; its colour sets the hero's mood. |
-| Hero phone | 360 x 740 | 720 x 1480 | `.l-phone` | A product view in a phone frame, transparent outside the frame. |
+| Hero posters | sizes set per poster with `--w` and `--h`, from 0.7:1 to 0.85:1 | 1600 x 2000 | `.reel .poster` | Work pictures, each on its own ground; one or two product views on a panel colour (`.pad`). The card covers the left half, so keep subjects central. |
+| Hero fan | three narrow slices | the same pictures | `.fan img` | Decorative, turned away at the left edge. |
 | Panel product views | panel 16:10, 16:8 or 16:8.4 | 2400 wide | `.panel > img` | Phone, laptop window or tablet; the panel crops the bottom. |
 | Story hero | 16:7 inside a 16:8 panel | 2400 x 1050 | `.panel.inset` | The best single picture of the customer, project or session. |
-| Story cards and rail | 4:3 and 1:1 | 1600 x 2000 | `.story-img`, `.rail-img` | The same work pictures as the mosaic. |
-| Journal covers | 4:5 inside a 3:2 panel | 1200 x 1500 | `.post-img` | Framed by a panel colour per post. |
+| Story cards and rail | 1:1 | 1600 x 2000 | `.story-img`, `.rail-img` | The same work pictures as the mosaic. |
+| Journal covers | 16:9, full bleed | 1600 x 900 | `.post-img` | Editorial illustrations or photographs; they can be bolder and stranger than the product pictures. |
+| Featured note | four 4:5 posters, tilted, on a 16:6.2 field | 1600 x 2000 each | `.feat-art` | Or one wide 16:6 illustration in place of the posters. |
+| Article picture | 16:8, full bleed | 2400 x 1200 | `.art-fig` | Sits on the article's own colour. |
 | Feature-row panels | 4:3 | 1600 x 1200 | `.frow .panel` | A work picture or a product view. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | White, the wordmark, a block of four colour tiles. Export as PNG for production. |
 
-Every `<img>` has `alt`, `width` and `height`. Story cards describe the picture ("A cream vase on a dark potter's wheel against orange"), because the story view reuses it. Decorative pictures (the hero collage, tiles already named by their label, journal covers already named by their title) use `alt=""`. Do not add `loading="lazy"` or `decoding="async"` in a single-file delivery; on a deployed site, lazy-load pictures below the first screen. Export WebP or AVIF under 300 KB each.
+The closing collage on the stories list (`.geo`) is a handful of flat geometric shapes (circles, a quarter disc, a stripe stack, a wave, a ring) drawn as inline SVG in the picture colours; recompose it for each brand rather than reusing it as is.
+
+The selection frame (`.sel`) and the floating controls are drawn in CSS over the pictures; never bake them into the image files.
+
+Every `<img>` has `alt`, `width` and `height`. Story cards describe the picture ("A cream vase on a dark potter's wheel against orange"), because the story view reuses it. Decorative pictures (the hero posters and fan, tiles already named by their label, journal covers already named by their title) use `alt=""`. Do not add `loading="lazy"` or `decoding="async"` in a single-file delivery; on a deployed site, lazy-load pictures below the first screen. Export WebP or AVIF under 300 KB each.
 
 ## The sample pictures
 
@@ -50,5 +56,6 @@ Never hotlink stock photos, and never use photographs, logos or work from a real
 
 ## Wordmark and favicon
 
-- The wordmark is live text: the name at 21px, weight 500, letter-spacing -0.035em, after a 26px mark (`#mark`, a circle with one quarter open and a dot). The footer repeats the name at 40 to 56px without the mark. If the brand has a real logo, put its SVG in `.brand` at about 26px tall and drop the mark.
+- The wordmark is live text: the name at 21px, weight 500, letter-spacing -0.035em, after a 26px mark (`#mark`, a circle with one quarter open and a dot). The footer repeats the name at 28px without the mark.
+- The journal has its own short name, set as live text in Archivo caps; it never uses the product's mark. If the brand has a real logo, put its SVG in `.brand` at about 26px tall and drop the mark.
 - The favicon (`illustrations/mark.svg`) is the mark in white on a black rounded square.

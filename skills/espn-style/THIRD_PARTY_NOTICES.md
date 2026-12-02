@@ -6,6 +6,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 - **Barlow Condensed**: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 - **Libre Franklin**: Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+- **Source Serif 4**: Copyright 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source' (https://github.com/adobe-fonts/source-serif)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

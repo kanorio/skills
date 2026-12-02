@@ -4,17 +4,17 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The chrome is black and white only: black header, black and white bands, black or white buttons. No brand color on buttons, links, headings or backgrounds.
+- [ ] The chrome is black, white and grey only: black header, black, white and light grey bands, black or white buttons. No brand color on buttons, links, headings or backgrounds.
 - [ ] The first screen has the route form: the "when" pill, stacked grey fields with a dot, a line and a square, a rectangular button and an underlined link.
-- [ ] Bands take turns (a black stretch, then white, then black), and every change of color has a seam picture straddling it.
+- [ ] On the home page bands take turns (a black stretch, then white, then black) with a seam picture straddling each change; inner pages are mostly white with grey bands for steps and the closing question.
 - [ ] At least six signature elements are present: route form, pill header, alternating bands, seam picture, grey service cards with white pills, the illustration mosaic, the steps carousel, the sub-nav, underlined text links, white contact cards on black.
-- [ ] Headlines are Albert Sans 700, short, left aligned, in sentence case; one display headline per page.
+- [ ] Headlines are Albert Sans 700 at normal tracking (no negative letter-spacing), short, in sentence case; section titles left aligned; one 52px opening headline per page, plus at most one cover band or closing question at the same size.
 - [ ] Main actions are 8px-cornered rectangles; navigation, chips and small actions are pills; secondary actions are underlined text links.
 - [ ] Copy is plain and concrete, with a verb on every button and no hype words, exclamation marks, emoji or lorem ipsum.
 
 ## Images
 
-- [ ] Every picture is a flat editorial illustration from one palette with halftone shadows, or every picture is a photo; never both.
+- [ ] Illustrations share one palette with halftone shadows, photos share one grade; photos carry people and places, illustrations explain.
 - [ ] Each picture fills its frame edge to edge; nothing floats on the band color.
 - [ ] The hero mosaic shows four different jobs; seam pictures are wide scenes with the subject in the middle band.
 - [ ] Service cards have a spot drawing each, from the same palette.

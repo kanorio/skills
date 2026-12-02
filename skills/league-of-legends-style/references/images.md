@@ -14,7 +14,8 @@ This style is painted, not photographed: night landscapes in deep blue, violet a
 | Role | Ratio | Source size | Where | Notes |
 |---|---|---|---|---|
 | Scene | 16:9 | 1600 x 900 or larger | CSS variables `--scene-vale`, `--scene-coast`, `--scene-thorn`, `--scene-gate`, `--scene-stones`, used by `.sc-*` classes | Decorative backgrounds behind text (hero, bands, banners of hero and join, about, 404, edition boxes). Cropped to wide or tall; keep the light source within the middle 60 percent. |
-| Hero figure | 5:7 | 800 x 1120, transparent PNG or WebP | `.hcard img`, `.figure` in the ring and the diamond | Feet at the bottom edge, head about 8 percent below the top; empty space around the weapon. |
+| Hero figure | 5:7 | 800 x 1120, transparent PNG or WebP | `.figure` in the ring and the diamond (cut out); `.hcard img`, `.hd-fig`, `[data-hero-img]` and `.portrait img` (standing large inside a scene, cropped by the box) | Feet at the bottom edge, head about 8 percent below the top; empty space around the weapon. One file serves both uses. |
+| Art variant | 16:9 | 1600 x 900 | `.look-stage`, `.look-thumb` | The template shows the same figure over each scene with a hue shift (`--tint`); with real art, give each variant its own key art. |
 | News picture | 16:9 | 1200 x 675 | `.ncard img`, `#post-img` | One scene or a hero over a scene; the corner badge covers the bottom right 40px. |
 | Mode picture | 1:1 for the map, 16:9 for scenes | 800 x 800 | `.mode img`, `#mode-img` | The map is a top-down board or world map; the disc crops it to a circle. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The crest and the name on a night scene; export PNG for production. |

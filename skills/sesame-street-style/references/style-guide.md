@@ -1,6 +1,6 @@
 # Style guide: the colour-coded playground
 
-The look in one sentence: a white header with a row of saturated pill buttons, one colour and icon per section, over a full-bleed bright canvas sprinkled with paper confetti; white-framed cards with round badges on the corner, round character portraits and chubby friendly type, and every section repainting the canvas in its own button colour.
+The look in one sentence: a white header with a row of saturated pill buttons, one colour and icon per section, over full-bleed canvases painted in that same saturated colour and sprinkled with faint paper confetti; small white-framed tiles with round corner badges, light airy titles, and a calm grey grown-ups side held together by one green.
 
 ## Tokens
 
@@ -8,82 +8,96 @@ All values live as CSS custom properties on `:root` in `assets/template.html`, w
 
 | Token | Light (default) | Dark | Use |
 |---|---|---|---|
-| `--bg` / `--surface` | white / white | deep navy / one step lighter | header, grown-ups pages, forms |
-| `--surface-2` | warm off-white | lifted navy | bands, input fill, age buttons |
-| `--text` / `--text-muted` | deep ink navy / slate | near white / blue-grey | all text / leads, captions, meta |
-| `--border` / `--border-strong` | pale grey / mid grey (3:1) | the same roles | card outlines / inputs, chips, age buttons |
-| `--frame` | white | lifted navy | the frame around every tile, the stage, the book, badges' ring |
-| `--accent` / `--accent-text` | cobalt / white | light blue / ink | primary buttons, links |
-| `--sky`, `--orange`, `--magenta`, `--purple`, `--green`, `--red` | six section colours | the same | pills, badges, class icons, stickers, kickers |
-| `--cv-sun`, `--cv-sky`, `--cv-orange`, `--cv-magenta`, `--cv-purple` (+ `-2`) | bright canvases (and a deeper band) | deep tints of the same hue; the sun canvas becomes a night-blue | full-bleed section backgrounds |
-| `--cc-*` | white paper at 62% | the section colour at about 30% | the confetti on each canvas |
-| `--focus` | cobalt | sunshine yellow | the 4px focus ring |
-| `--error` | brick red | coral | form errors, "full" in the timetable |
+| `--bg` / `--surface` | white / white | deep slate / one step lighter | header, drawer, panels, cards |
+| `--page` | pale grey (#f8f8f8 family) | near black | the page behind grown-ups panels, the home shelves band |
+| `--surface-2` | light grey | lifted slate | grey pill, stage fill |
+| `--text` / `--text-muted` | charcoal / warm grey | near white / grey | headings / body, tile names, meta |
+| `--border` / `--border-strong` | pale grey / mid grey (3:1) | the same roles | dividers / inputs, radios |
+| `--frame` | white | lifted slate | the 4px frame of every tile, the stage, friend cards, badge rings |
+| `--accent` | green | light green | links, outline pills, green titles, ticks |
+| `--green` | green fill | the same | primary pill buttons, footer, grown-ups banner, check circles |
+| `--sky`, `--orange`, `--magenta`, `--purple`, `--red` | five section fills | the same | pills, badges, player strips, banners |
+| `--cv-sun`, `--cv-sky`, `--cv-orange`, `--cv-magenta`, `--cv-purple`, `--cv-red` (+ `-2`) | the saturated section colour itself (and a deeper band) | a deeper but still saturated version of the same hue (home is a dark mustard, never navy), so one section, one colour still reads at night | full-bleed kids' canvases |
+| `--cc` | white paper at 38% | white paper at 14% | the confetti |
+| `--new` | blue | the same | the "New!" flag |
+| `--focus` | ink | sunshine yellow | the 4px focus ring (white on purple, red and fills) |
 
-**One section, one colour.** Each kids' section owns a colour: games are sky, stories orange, making magenta, friends purple, and the home page is the yellow canvas. The colour appears in four places at once: its header pill, the canvas of its pages, the badge on its cards and the band of friend portraits. Never give two sections the same colour, and never use a section colour for decoration elsewhere.
+**One section, one colour.** Each kids' section owns a colour: games sky, stories orange, making magenta, friends purple, favourites red, and the home page is the yellow canvas. The colour shows in five places at once: its header pill, the canvas of its pages, the deeper band under the header, the badge on its tiles and the strip on top of its player. Never give two sections the same colour.
 
-**Labels on fills are white.** The six fills are deep enough for white labels at AA (4.5:1). Text on a canvas is always ink (`--text`), which holds 6:1 or more on every canvas.
+**Canvases are saturated, fills are deeper.** A canvas is the bright colour itself, edge to edge; almost no text sits on it, because everything readable sits inside white frames. The pill, badge and strip fills are a step deeper than the canvas so their white labels pass (titles and pill labels are large text, 3:1; banner and button text 4.5:1).
 
-**Grown-ups get white.** The grown-ups pages (classes, timetable, booking, about, contact, privacy) sit on plain white with warm off-white bands, a green kicker pill and a tab bar under the header. Colour comes back only in class icons, the yellow call-to-action band and the footer.
+**Why games are a deeper blue.** The pill, badge and strip fills sit a step deeper than their bright canvas (games most of all: the bright sky canvas cannot carry white labels), so the white labels keep their contrast. Keep that step when you change the palette.
+
+**Green runs the grown-ups side.** Primary buttons are green pills, secondary buttons are green outline pills, titles on white panels are light green, the footer is green and the grown-ups banner is green. On a coloured canvas the secondary button is a white outline pill.
+
+**Grown-ups pages are grey with white panels.** Classes, timetable, booking, about, contact, privacy and search sit on the pale grey page, with content in white panels or white cards. A page either opens with a coloured banner (light white title, one line, two friends cut out at the bottom edge) or with a white title band (light title on the left, a "Filter by" select or a search pill on the right) above the grey.
 
 ## Typography
 
-- Two families. **Baloo 2** (700 to 800) sets the wordmark, every heading, pills, buttons, chips, tile names, badges, prices and the story text. **Andika** (400 and 700) sets body copy, leads, lists and forms; its single-storey a and g are kind to early readers.
-- Sentence case everywhere. No uppercase, no tracked capitals, no italics. Headings end without a period, except the playful home H1, which may use an exclamation mark.
-- Display (home H1): `clamp(2.5rem, …, 4.5rem)`, weight 800, line-height 1.08. H1: up to 3.6rem. H2: up to 2.6rem. H3: 1.3rem at 700.
-- Tile names: Baloo 2 700 at 1.1875rem, one or two lines. Story pages: Baloo 2 600, up to 2rem, so a grown-up can read aloud from across the room.
-- Body: Andika 17px, line-height 1.6. Leads are 18 to 21px and muted.
-- No negative letter-spacing: rounded faces need their gaps.
+- Two families. **Figtree** sets the wordmark, titles, pills, buttons, the header links and the story text. **Andika** (400 and 700) sets body copy, tile and card names, leads, lists and forms; its single-storey a and g are kind to early readers.
+- Titles are light. Page titles: Figtree 300 at 48 to 60px (`clamp(2.5rem, …, 3.75rem)` on banners, up to 3rem on panels). Section titles: 300 at up to 2.5rem, green on white. Small headings: 400 at 1.5rem. Bold (700) is for pill labels, buttons and the wordmark (800).
+- Tile and card names are small: Andika 700 at 16 to 17px in grey, on one line with an ellipsis. Body is Andika 16px, leads 18 to 20px, line-height 1.5 to 1.6, grey.
+- Uppercase only in two places: the header links ("CLASSES │ GROWN-UPS ≡") and the footer column heads, both 13 to 14px Figtree 700 with 0.08em tracking. Everything else is sentence case. No italics, no negative letter-spacing.
+- Pill labels are 19px 700 so they count as large text on their fills.
 
 ## Spacing, layout and radius
 
-- Page width 1240px with a fluid 16 to 40px gutter. Canvases are full-bleed; their content sits in the same page width.
-- Kids' pages: a canvas head (H1, one line, a live count) then a grid of tiles, `minmax(260px, 1fr)`, 16 to 24px gaps. The home page opens with a mosaic: one big tile spanning two rows, small tiles and one round portrait.
-- Grown-ups pages: page head, then 56 to 96px sections alternating white and the warm band.
-- Radius: full pills for buttons, chips and header pills; 18px for tiles and cards; 12px for the art inside a tile; 28px for the stage, the book and form panels; circles for badges, portraits, age buttons and swatches.
+- Content width 1300px with a fluid 16 to 40px gutter. Canvases and banners are full-bleed; their content sits in the same width.
+- Kids' lists: the band under the header, then a grid of four columns whose first tile spans two columns and two rows. Gaps 22 to 24px. No heading on the canvas (the H1 is visually hidden): the lit pill and the colour say where you are.
+- The home page opens with a mosaic: one big tile over two rows, two tiles and two round portraits.
+- Grown-ups pages: 28 to 48px between panels, 24 to 56px inside them.
+- Radius: full pills for every button and header pill; 4px for tiles, cards, panels, inputs and the stage; 8px for the home promo cards, info panel and friend cards; circles for badges, portraits, age buttons, arrows and swatches.
 
 ## Surfaces and depth
 
-- **The white frame.** A tile is a white card with 5px of padding around its art, so the art looks like a picture mounted on card. The same frame wraps the stage, the book, the side card and the friend cards. In dark mode the frame is a lifted navy.
-- **Paper shadow.** Framed things cast one soft, low shadow (`--shadow-card`) as if lying on the canvas. On hover a tile lifts 5px and tilts 0.8 degrees, like paper picked up by a corner.
-- Grown-ups cards are flat: a 2px inset outline and no shadow.
-- No gradients, no glass, no blur, no hard drop edges.
+- **The white frame.** A tile is a 4px white frame around its picture with 4px corners and one short soft shadow (`0 3px 6px` at 10% black), like a photo print lying on the canvas. The same frame wraps the stage, the friend cards and the info panel. In dark mode the frame is a lifted slate.
+- On hover a tile lifts 4px and tilts slightly, like paper picked up by a corner.
+- The header carries a soft shadow under it instead of a border.
+- No gradients, no glass, no blur.
 
 ## Signature elements
 
-These make the style recognisable. The home page uses all six; every kids' page keeps at least four, every grown-ups page at least two (the header and the footer).
+These make the style recognisable. The home page uses all of them; every kids' page keeps at least five, every grown-ups page at least three (header, drawer, green footer).
 
-1. **The pill header.** A white bar with the wordmark, a row of saturated pills (each with its own colour and a 28px icon), and a quiet "Grown-ups" link with the theme toggle on the right. The current pill gets a white gap and a ring in its own colour. Below 980px the pills become round icon buttons; below 640px they drop to their own row, evenly spaced.
-2. **The repainting canvas.** Each section's pages sit on a full-bleed canvas in that section's colour, scattered with small paper confetti: bars, rings, triangles, zigzags and dots in white (in dark mode, in the section colour).
-3. **Framed tiles with corner badges.** A white-framed card, a picture on top, a short name below, and a round badge in the section colour, ringed in the frame colour, overlapping the bottom-right corner of the picture. New items get a red round "New" sticker, tilted, on the top-left corner.
-4. **Round portraits.** Characters appear in circles with a frame-coloured ring: in the home mosaic (with a badge), in the "Pick a friend" row, in the band of filters, on the friend cards (with a second ring in their colour) and as answer buttons in games.
-5. **The cast of shapes.** Simple geometric friends (a circle, a triangle, a square, an arch, a star), each in one section colour, with dot eyes, pink cheeks and a small smile, standing on two short legs. They fill the pictures and peek over the top edge of the footer.
-6. **The grown-ups corner.** A clearly separate, calmer area for parents and carers: white pages, a tab bar, a green kicker, classes, a timetable and a booking form, reached from the "Grown-ups" link.
+1. **The pill header.** A white bar with the wordmark, a row of saturated pills (each with its own colour, a 28px solid white icon and a white label), and quiet uppercase links on the right: "CLASSES", a thin divider, "GROWN-UPS ≡" and the theme toggle. The current pill keeps its fill and grows a small downward tail, like a speech bubble pointing at the page. Below 1320px the pills become round icon buttons; below 640px they take their own evenly spaced row.
+2. **The saturated canvas and its band.** Each section's pages sit on a full-bleed canvas in that section's colour with faint confetti (bars, rings, triangles, zigzags, dots), and a deeper band right under the header holds the filters.
+3. **Framed tiles with corner badges.** The small white-framed tile, a picture on top, a short grey name below, and a 44px round badge in the section colour, ringed in white, on the picture's bottom-right corner. New items get a small blue rectangular "New!" flag that sticks out of the top-left edge.
+4. **Round portraits.** Characters appear in circles: in the home mosaic (with a badge), in the band as small filter buttons without names (a green circle with a yellow star means everyone), as answer buttons in games and on the friend cards (with a ring in their colour).
+5. **The player.** A game or story opens as a full-screen layer on its section colour that covers the site header: a strip in the deeper fill with the title in light white type, an ⓘ for grown-ups, a heart, and a round outlined ✕ that returns to the page the player was opened from. The stage sits centred in a white frame with big white chevrons straight on the colour either side, and the list continues below.
+6. **The street of friends.** The friends page is one wide illustrated scene under the purple band, with the cast standing in it; tapping someone picks their card.
+7. **The green grown-ups system.** GROWN-UPS ≡ opens a white drawer from the right (search pill, red round ✕, a list with chevrons and dividers, a grey pill at the bottom); grown-ups pages are grey with white panels, green titles and green pills; the footer is green with a white "made at" strip above it.
 
 ## Components
 
-- **Header:** see signature 1. It is not sticky; the page is short enough to scroll back.
-- **Grown-ups tab bar:** under the header only in the grown-ups area; text tabs with a 4px green underline for the current one. It scrolls sideways on phones.
-- **Canvas head:** H1, one short line and a right-aligned count ("8 games") that updates with the filters.
-- **Friend band:** a deeper strip of the canvas colour with "Everyone" and one round portrait per friend; the pressed one gets an ink ring. It filters the grid.
-- **Chips:** white pills with a grey outline; the pressed one turns ink with white text. Used for story topics and timetable days.
+- **Header:** see signature 1. Not sticky.
+- **Drawer:** white, 360px, slides in from the right over a dim shade; Esc, the shade and ✕ close it; focus stays inside while it is open.
+- **Band:** a strip of `--cv-*-2` with a green star circle for everyone and one small round portrait per character, the same on games and stories; the pressed portrait gets a white ring and a soft outer ring.
 - **Tile:** see signature 3. The whole tile is one link; the badge carries a visually hidden type ("Game", "Story", "Colour-in").
-- **Stage:** a framed panel holding an activity: the picture on top, a bar with the prompt and stars, then big round answer buttons or a palette of round swatches.
-- **Book:** a framed reader, picture on the left and large text on the right (stacked on phones), round orange arrows and page dots underneath.
-- **Class card:** a round icon in the class colour, name, one line, ages and length with icons, a price and a small Book button.
-- **Timetable row:** time and day, class name with a colour dot, ages and room, places left (red when full) and a Book or Waitlist button.
-- **Forms:** 54px fields with 16px corners and a 2px mid-grey border, labels in Baloo 2, the error under the field in reserved space, round age buttons, a consent checkbox and a success panel with two friends waving.
-- **Footer:** deep ink navy, four friends peeking over its top edge, the wordmark and one line, three link columns and a bottom line.
+- **Lead tile:** the first visible tile of a list spans two columns and two rows; filters move the lead to the first match.
+- **Stage:** a framed panel holding an activity: the picture, a bar with the prompt and stars, then big round answer buttons or a palette of round swatches.
+- **Story pages:** inside the same stage, picture left and large text right (stacked on phones); the side arrows turn pages and dots sit under the stage.
+- **Favourites:** the red canvas; empty, it shows a yellow circle with a red heart ringed in white, a light white title, one line and a white outline pill; with saved items it is a grid.
+- **Shelves:** on the home page, a grey band of three small carousels, each with a label on the left and dots on the right; cards are 8px promo pictures with a two-word title in heavy ink type. They move only when a dot is tapped or the track is swiped.
+- **Banner:** a coloured block (green by default, purple for about) with a light white title, one line and two friends cut off by the bottom edge.
+- **Title band:** a white strip with a light charcoal title on the left and a "Filter by" select or a search pill on the right.
+- **Topic heading:** a 34px green check circle and a light green heading, then a line and a card grid.
+- **Card:** a white card with 4px corners and the soft shadow: a framed picture with a badge, a bold name, a line, meta with icons, a price and a small green pill.
+- **Timetable row:** time and day, class name with a colour dot, ages and room, places left (red when full), and a Book pill or a Waitlist outline pill; rows separated by thin lines inside a white panel.
+- **Forms:** inside a white panel with a light green title; 46px fields with a 1px mid-grey border and 4px corners, bold labels, the error under the field in reserved space, round age buttons that turn green, a consent checkbox, a green pill, and a success panel with two friends.
+- **Search:** a search pill, radio filters with counts per kind, a "Showing x of y" line, a tile grid and an empty state.
+- **Footer:** a white strip ("Made at" the wordmark, and the safety line), then the green footer: wordmark, a line and a row of white circles with solid green social glyphs, three link columns with uppercase heads, two white-framed promo cards on the right, and a bottom line above a thin white rule.
+- **Icons:** section icons are solid white shapes with knocked-out details (a puzzle piece with a hole, an open book with a red bookmark, a brush with a yellow ferrule, a face with cut-out eyes and smile, a heart with a cut-out shine). Draw new ones the same way: one solid silhouette, details cut out with `fill-rule="evenodd"`, at most one small colour accent. Line icons are only for actions.
 
 ## Do and don't
 
-- Do give each section its own colour and use it everywhere that section appears. Don't mix two section colours on one canvas or tint the grown-ups pages.
-- Do frame every kids' card in white with a corner badge. Don't use bare images, outlines or square corners on the kids' side.
-- Do keep the confetti small, sparse and still. Don't animate it, enlarge it or put it behind text-heavy grown-ups pages.
-- Do keep labels on fills white and text on canvases ink. Don't put white text on a canvas or coloured text on a fill.
+- Do give each kids' section its own colour and use it for the pill, the canvas, the band, the badges and the player strip. Don't put two section colours on one canvas.
+- Do keep titles light and names small. Don't set headings heavy and chubby, or tile names large.
+- Do frame every kids' picture in white with 4px corners and a corner badge. Don't use bare images or large rounded corners on the kids' side.
+- Do keep the confetti faint, sparse and still.
+- Do keep labels on fills white and readable text inside white frames. Don't put body text straight on a bright canvas.
 - Do draw original characters from simple shapes. Don't use, trace or imitate any existing puppet, cartoon or mascot, and don't give characters fur, googly eyes or noses.
 - Don't put ads, outside links, pop-ups, streaks, timers or "buy" buttons on the kids' pages. Outside links, if any, live on grown-ups pages only.
-- Don't use emoji, icon fonts, stock photos of children, uppercase labels or gradients.
+- Don't use emoji, icon fonts, outline icons for sections, real platform logos, stock photos of children or gradients. Uppercase stays in the header links and footer heads.
 
 ## Voice
 

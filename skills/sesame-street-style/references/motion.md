@@ -6,7 +6,7 @@ Motion in this style is springy and small, like paper cut-outs on a table: thing
 
 | Token | Value | Use |
 |---|---|---|
-| `--dur-fast` | 140ms | pill and button lifts, chip and swatch presses |
+| `--dur-fast` | 140ms | pill and button lifts, swatch presses |
 | `--dur-base` | 240ms | tile lifts, badge turns, portrait wiggles, the FAQ chevron |
 | `--dur-slow` | 480ms | tiles popping in, a found friend, turning a story page |
 | `--ease` | cubic-bezier(0.22, 1, 0.36, 1) | things that settle: page turns, chevrons |
@@ -16,16 +16,21 @@ Motion in this style is springy and small, like paper cut-outs on a table: thing
 
 | Element | Effect | Trigger |
 |---|---|---|
-| `.pill`, `.btn`, `.chip` | lifts 2 to 3px; buttons press down 1px and shrink to 98 percent | hover / `:active` |
-| `.tile` | lifts 5px and tilts -0.8 degrees; its badge turns -14 degrees and grows 6 percent | hover |
-| Portraits (`.avatars`, `.round-tile`, `.option`) | rise or tilt a few degrees | hover |
+| `.pill`, `.btn` | lifts 2 to 3px; buttons press down 1px and shrink to 98 percent | hover / `:active` |
+| `.tile` | lifts 4px and tilts -0.6 degrees; its badge turns -14 degrees and grows 6 percent | hover |
+| Portraits (`.who`, `.round-tile`, `.option`) | rise or tilt a few degrees | hover |
+| `.side-arrow` | the white chevron grows 12 percent | hover |
+| `.drawer` | slides in from the right (`slide-in`) over a fading shade (`fade`) | GROWN-UPS ≡ |
+| `.spot-tag` | the name tag fades in and rises 10px over a friend in the street | hover, focus, picked |
+| `.friend.is-picked` | the picked card lifts 4px and gets a ring in the friend's colour | tapping a friend in the street |
+| Shelf tracks | scroll smoothly to the chosen slide | tapping a dot |
 | `.reveal` | rises 18px from 96 percent scale with a spring (`rise` keyframes); siblings stagger 60ms through `--i` | entering the viewport, once |
 | `.found` | the silhouette turns into the friend and pops (`pop`) | a right answer in the shadow game |
 | `.option.is-wrong` | a short sideways shake (`shake`) | a wrong answer, with "Not that one. Look again!" |
 | `.page.is-current` | slides in 24px from the right and fades (`turn`) | turning a story page |
 | Age buttons, swatches | grow 8 to 12 percent when chosen | `:checked` |
 
-No loops, carousels, parallax, falling confetti, autoplay or celebration bursts. A child should be able to stop looking at the screen at any moment without missing anything.
+No loops, autoplaying carousels, parallax, falling confetti or celebration bursts; the home shelves move only when a dot is tapped or the track is swiped. A child should be able to stop looking at the screen at any moment without missing anything.
 
 ## Fallbacks
 

@@ -16,8 +16,8 @@ Motion in this style is a storefront's: it answers the pointer and otherwise kee
 | Element | Effect | Trigger |
 |---|---|---|
 | Featured carousel (`.slide.is-current`) | the next slide fades in (`fade` keyframes) | every 6 s on the home view, paused on hover and focus; arrows and dots change it at once |
-| Cover art (`.art`) | brightness to 1.12 | hovering or focusing a link around it |
-| Rows (`.row`) | background one step lighter | hover, focus, or being the previewed row |
+| Cover art (`.art`) | brightness to 1.12 | hovering or focusing a link around it (discount cards, featured tags, rows, chart covers) |
+| Rows (`.row`, chart rows, side-column items) | background one step lighter | hover, focus, or being the previewed row |
 | Preview panel (`.pv`) | fades in with new content (`fade`) | hovering or focusing a row |
 | Category tiles (`.tile`) | 3px up | hover |
 | Rails | scroll by 90 percent of their width | arrow buttons; native swipe and scroll-snap on touch |

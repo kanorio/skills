@@ -16,10 +16,11 @@ Motion in this style is quick and functional. Things appear where they belong wi
 | Element | Effect | Trigger |
 |---|---|---|
 | Hero copy and mosaic | rise 16px and fade in, the headline first, the form 120ms later, the mosaic 160ms later (`@keyframes rise`) | the view becoming active |
-| `.reveal` blocks (columns, picture cards, splits, numbered steps) | rise 16px and fade in | entering the viewport, once |
+| `.reveal` blocks (columns, picture cards, splits) | rise 16px and fade in | entering the viewport, once |
 | Steps carousel | slides one page with scroll snap; counter and arrows update when it settles | the round arrows, swiping, the trackpad |
 | Buttons, pills, chips, service cards | background lightens or darkens | hover, pressed |
-| Contact card arrow | nudges 4px to the right | hover |
+| Contact card, link card and arrow row arrows | nudge 4px to the right; a link card's frame darkens | hover |
+| Sub-nav chevron on phones | turns 180 degrees as the links open | tapping the section name |
 | FAQ chevron and answer | chevron turns 180 degrees, the answer rises in | opening |
 | Menu | fades in (`@keyframes fade`) | opening |
 | Success cards | rise in | a form succeeding |
