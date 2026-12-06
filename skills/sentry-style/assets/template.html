@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Peckwell: logs, traces and uptime on one timeline</title>
+<meta name="description" content="Peckwell puts logs, traces, uptime checks and feature flags on one timeline, so the 2 a.m. page ends in minutes.">
+<meta property="og:title" content="Peckwell: logs, traces and uptime on one timeline">
+<meta property="og:description" content="Logs, traces, uptime checks and feature flags for small engineering teams.">
+<meta property="og:image" content="images/cover-6.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "M PLUS Rounded 1c"; src: url("fonts/m-plus-rounded-1c-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fira Code"; src: url("fonts/fira-code-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+/* Tokens: night violet by default, a lilac day theme behind the toggle */
+:root {
+  --f-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --f-body: "M PLUS Rounded 1c", system-ui, sans-serif;
+  --f-mono: "Fira Code", ui-monospace, monospace;
+  --vi: oklch(22.8% 0.055 296); --vi-2: oklch(27% 0.062 295); --vi-3: oklch(36% 0.07 293);
+  --tx: oklch(99% 0.003 300); --tx-2: oklch(84% 0.035 298);
+  --pk: oklch(68.8% 0.236 353); --pk-tx: oklch(72% 0.2 353); --or: oklch(79% 0.15 62);
+  --lm: oklch(89% 0.19 124); --lv: oklch(54.4% 0.148 285); --lv-2: oklch(46% 0.16 287);
+  --plum: oklch(32.8% 0.081 317);
+  --pa: oklch(100% 0 0); --pa-2: oklch(97.3% 0.01 300); --pa-tx: oklch(20% 0.038 297); --pa-hd: oklch(33% 0.076 291); --pa-mu: oklch(46% 0.045 295); --pa-ln: oklch(90.5% 0.018 298);
+  --btn: oklch(100% 0 0); --btn-tx: oklch(22.8% 0.055 296);
+  --screen: oklch(19% 0.04 296); --screen-ln: oklch(32% 0.06 294);
+  --faq-open: oklch(86% 0.08 326);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --sparks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23fff' stroke-opacity='.15' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 40v14M53 47h14M300 90l10 10M310 90l-10 10M380 300v12M374 306h12M120 330l8 8M128 330l-8 8M220 200h0M30 250h0M350 30h0'/%3E%3C/svg%3E");
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6q6-6 12 0t12 0' fill='none' stroke='%23ff45a8' stroke-width='2.4'/%3E%3C/svg%3E");
+  --wave-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6q6-6 12 0t12 0' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3C/svg%3E");
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+  --wave-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M0 5q2.5-5 5 0t5 0' fill='none' stroke='%23ff45a8' stroke-width='2.2'/%3E%3C/svg%3E");
+  --r-control: 8px; --r-card: 12px; --r-media: 12px; --r-pill: 999px;
+  --t-fast: 140ms; --t-base: 240ms; --t-slow: 600ms; --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --vi: oklch(96.5% 0.018 300); --vi-2: oklch(100% 0 0); --vi-3: oklch(86% 0.04 295);
+  --tx: oklch(22.8% 0.055 296); --tx-2: oklch(42% 0.06 295);
+  --pk: oklch(60% 0.235 355); --pk-tx: oklch(52% 0.22 355);
+  --lm: oklch(76% 0.2 127);
+  --btn: oklch(22.8% 0.055 296); --btn-tx: oklch(100% 0 0);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .4 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --sparks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%236a5fc1' stroke-opacity='.25' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 40v14M53 47h14M300 90l10 10M310 90l-10 10M380 300v12M374 306h12M120 330l8 8M128 330l-8 8'/%3E%3C/svg%3E");
+  --wave-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6q6-6 12 0t12 0' fill='none' stroke='%231f1633' stroke-width='2.4'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* Base */
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--vi); color: var(--tx); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--pk); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--btn); color: var(--btn-tx); padding: 10px 14px; border-radius: var(--r-control); font-weight: 700; }
+.skip:focus { top: 12px; }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { width: min(1152px, 100% - 48px); margin-inline: auto; }
+.narrow { width: min(720px, 100% - 48px); margin-inline: auto; }
+
+/* Bands: the grainy night canvas with sparkles, and white paper */
+.vi { background-color: var(--vi); background-image: var(--sparks), var(--grain); color: var(--tx); position: relative; }
+.pa { background: var(--pa); color: var(--pa-tx); --bgc: var(--pa); position: relative; color-scheme: light; }
+.pa.tint { background: var(--pa-2); --bgc: var(--pa-2); }
+.sec { padding-block: clamp(64px, 8vw, 112px); }
+.sec-s { padding-block: clamp(40px, 5vw, 64px); }
+
+/* Type */
+.dsp { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+.h-hero { font-size: clamp(2.6rem, 1.1rem + 5.2vw, 5.5rem); }
+.h-big { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 3.75rem); font-weight: 700; }
+.h-mid { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 700; }
+.h-big em, .h-mid em { font-style: normal; color: var(--pk); display: block; }
+.pl, html.plain .hy { display: none; } html.plain .pl { display: inline; }
+.tilt { display: inline-block; color: var(--pk); transform: rotate(-5deg) translateY(.16em); margin-inline: .08em; }
+.h1 { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.25; }
+.h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); font-weight: 700; line-height: 1.25; }
+.h3 { font-size: 1.5rem; font-weight: 500; line-height: 1.25; }
+.h4 { font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.lead { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); line-height: 1.4; font-weight: 500; }
+.lead-l { font-size: clamp(1.2rem, .9rem + 1.1vw, 1.875rem); line-height: 1.25; font-weight: 500; }
+.mu { color: var(--tx-2); }
+.pa .mu { color: var(--pa-mu); }
+.pa .h1, .pa .h2 { color: var(--pa-hd); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pk-tx); }
+.pa .eyebrow { color: oklch(55% 0.22 355); }
+.small { font-size: .875rem; }
+.tiny { font-size: .75rem; }
+.ul a, a.ul { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.center { text-align: center; }
+.mono { font-family: var(--f-mono); }
+
+/* Buttons: white solid, gradient outline, plum solid and plum outline on paper */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 10px 16px; border-radius: var(--r-control); border: 2px solid transparent; font: 700 14px/1.1 var(--f-body); letter-spacing: .015em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 oklch(0% 0 0 / .25); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn-w { background: var(--btn); color: var(--btn-tx); }
+.btn-g { background: linear-gradient(var(--bgc, var(--vi)), var(--bgc, var(--vi))) padding-box, linear-gradient(100deg, var(--pk), var(--or)) border-box; color: inherit; }
+.btn-p { background: var(--plum); color: oklch(100% 0 0); }
+.btn-o { border-color: var(--plum); color: var(--plum); background: transparent; }
+.btn-ol { border-color: currentColor; background: transparent; }
+.btn-s { min-height: 32px; padding: 6px 12px; font-size: 12px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.center .btn-row, .btn-row.center { justify-content: center; }
+.go { color: var(--pk-tx); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
+.go:hover { text-decoration: underline; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--lv); color: oklch(100% 0 0); border-radius: var(--r-control); padding: 8px 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 2px solid currentColor; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; background: transparent; }
+.chip[aria-pressed="true"] { background: var(--pk); border-color: var(--pk); color: oklch(100% 0 0); }
+.badge { display: inline-block; padding: 1px 6px; border-radius: 5px; background: var(--pk); color: oklch(100% 0 0); font-size: 10px; font-weight: 700; letter-spacing: .04em; vertical-align: middle; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 40; background: var(--vi); color: var(--tx); }
+.top-in { display: flex; align-items: center; gap: 8px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 1.45rem/1 var(--f-display); letter-spacing: -.02em; text-decoration: none; margin-right: 12px; }
+.brand svg { width: 34px; height: 34px; }
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav > a, .dd > button { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 10px 14px; border-radius: var(--r-control); font-size: 14px; font-weight: 700; letter-spacing: .015em; text-transform: uppercase; text-decoration: none; }
+.nav > a:hover, .dd > button:hover, .dd > button[aria-expanded="true"] { background: var(--lv); color: oklch(100% 0 0); }
+.nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--pk); }
+.dd { position: relative; }
+.dd .icon { width: 16px; height: 16px; transition: transform var(--t-fast); }
+.dd > button[aria-expanded="true"] .icon { transform: rotate(90deg); }
+.dd-panel { position: absolute; top: calc(100% + 6px); left: 0; display: none; grid-template-columns: repeat(3, auto); background: var(--pa); color: var(--pa-tx); border-radius: var(--r-card); box-shadow: 0 24px 60px oklch(10% 0.05 296 / .45); overflow: hidden; min-width: 560px; }
+.dd:focus-within .dd-panel, .dd.open .dd-panel { display: grid; }
+html:not(.js) .dd:hover .dd-panel { display: grid; }
+.dd-col { padding: 18px 20px 20px; display: grid; align-content: start; gap: 4px; }
+.dd-col:last-child { background: var(--pa-2); }
+.dd-col h3 { font-size: 13px; font-weight: 700; color: var(--pa-hd); margin-bottom: 6px; }
+.dd-col a { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--lv-2); text-decoration: none; padding: 6px 0; display: flex; gap: 6px; align-items: center; }
+.dd-col a:hover { color: oklch(55% 0.22 355); }
+.top-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: var(--r-control); }
+.icon-btn:hover { background: var(--vi-3); }
+.menu-btn { display: none; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border-radius: var(--r-control); background: var(--btn); color: var(--btn-tx); font-size: 14px; font-weight: 700; text-transform: uppercase; }
+@media (max-width: 1179px) { .nav, .top-end .btn { display: none; } .menu-btn { display: inline-flex; } }
+
+/* Full-screen menu */
+.menu { margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; border: 0; padding: 0; background: var(--vi); background-image: var(--sparks), var(--grain); color: var(--tx); }
+.menu::backdrop { background: oklch(0% 0 0 / .4); }
+.menu-in { display: flex; flex-direction: column; min-height: 100%; padding: 0 24px 32px; }
+.menu-top { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.menu nav { display: grid; padding: 12px 8px; }
+.menu nav > a, .menu summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 1.35rem; font-weight: 700; text-transform: uppercase; text-decoration: none; list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after, .faq summary::after, .plat::after, .job::after { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; transition: transform var(--t-fast) var(--ease); }
+.menu details[open] summary::after, .faq details[open] summary::after { transform: rotate(90deg); }
+.menu details a { display: block; padding: 10px 0 10px 16px; font-weight: 500; text-transform: uppercase; font-size: .95rem; text-decoration: none; color: var(--tx-2); }
+.menu-cta { display: grid; gap: 12px; margin-top: auto; padding-top: 24px; }
+.menu-cta .btn { min-height: 52px; font-size: 1.1rem; }
+
+/* Views */
+.js .view:not(.is-active) { display: none; }
+.view { position: relative; }
+
+/* Reveal: keyframes after the js class, with a timed fallback */
+.js .rv:not(.in) { opacity: 0; }
+.rv.in { animation: rise var(--t-slow) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Home hero */
+.hero { padding-block: 56px 32px; text-align: center; overflow: hidden; }
+.hero .pill { margin-bottom: 36px; }
+.hero h1 { max-width: 20ch; margin-inline: auto; }
+.hero .lead-l { max-width: 36ch; margin: 28px auto 36px; }
+.hype { position: absolute; right: 24px; top: 20px; display: grid; justify-items: center; gap: 6px; padding: 8px 10px; border-radius: var(--r-card); background: oklch(100% 0 0 / .16); font-size: 12px; font-weight: 700; color: var(--tx); }
+[data-theme="light"] :is(.plan, .addon, .calc, .carousel, .ev-feat, .tile, .formcard, .wcard) { box-shadow: 0 0 0 1px var(--vi-3), 0 10px 24px oklch(30% 0.08 296 / .08); }
+[data-theme="light"] .hype { background: oklch(22.8% 0.055 296 / .08); }
+.switch { position: relative; width: 52px; height: 26px; border-radius: 13px; background: oklch(55% 0.06 300); display: inline-flex; align-items: center; padding: 0 6px; font-size: 10px; font-weight: 700; color: oklch(100% 0 0); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: oklch(100% 0 0); transition: transform var(--t-base) var(--ease); }
+.switch[aria-checked="true"] { background: var(--pk); justify-content: flex-start; }
+.switch[aria-checked="false"] { justify-content: flex-end; }
+.switch[aria-checked="true"]::after { transform: translateX(26px); }
+.stage { display: grid; grid-template-columns: 1fr minmax(320px, 1.7fr) 1fr; gap: 20px; align-items: center; margin-top: 56px; text-align: left; }
+.stage-l { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stage-art img { width: 100%; animation: bob 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.mini { background: var(--screen); border: 2px solid var(--screen-ln); border-radius: 8px; padding: 12px; color: oklch(98% 0 0); min-height: 140px; }
+.mini b { display: block; font-size: 12px; margin-bottom: 8px; }
+.bar { display: block; height: 7px; border-radius: 4px; background: var(--lv); margin-top: 10px; }
+.bar.pk { background: oklch(68.8% 0.236 353); } .bar.lm { background: oklch(89% 0.19 124); } .bar.or { background: oklch(79% 0.15 62); }
+.bar.w2 { width: 70%; } .bar.w3 { width: 45%; } .bar.w4 { width: 85%; }
+.cause { background: var(--screen); border: 2px solid oklch(46% 0.13 288); border-radius: 8px; padding: 16px; color: oklch(98% 0 0); }
+.cause .ct { color: oklch(89% 0.19 124); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.cause li { display: flex; align-items: center; gap: 8px; font-size: 12px; color: oklch(89% 0.19 124); padding: 5px 0; }
+.cause li::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: oklch(89% 0.19 124 / .7); }
+.cause li.dim { color: oklch(80% 0.04 298); } .cause li.dim::after { background: oklch(60% 0.08 290); }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 48px; padding-block: 48px 8px; color: var(--tx); }
+.wm { font-size: 1.3rem; line-height: 1; white-space: nowrap; opacity: .92; }
+.wm-a { font: 800 1.35rem var(--f-display); letter-spacing: -.03em; } .wm-b { font-family: var(--f-mono); font-weight: 600; } .wm-c { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 1rem; } .wm-d { font-family: Georgia, serif; font-style: italic; } .wm-e { font: 300 1.5rem var(--f-display); } .wm-f { font-weight: 500; letter-spacing: -.02em; }
+
+/* Section heads */
+.shead { display: grid; gap: 18px; max-width: 760px; margin-bottom: 48px; }
+.shead.c { margin-inline: auto; text-align: center; }
+
+/* Clue rows: left bars switch the circled screen */
+.clues { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.clue-list { display: grid; gap: 24px; }
+.clue { display: block; width: 100%; text-align: left; padding: 4px 0 4px 18px; border-left: 3px solid var(--vi-3); font-size: 1.125rem; line-height: 1.5; color: var(--tx-2); transition: color var(--t-base); }
+.clue[aria-pressed="true"] { color: var(--tx); border-image: linear-gradient(var(--lm), var(--pk)) 1; }
+.screen { position: relative; overflow: hidden; background: var(--screen); border: 2px solid var(--screen-ln); border-radius: var(--r-media); padding: 14px; color: oklch(96% 0 0); font: 12px/1.5 var(--f-mono); }
+.screen .row { display: grid; grid-template-columns: 74px 1fr 64px; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--screen-ln); }
+.screen .span { height: 10px; border-radius: 5px; background: oklch(54.4% 0.148 285); }
+.screen .tagr { color: oklch(72% 0.2 353); }
+.ring { position: absolute; width: 190px; aspect-ratio: 1; border-radius: 50%; border: 6px solid oklch(68.8% 0.236 353); background: oklch(19% 0.04 296 / .9); box-shadow: 0 0 0 4px oklch(68.8% 0.236 353 / .25); display: grid; place-content: center; gap: 4px; padding: 26px; transition: top var(--t-slow) var(--ease), left var(--t-slow) var(--ease); }
+.ring b { color: oklch(72% 0.2 353); }
+
+/* Lime-framed cards with a tiny UI inside */
+.doodle { background-image: var(--sparks), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23b8a8ff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M20 30l8-12 8 12zM80 90l10 6-10 6M70 20q6-6 12 0t12 0M30 92h12'/%3E%3C/svg%3E"), var(--grain); }
+.lcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+.lframe { height: 216px; overflow: hidden; padding: 30px 0 0 30px; margin-bottom: 20px; border: 2px solid var(--lm); border-radius: var(--r-card); background: oklch(32% 0.11 290 / .55); box-shadow: 0 0 28px oklch(89% 0.19 124 / .12), inset 0 0 40px oklch(54.4% 0.148 285 / .35); color: oklch(98% 0 0); font-size: clamp(16px, 12px + .6vw, 20px); }
+.lframe.gr { border-color: transparent; background: linear-gradient(oklch(27% 0.09 292), oklch(27% 0.09 292)) padding-box, linear-gradient(65deg, var(--pk), var(--lm)) border-box; }
+[data-theme="light"] .lframe:not(.gr) { background: oklch(28% 0.08 292); }
+.lframe > * { width: 128%; min-height: 220px; }
+.lframe .tgl { background: var(--screen); border: 2px solid oklch(46% 0.13 288); padding: 16px 24px; }
+.lframe .term, .lframe .cause, .lframe .tgl { border-radius: 10px 0 0 0; border-right: 0; border-bottom: 0; }
+.lframe .term { font-size: 1em; padding: 18px 24px; }
+.lframe .dots i { width: 14px; height: 14px; }
+.lframe .toggle-row { font-size: 1em; gap: 16px; padding: 8px 0; } .lframe .tg { width: 56px; height: 30px; border-radius: 15px; } .lframe .tg::after { width: 22px; height: 22px; top: 4px; right: 4px; } .lframe .tg.off::after { right: auto; left: 4px; }
+.lframe .cause { padding: 20px 24px; } .lframe .cause .ct { font-size: 1.15em; } .lframe .cause li { font-size: 1em; padding: 7px 0; }
+.lcards h3 { margin-bottom: 6px; }
+.term { background: var(--screen); border-radius: 8px; border: 2px solid oklch(46% 0.13 288); padding: 10px 14px; font: 500 1rem/1.5 var(--f-mono); }
+.dots { display: flex; gap: 6px; margin-bottom: 14px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: oklch(54.4% 0.148 285); }
+.caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: oklch(54.4% 0.148 285); margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.toggle-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; font: 500 13px var(--f-mono); }
+.tg { width: 40px; height: 22px; border-radius: 11px; background: oklch(89% 0.19 124); position: relative; flex: none; }
+.tg::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--screen); }
+.tg.off { background: oklch(45% 0.05 295); } .tg.off::after { right: auto; left: 3px; }
+
+/* Install */
+.install { text-align: center; position: relative; overflow: hidden; padding-bottom: 180px; }
+.sel { appearance: none; min-height: 40px; padding: 8px 40px 8px 14px; border-radius: 6px; border: 0; background: var(--lv) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; color: oklch(100% 0 0); font-weight: 700; font-size: 14px; min-width: 280px; }
+.pa .sel { background-color: var(--plum); }
+.code { position: relative; text-align: left; background: var(--screen); color: oklch(92% 0.03 298); border-radius: 10px; border: 2px solid var(--screen-ln); max-width: 720px; margin: 20px auto 0; }
+.code-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 16px; font-size: 12px; color: oklch(80% 0.04 298); border-bottom: 1px solid var(--screen-ln); }
+.code pre { margin: 0; padding: 18px 16px; overflow-x: auto; font: 14px/1.6 var(--f-mono); }
+.code .k { color: oklch(72% 0.2 353); } .code .s { color: oklch(89% 0.19 124); } .code .c { color: oklch(66% 0.05 296); }
+.copy { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 8px; border-radius: 6px; font-size: 12px; color: oklch(92% 0.03 298); }
+.copy:hover { background: var(--screen-ln); }
+.mascot-l, .mascot-r { position: absolute; bottom: 0; width: 230px; }
+.mascot-l { left: max(16px, 50% - 560px); } .mascot-r { right: max(16px, 50% - 560px); }
+
+/* Promises row */
+.promise { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-block: 32px; }
+.promise li { display: grid; gap: 10px; justify-items: start; font-weight: 700; font-size: 14px; }
+.seal { width: 56px; height: 56px; border-radius: 50%; border: 2px dashed currentColor; display: grid; place-items: center; }
+
+/* Quotes */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.qt { display: grid; gap: 18px; align-content: start; }
+.qt blockquote { font-style: italic; font-size: 1rem; line-height: 1.6; }
+.qt blockquote::before { content: "\201C\201C"; display: block; color: var(--pk); font: 800 2.2rem/0.6 var(--f-display); letter-spacing: -.12em; margin-bottom: 14px; }
+.who { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+.who b { display: block; font-size: 14px; }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; background: var(--pa); color: var(--plum); }
+.av.pk { background: var(--pk); color: #fff; } .av.lm { background: oklch(89% 0.19 124); color: oklch(22.8% 0.055 296); } .av.lv { background: var(--lv); color: #fff; }
+
+/* Newsletter card */
+.letter { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: end; }
+.mail { background: var(--lv-2); color: oklch(100% 0 0); border-radius: var(--r-card); padding: 24px; display: grid; gap: 14px; max-width: 560px; margin-top: 28px; }
+.mail .field > label:not(.check) { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.mail .legal { font-size: 12px; font-style: italic; opacity: .9; }
+
+/* Closing CTA with a glow from below */
+.cta { padding-block: clamp(80px, 9vw, 128px) clamp(96px, 10vw, 140px); text-align: center; overflow: hidden; }
+.cta::after { content: ""; position: absolute; left: 50%; bottom: -220px; width: min(1100px, 140%); height: 340px; transform: translateX(-50%); background: radial-gradient(closest-side, oklch(68.8% 0.236 353 / .55), oklch(54.4% 0.148 285 / .35) 55%, transparent); pointer-events: none; }
+.cta h2 { font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem); }
+.cta p { max-width: 34ch; margin: 18px auto 30px; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); line-height: 1.35; }
+.cta > * { position: relative; z-index: 1; }
+html[data-cta="off"] .cta { display: none; }
+
+/* Forms */
+.field { display: grid; gap: 6px; position: relative; padding-bottom: 20px; }
+.field > label, .field legend { font-size: 13px; font-weight: 700; }
+.input { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 6px; border: 1.5px solid var(--pa-ln); background: var(--pa); color: var(--pa-tx); }
+.mail .input { border-color: transparent; }
+textarea.input { min-height: 110px; resize: vertical; }
+.input:focus-visible { outline: 3px solid var(--pk); outline-offset: 1px; }
+.input[aria-invalid="true"] { border-color: oklch(55% 0.22 25); }
+.err { position: absolute; left: 0; bottom: 0; font-size: 12px; font-weight: 700; color: oklch(55% 0.22 25); line-height: 18px; }
+.mail .err { color: oklch(92% 0.08 85); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; }
+.check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--pk); flex: none; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.done { display: grid; gap: 10px; justify-items: start; padding: 8px 0; }
+.done .seal { border-style: solid; color: oklch(89% 0.19 124); }
+.formcard { background: var(--pa); color: var(--pa-tx); border-radius: var(--r-card); padding: 28px; box-shadow: 0 24px 60px oklch(10% 0.05 296 / .35); color-scheme: light; }
+.formcard .done .seal { color: var(--lv); }
+.pa .formcard { box-shadow: 0 0 0 1px var(--pa-ln), 0 18px 44px oklch(20% 0.05 296 / .12); }
+.slant { padding-block: 56px 104px; } .slant::after { content: ""; position: absolute; inset: auto 0 -1px; height: 64px; background: var(--pa); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+/* Product page */
+.phero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-block: 72px; }
+.phero p { margin-block: 16px 28px; font-size: 1.125rem; line-height: 1.55; color: var(--tx-2); }
+.video { position: relative; }
+.video .screen { min-height: 240px; }
+.brush { position: absolute; top: -64px; left: -84px; width: 230px; pointer-events: none; } .brush.br { top: auto; left: auto; bottom: -64px; right: -84px; transform: rotate(180deg); }
+.play { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: 80px; height: 52px; border-radius: 26px; background: oklch(60.6% 0.23 10); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px oklch(10% 0.05 296 / .4); }
+.play .icon { fill: currentColor; stroke: none; width: 24px; height: 24px; }
+.tip { position: absolute; top: 18%; left: 36%; background: var(--lv); color: #fff; font: 500 12px/1.4 var(--f-body); padding: 8px 10px; border-radius: 6px; max-width: 200px; }
+.progress { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 4px; border-radius: 2px; background: var(--screen-ln); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: oklch(68.8% 0.236 353); }
+.video.playing .progress i { animation: fill 8s linear forwards; }
+.video.playing .play { opacity: .3; }
+@keyframes fill { to { width: 100%; } }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--pa-ln); margin-bottom: 56px; }
+.tab { min-height: 48px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--pa-hd); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tab[aria-selected="true"] { color: var(--lv-2); border-color: var(--lv-2); }
+.row2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.row2.flip > :first-child { order: 2; }
+.row2 p { margin-block: 12px 20px; }
+.pa .row2 p { color: var(--pa-mu); }
+.squig { height: 10px; background: var(--wave-s) repeat-x center / 10px 10px; width: min(730px, 86%); margin: 72px auto; transform: rotate(-2deg); }
+.fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fcard { background: var(--lv); color: #fff; border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.fcard h3 { display: flex; gap: 8px; align-items: center; font-size: 1.05rem; font-weight: 700; }
+.fcard p { font-size: 14px; line-height: 1.5; opacity: .92; }
+.fcard.s { grid-template-columns: auto 1fr; align-items: center; }
+.sdk { display: grid; grid-template-columns: 1fr minmax(0, 620px) 1fr; gap: 24px; align-items: center; }
+.glyphs { display: grid; grid-template-columns: repeat(4, 44px); gap: 18px; justify-content: center; }
+.glyph { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 13px var(--f-mono); color: #fff; }
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--pa); color: var(--pa-tx); border-radius: 4px; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details[open] summary { background: var(--faq-open); }
+.faq details p { padding: 12px 14px 16px; font-size: 14px; }
+
+/* Cards on paper and violet */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wcard { background: var(--pa); color: var(--pa-tx); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; box-shadow: 0 1px 0 var(--pa-ln), 0 10px 24px oklch(10% 0.05 296 / .12); transition: transform var(--t-base) var(--ease); }
+.wcard:hover { transform: translateY(-3px); }
+.wcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.wcard > div { padding: 14px 16px 18px; display: grid; gap: 8px; align-content: start; }
+.wcard h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.wcard p { font-size: 14px; color: var(--pa-mu); }
+
+/* Pricing */
+.billing { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; margin-top: 16px; }
+.billing i { font-weight: 400; color: var(--tx-2); }
+.plans-wrap { position: relative; margin-top: 40px; }
+.clip { overflow: clip; }
+.plans-wrap > img { position: absolute; left: 50%; top: -84px; width: calc(min(980px, 100%) + 420px); max-width: none; height: auto; transform: translateX(-50%); pointer-events: none; }
+.plans { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin-inline: auto; }
+.plan { background: var(--pa); color: var(--pa-tx); border-radius: 4px; padding: 26px 20px 22px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 10px; text-align: center; }
+.plan h2 { font-size: 1.5rem; font-weight: 700; color: var(--pa-hd); }
+.plan .price { font-size: 1.75rem; font-weight: 500; color: var(--pa-hd); }
+.plan .price small { font-size: .9rem; }
+.plan ul { text-align: left; display: grid; gap: 8px; align-content: start; font-size: 13px; }
+.plan li { display: flex; gap: 8px; } .plan li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: var(--pa-hd); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; }
+.plan .inc { font-size: 12px; font-weight: 700; color: var(--pa-hd); text-align: left; }
+.plan.star { box-shadow: 0 0 0 3px var(--pk); }
+.addon, .strip { max-width: 980px; margin-inline: auto; }
+.addon { margin-top: 16px; background: var(--pa); color: var(--pa-tx); border-radius: 4px; padding: 20px 24px; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+.strip { margin-top: 16px; border-radius: 4px; padding: 16px 24px; background: linear-gradient(100deg, var(--lv-2), oklch(55% 0.18 330)); color: #fff; }
+.table-wrap { overflow-x: auto; position: relative; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+.cmp th, .cmp td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--pa-ln); }
+.cmp thead th { background: var(--pa-hd); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.cmp tbody th { text-align: left; color: var(--lv-2); font-weight: 500; }
+.cmp .grp th { background: var(--pa-2); color: var(--pa-tx); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.cmp .icon { width: 16px; height: 16px; margin: auto; color: var(--pa-hd); }
+.calc { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0; background: var(--pa); color: var(--pa-tx); border-radius: 6px; overflow: hidden; }
+.calc-in { padding: 28px; display: grid; gap: 22px; }
+.calc-out { background: var(--pa-2); padding: 28px; display: grid; gap: 10px; align-content: start; font-size: 14px; }
+.calc-out .line { display: flex; justify-content: space-between; border-bottom: 1px solid var(--pa-ln); padding-bottom: 8px; }
+.calc-out .total { font-size: 1.75rem; font-weight: 700; color: var(--pa-hd); }
+.rng { display: grid; gap: 6px; }
+.rng div { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+.rng input { width: 100%; accent-color: var(--lv-2); min-height: 28px; }
+.seg { display: inline-flex; border: 1.5px solid var(--pa-ln); border-radius: 8px; padding: 3px; gap: 3px; }
+.seg button { min-height: 34px; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--plum); color: #fff; }
+
+/* Customers */
+.carousel { background: var(--pa); color: var(--pa-tx); border-radius: 6px; padding: 32px 36px; max-width: 900px; margin: 40px auto 0; position: relative; text-align: left; }
+.slide { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: center; }
+.slide h2 { font-size: 1.5rem; color: var(--pa-hd); font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+.slide .wm { color: var(--pa-hd); font-size: 1.6rem; justify-self: center; }
+.cdots { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+.cdots button { width: 28px; height: 28px; display: grid; place-items: center; }
+.cdots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pa-ln); }
+.cdots button[aria-current="true"]::before { background: var(--lv-2); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.tile { background: var(--pa); color: var(--pa-hd); border-radius: 4px; min-height: 88px; display: grid; place-items: center; padding: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.side { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+.side .input { min-height: 40px; }
+.fgroup { display: grid; gap: 4px; margin-top: 18px; font-size: 13px; }
+.fgroup h3 { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.fgroup label { display: flex; gap: 8px; align-items: center; min-height: 30px; }
+.fgroup input { accent-color: var(--lv-2); width: 16px; height: 16px; }
+.fside .fgroup:first-child { margin-top: 0; }
+.thumb { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(120deg, oklch(36% 0.16 290), oklch(46% 0.2 300)); color: #fff; font-weight: 700; font-size: 13px; }
+.thumb svg { width: 20px; height: 20px; }
+.thumb i { width: 1px; height: 20px; background: oklch(100% 0 0 / .5); }
+.count { font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+.empty { padding: 32px; text-align: center; border: 2px dashed currentColor; border-radius: 8px; opacity: .8; }
+
+/* Story */
+.stats { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-content: start; }
+.stats b { font: 800 2rem/1 var(--f-display); color: var(--pk); }
+.stats span { font-size: 13px; color: var(--tx-2); align-self: center; }
+.shero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 40px; text-align: left; align-items: start; }
+.shero blockquote { font-style: italic; font-size: 1.1rem; line-height: 1.5; }
+.shero blockquote::before { content: "\201C"; display: block; color: var(--pk); font: 800 3rem/0.6 var(--f-display); margin-bottom: 10px; }
+.tagline { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 40px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.tagline a { text-decoration: none; padding: 6px 0; }
+.prose { font-size: 1rem; line-height: 1.75; color: var(--pa-hd); }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: 1.875rem; font-weight: 500; line-height: 1.3; margin-top: 1.6em; }
+.prose h3 { font-size: 1.4rem; font-weight: 500; line-height: 1.3; margin-top: 1.4em; }
+.prose ul { list-style: disc; padding-left: 1.3em; }
+.prose li + li { margin-top: .4em; }
+.prose blockquote { border-left: 4px solid var(--lv); padding: 4px 0 4px 18px; font-style: italic; }
+.prose code { font: .9em var(--f-mono); background: var(--pa-2); padding: 1px 5px; border-radius: 4px; color: oklch(48% 0.2 355); }
+.prose pre { background: var(--pa-2); border: 1px solid var(--pa-ln); border-radius: 8px; padding: 16px; overflow-x: auto; font: 14px/1.6 var(--f-mono); color: var(--pa-tx); }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.dropcap::first-letter { float: left; font: 800 3.4rem/0.85 var(--f-display); margin: 6px 8px 0 0; color: var(--pa-hd); }
+.prose figure img { border-radius: 8px; width: 100%; }
+.prose figcaption { font-size: 13px; color: var(--pa-mu); margin-top: 8px; text-align: center; }
+.flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 20px; border: 1.5px solid var(--pa-ln); border-radius: 8px; font: 13px var(--f-mono); }
+.flow span { padding: 8px 12px; border-radius: 6px; border: 1.5px solid var(--lv); background: oklch(95% 0.03 290); color: var(--pa-tx); }
+.flow .icon { color: var(--lv); width: 18px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+
+/* Blog */
+.bhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.blinks { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin-top: 36px; }
+.post { display: grid; gap: 10px; align-content: start; }
+.post.big { grid-column: span 1; }
+.posts.feat { grid-template-columns: 1fr 1fr; gap: 28px; }
+.post img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.post h2, .post h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.post h2 a, .post h3 a { text-decoration: none; } .post h2 a:hover, .post h3 a:hover { text-decoration: underline; }
+.post p { font-size: 14px; color: var(--tx-2); }
+.post .eyebrow, .wcard .eyebrow { font-size: 12px; color: var(--pk-tx); }
+.wcard .eyebrow { color: oklch(55% 0.22 355); }
+.by { display: flex; align-items: center; gap: 8px; font-size: 12px; } .by .av { width: 24px; height: 24px; font-size: 11px; }
+.pager { display: flex; justify-content: center; gap: 6px; margin-top: 48px; }
+.pager button { min-width: 36px; height: 36px; border: 1.5px solid var(--vi-3); border-radius: 4px; font-weight: 700; font-size: 13px; padding: 0 10px; }
+.pager button[aria-current="true"] { background: var(--btn); color: var(--btn-tx); border-color: var(--btn); }
+.promo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
+.promo .dsp { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); }
+
+/* Docs */
+.docbox { max-width: 760px; margin: 32px auto 0; border: 1.5px solid var(--pa-ln); border-radius: 10px; padding: 20px; box-shadow: 0 10px 30px oklch(20% 0.05 296 / .07); }
+.plats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin-top: 16px; }
+.plat { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 6px; text-decoration: none; font-size: 14px; border: 1px solid transparent; }
+.plat:hover { border-color: var(--pa-ln); background: var(--pa-2); }
+.plat .glyph { width: 28px; height: 28px; border-radius: 7px; font-size: 10px; }
+.plat::after { margin-left: auto; width: 16px; color: var(--pa-mu); }
+.ints { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.int { border: 1.5px solid var(--pa-ln); border-radius: 8px; padding: 14px; display: grid; gap: 6px; font-size: 13px; text-decoration: none; }
+.int b { display: flex; gap: 8px; align-items: center; }
+
+/* Changelog */
+.clog { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; align-items: start; }
+.entry { border: 1.5px solid var(--vi-3); background: var(--vi-2); border-radius: 8px; padding: 20px 22px; display: grid; gap: 8px; }
+.entry + .entry { margin-top: 14px; }
+.entry h2 { font-size: 1.1rem; font-weight: 700; }
+.entry .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.months { position: sticky; top: 96px; display: grid; gap: 2px; font-size: 13px; }
+.months a { text-decoration: none; padding: 5px 10px; border-left: 2px solid var(--vi-3); color: var(--tx-2); }
+.months a:hover { color: var(--tx); border-color: var(--pk); }
+
+/* About */
+.nums { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.8; max-width: 760px; margin: 24px auto 0; text-align: center; color: var(--pa-hd); }
+.hl { background: linear-gradient(transparent 12%, oklch(89% 0.19 124) 12%, oklch(89% 0.19 124) 88%, transparent 88%); padding: 0 .2em; font-weight: 700; color: oklch(22.8% 0.055 296); }
+.polas { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.pola { background: #fff; color: oklch(22.8% 0.055 296); padding: 10px 10px 14px; width: 220px; box-shadow: 0 12px 30px oklch(10% 0.05 296 / .2); transform: rotate(-3deg); font-size: 13px; font-weight: 700; text-align: center; }
+.pola:nth-child(2) { transform: rotate(2deg) translateY(10px); } .pola:nth-child(3) { transform: rotate(-1deg); }
+.pola img { margin-bottom: 10px; }
+.press { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.press a { display: grid; gap: 6px; text-decoration: none; padding-top: 14px; border-top: 2px solid var(--pa-hd); }
+.press b { font-size: 1rem; line-height: 1.35; }
+
+/* Careers */
+.chero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 64px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block: 24px 8px; }
+.filters .sel { min-width: 200px; }
+.jobs h3 { font-size: 1.5rem; font-weight: 500; margin: 36px 0 8px; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) 260px 24px; gap: 16px; align-items: center; min-height: 48px; padding: 10px 0; border-bottom: 1px solid var(--vi-3); text-decoration: none; font-size: 14px; }
+.job:hover { color: var(--pk-tx); }
+.job span { color: var(--tx-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.values { background: linear-gradient(135deg, var(--lv-2), oklch(40% 0.17 310)); color: #fff; border-radius: 8px; padding: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.values h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.values p { font-size: 14px; opacity: .92; }
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; text-align: center; }
+.perks li { display: grid; gap: 8px; justify-items: center; font-size: 14px; }
+.perks .icon { width: 32px; height: 32px; color: var(--pk); }
+
+/* Events */
+.ev-feat { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: center; background: var(--pa); color: var(--pa-tx); border-radius: 6px; padding: 24px 28px; max-width: 860px; margin: 36px auto 0; text-align: left; }
+.ev-feat img { border-radius: 6px; }
+.evtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.evtable th, .evtable td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--vi-3); }
+.evtable th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--tx-2); }
+.evtable td:first-child { font-weight: 700; }
+
+/* Footer */
+.foot { padding-block: 64px 32px; font-size: 12px; }
+html[data-foot="paper"] .foot { background: var(--pa); background-image: none; color: var(--pa-tx); --wave-w: var(--wave); }
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.fcols h2 { font-size: 13px; font-weight: 700; color: var(--pk-tx); margin-bottom: 14px; }
+html[data-foot="paper"] .fcols h2 { color: oklch(55% 0.22 355); }
+.fcols a { display: block; padding: 6px 0; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; }
+.fcols a:hover { color: var(--pk-tx); }
+.fwave { height: 12px; margin-block: 48px 24px; background: var(--wave-w) repeat-x center / 24px 12px; }
+.fbot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.fbot nav { display: flex; gap: 20px; font-weight: 700; text-transform: uppercase; } .fbot nav a { text-decoration: none; }
+.social { display: flex; gap: 6px; } .social a { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; } .social a:hover { background: var(--vi-3); }
+.copy-note { text-align: center; margin-top: 24px; opacity: .8; }
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .stage { grid-template-columns: 1fr 1fr; } .stage-art { grid-column: 1 / -1; order: -1; max-width: 520px; margin: auto; }
+  .clues, .phero, .row2, .letter, .chero, .shero, .calc, .clog, .promo { grid-template-columns: 1fr; }
+  .row2.flip > :first-child { order: 0; }
+  .fcards, .cards3, .posts, .press, .perks, .values { grid-template-columns: 1fr 1fr; }
+  .plans, .cards4, .tiles { grid-template-columns: 1fr 1fr; }
+  .sdk { grid-template-columns: 1fr; } .sdk .glyphs { display: none; }
+  .side { grid-template-columns: 1fr; } .months { display: none; } .fside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .fside .fgroup { margin-top: 0; }
+  .ints { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mascot-l, .mascot-r { width: 170px; }
+}
+@media (max-width: 680px) {
+  .wrap, .narrow { width: calc(100% - 40px); }
+  .hype { position: static; margin: 0 auto 20px; width: max-content; grid-auto-flow: column; }
+  .stage, .stage-l { grid-template-columns: 1fr 1fr; } .stage-r, .stage-l { grid-column: 1 / -1; }
+  .lcards, .quotes, .fcards, .cards3, .cards4, .posts, .posts.feat, .press, .perks, .values, .plans, .tiles, .plats, .ints, .promise, .grid2 { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: 1fr 1fr; } .promise { grid-template-columns: 1fr 1fr; }
+  .slide { grid-template-columns: 1fr; } .slide .wm { justify-self: start; }
+  .tabs { grid-template-columns: 1fr 1fr 1fr; } .tab { font-size: 11px; }
+  .job { grid-template-columns: 1fr 24px; } .job span { grid-column: 1; grid-row: 2; }
+  .evtable th:nth-child(4), .evtable td:nth-child(4) { display: none; }
+  .ev-feat { grid-template-columns: 1fr; } .addon { flex-direction: column; align-items: flex-start; }
+  .fcols { grid-template-columns: 1fr 1fr; } .btn { min-height: 44px; } .chip { min-height: 36px; } .fgroup label { min-height: 44px; }
+  .plans-wrap > img { display: none; } .brush { width: 150px; top: -42px; left: -40px; } .brush.br { bottom: -42px; right: -40px; }
+  .install { padding-bottom: 140px; } .ring { width: 140px; padding: 14px; font-size: 11px; } .mascot-l, .mascot-r { width: 120px; }
+  .values { padding: 24px; } .sel { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .rv:not(.in) { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 64 64"><circle cx="30" cy="32" r="26" fill="#ff5cb0"/><path d="M40 22 64 30 40 38Z" fill="#ffb04a"/><circle cx="26" cy="26" r="6" fill="#241a3d"/><circle cx="16" cy="46" r="5" fill="#c9f25c"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4Z"/></symbol>
+<symbol id="i-logs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></symbol>
+<symbol id="i-trace" viewBox="0 0 24 24"><path d="M4 5h9M7 10h11M10 15h7M6 20h6"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 14 18-8-6 16-3-7Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="#/" aria-label="Peckwell home"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell</a>
+<nav class="nav" aria-label="Main">
+<div class="dd">
+<button type="button" aria-expanded="false" aria-controls="dd-platform">Platform<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+<div class="dd-panel" id="dd-platform">
+<div class="dd-col"><h3>Products</h3><a href="#/product">Logs <span class="badge">NEW</span></a><a href="#/product">Traces</a><a href="#/product">Uptime checks</a><a href="#/product">Flags</a><a href="#/product">Alerts</a></div>
+<div class="dd-col"><h3>Learn</h3><a href="#/docs">Docs</a><a href="#/changelog">Changelog</a><a href="#/blog">Blog</a><a href="#/events">Events</a></div>
+<div class="dd-col"><h3>Company</h3><a href="#/about">About</a><a href="#/careers">Careers <span class="badge">14</span></a><a href="#/customers">Customers</a><a href="#/contact">Contact</a></div>
+</div>
+</div>
+<a href="#/customers">Customers</a>
+<a href="#/blog">Blog</a>
+<a href="#/docs">Docs</a>
+<a href="#/pricing">Pricing</a>
+</nav>
+<div class="top-end">
+<button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+<a class="btn btn-g" href="#/contact">Get demo</a>
+<a class="btn btn-w" href="#/pricing">Get started</a>
+<button class="menu-btn" type="button" id="menu-open" aria-controls="menu">Menu<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+</div>
+</div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+<div class="menu-in">
+<div class="menu-top"><span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell</span><button class="icon-btn" type="button" id="menu-close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<nav aria-label="Menu links">
+<details><summary>Platform</summary><a href="#/product">Logs</a><a href="#/product">Traces</a><a href="#/product">Uptime checks</a><a href="#/product">Flags</a></details>
+<details><summary>Resources</summary><a href="#/docs">Docs</a><a href="#/changelog">Changelog</a><a href="#/events">Events</a><a href="#/about">About</a><a href="#/careers">Careers</a></details>
+<a href="#/customers">Customers</a><a href="#/blog">Blog</a><a href="#/pricing">Pricing</a>
+</nav>
+<div class="menu-cta"><a class="btn btn-g" href="#/contact">Get demo</a><a class="btn btn-w" href="#/pricing">Get started</a></div>
+</div>
+</dialog>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="view is-active" data-view="home" data-foot="violet">
+<div class="vi hero">
+<div class="hype"><span id="hype-label">Hype filter</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="hype-label" id="hype">OFF</button></div>
+<div class="wrap">
+<a class="pill" href="#/changelog">New: flags now roll back on their own <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<h1 class="dsp h-hero"><span class="hy">Bugs <span class="tilt">hide,</span> peck them out</span><span class="pl">We find the bug. You fix it.</span></h1>
+<p class="lead-l"><span class="hy">Logs, traces and uptime checks on one timeline, so the 2 a.m. page ends in ten minutes, not two hours.</span><span class="pl">Logs, traces and uptime checks in one tool. Fewer tabs at 2 a.m.</span></p>
+<div class="btn-row center"><a class="btn btn-w" href="#/pricing">Start free</a><a class="btn btn-g" href="#/contact">Book a demo</a></div>
+<div class="stage">
+<div class="stage-l" aria-hidden="true">
+<div class="mini"><b>Logs</b><span class="bar lm w4"></span><span class="bar w2"></span><span class="bar pk w3"></span></div>
+<div class="mini"><b>Traces</b><span class="bar or w3"></span><span class="bar w4"></span><span class="bar lm w2"></span></div>
+<div class="mini"><b>Uptime</b><span class="bar lm"></span><span class="bar lm w4"></span><span class="bar pk w3"></span></div>
+<div class="mini"><b>Flags</b><span class="bar w2"></span><span class="bar pk w4"></span><span class="bar w3"></span></div>
+</div>
+<div class="stage-art"><img src="illustrations/hero.svg" width="400" height="380" alt="A woodpecker pecking a bug out of a trunk made of log lines"></div>
+<div class="stage-r cause" aria-hidden="true"><p class="ct">Likely cause</p><p class="tiny">checkout-api timed out 14 times after deploy 4.12</p><ul><li>Slow span: db.orders.lock</li><li>Shipped by: payments team</li><li class="dim">Retry storm from cart</li><li class="dim">Region: eu-west</li></ul></div>
+</div>
+<div class="logos" aria-label="Teams using Peckwell"><span class="wm wm-a">marrowgate</span><span class="wm wm-d">Ambertrough</span><span class="wm wm-c">Kettlewisp</span><span class="wm wm-b">wrenfield_</span><span class="wm wm-e">driftmoor</span><span class="wm wm-f">Fernlattice</span></div>
+</div>
+</div>
+
+<div class="vi sec">
+<div class="wrap">
+<div class="shead rv"><h2 class="dsp h-big">Every clue,<em>one timeline.</em></h2><p class="lead mu">Logs, spans and checks share one request ID. Click any line and every related clue lines up behind it.</p></div>
+<div class="clues rv">
+<div class="clue-list" role="group" aria-label="Show a step on the screen">
+<button class="clue" type="button" aria-pressed="true" data-clue="0">Search a billion lines before your coffee cools, with saved views and a live tail that never stutters.</button>
+<button class="clue" type="button" aria-pressed="false" data-clue="1">Follow one request across nine services and land on the slow span, already circled for you.</button>
+<button class="clue" type="button" aria-pressed="false" data-clue="2">See which deploy broke it, and who shipped it, before the second alert goes off.</button>
+</div>
+<div class="screen" aria-hidden="true">
+<div class="row"><span>09:41:02</span><span class="span" style="width:92%"></span><span>1.8 s</span></div>
+<div class="row"><span>09:41:02</span><span class="span" style="width:40%;margin-left:8%"></span><span>220 ms</span></div>
+<div class="row"><span>09:41:03</span><span class="span" style="width:56%;margin-left:30%;background:oklch(68.8% 0.236 353)"></span><span class="tagr">1.1 s</span></div>
+<div class="row"><span>09:41:03</span><span class="span" style="width:18%;margin-left:70%"></span><span>90 ms</span></div>
+<div class="row"><span>09:41:04</span><span class="span" style="width:30%;margin-left:12%"></span><span>140 ms</span></div>
+<div class="row"><span>09:41:04</span><span class="span" style="width:64%;margin-left:20%"></span><span>610 ms</span></div>
+<div class="row"><span>deploy</span><span class="tagr">4.12 shipped by payments</span><span>09:30</span></div>
+<div class="ring" id="ring" style="top:8%;left:58%"><b id="ring-k">Live tail</b><span id="ring-v">1,204 lines/s</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="vi sec install">
+<div class="wrap">
+<div class="shead c rv"><h2 class="dsp h-big">Install over lunch.<em>Forget it by dinner.</em></h2><p class="lead mu">One package, one key, no agents to babysit.</p></div>
+<label class="sr-only" for="home-lang">Your stack</label>
+<select class="sel" id="home-lang" data-cmd="home-cmd"><option value="node">Node.js</option><option value="python">Python</option><option value="go">Go</option><option value="ruby">Ruby</option></select>
+<p class="small mu" style="margin-top:14px">Run this in your project folder.</p>
+<div class="code"><div class="code-top"><span>Terminal</span><button class="copy" type="button" data-copy="home-cmd"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre><code id="home-cmd"><span class="k">npx</span> peckwell init <span class="s">--key pk_live_xxxx</span></code></pre></div>
+</div>
+<img class="mascot-l" src="illustrations/pair-left.svg" width="230" height="230" alt="A woodpecker with a wrench on a crate">
+<img class="mascot-r" src="illustrations/pair-right.svg" width="230" height="230" alt="A pink woodpecker on an open laptop">
+</div>
+
+<div class="vi doodle sec">
+<div class="wrap">
+<div class="shead rv"><h2 class="dsp h-big">Built by on-call people.<em>For on-call people.</em></h2></div>
+<div class="lcards">
+<article class="rv"><div class="lframe gr" aria-hidden="true"><div class="term"><div class="dots"><i></i><i></i></div>pip install peckwell<span class="caret"></span></div></div><h3 class="h3">Ten-minute setup</h3><p class="small mu ul">Drop in the SDK and the key; logs and traces start on the next request. <a href="#/docs">Read the setup guide</a>.</p></article>
+<article class="rv"><div class="lframe" aria-hidden="true"><div class="cause"><p class="ct">Suspect: cart retries</p><ul><li>deploy 4.12</li><li class="dim">db.orders.lock</li><li class="dim">retry storm</li></ul></div></div><h3 class="h3">A suspect, not a haystack</h3><p class="small mu">Every alert arrives with the deploy, the span and the line of code most likely to blame.</p></article>
+<article class="rv"><div class="lframe" aria-hidden="true"><div class="tgl"><div class="toggle-row"><span class="tg"></span>new-checkout · 5%</div><div class="toggle-row"><span class="tg off"></span>dark-receipts · rolled back</div><div class="toggle-row"><span class="tg"></span>faster-search · 50%</div></div></div><h3 class="h3">Flags with a seatbelt</h3><p class="small mu ul">Roll a feature to 5% of users and let Peckwell pull it back if errors climb. <a href="#/product">See how flags work</a>.</p></article>
+<article class="rv"><div class="lframe gr" aria-hidden="true"><div class="term"><div class="dots"><i></i><i></i><i></i></div>12 cities · every 30 s<br><span style="color:oklch(89% 0.19 124)">all green</span> · 99.98% this month</div></div><h3 class="h3">Checks from twelve cities</h3><p class="small mu">Ping your endpoints every 30 seconds and get one alert per incident, not forty.</p></article>
+</div>
+</div>
+</div>
+
+<div class="vi sec">
+<div class="wrap">
+<div class="shead rv"><h2 class="dsp h-big">Your data stays<em>where you put it.</em></h2><p class="mu" style="max-width:560px">Pick the region at sign-up, scrub secrets before they leave your servers, and see every query anyone ran against your logs.</p></div>
+<ul class="promise rv">
+<li><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>Region pinning</li>
+<li><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>Single sign-on</li>
+<li><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>Query audit trail</li>
+<li><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Secret scrubbing</li>
+</ul>
+<div class="btn-row"><a class="btn btn-ol btn-s" href="#/docs">Read the security notes</a><a class="btn btn-ol btn-s" href="#/contact">Ask a question</a></div>
+</div>
+</div>
+
+<div class="vi sec">
+<div class="wrap">
+<div class="shead rv"><h2 class="dsp h-big">Pager-tested,<em>team-approved.</em></h2></div>
+<div class="quotes">
+<figure class="qt rv"><blockquote>We used to open six tabs for one incident. Now the night shift opens one, and most nights it stays closed.</blockquote><figcaption class="who"><span class="av pk">IA</span><span><b>Ines Albarrán</b>Platform lead, Marrowgate Freight</span></figcaption></figure>
+<figure class="qt rv"><blockquote>The flag rolled itself back before anyone was awake. We read about it over breakfast instead of living it at 3 a.m.</blockquote><figcaption class="who"><span class="av lm">TO</span><span><b>Tobi Okafor</b>Staff engineer, Kettlewisp Games</span></figcaption></figure>
+<figure class="qt rv"><blockquote>Setup took one pull request. The first slow query it circled had been costing us a server for a year.</blockquote><figcaption class="who"><span class="av lv">MR</span><span><b>Mei-Lin Ruiz</b>SRE manager, Wrenfield Bank</span></figcaption></figure>
+</div>
+</div>
+</div>
+
+<div class="vi sec">
+<div class="wrap letter">
+<div>
+<h2 class="dsp h-mid">One letter a month.<em>Only the good bits.</em></h2>
+<div class="mail">
+<form data-form="newsletter" novalidate>
+<div class="field"><label for="n-email">Your email</label><input class="input" id="n-email" name="email" type="email" autocomplete="email" required aria-describedby="n-email-e"><span class="err" id="n-email-e" aria-live="polite"></span></div>
+<div class="field"><label class="check"><input type="checkbox" name="consent" required aria-describedby="n-ok-e"><span>Send me the monthly letter and the odd product note. Unsubscribe any time.</span></label><span class="err" id="n-ok-e" aria-live="polite"></span></div>
+<p class="legal">Signing up means you accept our privacy notice. We never share your address.</p>
+<div style="margin-top:14px"><button class="btn btn-w btn-s" type="submit">Sign up</button></div>
+</form>
+<div class="done" data-success="newsletter" hidden role="status" tabindex="-1"><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><b>You are on the list.</b><span class="small">The next letter lands on the first Tuesday of the month.</span></div>
+</div>
+</div>
+<img src="illustrations/newsletter.svg" width="360" height="300" alt="A woodpecker carrying an envelope">
+</div>
+</div>
+</section>
+
+<!-- PRODUCT -->
+<section class="view" data-view="product" data-foot="paper">
+<div class="vi clip">
+<div class="wrap phero">
+<div><h1 class="h1">Logs</h1><p>Search every line your services write, follow a request from the first log to the last span, and save the views your team keeps rebuilding.</p><div class="btn-row"><a class="btn btn-w" href="#/pricing">Try Peckwell free</a><a class="btn btn-g" href="#/contact">Get a demo</a></div></div>
+<div class="video" id="video">
+<img class="brush" src="illustrations/brush-corner.svg" width="290" height="230" alt=""><img class="brush br" src="illustrations/brush-corner.svg" width="290" height="230" alt="">
+<div class="screen">
+<div class="row"><span>level</span><span>message</span><span>service</span></div>
+<div class="row"><span class="tagr">error</span><span>order 81422 lock wait exceeded</span><span>orders</span></div>
+<div class="row"><span>info</span><span>GET /api/checkout 200 412ms</span><span>edge</span></div>
+<div class="row"><span>warn</span><span>retrying cart sync (3/5)</span><span>cart</span></div>
+<div class="row"><span class="tagr">error</span><span>payment intent timeout</span><span>payments</span></div>
+<div class="row"><span>info</span><span>deploy 4.12 finished</span><span>ci</span></div>
+<div class="row"><span>info</span><span>flag new-checkout at 5%</span><span>flags</span></div>
+<div class="row"><span>warn</span><span>slow query on orders (1.1 s)</span><span>data</span></div>
+<div class="row"><span>info</span><span>uptime check eu-west green</span><span>checks</span></div>
+<div class="progress"><i></i></div>
+</div>
+<span class="tip">Filter by service, level or any field you log.</span>
+<button class="play" type="button" aria-label="Play the two-minute tour" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+</div>
+</div>
+</div>
+<div class="pa sec">
+<div class="wrap">
+<div class="tabs" role="tablist" aria-label="What Logs does">
+<button class="tab" type="button" role="tab" id="t-0" aria-controls="tp-0" aria-selected="true">Search</button>
+<button class="tab" type="button" role="tab" id="t-1" aria-controls="tp-1" aria-selected="false" tabindex="-1">Live tail</button>
+<button class="tab" type="button" role="tab" id="t-2" aria-controls="tp-2" aria-selected="false" tabindex="-1">Saved views</button>
+</div>
+<div role="tabpanel" id="tp-0" aria-labelledby="t-0"><h2 class="h2 center" style="margin-bottom:40px">Find the one line that matters</h2><div class="row2"><div><p>Type a word, a field or a request ID. Results stream in while you type, grouped by service, with the noisy health checks already folded away.</p><a class="btn btn-o btn-s" href="#/docs">Learn the query syntax</a></div><div class="screen" aria-hidden="true"><div class="row"><span>query</span><span class="tagr">service:orders level:error</span><span>4 hits</span></div><div class="row"><span>09:41</span><span>lock wait exceeded</span><span>orders</span></div><div class="row"><span>09:42</span><span>lock wait exceeded</span><span>orders</span></div><div class="row"><span>09:44</span><span>deadlock detected</span><span>orders</span></div></div></div></div>
+<div role="tabpanel" id="tp-1" aria-labelledby="t-1" hidden><h2 class="h2 center" style="margin-bottom:40px">Watch a deploy land, line by line</h2><div class="row2"><div><p>Pin a filter and leave the tail running on a second screen. Errors flash pink and pause the stream so you can read them.</p><a class="btn btn-o btn-s" href="#/docs">Set up live tail</a></div><div class="screen" aria-hidden="true"><div class="row"><span>live</span><span>1,204 lines per second</span><span class="tagr">paused</span></div><div class="row"><span>09:51</span><span>deploy 4.13 started</span><span>ci</span></div><div class="row"><span class="tagr">error</span><span>cache miss storm</span><span>edge</span></div></div></div></div>
+<div role="tabpanel" id="tp-2" aria-labelledby="t-2" hidden><h2 class="h2 center" style="margin-bottom:40px">Save the views you keep rebuilding</h2><div class="row2"><div><p>Name a query, pin it to a team and share the link in a ticket. Everyone lands on the same filters and the same time range.</p><a class="btn btn-o btn-s" href="#/docs">Share a view</a></div><div class="screen" aria-hidden="true"><div class="row"><span>view</span><span>Checkout errors, last 24 h</span><span>payments</span></div><div class="row"><span>view</span><span>Slow queries over 1 s</span><span>data</span></div><div class="row"><span>view</span><span>Flag rollbacks</span><span>growth</span></div></div></div></div>
+<div class="squig" aria-hidden="true"></div>
+<h2 class="h2 center" style="margin-bottom:40px">Alerts that read like a ticket</h2>
+<div class="row2 flip"><div><p>Each alert names the service, the deploy, the owner and the three log lines around the first error. Forward it as it is; nobody needs to ask for context.</p><a class="btn btn-o btn-s" href="#/docs">Route alerts</a></div><div class="screen" aria-hidden="true"><div class="row"><span class="tagr">alert</span><span>checkout-api error rate 4.2%</span><span>now</span></div><div class="row"><span>owner</span><span>payments team</span><span>on call</span></div><div class="row"><span>deploy</span><span>4.12, 11 minutes ago</span><span>ci</span></div></div></div>
+</div>
+</div>
+<div class="vi sec">
+<div class="wrap">
+<h2 class="h2" style="margin-bottom:24px">Features</h2>
+<div class="fcards">
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Field search</h3><p>Every key you log becomes a filter, with no schema to declare first.</p></div>
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-trace"/></svg>Linked traces</h3><p>Jump from a log line to its span and back without copying an ID.</p></div>
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Scrubbing rules</h3><p>Mask cards, tokens and emails before a line is stored.</p></div>
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Pattern alerts</h3><p>Alert on a new kind of message, not only on a count going up.</p></div>
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-logs"/></svg>Folded noise</h3><p>Health checks and duplicates collapse into one counted line.</p></div>
+<div class="fcard"><h3><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Shareable views</h3><p>A link opens the same filters and time range for anyone on the team.</p></div>
+</div>
+<h2 class="h2" style="margin:48px 0 24px">Use cases</h2>
+<div class="fcards">
+<a class="fcard s" href="#/post"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><b>Debug a slow checkout</b></a>
+<a class="fcard s" href="#/post"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><b>Watch a flag rollout</b></a>
+<a class="fcard s" href="#/post"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><b>Trace a failing cron job</b></a>
+</div>
+</div>
+</div>
+<div class="pa sec">
+<div class="wrap sdk">
+<div class="glyphs" aria-hidden="true"><span class="glyph" style="background:oklch(62% 0.17 145)">JS</span><span class="glyph" style="background:oklch(58% 0.14 250)">Py</span><span class="glyph" style="background:oklch(70% 0.12 215)">Go</span><span class="glyph" style="background:oklch(55% 0.2 25)">Rb</span></div>
+<div class="center">
+<h2 class="h2">Pick your stack</h2><p class="small mu" style="margin:8px 0 18px">One line in the terminal and you are sending logs.</p>
+<label class="sr-only" for="sdk-lang">Your stack</label>
+<select class="sel" id="sdk-lang" data-cmd="sdk-cmd"><option value="node">Node.js</option><option value="python">Python</option><option value="go">Go</option><option value="ruby">Ruby</option></select>
+<div class="code"><div class="code-top"><span>Terminal</span><button class="copy" type="button" data-copy="sdk-cmd"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre><code id="sdk-cmd"><span class="k">npx</span> peckwell init <span class="s">--key pk_live_xxxx</span></code></pre></div>
+<div class="btn-row center" style="margin-top:20px"><a class="btn btn-p btn-s" href="#/pricing">Create an account</a><a class="btn btn-o btn-s" href="#/docs">See every platform</a></div>
+</div>
+<div class="glyphs" aria-hidden="true"><span class="glyph" style="background:oklch(60% 0.16 300)">Sw</span><span class="glyph" style="background:oklch(62% 0.17 145)">Dj</span><span class="glyph" style="background:oklch(55% 0.2 25)">Ph</span><span class="glyph" style="background:oklch(70% 0.12 215)">Dt</span></div>
+</div>
+</div>
+<div class="vi sec">
+<div class="narrow">
+<h2 class="h2" style="margin-bottom:20px">FAQs</h2>
+<div class="faq">
+<details open><summary>What counts as a log line?</summary><p>Any single message your service writes, up to 64 KB. Longer messages are split and stitched back together in search.</p></details>
+<details><summary>How do you keep secrets out?</summary><p>Scrubbing rules run inside the SDK, before a line leaves your server. The defaults mask card numbers, tokens and emails.</p></details>
+<details><summary>What happens if I go over my plan?</summary><p>Nothing stops. Extra volume is billed per gigabyte, and you can set a hard cap that drops the noisiest services first.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="view" data-view="pricing" data-foot="paper">
+<div class="vi sec clip">
+<div class="wrap center">
+<h1 class="h1">Pricing that grows with your log volume</h1>
+<div class="billing"><span id="bill-m">Monthly</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="bill-a" id="billing"></button><span id="bill-a">Annual</span><i>two months free</i></div>
+<div class="plans-wrap">
+<img src="illustrations/scribble.svg" width="1400" height="600" alt="">
+<div class="plans">
+<article class="plan"><h2>Hobby</h2><p class="small">For side projects and the first few users</p><p class="price">Free</p><ul><li>One seat</li><li>5 GB of logs a month</li><li>3 uptime checks</li><li>7 days of history</li></ul><a class="btn btn-p" href="#/contact">Start free</a></article>
+<article class="plan star"><h2>Team</h2><p class="small">Everything a small team needs on call</p><p class="price" data-m="$19/mo" data-a="$16/mo">$19/mo</p><p class="inc">Hobby, plus:</p><ul><li>Unlimited seats</li><li>50 GB of logs a month</li><li>Traces and flags</li><li>30 days hot history</li></ul><a class="btn btn-p" href="#/contact">Start trial</a></article>
+<article class="plan"><h2>Scale</h2><p class="small">For teams with several services and shifts</p><p class="price" data-m="$79/mo" data-a="$66/mo">$79/mo</p><p class="inc">Team, plus:</p><ul><li>250 GB of logs a month</li><li>Single sign-on</li><li>Query audit trail</li><li>One year cold history</li></ul><a class="btn btn-p" href="#/contact">Start trial</a></article>
+<article class="plan"><h2>Enterprise</h2><p class="small">For regulated teams and large estates</p><p class="price">Custom</p><p class="inc">Scale, plus:</p><ul><li>Region pinning</li><li>Named support engineer</li><li>Custom retention</li></ul><a class="btn btn-o" href="#/contact">Contact sales</a></article>
+</div>
+<div class="addon"><div><h2 class="h4" style="color:var(--pa-hd)">Add-on: Ask Peckwell, the query helper</h2><p class="small" style="color:var(--pa-mu)">Describe what you are looking for in a sentence and it writes the query. $12 per seat a month on Team and Scale.</p></div><svg width="48" height="48" aria-hidden="true"><use href="#mark"/></svg></div>
+<div class="strip" style="text-align:left"><b>The first 5 GB of logs are free every month, on every plan.</b></div>
+</div>
+</div>
+</div>
+<div class="pa sec">
+<div class="wrap">
+<h2 class="h2 center" style="margin-bottom:32px">Every plan, line by line</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Plan comparison">
+<table class="cmp">
+<thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Hobby</th><th scope="col">Team</th><th scope="col">Scale</th><th scope="col">Enterprise</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="5" scope="colgroup">Logs and traces</th></tr>
+<tr><th scope="row">Log volume a month</th><td>5 GB</td><td>50 GB</td><td>250 GB</td><td>Custom</td></tr>
+<tr><th scope="row">Hot history</th><td>7 days</td><td>30 days</td><td>30 days</td><td>Custom</td></tr>
+<tr><th scope="row">Linked traces</th><td>None</td><td><svg class="icon" aria-label="Included"><use href="#i-check"/></svg></td><td><svg class="icon" aria-label="Included"><use href="#i-check"/></svg></td><td><svg class="icon" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+<tr class="grp"><th colspan="5" scope="colgroup">Checks, flags and support</th></tr>
+<tr><th scope="row">Uptime checks</th><td>3</td><td>25</td><td>100</td><td>Custom</td></tr>
+<tr><th scope="row">Feature flags</th><td>None</td><td>20</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th scope="row">Support</th><td>Community</td><td>Email</td><td>Email, 8 h</td><td>Named engineer</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="vi sec">
+<div class="wrap">
+<div class="shead"><h2 class="h2">Work out your bill</h2><p class="mu">Move the sliders to your usage. Volume above the plan is billed per unit; nothing is cut off.</p></div>
+<div class="calc">
+<div class="calc-in">
+<div><p class="small" style="font-weight:700;margin-bottom:8px">Plan</p><div class="seg" role="group" aria-label="Plan"><button type="button" data-tier="team" aria-pressed="true">Team</button><button type="button" data-tier="scale" aria-pressed="false">Scale</button></div></div>
+<div class="rng"><div><label for="r-logs">Logs a month</label><output for="r-logs" id="o-logs">120 GB</output></div><input type="range" id="r-logs" min="5" max="1000" step="5" value="120"></div>
+<div class="rng"><div><label for="r-checks">Uptime checks</label><output for="r-checks" id="o-checks">30</output></div><input type="range" id="r-checks" min="0" max="300" step="5" value="30"></div>
+<div class="rng"><div><label for="r-pip">Seats with Ask Peckwell</label><output for="r-pip" id="o-pip">2</output></div><input type="range" id="r-pip" min="0" max="40" value="2"></div>
+</div>
+<div class="calc-out" aria-live="polite">
+<div class="line"><span>Plan</span><b id="c-plan">$19.00</b></div>
+<div class="line"><span>Extra logs</span><b id="c-logs">$17.50</b></div>
+<div class="line"><span>Extra checks</span><b id="c-checks">$2.50</b></div>
+<div class="line"><span>Ask Peckwell seats</span><b id="c-pip">$24.00</b></div>
+<span class="small">Estimated monthly total</span><span class="total" id="c-total">$63.00</span>
+<a class="btn btn-p" href="#/contact">Talk to us about volume</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CUSTOMERS -->
+<section class="view" data-view="customers" data-foot="violet">
+<div class="vi sec">
+<div class="wrap center">
+<h1 class="h1">Teams that sleep through the night</h1>
+<p class="mu" style="margin-top:10px">More than 3,400 teams read their logs with Peckwell. A few of them wrote it down.</p>
+<div class="carousel" aria-roledescription="carousel" aria-label="Customer quotes">
+<div class="slide" data-slide="0"><div><h2>Marrowgate Freight cut paging noise by 70% and kept its night shift asleep</h2><p class="small" style="color:var(--pa-mu)">Nine services, two time zones and one on-call rota. Alerts now arrive grouped by deploy, and most of them never wake anyone.</p><a class="btn btn-o btn-s" style="margin-top:16px" href="#/story">Read the story</a></div><span class="wm wm-a">marrowgate</span></div>
+<div class="slide" data-slide="1" hidden><div><h2>Kettlewisp Games shipped a season launch with flags on a 5% leash</h2><p class="small" style="color:var(--pa-mu)">Two rollbacks happened on their own during launch week. Players never saw either.</p><a class="btn btn-o btn-s" style="margin-top:16px" href="#/story">Read the story</a></div><span class="wm wm-c">Kettlewisp</span></div>
+<div class="slide" data-slide="2" hidden><div><h2>Wrenfield Bank found a year-old slow query in its first week</h2><p class="small" style="color:var(--pa-mu)">The trace view circled one lock that had been costing a whole database server.</p><a class="btn btn-o btn-s" style="margin-top:16px" href="#/story">Read the story</a></div><span class="wm wm-b">wrenfield_</span></div>
+<div class="cdots"><button type="button" aria-label="Story 1" aria-current="true" data-go="0"></button><button type="button" aria-label="Story 2" aria-current="false" data-go="1"></button><button type="button" aria-label="Story 3" aria-current="false" data-go="2"></button></div>
+</div>
+</div>
+</div>
+<div class="vi sec-s" data-filterable="industry">
+<div class="wrap center">
+<h2 class="h2">Peckwell runs under all kinds of apps</h2>
+<div class="chips" style="justify-content:center;margin-top:20px"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="retail" aria-pressed="false">Retail</button><button class="chip" type="button" data-filter="media" aria-pressed="false">Media</button><button class="chip" type="button" data-filter="finance" aria-pressed="false">Finance</button><button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button><button class="chip" type="button" data-filter="health" aria-pressed="false">Health</button></div>
+<div class="tiles">
+<div class="tile" data-cat="retail"><span class="wm wm-a">marrowgate</span></div><div class="tile" data-cat="media"><span class="wm wm-e">driftmoor</span></div><div class="tile" data-cat="finance"><span class="wm wm-b">wrenfield_</span></div><div class="tile" data-cat="games"><span class="wm wm-c">Kettlewisp</span></div>
+<div class="tile" data-cat="health"><span class="wm wm-d">Hollowmere</span></div><div class="tile" data-cat="retail"><span class="wm wm-f">Pebblequill</span></div><div class="tile" data-cat="media"><span class="wm wm-d">Ambertrough</span></div><div class="tile" data-cat="finance"><span class="wm wm-a">thistlecrown</span></div>
+</div>
+</div>
+</div>
+<div class="pa sec" data-filterable="story">
+<div class="wrap">
+<h2 class="h2 center" style="margin-bottom:32px">Customer stories</h2>
+<div class="side">
+<div>
+<label class="sr-only" for="story-q">Search customer stories</label><input class="input" id="story-q" type="search" placeholder="Search customer stories" data-search>
+<div class="fgroup" role="group" aria-labelledby="fg-p"><h3 id="fg-p">Product</h3><label><input type="checkbox" value="logs" data-check>Logs</label><label><input type="checkbox" value="traces" data-check>Traces</label><label><input type="checkbox" value="uptime" data-check>Uptime checks</label><label><input type="checkbox" value="flags" data-check>Flags</label></div>
+</div>
+<div>
+<p class="count" data-count="story stories" aria-live="polite">Showing 6 stories</p>
+<div class="cards3">
+<a class="wcard" href="#/story" data-cat="logs traces"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>marrowgate</span><div><h3>How Marrowgate Freight cut paging noise by 70%</h3><p class="tiny">Nov 18, 2026</p><p>Grouped alerts and owner routing for nine services across two time zones.</p></div></a>
+<a class="wcard" href="#/story" data-cat="flags"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>Kettlewisp</span><div><h3>Kettlewisp Games put a season launch on a 5% leash</h3><p class="tiny">Oct 30, 2026</p><p>Flags that roll back on their own, and two quiet incidents nobody saw.</p></div></a>
+<a class="wcard" href="#/story" data-cat="uptime"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>Hollowmere</span><div><h3>Hollowmere Clinics keeps booking pages up across 40 sites</h3><p class="tiny">Sep 9, 2026</p><p>Checks from twelve cities and one alert per incident for a small IT team.</p></div></a>
+<a class="wcard" href="#/story" data-cat="traces"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>wrenfield_</span><div><h3>Wrenfield Bank finds a year-old slow query in week one</h3><p class="tiny">Oct 2, 2026</p><p>One circled span, one index, and a database server handed back.</p></div></a>
+<a class="wcard" href="#/story" data-cat="logs"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>driftmoor</span><div><h3>Driftmoor Radio streams election night without a blip</h3><p class="tiny">Aug 21, 2026</p><p>Live tail on a wall screen and saved views for every desk.</p></div></a>
+<a class="wcard" href="#/story" data-cat="logs flags"><span class="thumb"><svg aria-hidden="true"><use href="#mark"/></svg>peckwell<i></i>Pebblequill</span><div><h3>Pebblequill moves its shop off three logging tools</h3><p class="tiny">Jul 14, 2026</p><p>One bill, one search box, and a checkout flag the growth team owns.</p></div></a>
+</div>
+<p class="empty" data-empty hidden>No stories match. <button class="go" type="button" data-reset>Clear filters</button></p>
+</div>
+</div>
+</div>
+</div>
+<div class="vi sec">
+<div class="wrap row2" style="align-items:start">
+<div><h2 class="dsp h-mid">See it on your own logs<em>in thirty minutes.</em></h2><p class="mu" style="margin-top:16px">We connect a sandbox to a copy of your noisiest service and walk through what we find, live.</p><ul class="mu" style="margin-top:16px;display:grid;gap:8px;list-style:disc;padding-left:1.2em"><li>A tour of search, traces and flags</li><li>Volume and retention planning</li><li>Security and region questions</li></ul></div>
+<div class="formcard" id="demo">
+<form data-form="demo" novalidate>
+<div class="grid2"><div class="field"><label for="d-first">First name</label><input class="input" id="d-first" autocomplete="given-name" required aria-describedby="d-first-e"><span class="err" id="d-first-e" aria-live="polite"></span></div><div class="field"><label for="d-last">Last name</label><input class="input" id="d-last" autocomplete="family-name" required aria-describedby="d-last-e"><span class="err" id="d-last-e" aria-live="polite"></span></div></div>
+<div class="field"><label for="d-email">Work email</label><input class="input" id="d-email" type="email" autocomplete="email" required aria-describedby="d-email-e"><span class="err" id="d-email-e" aria-live="polite"></span></div>
+<div class="field"><label for="d-size">Engineering team size</label><select class="input" id="d-size" required aria-describedby="d-size-e"><option value="">Choose one</option><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select><span class="err" id="d-size-e" aria-live="polite"></span></div>
+<button class="btn btn-p" type="submit">Book a walkthrough</button>
+</form>
+<div class="done" data-success="demo" hidden role="status" tabindex="-1"><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><b>Request received.</b><span class="small">We will email two time slots within one working day.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STORY -->
+<section class="view" data-view="story" data-foot="violet">
+<div class="vi sec">
+<div class="wrap center">
+<h1 class="h1" style="max-width:24ch;margin-inline:auto">How Marrowgate Freight cut paging noise by 70% and kept its night shift asleep</h1>
+<div class="shero">
+<div><blockquote>We used to open six tabs for one incident. Now the night shift opens one, and most nights it stays closed.</blockquote><p class="small mu" style="margin-top:12px">Ines Albarrán, Platform lead</p><span class="tile" style="display:inline-grid;margin-top:20px;min-width:160px"><span class="wm wm-a">marrowgate</span></span></div>
+<div class="stats"><b>70%</b><span>fewer pages after hours</span><b>9 min</b><span>median time to the cause</span><b>3</b><span>logging tools retired</span></div>
+</div>
+<nav class="tagline" aria-label="Products used"><a href="#/product">Logs</a><a href="#/product">Traces</a><a href="#/product">Alerts</a><a href="#/customers">Logistics</a></nav>
+</div>
+</div>
+<div class="pa sec">
+<article class="narrow prose">
+<p class="dropcap">Marrowgate Freight books loads for 2,300 independent truckers across Spain and Portugal. Nine services sit behind the app, and a team of eleven engineers shares one on-call rota across two time zones.</p>
+<h2>Six tabs for one incident</h2>
+<p>Before the switch, a single failed booking meant reading application logs in one tool, request timings in a second and uptime history in a third. The night engineer spent most of an incident copying IDs between them.</p>
+<ul><li><b>Alerts without owners.</b> Every alert went to everyone, so nobody felt it was theirs.</li><li><b>Duplicate pages.</b> One database hiccup fired thirty alerts across four services.</li><li><b>No deploy context.</b> Nobody could tell which release a spike followed.</li></ul>
+<blockquote>The first week, we muted half our alerts and nothing bad happened. That told us how much noise we had been living with.</blockquote>
+<h2>One timeline, one owner</h2>
+<p>The team installed the SDK in each service over two afternoons. Request IDs already flowed through their gateway, so logs and spans linked up without extra work.</p>
+<figure><img src="images/cover-2.svg" width="640" height="360" alt="Illustration of a trace waterfall"><figcaption>Spans from the booking flow, with the slow lock circled.</figcaption></figure>
+<h3>Routing by deploy</h3>
+<p>Alerts now carry the deploy and the team that shipped it, so they land with the people who can act. Duplicates fold into one incident with a count.</p>
+<h2>Key results</h2>
+<ul><li><b>70% fewer</b> after-hours pages in the first quarter.</li><li><b>9 minutes</b> median time from page to cause, down from 52.</li><li><b>Three tools</b> retired and one bill instead of three.</li></ul>
+</article>
+</div>
+</section>
+
+<!-- BLOG -->
+<section class="view" data-view="blog" data-foot="violet">
+<div class="vi sec" data-filterable="post">
+<div class="wrap">
+<div class="bhead"><h1 class="h1">Field notes from the on-call desk</h1><div class="blinks"><label class="sr-only" for="blog-q">Search posts</label><input class="input" id="blog-q" type="search" placeholder="Search posts" data-search style="width:200px;min-height:36px"><a class="go" href="#/changelog">Changelog</a><a class="go" href="#/blog"><svg class="icon" aria-hidden="true" style="width:16px"><use href="#i-rss"/></svg>RSS feed</a></div></div>
+<div class="chips"><button class="chip" type="button" data-filter="all" aria-pressed="true">All posts</button><button class="chip" type="button" data-filter="product" aria-pressed="false">Releases</button><button class="chip" type="button" data-filter="eng" aria-pressed="false">Engineering</button><button class="chip" type="button" data-filter="oncall" aria-pressed="false">On call</button><button class="chip" type="button" data-filter="team" aria-pressed="false">Life at Peckwell</button></div>
+<div class="posts feat">
+<article class="post" data-cat="product"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-3.svg" width="640" height="360" alt=""></a><p class="eyebrow">Releases</p><h2><a href="#/post">Flags now roll back on their own when errors climb</a></h2><p>Set a threshold once and Peckwell pulls a rollout back to zero, then tells you why in the alert.</p><p class="by"><span class="av pk">HL</span>Hana Lindqvist · Dec 3, 2026 · 5 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="eng"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-1.svg" width="640" height="360" alt=""></a><p class="eyebrow">Engineering</p><h2><a href="#/post">How we search a billion log lines in under a second</a></h2><p>Columns, bloom filters and one very stubborn cache: a tour of the query engine behind the search box.</p><p class="by"><span class="av lm">DR</span>Dev Raman · Nov 26, 2026 · 12 min read</p><a class="go" href="#/post">Keep reading</a></article>
+</div>
+<div class="posts" data-pages>
+<article class="post" data-cat="oncall" data-page="1"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-4.svg" width="640" height="360" alt=""></a><p class="eyebrow">On call</p><h3><a href="#/post">A kinder on-call rota for a team of six</a></h3><p>Shorter shifts, a buddy for every first week, and the handover note we now swear by.</p><p class="by"><span class="av lv">GA</span>Gus Abernathy · Nov 20, 2026 · 7 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="product" data-page="1"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-5.svg" width="640" height="360" alt=""></a><p class="eyebrow">Releases</p><h3><a href="#/post">Release markers now show who shipped what</a></h3><p>Every deploy lands on the timeline with its author and change list attached.</p><p class="by"><span class="av pk">HL</span>Hana Lindqvist · Nov 12, 2026 · 3 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="eng" data-page="1"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-2.svg" width="640" height="360" alt=""></a><p class="eyebrow">Engineering</p><h3><a href="#/post">Sampling traces without losing the weird ones</a></h3><p>Keep every slow and failing request, and a fair slice of the boring ones.</p><p class="by"><span class="av lm">DR</span>Dev Raman · Nov 5, 2026 · 9 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="team" data-page="2"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-6.svg" width="640" height="360" alt=""></a><p class="eyebrow">Life at Peckwell</p><h3><a href="#/post">What a week of hack days built</a></h3><p>Eleven projects, two shipped features and a printer that now prints incident haiku.</p><p class="by"><span class="av lv">SO</span>Sade Ojo · Oct 29, 2026 · 4 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="oncall" data-page="2"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-4.svg" width="640" height="360" alt=""></a><p class="eyebrow">On call</p><h3><a href="#/post">Writing alerts that a tired person can act on</a></h3><p>Name the service, the owner and the next step. Leave the rest for the dashboard.</p><p class="by"><span class="av lv">GA</span>Gus Abernathy · Oct 22, 2026 · 6 min read</p><a class="go" href="#/post">Keep reading</a></article>
+<article class="post" data-cat="product" data-page="2"><a href="#/post" tabindex="-1" aria-hidden="true"><img src="images/cover-1.svg" width="640" height="360" alt=""></a><p class="eyebrow">Releases</p><h3><a href="#/post">Cold storage queries are now four times faster</a></h3><p>Year-old logs answer in about a minute, with the same query you use for today.</p><p class="by"><span class="av pk">HL</span>Hana Lindqvist · Oct 15, 2026 · 3 min read</p><a class="go" href="#/post">Keep reading</a></article>
+</div>
+<p class="empty" data-empty hidden>No posts match. <button class="go" type="button" data-reset>Show all posts</button></p>
+<div class="pager" role="group" aria-label="Pages"><button type="button" data-page-go="1" aria-current="true">1</button><button type="button" data-page-go="2" aria-current="false">2</button></div>
+</div>
+</div>
+<div class="vi sec-s" style="border-top:1px solid var(--vi-3)">
+<div class="wrap promo"><p class="dsp" aria-hidden="true">Office Hours.</p><div><h2 class="h4">Office Hours, the livestream</h2><p class="mu small" style="margin:6px 0 10px">Two engineers debug a real incident from our own systems every other Thursday, questions welcome.</p><a class="go" href="#/events">See the next date <svg class="icon" aria-hidden="true" style="width:16px"><use href="#i-arrow"/></svg></a></div></div>
+</div>
+</section>
+
+<!-- POST -->
+<section class="view" data-view="post" data-foot="violet">
+<div class="pa sec">
+<article class="narrow prose">
+<a class="go" href="#/blog" style="color:var(--lv-2)"><svg class="icon" aria-hidden="true" style="width:16px"><use href="#i-back"/></svg>Back to all posts</a>
+<h1 class="h1" style="color:var(--pa-hd)">Flags now roll back on their own when errors climb</h1>
+<div class="meta"><span class="av pk">HL</span><span>Hana Lindqvist · December 3, 2026 · 5 min read</span><button class="copy" type="button" data-share style="color:var(--lv-2);margin-left:auto"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button></div>
+<figure><img src="images/cover-3.svg" width="640" height="360" alt="Three feature flag switches, one switched off"></figure>
+<p>A feature flag lets you ship code dark and turn it on for a slice of users. Until this week, turning it back off was still your job, usually at the worst possible moment.</p>
+<h2>What changed</h2>
+<p>Each flag now has a guard: a metric, a threshold and a window. When the guard trips, Peckwell sets the rollout to zero, posts the reason to the alert and keeps the flag locked until someone looks.</p>
+<pre><code>peckwell.flags.guard("new-checkout", {
+  metric: "error_rate",
+  above: 0.02,
+  window: "5m",
+});</code></pre>
+<p>The guard reads the same events you already send, so there is nothing extra to wire. Use <code>window</code> to ignore a single noisy minute.</p>
+<div class="flow" aria-label="Flag rollback flow"><span>rollout 5%</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>errors 3.1%</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>guard trips</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>rollout 0%</span></div>
+<h2>Why not roll back the deploy?</h2>
+<p>A deploy carries many changes; a flag carries one. Turning off the flag keeps the bug fix you shipped alongside it and buys time to read the logs calmly.</p>
+<h3>Good first guards</h3>
+<ul><li>Error rate on the endpoint the flag touches</li><li>p95 latency on checkout or sign-up</li><li>A custom event such as a failed payment</li></ul>
+<p>Guards are on every plan with flags. Read the <a class="ul" href="#/docs">flag guide</a> to add one in a couple of minutes.</p>
+</article>
+</div>
+<div class="pa tint sec-s">
+<div class="wrap"><h2 class="h2" style="margin-bottom:20px">Keep reading</h2>
+<div class="cards3">
+<a class="wcard" href="#/post"><img src="images/cover-5.svg" width="640" height="360" alt=""><div><p class="eyebrow">Releases</p><h3>Release markers now show who shipped what</h3></div></a>
+<a class="wcard" href="#/post"><img src="images/cover-4.svg" width="640" height="360" alt=""><div><p class="eyebrow">On call</p><h3>A kinder on-call rota for a team of six</h3></div></a>
+<a class="wcard" href="#/post"><img src="images/cover-2.svg" width="640" height="360" alt=""><div><p class="eyebrow">Engineering</p><h3>Sampling traces without losing the weird ones</h3></div></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DOCS -->
+<section class="view" data-view="docs" data-foot="paper">
+<div class="pa sec">
+<div class="wrap center">
+<svg width="48" height="48" aria-hidden="true" style="margin:0 auto 16px"><use href="#mark"/></svg>
+<h1 class="h1">Get started with Peckwell</h1>
+<p style="color:var(--pa-mu);margin-top:8px">Send your first log in five minutes, then add traces, checks and flags when you need them.</p>
+<div class="docbox" style="text-align:left">
+<p class="h4" style="color:var(--pa-hd)">Set up with the command line</p>
+<div class="code"><div class="code-top"><span>Terminal</span><button class="copy" type="button" data-copy="docs-cmd"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre><code id="docs-cmd"><span class="k">npx</span> peckwell init</code></pre></div>
+</div>
+<div class="docbox" style="text-align:left" data-filterable="platform">
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap"><p class="h4" style="color:var(--pa-hd)">Set up by hand</p><label class="sr-only" for="plat-q">Filter platforms</label><input class="input" id="plat-q" type="search" placeholder="Filter platforms" data-search style="max-width:220px;min-height:36px"></div>
+<div class="plats">
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(62% 0.17 145)">JS</span>Node.js</a>
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(58% 0.14 250)">Py</span>Python</a>
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(70% 0.12 215)">Go</span>Go</a>
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(55% 0.2 25)">Rb</span>Ruby</a>
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(52% 0.12 260)">C#</span>.NET</a>
+<a class="plat" href="#/post" data-cat="web"><span class="glyph" style="background:oklch(70% 0.15 70)">Rs</span>Rust</a>
+</div>
+<p class="empty" data-empty hidden style="margin-top:12px">No platform matches. <button class="go" type="button" data-reset>Clear the filter</button></p>
+</div>
+</div>
+<div class="wrap" style="margin-top:64px">
+<h2 class="h2" style="margin-bottom:20px">Integrations</h2>
+<div class="ints">
+<a class="int" href="#/docs"><b><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Team chat</b><span style="color:var(--pa-mu)">Alerts in the channel that owns the service.</span></a>
+<a class="int" href="#/docs"><b><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Source control</b><span style="color:var(--pa-mu)">Link stack lines to the commit.</span></a>
+<a class="int" href="#/docs"><b><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Paging</b><span style="color:var(--pa-mu)">Escalate when nobody acknowledges.</span></a>
+<a class="int" href="#/docs"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Issue tracker</b><span style="color:var(--pa-mu)">Turn an alert into a ticket.</span></a>
+<a class="int" href="#/docs"><b><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>CI pipelines</b><span style="color:var(--pa-mu)">Mark deploys on the timeline.</span></a>
+</div>
+<h2 class="h2" style="margin:56px 0 20px">Learn more</h2>
+<div class="cards4">
+<a class="int" href="#/blog"><b>What is a span?</b><span style="color:var(--pa-mu)">Traces in two minutes.</span></a>
+<a class="int" href="#/post"><b>Query syntax</b><span style="color:var(--pa-mu)">Fields, ranges and wildcards.</span></a>
+<a class="int" href="#/pricing"><b>Billing and volume</b><span style="color:var(--pa-mu)">Caps, overage and retention.</span></a>
+<a class="int" href="#/contact"><b>Talk to support</b><span style="color:var(--pa-mu)">A person answers within a day.</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CHANGELOG -->
+<section class="view" data-view="changelog" data-foot="violet">
+<div class="vi sec" data-filterable="update">
+<div class="wrap">
+<div class="shead"><h1 class="h1">Changelog</h1><p class="mu">Everything we shipped, newest first. Small fixes included.</p></div>
+<div class="chips" style="margin-bottom:28px"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="logs" aria-pressed="false">Logs</button><button class="chip" type="button" data-filter="traces" aria-pressed="false">Traces</button><button class="chip" type="button" data-filter="flags" aria-pressed="false">Flags</button><button class="chip" type="button" data-filter="sdk" aria-pressed="false">SDKs</button></div>
+<div class="clog">
+<div>
+<p class="count" data-count="update updates" aria-live="polite">Showing 4 updates</p>
+<article class="entry" data-cat="flags" id="dec"><p class="tiny mu">December 3, 2026</p><h2>Flags roll back on their own</h2><div class="tags"><span class="eyebrow">Flags</span></div><p class="small mu">Add a guard with a metric and a threshold; the rollout drops to zero when it trips.</p><a class="go" href="#/post">Read more</a></article>
+<article class="entry" data-cat="sdk" id="nov"><p class="tiny mu">November 19, 2026</p><h2>Python SDK 4.0</h2><div class="tags"><span class="eyebrow">SDKs</span><span class="eyebrow">Logs</span></div><p class="small mu">Async logging by default and a smaller install. One breaking change in the config names.</p></article>
+<article class="entry" data-cat="logs" id="oct"><p class="tiny mu">October 15, 2026</p><h2>Faster cold storage queries</h2><div class="tags"><span class="eyebrow">Logs</span></div><p class="small mu">Year-old logs now answer in about a minute.</p></article>
+<article class="entry" data-cat="sdk traces"><p class="tiny mu">October 2, 2026</p><h2>Go SDK adds context propagation</h2><div class="tags"><span class="eyebrow">SDKs</span><span class="eyebrow">Traces</span></div><p class="small mu">Spans follow goroutines without manual wiring.</p></article>
+<p class="empty" data-empty hidden>Nothing shipped under that tag yet. <button class="go" type="button" data-reset>Show everything</button></p>
+</div>
+<nav class="months" aria-label="Months"><a href="#dec">December 2026</a><a href="#nov">November 2026</a><a href="#oct">October 2026</a></nav>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" data-view="about" data-foot="paper">
+<div class="vi">
+<div class="wrap chero">
+<div><h1 class="dsp h-big">We built the tool we wanted<em>at 2 a.m.</em></h1><p class="mu lead" style="margin-top:20px">Peckwell started as a script three on-call engineers passed around a shared laptop. Today it reads the logs of teams in 41 countries, and we still take a turn on the pager.</p></div>
+<img src="illustrations/about.svg" width="640" height="360" alt="Three woodpeckers on a branch above a row of server racks">
+</div>
+</div>
+<div class="pa sec">
+<div class="wrap center"><h2 class="h2">A few figures, rounded honestly</h2>
+<p class="nums">Read by <span class="hl">3,400</span> teams in <span class="hl">41</span> countries, handling <span class="hl">2.1 trillion</span> log lines a month, built by <span class="hl">120</span> people since <span class="hl">2019</span>.</p>
+</div>
+</div>
+<div class="pa tint sec">
+<div class="wrap row2"><img src="illustrations/team.svg" width="450" height="300" alt="Six illustrated woodpecker portraits"><div><h2 class="h2">The people on the pager</h2><p>Everyone at Peckwell, founders included, spends one week a quarter on our own on-call rota. It keeps the product honest: if an alert annoys us, it gets fixed before it annoys you.</p><a class="btn btn-o btn-s" href="#/careers">Join the rota</a></div></div>
+</div>
+<div class="pa sec">
+<div class="wrap center"><h2 class="h2" style="margin-bottom:28px">Where we work</h2>
+<div class="polas"><figure class="pola"><img src="images/cover-1.svg" width="640" height="360" alt="Illustration for the Lisbon office">Lisbon</figure><figure class="pola"><img src="images/cover-4.svg" width="640" height="360" alt="Illustration for the Osaka office">Osaka</figure><figure class="pola"><img src="images/cover-5.svg" width="640" height="360" alt="Illustration for the Toronto office">Toronto</figure></div>
+</div>
+</div>
+<div class="pa tint sec-s">
+<div class="wrap"><h2 class="h2 center" style="margin-bottom:24px">In the news</h2>
+<div class="press"><a href="#/blog"><span class="tiny" style="color:var(--pa-mu)">The Runtime Weekly · Nov 2026</span><b>Peckwell adds self-healing feature flags</b></a><a href="#/blog"><span class="tiny" style="color:var(--pa-mu)">Ops Gazette · Aug 2026</span><b>The small log tool that night shifts keep recommending</b></a><a href="#/blog"><span class="tiny" style="color:var(--pa-mu)">Stack &amp; Ledger · Mar 2026</span><b>Peckwell raises $24M to keep on-call boring</b></a></div>
+</div>
+</div>
+</section>
+
+<!-- CAREERS -->
+<section class="view" data-view="careers" data-foot="violet">
+<div class="vi">
+<div class="wrap chero">
+<div><h1 class="dsp h-big">Quiet pagers are<em>a team sport.</em></h1><p class="mu lead" style="margin:20px 0 28px">Remote-first across three offices, four-day weeks every August, and nobody pages you on your birthday.</p><div class="btn-row"><a class="btn btn-w" href="#roles">See open roles</a><a class="btn btn-g" href="#values">How we work</a></div></div>
+<img src="illustrations/team.svg" width="450" height="300" alt="Six illustrated woodpecker portraits">
+</div>
+</div>
+<div class="vi sec" id="roles" data-filterable="role">
+<div class="wrap">
+<h2 class="dsp h-mid">Open roles</h2>
+<div class="filters">
+<label class="sr-only" for="job-team">Team</label><select class="sel" id="job-team" data-select="team"><option value="all">All teams</option><option value="eng">Engineering</option><option value="design">Design</option><option value="support">Support</option></select>
+<label class="sr-only" for="job-where">Location</label><select class="sel" id="job-where" data-select="where"><option value="all">All locations</option><option value="remote">Remote</option><option value="lisbon">Lisbon</option><option value="osaka">Osaka</option></select>
+<button class="go" type="button" data-reset>Reset</button>
+</div>
+<p class="count" data-count="role roles" aria-live="polite">Showing 4 roles</p>
+<div class="jobs">
+<h3 data-group="eng">Engineering</h3>
+<a class="job" href="#/contact" data-cat="eng remote">Senior engineer, query engine<span>Remote, Europe</span></a>
+<a class="job" href="#/contact" data-cat="eng lisbon">Engineer, SDKs<span>Lisbon</span></a>
+<h3 data-group="design">Design</h3>
+<a class="job" href="#/contact" data-cat="design lisbon">Product designer, alerts<span>Lisbon</span></a>
+<h3 data-group="support">Support</h3>
+<a class="job" href="#/contact" data-cat="support osaka">Support engineer, Japanese and English<span>Osaka</span></a>
+</div>
+<p class="empty" data-empty hidden>No roles match right now. <button class="go" type="button" data-reset>Show all roles</button></p>
+</div>
+</div>
+<div class="vi sec-s" id="values">
+<div class="wrap">
+<div class="values">
+<div><h3>Fix the thing that woke you</h3><p>If it paged you, it is yours to make quieter, and you get the time to do it.</p></div>
+<div><h3>Write it down</h3><p>Decisions live in short docs, so the next person does not need the meeting.</p></div>
+<div><h3>Small and kind</h3><p>Small changes, small teams, and the benefit of the doubt in review.</p></div>
+<div><h3>Ship on Tuesdays</h3><p>Never on Fridays, never before a holiday, always with a flag.</p></div>
+<div><h3>Customers in the room</h3><p>Every engineer joins two customer calls a month.</p></div>
+<div><h3>Rest is part of the job</h3><p>Pager weeks earn a day off. Take it.</p></div>
+</div>
+</div>
+</div>
+<div class="vi sec">
+<div class="wrap"><h2 class="dsp h-mid center" style="margin-bottom:40px">The good stuff</h2>
+<ul class="perks"><li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><b>Health cover for you and yours</b><span class="mu">Including dental, eyes and mental health.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><b>Team trip every spring</b><span class="mu">One week, one city, no laptops after six.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><b>Home office budget</b><span class="mu">A good chair first, then whatever else helps.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><b>Learning budget</b><span class="mu">Books, courses and one conference a year.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><b>Four-day Augusts</b><span class="mu">Fridays off for the whole month.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><b>Paid pager weeks</b><span class="mu">A bonus and a day off for every rota week.</span></li></ul>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="contact" data-foot="paper" data-cta="off">
+<div class="vi slant"><div class="wrap"><h1 class="h1">Write to a real engineer</h1><p class="mu" style="margin-top:8px">Questions about volume, security or a trial? A human replies within one working day.</p></div></div>
+<div class="pa sec">
+<div class="wrap row2" style="align-items:start">
+<div><h2 class="h4">We can help with</h2><ul class="mu" style="display:grid;gap:10px;margin-top:14px;list-style:disc;padding-left:1.2em"><li>Plans for more than 250 GB a month</li><li>Region pinning and data questions</li><li>Moving from another logging tool</li><li>Invoices and purchase orders</li></ul><p class="small" style="margin-top:24px">Already a customer? Write to <a class="ul" href="mailto:help@peckwell.example">help@peckwell.example</a>.</p></div>
+<div class="formcard">
+<form data-form="contact" novalidate>
+<div class="grid2"><div class="field"><label for="c-first">First name</label><input class="input" id="c-first" autocomplete="given-name" required aria-describedby="c-first-e"><span class="err" id="c-first-e" aria-live="polite"></span></div><div class="field"><label for="c-last">Last name</label><input class="input" id="c-last" autocomplete="family-name" required aria-describedby="c-last-e"><span class="err" id="c-last-e" aria-live="polite"></span></div></div>
+<div class="grid2"><div class="field"><label for="c-email">Work email</label><input class="input" id="c-email" type="email" autocomplete="email" required aria-describedby="c-email-e"><span class="err" id="c-email-e" aria-live="polite"></span></div><div class="field"><label for="c-co">Company</label><input class="input" id="c-co" autocomplete="organization" required aria-describedby="c-co-e"><span class="err" id="c-co-e" aria-live="polite"></span></div></div>
+<div class="field"><label for="c-topic">How can we help?</label><select class="input" id="c-topic" required aria-describedby="c-topic-e"><option value="">Choose one</option><option>Pricing and volume</option><option>Security and regions</option><option>Moving from another tool</option><option>Something else</option></select><span class="err" id="c-topic-e" aria-live="polite"></span></div>
+<div class="field"><label for="c-msg">Tell us a little more</label><textarea class="input" id="c-msg" required minlength="10" aria-describedby="c-msg-e"></textarea><span class="err" id="c-msg-e" aria-live="polite"></span></div>
+<div class="field"><label class="check"><input type="checkbox" required aria-describedby="c-ok-e"><span>I agree that Peckwell may email me about this request.</span></label><span class="err" id="c-ok-e" aria-live="polite"></span></div>
+<button class="btn btn-p" type="submit">Send message</button>
+</form>
+<div class="done" data-success="contact" hidden role="status" tabindex="-1"><span class="seal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><b>Thanks, your message is in.</b><span class="small">A person will reply within one working day.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section class="view" data-view="events" data-foot="violet">
+<div class="vi sec">
+<div class="wrap center">
+<h1 class="dsp h-big">Peckwell events</h1>
+<p class="mu lead" style="margin-top:12px">Meetups, workshops and the Office Hours livestream.</p>
+<div class="ev-feat"><div><p class="eyebrow" style="color:oklch(55% 0.22 355)">Jan 22, 2027 · Lisbon</p><h2 class="h2" style="color:var(--pa-hd);margin:6px 0 10px">Quiet Pager Day</h2><p class="small" style="color:var(--pa-mu);margin-bottom:16px">A day of talks on alert design, rotas and incident reviews, with lunch and a hands-on flag workshop.</p><a class="btn btn-p btn-s" href="#/contact">Save a seat</a></div><img src="images/cover-6.svg" width="640" height="360" alt="A woodpecker holding up a magnifier"></div>
+</div>
+</div>
+<div class="vi sec-s" data-filterable="event">
+<div class="wrap">
+<h2 class="h2" style="margin-bottom:24px">All events</h2>
+<div class="side">
+<div class="fside"><div class="fgroup" role="group" aria-labelledby="fg-ef"><h3 id="fg-ef">Format</h3><label><input type="checkbox" value="person" data-check>In person</label><label><input type="checkbox" value="online" data-check>Online</label><label><input type="checkbox" value="workshop" data-check>Workshop</label></div><div class="fgroup" role="group" aria-labelledby="fg-ec"><h3 id="fg-ec">City</h3><label><input type="checkbox" value="lisbon" data-check>Lisbon</label><label><input type="checkbox" value="osaka" data-check>Osaka</label><label><input type="checkbox" value="toronto" data-check>Toronto</label></div></div>
+<div><p class="count" data-count="event events" aria-live="polite">Showing 6 events</p>
+<div class="table-wrap">
+<table class="evtable"><thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Format</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr data-cat="online"><td>Office Hours: a retry storm, live</td><td>Dec 11, 2026</td><td>Online</td><td>Livestream</td></tr>
+<tr data-cat="workshop online"><td>Write your first flag guard</td><td>Dec 17, 2026</td><td>Workshop</td><td>Online</td></tr>
+<tr data-cat="person lisbon"><td>Quiet Pager Day</td><td>Jan 22, 2027</td><td>In person</td><td>Lisbon</td></tr>
+<tr data-cat="person workshop osaka"><td>Logs to traces, hands on</td><td>Feb 4, 2027</td><td>Workshop</td><td>Osaka</td></tr>
+<tr data-cat="online"><td>Office Hours: the slow index</td><td>Feb 12, 2027</td><td>Online</td><td>Livestream</td></tr>
+<tr data-cat="person toronto"><td>On-call breakfast</td><td>Mar 3, 2027</td><td>In person</td><td>Toronto</td></tr>
+</tbody>
+</table>
+</div>
+<p class="empty" data-empty hidden>No events match. <button class="go" type="button" data-reset>Clear filters</button></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 404 -->
+<section class="view" data-view="404" data-foot="violet" data-cta="off">
+<div class="vi sec">
+<div class="wrap center"><img src="illustrations/pair-left.svg" width="230" height="230" alt="A woodpecker with a wrench" style="margin:0 auto 24px"><h1 class="dsp h-big">Lost the trail.<em>Page not found.</em></h1><p class="mu lead" style="margin:16px auto 28px;max-width:32ch">The page moved or never existed. The logs say it was not your fault.</p><div class="btn-row center"><a class="btn btn-w" href="#/">Back home</a><a class="btn btn-g" href="#/docs">Search the docs</a></div></div>
+</div>
+</section>
+</main>
+
+<section class="vi cta" aria-labelledby="cta-h">
+<div class="wrap"><h2 class="dsp" id="cta-h">Dig in.</h2><p>Start free, keep your night shift quiet, and only pay when your logs grow up.</p><div class="btn-row center"><a class="btn btn-w" href="#/pricing">Try Peckwell free</a><a class="btn btn-g" href="#/contact">Book a demo</a></div></div>
+</section>
+
+<footer class="vi foot">
+<div class="wrap">
+<div class="fcols">
+<div><h2>Company</h2><a href="#/about">About</a><a href="#/careers">Careers</a><a href="#/customers">Customers</a><a href="#/blog">Blog</a><a href="#/contact">Contact</a></div>
+<div><h2>Platform</h2><a href="#/product">Logs</a><a href="#/product">Traces</a><a href="#/product">Uptime checks</a><a href="#/product">Flags</a><a href="#/pricing">Pricing</a></div>
+<div><h2>Learn</h2><a href="#/docs">Docs</a><a href="#/changelog">Changelog</a><a href="#/events">Events</a><a href="#/story">Customer stories</a></div>
+<div><h2>Get help</h2><a href="#/contact">Support</a><a href="#/docs">Status</a><a href="#/docs">Security</a></div>
+</div>
+<div class="fwave" aria-hidden="true"></div>
+<div class="fbot">
+<nav aria-label="Legal"><a href="#/docs">Terms</a><a href="#/docs">Privacy</a><a href="#/docs">Security</a></nav>
+<a class="brand" href="#/" aria-label="Peckwell home" style="font-size:1.1rem"><svg aria-hidden="true" style="width:26px;height:26px"><use href="#mark"/></svg>peckwell</a>
+<div class="social"><a href="#/blog" aria-label="RSS feed"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg></a><a href="#/events" aria-label="Video channel"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></a><a href="#/contact" aria-label="Community forum"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a><a href="#/docs" aria-label="Source code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a></div>
+</div>
+<p class="copy-note">© 2026 Peckwell Labs, Inc. A fictional company.</p>
+</div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* one() returns the first match (or null); all() returns an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* Until the first view has rendered, any error drops the js class so every view shows in order */
+  let started = false;
+  const bail = () => { if (!started) root.classList.remove("js"); };
+  window.addEventListener("error", bail);
+  try {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Storage (sandbox-safe) */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* Theme: night by default, the visitor's choice is remembered */
+  const themeButton = one("#theme-toggle");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+  }
+  applyTheme(store.get("peckwell-theme") === "light" ? "light" : "dark");
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    store.set("peckwell-theme", next);
+  });
+
+  /* Hype filter: CSS swaps .hy copy for .pl copy while <html> has .plain */
+  const hype = one("#hype");
+  hype.addEventListener("click", () => { const on = root.classList.toggle("plain"); hype.setAttribute("aria-checked", String(on)); hype.textContent = on ? "ON" : "OFF"; });
+
+  /* Header dropdown and full-screen menu */
+  all(".dd").forEach((dd) => {
+    const button = one("button", dd);
+    const set = (open) => { dd.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => set(!dd.classList.contains("open")));
+    dd.addEventListener("mouseenter", () => set(true));
+    dd.addEventListener("mouseleave", () => set(false));
+    dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); button.focus(); } });
+    dd.addEventListener("focusout", (e) => { if (!dd.contains(e.relatedTarget)) set(false); });
+    all("a", dd).forEach((a) => a.addEventListener("click", () => set(false)));
+  });
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
+
+  /* Filters for any [data-filterable] block: chips, checkbox groups (any box in a group, every group), selects and search */
+  all("[data-filterable]").forEach((scope) => {
+    const chips = all("[data-filter]", scope), selects = all("[data-select]", scope), search = one("[data-search]", scope);
+    const groups = all(".fgroup", scope).map((g) => all("[data-check]", g));
+    const count = one("[data-count]", scope), empty = one("[data-empty]", scope), items = all("[data-cat]", scope);
+    let cat = "all";
+    const run = () => {
+      const q = (search?.value || "").trim().toLowerCase();
+      items.forEach((item) => {
+        const tags = item.dataset.cat.split(" "), has = (t) => t === "all" || tags.includes(t);
+        const on = has(cat) && selects.every((x) => has(x.value)) && groups.every((g) => !g.some((c) => c.checked) || g.some((c) => c.checked && has(c.value))) && (!q || item.textContent.toLowerCase().includes(q));
+        item.dataset.match = on ? "1" : "0";
+        item.hidden = !on;
+      });
+      const shown = items.filter((x) => x.dataset.match === "1");
+      all("[data-group]", scope).forEach((h) => { h.hidden = !shown.some((x) => x.dataset.cat.split(" ").includes(h.dataset.group)); });
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === cat)));
+      if (count) { const [single, plural] = count.dataset.count.split(" "); count.textContent = `Showing ${shown.length} ${shown.length === 1 ? single : plural}`; }
+      if (empty) empty.hidden = shown.length > 0;
+      scope.dispatchEvent(new Event("filtered"));
+    };
+    chips.forEach((c) => c.addEventListener("click", () => { cat = c.dataset.filter; run(); }));
+    scope.addEventListener("change", run);
+    search?.addEventListener("input", run);
+    all("[data-reset]", scope).forEach((b) => b.addEventListener("click", () => { cat = "all"; if (search) search.value = ""; all("[data-check]", scope).forEach((c) => { c.checked = false; }); selects.forEach((x) => { x.value = "all"; }); run(); }));
+    run();
+  });
+
+  /* Blog pages: two pages of posts; a filter or search shows every match */
+  const pageScope = one("[data-pages]"), pager = one(".pager");
+  let page = "1";
+  const paint = () => {
+    const filtered = all("[data-cat]", pageScope).some((p) => p.dataset.match === "0") || one("#blog-q").value.trim();
+    all("[data-page]", pageScope).forEach((p) => { p.hidden = p.dataset.match === "0" || (!filtered && p.dataset.page !== page); });
+    pager.hidden = Boolean(filtered);
+    all("[data-page-go]", pager).forEach((b) => b.setAttribute("aria-current", String(b.dataset.pageGo === page)));
+  };
+  pageScope.closest("[data-filterable]").addEventListener("filtered", paint);
+  pager.addEventListener("click", (e) => { const b = e.target.closest("[data-page-go]"); if (!b) return; page = b.dataset.pageGo; paint(); pageScope.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" }); });
+  paint();
+
+  /* Router (hash routes; state first, so it works when the frame refuses URL changes) */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = { home: "Peckwell: logs, traces and uptime on one timeline", product: "Logs · Peckwell", pricing: "Pricing · Peckwell", customers: "Customers · Peckwell", story: "Marrowgate Freight · Peckwell", blog: "Blog · Peckwell", post: "Flags now roll back on their own · Peckwell", docs: "Docs · Peckwell", changelog: "Changelog · Peckwell", about: "About · Peckwell", careers: "Careers · Peckwell", contact: "Contact · Peckwell", events: "Events · Peckwell", "404": "Page not found · Peckwell" };
+  let current = one(".view.is-active");
+  const parse = (hash) => (hash.startsWith("#/") ? { view: hash.slice(2).split("?")[0] || "home", anchor: "" } : { view: "home", anchor: hash.length > 1 ? hash : "" });
+  function show(route, { scroll = true } = {}) {
+    const name = views.has(route.view) ? route.view : "404";
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    root.dataset.foot = current.dataset.foot || "violet";
+    root.dataset.cta = current.dataset.cta || "on";
+    document.title = titles[name] || titles.home;
+    all(".nav > a, .menu nav a").forEach((a) => { if (parse(a.getAttribute("href")).view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    observe(current);
+  }
+  function go(hash) {
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) { event.preventDefault(); if (menu.open) menu.close(); go(href); return; }
+    const target = href.length > 1 && one(href);
+    if (!target) return;
+    event.preventDefault();
+    if (menu.open) menu.close();
+    const view = target.closest("[data-view]");
+    if (view && view !== current) go(view.dataset.view === "home" ? "#/" : `#/${view.dataset.view}`);
+    target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
+    if (target.id === "main") target.focus({ preventScroll: true });
+  });
+  window.addEventListener("popstate", () => show(parse(location.hash)));
+
+  /* Reveal: keyframes on entry; content stays visible without JS; timed fallback */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  function observe(scope) { all(".rv:not(.in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
+  setTimeout(() => all(".rv").forEach((el) => el.classList.add("in")), 2500);
+
+  /* Clue rows: the bar on the left moves the ring on the screen */
+  const CLUES = [["8%", "58%", "Live tail", "1,204 lines/s"], ["30%", "34%", "Slow span", "db.orders.lock 1.1 s"], ["52%", "8%", "Deploy 4.12", "shipped 11 min before"]];
+  all("[data-clue]").forEach((b) => b.addEventListener("click", () => {
+    all("[data-clue]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const [top, left, k, v] = CLUES[b.dataset.clue];
+    Object.assign(one("#ring").style, { top, left });
+    one("#ring-k").textContent = k;
+    one("#ring-v").textContent = v;
+  }));
+
+  /* Install command per stack, and copy buttons */
+  const CMDS = { node: ["npx", "peckwell init", "--key pk_live_xxxx"], python: ["pip install", "peckwell", "&& peckwell init"], go: ["go get", "peckwell.example/sdk", "&& peckwell init"], ruby: ["gem install", "peckwell", "&& peckwell init"] };
+  all("[data-cmd]").forEach((s) => s.addEventListener("change", () => {
+    const [k, a, b] = CMDS[s.value];
+    one("#" + s.dataset.cmd).innerHTML = `<span class="k">${k}</span> ${a} <span class="s">${b}</span>`;
+  }));
+  const flash = (button, text) => { const label = one("span", button); const before = label.textContent; label.textContent = text; setTimeout(() => { label.textContent = before; }, 1600); };
+  const copyText = async (text, button) => { try { await navigator.clipboard.writeText(text); flash(button, "Copied"); } catch { flash(button, "Select and copy"); } };
+  all("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(one("#" + b.dataset.copy).textContent, b)));
+  all("[data-share]").forEach((b) => b.addEventListener("click", () => copyText(location.href, b)));
+
+  /* Product: tabs and the tour button */
+  const tabs = all("[role=tab]");
+  const pick = (tab) => { tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; one("#" + t.getAttribute("aria-controls")).hidden = !on; }); };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } });
+  });
+  const play = one(".play");
+  play.addEventListener("click", () => { const on = play.getAttribute("aria-pressed") !== "true"; play.setAttribute("aria-pressed", String(on)); one("#video").classList.toggle("playing", on); });
+
+  /* Pricing: billing period and the estimate */
+  const billing = one("#billing");
+  billing.addEventListener("click", () => {
+    const annual = billing.getAttribute("aria-checked") !== "true";
+    billing.setAttribute("aria-checked", String(annual));
+    all("[data-m]").forEach((el) => { el.textContent = annual ? el.dataset.a : el.dataset.m; });
+  });
+  const RATES = { team: { base: 19, logs: 50, checks: 25 }, scale: { base: 79, logs: 250, checks: 100 }, perGb: 0.25, perCheck: 0.5, perPip: 12 };
+  let tier = "team";
+  const money = (n) => "$" + n.toFixed(2);
+  function estimate() {
+    const plan = RATES[tier];
+    const logs = +one("#r-logs").value, checks = +one("#r-checks").value, pip = +one("#r-pip").value;
+    const extraLogs = Math.max(0, logs - plan.logs) * RATES.perGb, extraChecks = Math.max(0, checks - plan.checks) * RATES.perCheck, pipCost = pip * RATES.perPip;
+    one("#o-logs").textContent = `${logs} GB`; one("#o-checks").textContent = checks; one("#o-pip").textContent = pip;
+    one("#c-plan").textContent = money(plan.base); one("#c-logs").textContent = money(extraLogs); one("#c-checks").textContent = money(extraChecks); one("#c-pip").textContent = money(pipCost);
+    one("#c-total").textContent = money(plan.base + extraLogs + extraChecks + pipCost);
+  }
+  all("[data-tier]").forEach((b) => b.addEventListener("click", () => { tier = b.dataset.tier; all("[data-tier]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); estimate(); }));
+  all(".calc input[type=range]").forEach((r) => r.addEventListener("input", estimate));
+  estimate();
+
+  /* Customers: quote carousel */
+  const slides = all("[data-slide]");
+  let slide = 0;
+  const showSlide = (n) => { slide = (n + slides.length) % slides.length; slides.forEach((s, i) => { s.hidden = i !== slide; }); all("[data-go]").forEach((d, i) => d.setAttribute("aria-current", String(i === slide))); };
+  all("[data-go]").forEach((d) => d.addEventListener("click", () => showSlide(+d.dataset.go)));
+
+  /* Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver. */
+  function message(field) {
+    const v = field.validity;
+    if (v.valueMissing) return field.type === "checkbox" ? "Please tick this to continue." : field.tagName === "SELECT" ? "Please choose one." : "Please fill this in.";
+    if (v.typeMismatch) return "Please enter a valid email address.";
+    if (v.tooShort) return `Please write at least ${field.minLength} characters.`;
+    return "";
+  }
+  function checkField(field) {
+    const error = one("#" + field.getAttribute("aria-describedby"));
+    const problem = message(field);
+    error.textContent = problem;
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form).filter((f) => f.matches("input, select, textarea"));
+    fields.forEach((field) => {
+      field.addEventListener("blur", () => { if (field.value && field.type !== "checkbox") checkField(field); });
+      field.addEventListener(field.type === "checkbox" || field.tagName === "SELECT" ? "change" : "input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+    });
+    /* Sandboxed frames block native submission before "submit" fires, so the button's click runs it too (Enter clicks it). */
+    const button = one("[type=submit]", form);
+    const send = () => {
+      if (button.disabled) return;
+      if (!fields.map(checkField).every(Boolean)) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true;
+      button.textContent = "Sending";
+      setTimeout(() => {
+        form.hidden = true;
+        const done = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+        done.hidden = false;
+        done.focus();
+      }, 600);
+    };
+    form.addEventListener("submit", (event) => { event.preventDefault(); send(); });
+    button.addEventListener("click", (event) => { event.preventDefault(); send(); });
+  });
+
+  /* Start */
+  const start = parse(location.hash);
+  show(start, { scroll: false });
+  if (start.anchor) one(start.anchor)?.scrollIntoView();
+  started = true;
+  window.removeEventListener("error", bail);
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows in order */
+    root.classList.remove("js");
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

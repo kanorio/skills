@@ -5,6 +5,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 ## SIL Open Font License 1.1
 
 - **Courier Prime**: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime) (https://github.com/quoteunquoteapps/CourierPrime)
+- **Cutive Mono**: Copyright 2012 The Cutive Project Authors (https://github.com/googlefonts/cutivemono) (https://github.com/googlefonts/cutivemono)
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

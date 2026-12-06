@@ -9,7 +9,7 @@ license: MIT-0
 A site in this style is loud and sure of itself: one red on plain white, headlines set in a heavy condensed sans as big as the screen allows, and photographs that fill the whole window, one idea per screen. Buttons are white boxes framed in red that throw a hard red shadow and press into it. The voice is short, cheeky and confident, like a hotel that throws better parties than its guests.
 
 <!-- generated:inspiration:start -->
-The look of this style takes inspiration from the The Standard website. Kanorio is not affiliated with, sponsored or endorsed by The Standard; the name only describes the style. The code, copy, fonts and illustrations in this skill are original, and the sample site is a fictional brand.
+The look of this style takes inspiration from The Standard website. Kanorio is not affiliated with, sponsored or endorsed by The Standard; the name only describes the style. The code, copy, fonts and illustrations in this skill are original, and the sample site is a fictional brand.
 <!-- generated:inspiration:end -->
 
 ## Start here

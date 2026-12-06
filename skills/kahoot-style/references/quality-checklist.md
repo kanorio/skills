@@ -4,15 +4,18 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The console bar floats at the top of every view: deep purple, rounded, five mode buttons in five colours with darker icon chips, the green main action; the white link bar sits under it.
-- [ ] Every colour has a job: mode colours on modes, slanted cards and rules; answer colours only on answer tiles and steps; gradients only on cards, tiles and detail heads. Body text is charcoal or grey in light, near-white or lilac grey in dark.
+- [ ] The console bar floats at the top of the home view: deep purple, rounded, five mode buttons in five colours with darker icon chips, the green main action; the white link bar sits under it. Every other view shows only the white bar with the wordmark, links and the green action, then opens on the gradient band with a white headline.
+- [ ] Every colour has a job: mode colours on modes, slanted cards and rules; answer tiles and steps use the red, blue, gold and green mode colours, always with letters A to D and never shapes; gradients only on cards, tiles and detail heads. Body text is charcoal or grey in light, near-white or lilac grey in dark.
 - [ ] The home hero has one gradient phrase and three gradient cards with folder tabs, the deep card last; every card ends in a framed picture cut off by its bottom edge.
 - [ ] Tiles fade from saturated at the top to pale at the bottom (deep in dark) and carry a large white line drawing.
 - [ ] Notes use slanted colour cards with a tilted panel edge and a tilted white tab at the foot.
-- [ ] Buttons are compact with 6px corners and a pressable bottom edge; one green button per group, paired with a bold text link.
+- [ ] Buttons are compact with 4px corners; solid ones have the pressable edge, outline ones a 1px border; one green button per group. Headlines are 700 to 800 with no negative tracking; the home headline is at most 44px.
 - [ ] Answer tiles show letters, never shape icons.
 - [ ] One family, heavy headlines (850 to 900), body at 450; tracked capitals only in tabs, eyebrows and kind labels.
-- [ ] The footer is charcoal in both themes.
+- [ ] The footer is charcoal in both themes, with named social links and app badges above the copyright line; the badges are original, not an app store's artwork.
+- [ ] The blog list opens on a white head with underlined topic links, social circles and search; the pricing view's link bar is the same deep purple as its plan band.
+- [ ] The study view opens on the gold band with dark text and a product picture; the about values band has slanted edges; the note view has a share column; testimonial cards appear only with real quotes.
+- [ ] The photo with a product screen keeps the people clear of the phone and the toast, and the screen shows letters on its answers, never shapes.
 
 ## Pictures
 

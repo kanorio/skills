@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Wrenmoor School of Art</title>
+<meta name="description" content="Wrenmoor School of Art teaches the MFA in Painting &amp; Drawing, Print &amp; Book Arts, Photography &amp; Moving Image, and Sculpture &amp; Ceramics, in a former rope works on Larch Street, Port Calder.">
+<meta property="og:title" content="Wrenmoor School of Art">
+<meta property="og:description" content="Studios, Wednesday crits, Thursday lectures and two galleries in a former rope works in Port Calder.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cardo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Fonts: an old-style serif for reading and small capitals; a plain wide grotesque for the interface, notices and big statements ---------- */
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fonts/work-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* ---------- Tokens: white page, black text, signal red, link blue (light, default) ---------- */
+:root {
+  color-scheme: light;
+  --bg: oklch(100% 0 0);
+  --surface: oklch(95.5% 0 0);          /* menu panel, grey buttons, notice cards, fields */
+  --surface-2: oklch(91% 0 0);          /* hover on grey */
+  --text: oklch(0% 0 0);
+  --text-muted: oklch(45% 0 0);         /* roles under names */
+  --border: oklch(85% 0 0);
+  --blue: oklch(50.4% 0.237 262.2);     /* links, dates, categories */
+  --blue-fill: oklch(50.4% 0.237 262.2);/* today, the shape notice, the tint behind an event */
+  --blue-on-ink: oklch(60% 0.21 262);
+  --red: oklch(55.5% 0.225 29);         /* red text at 18px and under: group labels, years, errors */
+  --red-ui: oklch(63.5% 0.25 29);       /* red text at 24px: Menu, Close, the day counters */
+  --red-fill: oklch(63.5% 0.25 29);     /* the calendar notice head (black text) and the notice badge */
+  --yellow: oklch(94% 0.198 106);       /* choices on the black filter bar */
+  --ink: oklch(0% 0 0);                 /* black boxes */
+  --ink-text: oklch(100% 0 0);
+  --dim: oklch(0% 0 0 / 0.55);          /* the layer over the news list behind an opened article */
+  --sheet: oklch(100% 0 0);             /* the opened article */
+  --serif: "Cardo", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --fs-body: 1.125rem;                  /* 18px serif reading text */
+  --lh: 1.334;
+  --fs-ui: clamp(1.375rem, 1.3rem + 0.2vw, 1.5rem); /* 22–24px sans: menu, notices, titles in lists */
+  --fs-big: clamp(1.875rem, 1.35rem + 1.4vw, 2.5rem); /* the occasional big sans sentence */
+  --fs-caps: 0.8125rem;                 /* tracked capitals: page titles, sort labels */
+  --col: 37.5rem;                       /* reading column */
+  --col-wide: 43.75rem;                 /* pictures, leader rows, name grids */
+  --feed-w: min(32rem, 36vw);           /* the notice column on wide screens */
+  --gutter: clamp(1rem, 2.4vw, 1.875rem);
+  --r-notice: 18px;                     /* the only rounded corners: calendar and browser notices */
+  --dur-fast: 160ms; --dur-base: 280ms; --dur-slow: 600ms;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(15.5% 0 0);
+  --surface: oklch(23.5% 0 0);
+  --surface-2: oklch(29% 0 0);
+  --text: oklch(95% 0 0);
+  --text-muted: oklch(72% 0 0);
+  --border: oklch(33% 0 0);
+  --blue: oklch(72% 0.15 262);
+  --blue-fill: oklch(52% 0.23 262);
+  --blue-on-ink: oklch(72% 0.15 262);
+  --red: oklch(70% 0.19 29);
+  --red-ui: oklch(70% 0.19 29);
+  --red-fill: oklch(63.5% 0.25 29);
+  --yellow: oklch(92% 0.19 106);
+  --ink: oklch(6% 0 0);
+  --ink-text: oklch(96% 0 0);
+  --dim: oklch(0% 0 0 / 0.6);
+  --sheet: oklch(23.5% 0 0);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { position: relative; margin: 0; min-height: 100vh; min-height: 100svh; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/var(--lh) var(--serif); letter-spacing: 0.02em; font-variation-settings: "wght" 470; -webkit-font-smoothing: antialiased; transition: background-color var(--dur-base) var(--ease); }
+a { color: var(--blue); text-decoration: none; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-line: underline; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+p, ul, ol, figure, address { margin: 0; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; z-index: 100; left: 1rem; top: -5rem; padding: 0.6rem 0.9rem; background: var(--surface); color: var(--text); font: var(--fs-ui) var(--sans); }
+.skip:focus { top: 1rem; }
+.js [data-view]:not(.is-active) { display: none; }
+
+/* ---------- Header: red Menu, theme, breadcrumb; the notice badge on the right; the wordmark in small capitals, centred on the page ---------- */
+.top { position: absolute; z-index: 30; inset: 0 0 auto; pointer-events: none; display: flex; align-items: center; gap: 0.75rem; padding: 1.2rem var(--gutter) 0; font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.08em; }
+.top > * { pointer-events: auto; }
+.menu-btn { min-height: 44px; margin-left: -0.55rem; padding: 0.15rem 0.55rem 0; color: var(--red-ui); font-size: 1.5rem; transition: background-color var(--dur-fast); }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--surface); color: var(--text); }
+.icon-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--text); }
+.icon-btn:hover { background: var(--surface); }
+.icon-btn svg { width: 22px; height: 22px; }
+.crumbs { display: flex; align-items: center; gap: 0.35em; min-width: 0; max-width: calc(100vw - 14rem); white-space: nowrap; }
+.crumbs.is-empty { visibility: hidden; }
+.crumbs a, .crumbs-foot a { color: var(--text); }
+.crumb-mark { flex: none; }
+.crumb-mark img { width: 22px; height: 22px; }
+.crumb-trail { overflow: hidden; text-overflow: ellipsis; }
+.badge { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; background: var(--red-fill); color: oklch(100% 0 0); font: 1.5rem/1 var(--sans); }
+.wordmark { display: block; width: max-content; max-width: calc(100% - 2rem); margin: 0 auto; padding-top: clamp(7.25rem, 5rem + 6.5vw, 11.5rem); color: var(--text); font: 1.0625rem/1.5 var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-align: center; }
+.wordmark:hover { text-decoration: none; }
+@media (min-width: 1024px) {
+  body.feed-open .crumbs { max-width: calc(100vw - var(--feed-w) - 11rem); }
+  body.feed-open:not(.menu-open) .badge { visibility: hidden; }
+}
+@media (max-width: 767.98px) {
+  .menu-btn, .menu-btn:hover { margin-left: -0.3rem; background: var(--text); color: var(--bg); }
+  .crumbs { display: none; }
+}
+
+/* ---------- Page: one centred column; with the notice column open it centres in what is left ---------- */
+.stage { padding: 0 var(--gutter); }
+@media (min-width: 1024px) {
+  body.feed-open:not(.menu-open) .stage, body[data-page="exhibition"] .stage { padding-right: calc(var(--feed-w) + var(--gutter)); }
+  body.menu-open .stage { padding-left: calc(29rem + 1.8rem); }
+  body[data-page="exhibition"] .badge { visibility: hidden; }
+}
+.title { margin: 6.5rem auto 1.6rem; font: var(--fs-caps)/1.6 var(--serif); letter-spacing: 0.2em; text-transform: uppercase; text-align: center; }
+.jump { max-width: 36rem; margin: -0.9rem auto 3rem; font-style: italic; text-align: center; }
+.jump a { display: inline-block; margin: 0 0.35em; }
+.col { max-width: var(--col); margin-inline: auto; }
+.lead-in { margin-top: 6.5rem; }
+.prose p + p, .prose p + ul, .prose ul + p { margin-top: 1.35rem; }
+.center { text-align: center; }
+.ital { margin: 5.5rem auto 1.6rem; font: italic var(--fs-body)/var(--lh) var(--serif); text-align: center; }
+.label { margin: 3.25rem auto 1.4rem; color: var(--red); font: var(--fs-body)/var(--lh) var(--serif); text-align: center; }
+.big { display: block; max-width: 46rem; margin: 5rem auto; color: var(--text); font: var(--fs-big)/1.22 var(--sans); word-spacing: 0.1em; text-align: center; }
+.big a { color: var(--text); }
+a.big:hover, .big a:hover { color: var(--blue); text-decoration: none; }
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+.link { color: var(--blue); min-height: 44px; }
+.link:hover { text-decoration: underline; }
+
+/* ---------- Slideshow: Previous, n of N, Next above a contained picture ---------- */
+.slides { max-width: var(--col-wide); margin: 2.6rem auto; }
+.slide-nav { display: none; justify-content: space-between; align-items: center; padding: 0 1.1rem 0.25rem; }
+.js .slide-nav { display: flex; }
+.slide-nav button { min-height: 44px; padding: 0 0.2rem; }
+.slide-track img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+.slide-track img + img { margin-top: 1rem; }
+.js .slide-track img { cursor: pointer; }
+.js .slide-track img + img { margin-top: 0; }
+.js .slide-track img:not(.on) { display: none; }
+.js .slide-track img.on { animation: fade var(--dur-base) var(--ease); }
+.slides figcaption { margin-top: 0.5rem; font-size: 1rem; text-align: center; }
+
+/* ---------- Leader rows: Label ............ View ---------- */
+.leaders { max-width: var(--col-wide); margin: 3.5rem auto; }
+.leader summary { display: flex; align-items: baseline; gap: 0.3rem; min-height: 44px; padding-top: 0.55rem; list-style: none; cursor: pointer; }
+.leader summary::-webkit-details-marker { display: none; }
+.dots { flex: 1; min-width: 1.5rem; height: 3px; background: radial-gradient(circle at 1.5px 1.5px, currentColor 1px, transparent 1.4px) 0 0 / 6px 3px repeat-x; }
+.leader .v::before { content: "View"; }
+.leader[open] .v::before { content: "Hide"; }
+.leader summary:hover .v { color: var(--blue); }
+.leader-body { padding: 0.5rem 0 1.4rem; }
+
+/* ---------- People: four-column name grids under red labels; students in two sans columns ---------- */
+.names { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.4rem; max-width: var(--col-wide); margin: 0 auto; padding: 0; list-style: none; font-size: 1rem; line-height: 1.33; }
+.names a { display: block; color: var(--text); }
+.names a:hover { color: var(--blue); text-decoration: none; }
+.names i { display: block; color: var(--text-muted); }
+.roster { max-width: 32rem; margin: 0 auto; padding: 0; list-style: none; columns: 2; column-gap: 2rem; font: 1.25rem/1.4 var(--sans); }
+.person-meta { margin: -0.6rem auto 2.6rem; text-align: center; }
+.person-meta i { display: block; }
+@media (max-width: 760px) { .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Sort and filter lines: tracked capitals, then choices; the chosen one turns blue ---------- */
+.sortline { max-width: 36rem; margin: 0 auto 4rem; text-align: center; }
+.caps { margin-right: 0.3em; font-size: var(--fs-caps); letter-spacing: 0.2em; text-transform: uppercase; }
+.sortline button { color: var(--text); }
+.sortline button, .filterbar button, .fpanel button { position: relative; display: inline-block; min-height: 0; padding: 0; }
+.sortline button::before, .filterbar button::before, .fpanel button::before { content: ""; position: absolute; inset: -0.55rem -0.2rem; }
+.sortline button:not(:last-of-type)::after, .filterbar > button:not(:last-of-type)::after, .fpanel button:not(:last-of-type)::after { content: ","; display: inline-block; color: var(--sep, var(--text)); }
+.sortline button:hover { color: var(--blue); }
+.sortline button[aria-pressed="true"] { color: var(--blue); }
+.more-link { display: block; min-height: 44px; margin: 1.5rem auto 0; color: var(--blue); font: var(--fs-body) var(--serif); }
+.empty { margin: 2rem auto; font-style: italic; text-align: center; }
+
+/* ---------- News: category flush left, the title in sans capitals, the date centred ---------- */
+.entries { max-width: 34rem; margin: 0 auto; padding: 0; list-style: none; font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.1em; }
+.entries li { margin-bottom: 3.4rem; }
+.entries a { display: block; color: var(--text); }
+.entries a:hover { text-decoration: none; }
+.entries a:hover .t { color: var(--blue); }
+.entries span { display: block; }
+.entries .t { text-transform: uppercase; text-align: center; }
+.entries .d { text-align: center; }
+
+/* ---------- The opened article: a white sheet with a torn top edge over a dimmed page ---------- */
+.js body[data-page="post"] [data-view="news"] { display: block; }
+body[data-page="post"] [data-view="post"]::before { content: ""; position: fixed; z-index: 35; inset: 0; cursor: pointer; } /* catches the click that closes the post */
+.sheet { position: relative; max-width: 50rem; margin: 5rem auto 0; padding: 1.5rem clamp(1.1rem, 3vw, 2.75rem) 3rem; background: var(--sheet); font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.08em; }
+body[data-page="post"] .sheet { position: absolute; z-index: 40; top: 9.75rem; left: 0; right: 0; width: min(50rem, 100% - 1.8rem); margin: 0 auto; box-shadow: 0 0 0 400rem var(--dim); animation: rise var(--dur-slow) var(--ease); }
+/* The dim is a spread shadow, not a fixed layer, so it covers the whole page however long the list behind is, in print and in full-page captures too */
+.sheet::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 4.5rem; background: var(--sheet); clip-path: polygon(0 100%, 0 70%, 4% 46%, 8% 78%, 13% 24%, 18% 64%, 22% 50%, 27% 86%, 33% 10%, 38% 58%, 43% 40%, 47% 72%, 53% 0, 59% 62%, 63% 44%, 68% 80%, 74% 20%, 79% 66%, 84% 36%, 88% 70%, 93% 14%, 97% 52%, 100% 38%, 100% 100%); }
+@media (max-width: 767.98px) { body[data-page="post"] .sheet { top: 6.75rem; } .sheet::before { height: 3rem; } }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; }
+.sheet-top a { display: grid; align-items: center; min-height: 44px; color: var(--text); }
+.sheet h1 { max-width: 24ch; margin: 0.9rem auto 1.5rem; font: inherit; text-transform: uppercase; text-align: center; }
+.sheet img { width: 100%; margin: 1.4rem 0 1.8rem; }
+.sheet .prose { font: var(--fs-body)/var(--lh) var(--serif); word-spacing: normal; }
+.sheet-cat { margin-top: 2rem; font: var(--fs-body) var(--serif); text-align: center; }
+
+/* ---------- Exhibitions: picture, then three sans lines; the year in red ---------- */
+.shows { max-width: var(--col-wide); margin: 0 auto; padding: 0; list-style: none; font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.06em; }
+.shows li { margin-bottom: 4.5rem; }
+.shows img { width: 100%; margin-bottom: 1.1rem; }
+.shows a { display: block; padding-left: 0.3rem; color: var(--text); }
+.shows a:hover { color: var(--blue); text-decoration: none; }
+.shows span { display: block; }
+.year { margin: 3.5rem auto 2.5rem; color: var(--red); font: var(--fs-body) var(--serif); text-align: center; }
+.show { max-width: 32rem; margin: 3.5rem auto 0; color: var(--blue); font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.06em; }
+.show h1, .show-when { font: inherit; text-align: center; }
+.show-when { margin: 1.4rem 0 2.6rem; }
+.show [data-x-body] p { margin-bottom: 1.4rem; }
+.show .poster { width: min(100%, 17rem); margin: 4rem auto 3rem; }
+.show-link { display: block; text-align: center; }
+.show-side { display: grid; gap: 0.5rem; max-width: var(--col-wide); margin: 4rem auto 0; }
+.show-side img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 1024px) { .show-side { position: absolute; top: 0.9rem; right: 0.9rem; width: calc(var(--feed-w) - 1.8rem); margin: 0; } }
+
+/* ---------- Calendar: a month of 24px sans; blue categories, red counters, today in a blue disc ---------- */
+.cal-bar { display: flex; justify-content: center; padding-top: 1.2rem; font: var(--fs-ui)/1.33 var(--sans); }
+.cal-bar button, .cal-bar a { display: inline-grid; align-items: center; min-height: 44px; color: var(--blue); }
+.cal-mid { display: flex; align-items: center; gap: 1.4rem; }
+#cal-month { min-width: 5.5em; text-align: center; }
+.cal-end { position: absolute; top: 1.2rem; right: var(--gutter); display: flex; align-items: center; gap: 1.6rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2.4rem 0.6rem; margin: 4.25rem 0 8rem; font: clamp(0.875rem, 0.2rem + 1.5vw, 1.5rem)/1.33 var(--sans); overflow-wrap: break-word; word-spacing: 0.06em; }
+.cal-dow { text-align: center; }
+.cal-day { min-height: 7.5rem; }
+.cal-day .n { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; margin-left: -0.25em; padding: 0 0.25em; }
+.cal-day.today .n { border-radius: 1em; background: var(--blue-fill); color: oklch(100% 0 0); }
+.cal-day.out { opacity: 0.35; }
+.ev { display: block; width: 100%; color: var(--text); text-align: center; }
+.ev span { display: block; }
+.ev .c { color: var(--blue); }
+.ev.acad .c { color: var(--text-muted); }
+.ev .t { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ev:hover .t { text-decoration: underline; text-decoration-thickness: 1px; }
+.more { display: block; min-height: 44px; margin: 0 auto; color: var(--red); }
+@media (min-width: 1387px) { .more { color: var(--red-ui); } } /* the counters reach 24px here */
+.cal-list { max-width: 30rem; margin: 4rem auto 8rem; padding: 0; list-style: none; font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.06em; }
+.cal-list li { margin-bottom: 3.5rem; }
+.cal-list span, .cal-list a { display: block; }
+.cal-list .c { color: var(--blue); text-transform: uppercase; }
+.cal-list .t { color: var(--text); text-align: center; }
+.cal-list .s, .cal-list .w { text-align: center; }
+.cal-list .w { color: var(--blue); }
+.filterbar { position: fixed; z-index: 26; left: 50%; bottom: 0.9rem; transform: translateX(-50%); width: max-content; text-align: center; max-width: calc(100vw - 1.8rem); padding: 0.4rem 0.8rem 0.3rem; background: var(--ink); --sep: var(--ink-text); color: var(--ink-text); font: var(--fs-ui)/1.33 var(--sans); box-shadow: 0 0 0 1px var(--border); }
+.filterbar button, .fpanel button { color: var(--yellow); }
+.fpanel { position: fixed; z-index: 27; left: 50%; bottom: 4.2rem; transform: translateX(-50%); width: min(34rem, calc(100vw - 1.8rem)); padding: 0.8rem 1rem; background: var(--ink); --sep: var(--ink-text); color: var(--ink-text); font: var(--fs-ui)/1.4 var(--sans); }
+.fpanel button[aria-pressed="true"] { text-decoration: underline; }
+body[data-page="calendar"] .wordmark, body[data-page="calendar"] .crumbs, body[data-page="calendar"] .foot, body[data-page="calendar"] .crumbs-foot { display: none; }
+body[data-page="calendar"] .badge { visibility: hidden; }
+@media (max-width: 899.98px) {
+  .cal-bar { flex-direction: column; align-items: center; padding-top: 4.6rem; }
+  .cal-end { position: static; }
+}
+@media (max-width: 767.98px) { #cal-mode { display: none; } }
+
+/* ---------- Event dialog: a white card while the whole page behind it turns blue ---------- */
+.tint { position: fixed; z-index: 70; inset: 0; background: var(--blue-fill); mix-blend-mode: multiply; }
+[data-theme="dark"] .tint { background: oklch(38% 0.2 262); mix-blend-mode: screen; }
+.ev-dialog { width: min(50rem, calc(100vw - 1.8rem)); max-width: none; max-height: calc(100dvh - 5.25rem); margin: 5.25rem auto 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.06em; text-align: center; }
+@media (max-width: 767.98px) { .ev-dialog { margin-top: 3.5rem; max-height: calc(100dvh - 3.5rem); } }
+.ev-dialog::backdrop { background: transparent; }
+.ev-dialog[open] { animation: rise var(--dur-base) var(--ease); }
+.ev-in { padding: 1.9rem clamp(1.1rem, 3vw, 2.75rem) 2.75rem; }
+.ev-top { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.ev-top .c { color: var(--blue); text-transform: uppercase; }
+.ev-top button { min-height: 44px; }
+.ev-dialog h2 { margin-top: 0.5rem; font: inherit; }
+.ev-dialog h2:focus { outline: none; }
+.ev-dialog p { margin-top: 1.1rem; }
+.ev-dialog .host { font: italic var(--fs-ui)/1.33 var(--serif); }
+.ev-dialog img { width: 100%; margin-top: 1.6rem; }
+
+/* ---------- Forms: tracked labels, grey fields, errors float below, the grey button ---------- */
+.form { display: grid; gap: 2rem; max-width: 30rem; margin: 0 auto; }
+.field { position: relative; display: grid; gap: 0.3rem; }
+.field > label, .legend { font: var(--fs-caps)/1.5 var(--serif); letter-spacing: 0.2em; text-transform: uppercase; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 0.55rem 0.75rem 0.4rem; border: 0; border-radius: 0; background: var(--surface); color: var(--text); font: 1.25rem/1.35 var(--sans); appearance: none; }
+.field textarea { min-height: 7.5rem; resize: vertical; }
+.field.sel::after { content: ""; position: absolute; right: 1.1rem; bottom: 1.2rem; width: 0.5rem; height: 0.5rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); pointer-events: none; }
+.field [aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--red); }
+.err { position: absolute; left: 0; top: 100%; margin-top: 0.15rem; color: var(--red); font: italic 1rem/1.3 var(--serif); }
+.checks { display: grid; gap: 0.3rem; margin: 0; padding: 0; border: 0; }
+.check { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; }
+.check input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--blue-fill); }
+.form .btn { justify-self: center; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.65rem 0.2rem; background: var(--surface); color: var(--text); font: var(--fs-ui)/1.2 var(--sans); word-spacing: 0.08em; transition: background-color var(--dur-fast); }
+.btn:hover { background: var(--surface-2); text-decoration: none; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.success { max-width: 34rem; margin: 0 auto; text-align: center; }
+.success .big { margin: 1rem auto 1.5rem; }
+
+/* ---------- Lists with a drawn asterisk; addresses; numbered steps; event blocks ---------- */
+.stars { padding: 0; list-style: none; }
+.stars li { position: relative; margin-top: 0.8rem; padding-left: 1.9rem; }
+.stars svg { position: absolute; left: 0; top: 0.3em; width: 0.85rem; height: 0.85rem; }
+.stays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; max-width: var(--col); margin: 1.6rem auto 0; }
+.addr { margin-top: 2rem; font-style: normal; text-align: center; }
+.steps { max-width: var(--col); margin: 0 auto; padding: 0; list-style: none; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 2.4rem 1fr; margin-bottom: 1.1rem; counter-increment: s; }
+.steps li::before { content: counter(s); }
+.evb { display: block; max-width: 30rem; margin: 3rem auto 0; color: var(--text); font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.06em; text-align: center; }
+.evb span { display: block; }
+.evb:hover { text-decoration: none; }
+.evb:hover .t { color: var(--blue); }
+.fac { max-width: 30rem; margin: 0 auto 4rem; }
+.fac img { width: 100%; }
+.fac figcaption { margin-top: 0.6rem; }
+
+/* ---------- Notices: the column of phone-sized cards on the right ---------- */
+.feed { display: none; font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.08em; }
+@media (min-width: 1024px) {
+  body.feed-open:not(.menu-open) .feed { display: block; position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; width: var(--feed-w); padding: 0.9rem 0.9rem 2rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+}
+.feed.is-sheet { display: block; position: fixed; z-index: 65; inset: 0; padding: 4.6rem 0.9rem 2rem; overflow-y: auto; background: var(--bg); }
+.feed-head { display: none; }
+.feed.is-sheet .feed-head { display: block; position: absolute; top: 1.2rem; left: var(--gutter); }
+.feed-head button, .m-close { min-height: 44px; color: var(--red-ui); font-size: 1.5rem; }
+.w { display: block; margin-bottom: 0.9rem; color: var(--text); transition: transform var(--dur-fast) var(--ease); }
+a.w:hover { text-decoration: none; transform: scale(0.985); }
+.w-cal, .w-browser { overflow: hidden; border-radius: var(--r-notice); background: var(--surface); }
+.w-head { padding: 0.7rem 1rem 0.35rem; background: var(--red-fill); color: oklch(0% 0 0); font: inherit; text-transform: uppercase; text-align: center; }
+.w-days { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0.55rem 1.1rem 0.9rem; }
+.w-days .today { color: var(--blue); }
+.w-weather { padding: 0.5rem 0.85rem 0.45rem; background: radial-gradient(60% 80% at 30% 70%, oklch(98% 0 0 / 0.85), transparent 70%), radial-gradient(50% 70% at 80% 30%, oklch(97% 0 0 / 0.7), transparent 70%), linear-gradient(170deg, oklch(80% 0.04 240), oklch(90% 0.015 235)); color: oklch(12% 0 0); }
+[data-theme="dark"] .w-weather { background: radial-gradient(50% 70% at 75% 35%, oklch(45% 0.03 250 / 0.7), transparent 70%), linear-gradient(170deg, oklch(30% 0.05 255), oklch(20% 0.03 255)); color: oklch(95% 0 0); }
+.w-weather h2 { font: inherit; text-transform: uppercase; text-align: center; }
+.w-weather p { display: flex; justify-content: space-between; }
+.w-shape { display: grid; place-items: center; padding: 0.4rem 0.6rem; color: oklch(100% 0 0); text-transform: uppercase; text-align: center; }
+.w-shape svg, .w-shape span { grid-area: 1 / 1; }
+.w-shape svg { width: 84%; fill: var(--blue-fill); transform: rotate(-16deg); }
+.w-shape span { position: relative; max-width: 10ch; margin-top: 22%; }
+.w-note { padding: 0.8rem 1rem 1rem; background: var(--surface); }
+.w-note span { display: block; }
+.w-note .c { color: var(--blue); text-transform: uppercase; }
+.in { padding-left: 2.4em; }
+.w-browser .bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.7rem 1rem 0.55rem; color: var(--blue); }
+.w-browser .bar i { flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--red-fill); }
+.w-browser .bar i:nth-child(2) { background: oklch(84% 0.17 86); }
+.w-browser .bar i:nth-child(3) { background: oklch(72% 0.19 145); }
+.w-browser .bar span { margin-left: 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-browser img { width: 100%; }
+.w-dark { padding: 1rem 1.1rem 0.9rem; background: var(--ink); color: var(--ink-text); box-shadow: 0 0 0 1px var(--border); }
+.w-dark a { display: block; margin-top: 0.7rem; color: var(--blue-on-ink); text-transform: uppercase; text-align: center; }
+.feed-actions { display: flex; justify-content: center; gap: 0.9rem; padding: 1.2rem 0; }
+.notice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 6rem; font: 1.125rem/1.33 var(--sans); word-spacing: 0.06em; }
+@media (max-width: 760px) { .notice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .notice-grid { grid-template-columns: minmax(0, 1fr); } }
+.nc { display: flex; flex-direction: column; padding: 0.8rem 0.9rem 0; background: var(--surface); color: var(--text); }
+.nc:hover { text-decoration: none; }
+.nc:hover .nc-t { color: var(--blue); }
+.nc .c { color: var(--blue); text-transform: uppercase; }
+.nc-band { display: flex; align-items: flex-end; min-height: 5.5rem; margin: auto -0.9rem 0; padding: 0.6rem 0.9rem; overflow: hidden; background: linear-gradient(to bottom, var(--surface), var(--blue-fill)); color: oklch(100% 0 0 / 0.9); font: 2.1rem/1 var(--sans); white-space: nowrap; text-transform: uppercase; }
+
+/* ---------- Phone ticker: a grey strip of notices running along the bottom ---------- */
+.ticker { display: none; }
+@media (max-width: 1023.98px) {
+  .ticker { display: block; position: fixed; z-index: 24; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; height: 2.9rem; overflow: hidden; background: var(--surface); font: 1.25rem/2.95rem var(--sans); white-space: nowrap; }
+  .ticker-track { display: inline-flex; padding-left: 0.8rem; }
+  .js .ticker-track { animation: tick 45s linear infinite; }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+  .ticker a { padding-right: 2.6rem; }
+  .ticker b { font-weight: 400; text-transform: uppercase; }
+  .filterbar { bottom: 4.1rem; font-size: 1.125rem; }
+  .fpanel { bottom: 7.1rem; }
+}
+
+/* ---------- Menu: a grey panel on the left, red Close, capitals over comma-separated links ---------- */
+.menu { position: fixed; z-index: 60; top: 0.9rem; left: 0.9rem; bottom: 0.9rem; width: min(29rem, calc(100vw - 1.8rem)); padding: 0.55rem 1rem 2.5rem; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); font: var(--fs-ui)/1.33 var(--sans); word-spacing: 0.1em; animation: drawer var(--dur-base) var(--ease); }
+.menu a { color: var(--text); }
+.menu a:hover { color: var(--blue); text-decoration: none; }
+.m-sec { margin-top: 1.3rem; }
+.m-sec h2, .m-head { display: block; width: 100%; font: inherit; text-transform: uppercase; text-align: center; }
+.m-head { min-height: 44px; }
+.m-search input { width: 100%; min-height: 44px; margin-top: 0.5rem; padding: 0.4rem 0.6rem 0.3rem; border: 0; background: var(--bg); color: var(--text); font: inherit; }
+.results { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+@media (max-width: 640px) {
+  .menu { inset: 0.6rem; width: auto; font-size: 1.5rem; line-height: 1.22; }
+  .m-close { color: var(--text); }
+}
+
+/* ---------- Footer: small capitals, the address, one line of links; the breadcrumb drops below it on phones ---------- */
+.foot { padding: 7.5rem 0 2.5rem; text-align: center; }
+.foot-mark { color: var(--text); font-size: 0.875rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.foot address { margin: 1.2rem 0; font-style: normal; }
+.foot p { max-width: 52rem; margin: 0 auto; }
+.foot a { color: var(--text); }
+.crumbs-foot { display: none; }
+@media (max-width: 767.98px) {
+  .crumbs-foot { display: flex; align-items: center; gap: 0.35em; padding-bottom: 5.5rem; font: var(--fs-ui) var(--sans); }
+  .crumbs-foot.is-empty { display: none; }
+  .foot { padding-bottom: 2rem; }
+  .stays { grid-template-columns: 1fr; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes drawer { from { opacity: 0; transform: translateX(-1.5rem); } }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .js .ticker-track { animation: none; }
+}
+</style>
+</head>
+<body class="feed-open">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 400 440"><path d="M200 12C262 120 372 196 372 292a172 140 0 0 1-344 0C28 196 138 120 200 12Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark colours"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+  <nav class="crumbs is-empty" aria-label="Breadcrumb"><a class="crumb-mark" href="#/" aria-label="Wrenmoor School of Art, front page"><img src="illustrations/mark.svg" width="22" height="22" alt=""></a><span class="crumb-trail" data-crumbs></span></nav>
+  <button class="badge" type="button" aria-controls="feed" aria-expanded="true" aria-label="Notices">6</button>
+</header>
+<a class="wordmark" href="#/">Wrenmoor School of Art</a>
+
+<div class="stage">
+<main id="main">
+
+<!-- ============ Home ============ -->
+<section data-view="home" aria-labelledby="h-home">
+  <h1 id="h-home" class="sr-only">Wrenmoor School of Art, a graduate school for artists on Larch Street, Port Calder</h1>
+  <div class="col prose lead-in">
+    <p>Wrenmoor is a working building before it is anything else: forty studios, a print shop with three presses, a foundry, a kiln yard and two galleries, strung along a quarter of a mile of former rope works on Larch Street. Around a hundred and forty artists use it at any one time, working towards the MFA in <a href="#/program/painting-drawing">Painting &amp; Drawing</a>, <a href="#/program/print-book-arts">Print &amp; Book Arts</a>, <a href="#/program/photography-moving-image">Photography &amp; Moving Image</a> or <a href="#/program/sculpture-ceramics">Sculpture &amp; Ceramics</a>.</p>
+  </div>
+  <figure class="slides" data-slides>
+    <div class="slide-nav"><button type="button" data-prev>Previous</button><span data-count>1 of 3</span><button type="button" data-next>Next</button></div>
+    <div class="slide-track">
+      <img class="on" src="illustrations/atrium.svg" width="720" height="480" alt="The long atrium of the rope works, with its steel stair and a row of red lockers" data-cap="Looking down the atrium from the side door.">
+      <img src="illustrations/gallery.svg" width="720" height="480" alt="Four paintings and a small sculpture hung in the Larch Street Gallery" data-cap="The Larch Street Gallery during the first-year show.">
+      <img src="illustrations/print-shop.svg" width="720" height="540" alt="An etching press with proofs pinned along the wall above it" data-cap="Proofs drying above the oldest of the three presses.">
+    </div>
+    <figcaption data-caption>Looking down the atrium from the side door.</figcaption>
+  </figure>
+  <div class="col prose">
+    <p>At two o’clock on Wednesdays the school stops for crits. Students pin up whatever is on their wall that week, finished or not, and anyone in the building may pull up a chair: a first-year sculptor, a visiting critic, the technician from the foundry.</p>
+    <p>The degree takes five terms. Four are spent in the studio, with an advisor who calls in every week and a second reader from another department; the fifth is short and belongs to the thesis show and the small book that goes with it.</p>
+    <p>A group of sign painters and engravers started the school in 1891, renting two floors of the rope works for evening classes. The galleries and the Thursday lectures have been free to the town ever since.</p>
+  </div>
+</section>
+
+<!-- ============ Program ============ -->
+<section data-view="program" data-slug="painting-drawing" aria-labelledby="h-program">
+  <h1 id="h-program" class="title">Painting &amp; Drawing MFA</h1>
+  <p class="jump"><a href="#p-faculty">Teaching</a> <a href="#p-shows">Shows</a> <a href="#p-students">Students</a> <a href="#p-facilities">Workshops</a></p>
+  <figure class="slides" data-slides>
+    <div class="slide-nav"><button type="button" data-prev>Previous</button><span data-count>1 of 2</span><button type="button" data-next>Next</button></div>
+    <div class="slide-track">
+      <img class="on" src="illustrations/gallery.svg" width="720" height="480" alt="Paintings from the first-year studios on the gallery wall" data-cap="Paintings from the first-year studios, autumn 2026.">
+      <img src="illustrations/vitrine.svg" width="720" height="900" alt="Thesis titles lettered in white dots on the gallery window" data-cap="Thesis titles lettered on the gallery window.">
+    </div>
+    <figcaption data-caption>Paintings from the first-year studios, autumn 2026.</figcaption>
+  </figure>
+  <div class="col prose">
+    <p data-prog-intro>Painting &amp; Drawing gives each student a studio with north light and the time to fill it. Work is made every day and talked about every Wednesday; drawing is taught alongside painting rather than before it, and the print shop is two floors down for anyone who wants it.</p>
+    <p>Each week brings one studio visit from your advisor, one seminar on reading and writing about pictures, and the Wednesday crit. Electives can be taken in any department, or in the print shop for a whole term.</p>
+    <p>Artists who come from another discipline can begin with the Foundation Year, a year in the studio before the MFA starts.</p>
+  </div>
+  <div class="leaders">
+    <details class="leader"><summary><span>Credits</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Sixty in all: forty in the studio, ten in seminars and ten chosen freely from any department.</p></div></details>
+    <details class="leader"><summary><span>Term by Term</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Terms one to four: studio, a seminar and one elective each. Term five, from February to April: the thesis show and its book.</p></div></details>
+    <details class="leader"><summary><span>Who Can Apply</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Anyone with a degree, or with five years of making work in its place. The dates and what to send are on <a href="#/apply">Applying</a>.</p></div></details>
+  </div>
+  <a class="big" href="#/apply">Start an Application</a>
+  <section id="p-faculty">
+    <h2 class="ital">Teaching</h2>
+    <div data-prog-faculty>
+      <h3 class="label">Head of Department</h3>
+      <ul class="names"><li><a href="#/people/ruth-okafor-sand">Ruth Okafor-Sand</a><i>Head of Department, Professor</i></li></ul>
+      <h3 class="label">Core Faculty</h3>
+      <ul class="names"><li><a href="#/people/daniel-ishikawa">Daniel Ishikawa</a><i>Associate Professor</i></li><li><a href="#/people/kofi-mensah-hale">Kofi Mensah-Hale</a><i>Assistant Professor</i></li></ul>
+      <h3 class="label">Critics and Lecturers</h3>
+      <ul class="names"><li><a href="#/people/marguerite-olsson">Marguerite Olsson</a><i>Critic</i></li></ul>
+      <h3 class="label">Visiting This Year</h3>
+      <ul class="names"><li><a href="#/people/ana-lucia-ferro">Ana Lucía Ferro</a><i>Visiting artist, autumn 2026</i></li></ul>
+    </div>
+  </section>
+  <section id="p-shows">
+    <h2 class="ital">Shows</h2>
+    <ul class="shows" data-prog-show><li><a href="#/exhibitions/ground-colour"><span>Ground Colour</span><span>Painting &amp; Drawing thesis show</span><span>Feb 25 – Mar 13, 2027</span></a></li></ul>
+    <a class="big" href="#/exhibitions">Every Show</a>
+  </section>
+  <section id="p-students">
+    <h2 class="ital">Students</h2>
+    <div data-prog-students>
+      <h3 class="label">Class of 2028</h3><ul class="roster"><li>Lou Varga</li><li>Iris Chandler</li><li>Ben Achebe</li><li>Sofia Marin</li></ul>
+      <h3 class="label">Class of 2027</h3><ul class="roster"><li>Clara Weiss</li><li>Jomo Kariuki</li><li>Pilar Ruiz</li><li>Kit Ambrose</li></ul>
+    </div>
+  </section>
+  <section id="p-facilities">
+    <h2 class="ital">Workshops</h2>
+    <figure class="fac"><img src="illustrations/print-shop.svg" width="720" height="540" alt="The print shop with its presses"><figcaption>Print Shop<br>Lower floor, west end<br>Open 8 AM to midnight in term</figcaption></figure>
+    <figure class="fac"><img src="illustrations/sculpture-room.svg" width="720" height="480" alt="A project room with work in progress"><figcaption>Project Rooms<br>Second floor, booked by the week<br>Keys from the front desk</figcaption></figure>
+  </section>
+</section>
+
+<!-- ============ Calendar ============ -->
+<section data-view="calendar" aria-labelledby="h-cal">
+  <h1 id="h-cal" class="sr-only">Calendar</h1>
+  <div class="cal-bar">
+    <div class="cal-mid"><button type="button" data-cal="-1">Prev</button><span id="cal-month" aria-live="polite">Dec 2026</span><button type="button" data-cal="1">Next</button></div>
+    <div class="cal-end"><button type="button" id="cal-mode">Grid View</button><a href="#/">Close</a></div>
+  </div>
+  <div class="cal-grid" id="cal-grid" hidden></div>
+  <ol class="cal-list" id="cal-list">
+    <li data-id="harvest-supper" data-d="2026-11-23" data-dept="all" data-aud="School community"><span class="c">Gatherings</span><a class="t" href="#/calendar/harvest-supper">Harvest supper</a><span class="p">The atrium</span><span class="w">Mon, Nov 23, 7 – 9 PM</span></li>
+    <li data-id="first-light" data-d="2026-11-07" data-end="2026-12-09" data-dept="all" data-aud="Public"><span class="c">Shows</span><a class="t" href="#/calendar/first-light">First Light</a><span class="s">Work from the first-year studios</span><span class="p">Larch Street Gallery</span><span class="w">Nov 7 – Dec 9</span></li>
+    <li data-id="loose-ends" data-d="2026-11-28" data-end="2026-12-19" data-dept="foundation" data-aud="Public"><span class="c">Shows</span><a class="t" href="#/calendar/loose-ends">Loose Ends</a><span class="s">The Foundation Year at the halfway mark</span><span class="p">Gallery Two</span><span class="w">Nov 28 – Dec 19</span></li>
+    <li data-id="soup" data-d="2026-12-01" data-dept="all" data-aud="School community"><span class="c">Gatherings</span><a class="t" href="#/calendar/soup">Soup in the print shop</a><span class="p">Print shop</span><span class="w">Tue, Dec 1, 12 – 1 PM</span></li>
+    <li data-id="crits-painting" data-d="2026-12-02" data-dept="painting" data-aud="School community"><span class="c">Wednesday Crits</span><a class="t" href="#/calendar/crits-painting">Painting &amp; drawing crits</a><span class="p">Studio floor three</span><span class="w">Wed, Dec 2, 2 – 6 PM</span></li>
+    <li data-id="crits-print" data-d="2026-12-02" data-dept="print" data-aud="School community"><span class="c">Wednesday Crits</span><a class="t" href="#/calendar/crits-print">Print &amp; book arts crits</a><span class="p">The bindery</span><span class="w">Wed, Dec 2, 2 – 6 PM</span></li>
+    <li data-id="lindgren" data-d="2026-12-03" data-dept="print" data-aud="Public"><span class="c">Thursday Lectures</span><a class="t" href="#/calendar/lindgren">Marta Lindgren</a><span class="s">Paper that remembers</span><span class="p">Ropewalk Hall</span><span class="w">Thu, Dec 3, 6:30 – 7:30 PM</span></li>
+    <li data-id="life-room" data-d="2026-12-05" data-dept="painting" data-aud="Public" data-host="Led by Kit Ambrose, Painting &amp; Drawing, class of 2027"><span class="c">Workshops</span><a class="t" href="#/calendar/life-room">Saturday life room</a><span class="p">Room 12, second floor</span><span class="w">Sat, Dec 5, 10 AM – 1 PM</span></li>
+    <li data-id="book-fair" data-d="2026-12-05" data-dept="print" data-aud="Public"><span class="c">Gatherings</span><a class="t" href="#/calendar/book-fair">Winter book fair</a><span class="s">Zines, prints and books from the bindery</span><span class="p">The atrium</span><span class="w">Sat, Dec 5, 11 AM – 5 PM</span></li>
+    <li data-id="kiln" data-d="2026-12-07" data-dept="sculpture" data-aud="School community"><span class="c">Workshops</span><a class="t" href="#/calendar/kiln">Opening the wood kiln</a><span class="p">The kiln yard</span><span class="w">Mon, Dec 7, 8 – 10 AM</span></li>
+    <li data-id="crits-sculpture" data-d="2026-12-09" data-dept="sculpture" data-aud="School community"><span class="c">Wednesday Crits</span><a class="t" href="#/calendar/crits-sculpture">Sculpture &amp; ceramics crits</a><span class="p">The foundry</span><span class="w">Wed, Dec 9, 2 – 6 PM</span></li>
+    <li data-id="crits-image" data-d="2026-12-09" data-dept="image" data-aud="School community"><span class="c">Wednesday Crits</span><a class="t" href="#/calendar/crits-image">Photography &amp; moving image crits</a><span class="p">Screening room</span><span class="w">Wed, Dec 9, 2 – 6 PM</span></li>
+    <li data-id="duarte" data-d="2026-12-10" data-dept="sculpture" data-aud="Public"><span class="c">Thursday Lectures</span><a class="t" href="#/calendar/duarte">Ama Duarte</a><span class="s">Notes on clay</span><span class="p">Ropewalk Hall</span><span class="w">Thu, Dec 10, 6:30 – 7:30 PM</span></li>
+    <li data-id="applicants" data-d="2026-12-11" data-dept="all" data-aud="Public"><span class="c">Admissions</span><a class="t" href="#/calendar/applicants">An evening for applicants</a><span class="s">Questions for the faculty, by video call</span><span class="p">Online</span><span class="w">Fri, Dec 11, 5 – 6:30 PM</span></li>
+    <li data-id="drop" data-d="2026-12-11" data-dept="all" data-aud="School community"><span class="c">Term Dates</span><a class="t" href="#/calendar/drop">Last day to drop an elective</a><span class="p">The registry</span><span class="w">Fri, Dec 11</span></li>
+    <li data-id="open-studios" data-d="2026-12-12" data-end="2026-12-13" data-dept="all" data-aud="Public"><span class="c">Open Studios</span><a class="t" href="#/calendar/open-studios">Open Studios</a><span class="s">Forty studios, two days, one long building</span><span class="p">1180 Larch Street</span><span class="w">Sat and Sun, Dec 12 – 13, noon – 7 PM</span></li>
+    <li data-id="reviews" data-d="2026-12-14" data-end="2026-12-16" data-dept="all" data-aud="School community"><span class="c">Term Dates</span><a class="t" href="#/calendar/reviews">End-of-term reviews</a><span class="p">Every department</span><span class="w">Dec 14 – 16</span></li>
+    <li data-id="riso" data-d="2026-12-16" data-dept="print" data-aud="School community" data-host="Led by Arlo Mendel, print shop manager"><span class="c">Workshops</span><a class="t" href="#/calendar/riso">Risograph, first steps</a><span class="p">Print shop</span><span class="w">Wed, Dec 16, 10 AM – noon</span></li>
+    <li data-id="break" data-d="2026-12-19" data-dept="all" data-aud="School community"><span class="c">Term Dates</span><a class="t" href="#/calendar/break">Last day of the autumn term</a><span class="w">Sat, Dec 19</span></li>
+    <li data-id="term" data-d="2027-01-11" data-dept="all" data-aud="School community"><span class="c">Term Dates</span><a class="t" href="#/calendar/term">Spring term starts</a><span class="w">Mon, Jan 11</span></li>
+    <li data-id="haddadi" data-d="2027-01-14" data-dept="print" data-aud="Public"><span class="c">Thursday Lectures</span><a class="t" href="#/calendar/haddadi">Noor Haddadi</a><span class="s">Drawing in public</span><span class="p">Ropewalk Hall</span><span class="w">Thu, Jan 14, 6:30 – 7:30 PM</span></li>
+  </ol>
+  <p class="empty" id="cal-empty" hidden>Nothing on this month for that choice. <button type="button" class="link" data-clear>Show everything</button></p>
+  <div class="filterbar" id="filterbar" hidden><span>Narrow by:</span> <button type="button" data-facet="c" aria-expanded="false" aria-controls="fpanel">Type</button> <button type="button" data-facet="dept" aria-expanded="false" aria-controls="fpanel">Department</button> <button type="button" data-facet="aud" aria-expanded="false" aria-controls="fpanel">Audience</button> <span data-active hidden>· <span data-active-label></span> <button type="button" data-clear>Clear</button></span></div>
+  <div class="fpanel" id="fpanel" role="group" aria-label="Filter choices" hidden></div>
+</section>
+
+<!-- ============ Exhibitions ============ -->
+<section data-view="exhibitions" aria-labelledby="h-exh">
+  <h1 id="h-exh" class="title">Exhibitions</h1>
+  <div class="col prose">
+    <p>Two rooms in the building are kept for showing work. The Larch Street Gallery runs the length of the old rope-walk floor and holds the thesis shows; Gallery Two, by the side door, is booked by students a week at a time for anything from a single painting to a one-night performance.</p>
+    <p>Both are free to visit from Wednesday to Sunday, noon to 6 PM, whenever a show is up.</p>
+    <p><i>Thesis shows in 2027</i><br>Painting &amp; Drawing, from February 25<br>Sculpture &amp; Ceramics, from March 25<br>Print &amp; Book Arts, from May 6<br>Photography &amp; Moving Image, from June 3</p>
+  </div>
+  <h2 class="ital">Coming Up (<span class="red">2</span>)</h2>
+  <ul class="shows" data-upcoming>
+    <li data-start="2027-05-06" data-year="2027" data-disc="print" data-place="Larch Street Gallery"><a href="#/exhibitions/pressure-points"><span>Pressure Points</span><span>Print &amp; Book Arts thesis show</span><span>May 6 – 22, 2027</span></a></li>
+    <li data-start="2027-02-25" data-year="2027" data-disc="painting" data-place="Larch Street Gallery"><a href="#/exhibitions/ground-colour"><span>Ground Colour</span><span>Painting &amp; Drawing thesis show</span><span>Feb 25 – Mar 13, 2027</span></a></li>
+  </ul>
+  <h2 class="ital">Earlier Shows</h2>
+  <div class="sortline">
+    <p><span class="caps">Order:</span> <button type="button" data-show-sort="new" aria-pressed="true">Latest First</button> <button type="button" data-show-sort="old" aria-pressed="false">Earliest First</button></p>
+    <p><span class="caps">Filter:</span> <button type="button" data-disc="all" aria-pressed="true">All</button> <button type="button" data-disc="painting" aria-pressed="false">Painting &amp; Drawing</button> <button type="button" data-disc="print" aria-pressed="false">Print &amp; Book Arts</button> <button type="button" data-disc="image" aria-pressed="false">Photography &amp; Moving Image</button> <button type="button" data-disc="sculpture" aria-pressed="false">Sculpture &amp; Ceramics</button> <button type="button" data-disc="foundation" aria-pressed="false">Foundation Year</button></p>
+  </div>
+  <div id="past">
+    <h3 class="year">2026</h3>
+    <ul class="shows">
+      <li data-start="2026-11-28" data-year="2026" data-disc="foundation" data-place="Gallery Two"><a href="#/exhibitions/loose-ends"><span>Loose Ends</span><span>The Foundation Year at the halfway mark</span><span>Nov 28 – Dec 19, 2026</span></a></li>
+      <li data-start="2026-11-07" data-year="2026" data-disc="all" data-place="Larch Street Gallery"><a href="#/exhibitions/first-light"><span>First Light</span><span>Work from the first-year studios</span><span>Nov 7 – Dec 9, 2026</span></a></li>
+      <li data-start="2026-09-18" data-year="2026" data-disc="image" data-place="Gallery Two"><img src="illustrations/gallery.svg" width="720" height="480" alt="Prints and photographs from the harbour residency on the gallery wall"><a href="#/exhibitions/tide-tables"><span>Tide Tables</span><span>Pictures from the summer harbour residency</span><span>Sep 18 – Oct 3, 2026</span></a></li>
+      <li data-start="2026-08-28" data-year="2026" data-disc="print" data-place="Larch Street Gallery"><img src="illustrations/vitrine.svg" width="720" height="900" alt="The gallery window with the show title in white dots"><a href="#/exhibitions/weight-of-paper"><span>The Weight of Paper</span><span>Prints by the faculty</span><span>Aug 28 – Sep 12, 2026</span></a></li>
+    </ul>
+    <h3 class="year">2025</h3>
+    <ul class="shows">
+      <li data-start="2025-06-05" data-year="2025" data-disc="image" data-place="Larch Street Gallery"><a href="#/exhibitions/long-exposure"><span>Long Exposure</span><span>Photography &amp; Moving Image thesis show</span><span>Jun 5 – 21, 2025</span></a></li>
+      <li data-start="2025-04-10" data-year="2025" data-disc="sculpture" data-place="The foundry"><img src="illustrations/sculpture-room.svg" width="720" height="480" alt="Three sculptures in clay, steel and painted wood"><a href="#/exhibitions/heavy-matter"><span>Heavy Matter</span><span>Sculpture &amp; Ceramics thesis show</span><span>Apr 10 – 26, 2025</span></a></li>
+    </ul>
+  </div>
+  <p class="empty" id="shows-empty" hidden>Nothing from this department yet.</p>
+</section>
+
+<!-- ============ One exhibition ============ -->
+<section data-view="exhibition" aria-labelledby="h-show">
+  <div class="show">
+    <h1 id="h-show" data-x-title>Pressure Points: Print &amp; Book Arts thesis show</h1>
+    <p class="show-when" data-x-when>May 6 – 22, 2027</p>
+    <div data-x-body>
+      <p>Four printmakers and book artists end their five terms with work from every press in the building: editions, artists’ books, a wallpaper and one scroll long enough to need its own table.</p>
+      <p>Late opening on Thursday, May 6, with the gallery open until 9 PM.</p>
+      <p>The artists take visitors round the show every Saturday at noon.</p>
+      <p>With work by Nell Aubrey, Idris Coyle, Marisol Teague and Pieter Vanholt.</p>
+      <p>Larch Street Gallery: open Wednesday to Sunday, noon to 6 PM. Entry is free.</p>
+    </div>
+    <img class="poster" data-x-img src="illustrations/poster.svg" width="480" height="640" alt="The show poster: a black field with lettering made of white dots">
+    <a class="show-link" href="#/visit">How to find the gallery</a>
+  </div>
+  <div class="show-side">
+    <img src="illustrations/vitrine.svg" width="720" height="900" alt="The gallery window lettered in white dots">
+    <img src="illustrations/gallery.svg" width="720" height="480" alt="Work hung in the Larch Street Gallery">
+    <img src="illustrations/sculpture-room.svg" width="720" height="480" alt="Objects arranged on the gallery floor">
+  </div>
+</section>
+
+<!-- ============ News ============ -->
+<section data-view="news" aria-labelledby="h-news">
+  <h1 id="h-news" class="title">News</h1>
+  <div class="sortline">
+    <p><span class="caps">Order:</span> <button type="button" data-news-sort="new" aria-pressed="true">Latest First</button> <button type="button" data-news-sort="old" aria-pressed="false">Earliest First</button></p>
+    <p><span class="caps">Filter:</span> <button type="button" data-cat="all" aria-pressed="true">All</button> <button type="button" data-cat="Notices" aria-pressed="false">Notices</button> <button type="button" data-cat="Prizes" aria-pressed="false">Prizes</button> <button type="button" data-cat="Appointments" aria-pressed="false">Appointments</button> <button type="button" data-cat="Vacancies" aria-pressed="false">Vacancies</button> <button type="button" data-cat="Looking Back" aria-pressed="false">Looking Back</button> <button type="button" data-cat="Around the Building" aria-pressed="false">Around the Building</button> <button type="button" data-cat="Further Afield" aria-pressed="false">Further Afield</button></p>
+  </div>
+  <ol class="entries" id="news-list">
+    <li data-cat="Around the Building" data-date="2026-11-30"><a href="#/news/building-notes"><span class="c">Around the Building</span><span class="t">What is on the walls in December</span><span class="d">Nov 30, 2026</span></a></li>
+    <li data-cat="Looking Back" data-date="2026-11-24"><a href="#/news/harvest-supper"><span class="c">Looking Back</span><span class="t">One table, forty chairs: the harvest supper</span><span class="d">Nov 24, 2026</span></a></li>
+    <li data-cat="Notices" data-date="2026-11-18"><a href="#/news/winter-lectures"><span class="c">Notices</span><span class="t">Who is speaking on Thursdays this winter</span><span class="d">Nov 18, 2026</span></a></li>
+    <li data-cat="Vacancies" data-date="2026-11-10"><a href="#/news/kiln-technician"><span class="c">Vacancies</span><span class="t">Wanted: a technician for the foundry and kilns</span><span class="d">Nov 10, 2026</span></a></li>
+    <li data-cat="Further Afield" data-date="2026-10-29"><a href="#/news/harbor-mill"><span class="c">Further Afield</span><span class="t">Seven painters hang a show at the Harbor Mill</span><span class="d">Oct 29, 2026</span></a></li>
+    <li data-cat="Prizes" data-date="2026-10-21"><a href="#/news/residencies"><span class="c">Prizes</span><span class="t">Two graduates win coastal residencies</span><span class="d">Oct 21, 2026</span></a></li>
+    <li data-cat="Notices" data-date="2026-10-08"><a href="#/news/riso-room"><span class="c">Notices</span><span class="t">The riso room opens on the lower floor</span><span class="d">Oct 8, 2026</span></a></li>
+    <li data-cat="Appointments" data-date="2026-09-24"><a href="#/news/new-faculty"><span class="c">Appointments</span><span class="t">Four artists join the faculty</span><span class="d">Sep 24, 2026</span></a></li>
+  </ol>
+  <p class="empty" id="news-empty" hidden>Nothing in this category yet.</p>
+  <button type="button" class="more-link" id="news-more" hidden>More News</button>
+</section>
+
+<!-- ============ One news post: a torn sheet over the dimmed news list ============ -->
+<section data-view="post" aria-labelledby="h-post">
+  <article class="sheet">
+    <div class="sheet-top"><span class="blue" data-post-date>Nov 30, 2026</span><a href="#/news">Close</a></div>
+    <h1 id="h-post" data-post-title>What is on the walls in December</h1>
+    <img data-post-img src="illustrations/atrium.svg" width="720" height="480" alt="">
+    <div class="prose" data-post-body>
+      <p>First Light closes on December 9, so there is a week left to see the first-year work before the walls are painted for the thesis shows. Loose Ends, the Foundation Year show, stays up in Gallery Two until the end of term.</p>
+      <p>Open Studios is on December 12 and 13 from noon. The book fair takes over the atrium on the Saturday before, and the soup pot moves to the print shop on Tuesdays until the break.</p>
+    </div>
+    <p class="sheet-cat"><span class="caps">Filed under</span> <a data-post-cat href="#/news">Around the Building</a></p>
+  </article>
+</section>
+
+<!-- ============ Teachers and staff ============ -->
+<section data-view="people" aria-labelledby="h-people">
+  <h1 id="h-people" class="title">Teachers &amp; Staff</h1>
+  <p class="jump"><a href="#d-leadership">The Dean’s Office</a> <a href="#d-painting">Painting &amp; Drawing</a> <a href="#d-print">Print &amp; Book Arts</a> <a href="#d-image">Photography &amp; Moving Image</a> <a href="#d-sculpture">Sculpture &amp; Ceramics</a> <a href="#d-staff">Workshops &amp; Office</a></p>
+  <div class="col prose"><p>Every student has two teachers in particular: an advisor from their own department, who calls at the studio each week, and a second reader from another, who comes to every crit. Critics and lecturers lead the seminars; visiting artists stay for a term.</p></div>
+  <div class="dept" id="d-leadership" data-dept="leadership"><h2 class="ital">The Dean’s Office</h2>
+    <ul class="names"><li data-p="odile-marchetti"><a href="#/people/odile-marchetti">Odile Marchetti</a><i>Dean</i></li><li data-p="mira-castellanos"><a href="#/people/mira-castellanos">Mira Castellanos</a><i>Associate Dean</i></li><li data-p="elan-fairweather"><a href="#/people/elan-fairweather">Elan Fairweather</a><i>Head of Admissions</i></li></ul></div>
+  <div class="dept" id="d-painting" data-dept="painting"><h2 class="ital">Painting &amp; Drawing</h2>
+    <h3 class="label">Head of Department</h3><ul class="names"><li data-p="ruth-okafor-sand"><a href="#/people/ruth-okafor-sand">Ruth Okafor-Sand</a><i>Head of Department, Professor</i></li></ul>
+    <h3 class="label">Core Faculty</h3><ul class="names"><li data-p="daniel-ishikawa"><a href="#/people/daniel-ishikawa">Daniel Ishikawa</a><i>Associate Professor</i></li><li data-p="kofi-mensah-hale"><a href="#/people/kofi-mensah-hale">Kofi Mensah-Hale</a><i>Assistant Professor</i></li></ul>
+    <h3 class="label">Critics and Lecturers</h3><ul class="names"><li data-p="marguerite-olsson"><a href="#/people/marguerite-olsson">Marguerite Olsson</a><i>Critic</i></li></ul>
+    <h3 class="label">Visiting This Year</h3><ul class="names"><li data-p="ana-lucia-ferro"><a href="#/people/ana-lucia-ferro">Ana Lucía Ferro</a><i>Visiting artist, autumn 2026</i></li></ul></div>
+  <div class="dept" id="d-print" data-dept="print"><h2 class="ital">Print &amp; Book Arts</h2>
+    <h3 class="label">Head of Department</h3><ul class="names"><li data-p="tomasz-brenner"><a href="#/people/tomasz-brenner">Tomasz Brenner</a><i>Head of Department, Professor</i></li></ul>
+    <h3 class="label">Core Faculty</h3><ul class="names"><li data-p="felix-arroyo"><a href="#/people/felix-arroyo">Felix Arroyo</a><i>Associate Professor</i></li><li data-p="sun-hee-park"><a href="#/people/sun-hee-park">Sun-Hee Park</a><i>Assistant Professor</i></li></ul>
+    <h3 class="label">Critics and Lecturers</h3><ul class="names"><li data-p="leila-haddad"><a href="#/people/leila-haddad">Leila Haddad</a><i>Lecturer</i></li><li data-p="jonah-whitcombe"><a href="#/people/jonah-whitcombe">Jonah Whitcombe</a><i>Critic</i></li></ul>
+    <h3 class="label">Visiting This Year</h3><ul class="names"><li data-p="priya-raman"><a href="#/people/priya-raman">Priya Raman</a><i>Visiting artist, spring 2027</i></li></ul></div>
+  <div class="dept" id="d-image" data-dept="image"><h2 class="ital">Photography &amp; Moving Image</h2>
+    <h3 class="label">Head of Department</h3><ul class="names"><li data-p="ines-achterberg"><a href="#/people/ines-achterberg">Ines Achterberg</a><i>Head of Department, Professor</i></li></ul>
+    <h3 class="label">Core Faculty</h3><ul class="names"><li data-p="wendell-ashby"><a href="#/people/wendell-ashby">Wendell Ashby</a><i>Associate Professor</i></li><li data-p="yuki-tanabe"><a href="#/people/yuki-tanabe">Yuki Tanabe</a><i>Assistant Professor</i></li></ul>
+    <h3 class="label">Critics and Lecturers</h3><ul class="names"><li data-p="hana-novak"><a href="#/people/hana-novak">Hana Novak</a><i>Lecturer</i></li></ul></div>
+  <div class="dept" id="d-sculpture" data-dept="sculpture"><h2 class="ital">Sculpture &amp; Ceramics</h2>
+    <h3 class="label">Head of Department</h3><ul class="names"><li data-p="grete-holm"><a href="#/people/grete-holm">Grete Holm</a><i>Head of Department, Professor</i></li></ul>
+    <h3 class="label">Core Faculty</h3><ul class="names"><li data-p="mateo-quiroga"><a href="#/people/mateo-quiroga">Mateo Quiroga</a><i>Assistant Professor</i></li></ul>
+    <h3 class="label">Critics and Lecturers</h3><ul class="names"><li data-p="delia-fontaine"><a href="#/people/delia-fontaine">Delia Fontaine</a><i>Critic</i></li></ul></div>
+  <div class="dept" id="d-staff" data-dept="staff"><h2 class="ital">Workshops &amp; Office</h2>
+    <ul class="names"><li data-p="arlo-mendel"><a href="#/people/arlo-mendel">Arlo Mendel</a><i>Print shop manager</i></li><li data-p="bea-lindqvist"><a href="#/people/bea-lindqvist">Bea Lindqvist</a><i>Registrar</i></li><li data-p="cyrus-okonedo"><a href="#/people/cyrus-okonedo">Cyrus Okonedo</a><i>Digital lab</i></li><li data-p="june-albright"><a href="#/people/june-albright">June Albright</a><i>Galleries</i></li></ul></div>
+  <div class="notice-grid" data-notices></div>
+</section>
+
+<!-- ============ One person ============ -->
+<section data-view="person" aria-labelledby="h-person">
+  <h1 id="h-person" class="title">Ruth Okafor-Sand</h1>
+  <p class="person-meta"><i data-p-dept>Painting &amp; Drawing</i><i data-p-role>Head of Department, Professor</i><a data-p-mail href="mailto:ruth.okafor.sand@wrenmoor.example">ruth.okafor.sand@wrenmoor.example</a><br><a href="#/calendar">Wednesday crits on the calendar</a></p>
+  <div class="col prose" data-p-bio>
+    <p>Ruth Okafor-Sand paints rooms she has lived in, from memory and at full size, often keeping one canvas going for a year. She trained as a scene painter before coming to Wrenmoor as a student in 2003.</p>
+    <p>She has led Painting &amp; Drawing since 2019 and still teaches the first-term drawing seminar herself.</p>
+  </div>
+</section>
+
+<!-- ============ Students ============ -->
+<section data-view="students" aria-labelledby="h-students">
+  <h1 id="h-students" class="title">Students</h1>
+  <p class="jump"><a href="#s-painting">Painting &amp; Drawing</a> <a href="#s-print">Print &amp; Book Arts</a> <a href="#s-image">Photography &amp; Moving Image</a> <a href="#s-sculpture">Sculpture &amp; Ceramics</a></p>
+  <div class="dept" id="s-painting" data-dept="painting"><h2 class="ital">Painting &amp; Drawing</h2>
+    <h3 class="label">Class of 2028</h3><ul class="roster"><li>Lou Varga</li><li>Iris Chandler</li><li>Ben Achebe</li><li>Sofia Marin</li></ul>
+    <h3 class="label">Class of 2027</h3><ul class="roster"><li>Clara Weiss</li><li>Jomo Kariuki</li><li>Pilar Ruiz</li><li>Kit Ambrose</li></ul></div>
+  <div class="dept" id="s-print" data-dept="print"><h2 class="ital">Print &amp; Book Arts</h2>
+    <h3 class="label">Class of 2028</h3><ul class="roster"><li>Ada Brightwell</li><li>Ezra Moon</li><li>Lina Sato</li><li>Tobias Hale</li></ul>
+    <h3 class="label">Class of 2027</h3><ul class="roster"><li>Nell Aubrey</li><li>Idris Coyle</li><li>Marisol Teague</li><li>Pieter Vanholt</li></ul></div>
+  <div class="dept" id="s-image" data-dept="image"><h2 class="ital">Photography &amp; Moving Image</h2>
+    <h3 class="label">Class of 2028</h3><ul class="roster"><li>Nadia Kerr</li><li>Oskar Bell</li><li>Mei Lin Tan</li><li>Ruben Costa</li></ul>
+    <h3 class="label">Class of 2027</h3><ul class="roster"><li>Ama Owusu</li><li>Felix Brand</li><li>Hana Ito</li><li>Zoe Mercer</li></ul></div>
+  <div class="dept" id="s-sculpture" data-dept="sculpture"><h2 class="ital">Sculpture &amp; Ceramics</h2>
+    <h3 class="label">Class of 2028</h3><ul class="roster"><li>Gus Ferrell</li><li>Lior Adler</li><li>Noa Kim</li><li>Selin Arda</li></ul>
+    <h3 class="label">Class of 2027</h3><ul class="roster"><li>Dario Conti</li><li>Esme Holt</li><li>Kai Navarro</li><li>Vera Lund</li></ul></div>
+  <div class="notice-grid" data-notices></div>
+</section>
+
+<!-- ============ Applying ============ -->
+<section data-view="apply" aria-labelledby="h-apply">
+  <h1 id="h-apply" class="title">Applying</h1>
+  <p class="jump"><a href="#steps">Four Steps</a> <a href="#deadlines">Key Dates</a> <a href="#materials">What to Send</a> <a href="#portfolio">Portfolios</a> <a href="#ask">Ask Admissions</a></p>
+  <div class="col prose"><p>Applications open on October 1. Each one is read by the teachers of the department you choose, together with one teacher from another department. Everything happens on the application portal; there is nothing to post.</p></div>
+  <section id="steps"><h2 class="ital">Four Steps</h2>
+    <ol class="steps">
+      <li><span>Choose one program. If you are coming from another discipline, think about the Foundation Year first.</span></li>
+      <li><span>Open an account on the portal. Anyone who asks can have the fee waived; the box for it is on the first page.</span></li>
+      <li><span>Name two referees. The portal writes to them for you, so give them a month.</span></li>
+      <li><span>Upload twenty pieces of work and your letter, look over everything once more, and send.</span></li>
+    </ol></section>
+  <section id="deadlines"><h2 class="ital">Key Dates</h2>
+    <div class="leaders">
+      <details class="leader"><summary><span>Applications Close</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>January 15, at noon Port Calder time. Late applications are read only if a place is still open.</p></div></details>
+      <details class="leader"><summary><span>Studio Interviews</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>The first two weeks of March, at the school or by video call, always with your work on the wall or on the screen.</p></div></details>
+      <details class="leader"><summary><span>Offers</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Everyone hears by April 1, offer or not, with a short note from the panel.</p></div></details>
+    </div></section>
+  <section id="materials"><h2 class="ital">What to Send</h2>
+    <div class="leaders">
+      <details class="leader"><summary><span>A Letter About Your Work</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>One page in your own words: what you make, how you make it, and what you want from five terms in a studio here.</p></div></details>
+      <details class="leader"><summary><span>Two Referees</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>People who have watched your work change over time. A teacher is welcome but not required; an employer or a fellow artist will do.</p></div></details>
+      <details class="leader"><summary><span>Proof of Study</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>A copy of your degree, or a short account of how you have worked instead. Originals are needed only once you accept a place.</p></div></details>
+    </div></section>
+  <section id="portfolio"><h2 class="ital">Portfolios</h2>
+    <div class="col prose"><p>Send twenty pieces in all, made in the last four years. Each department reads them a little differently.</p></div>
+    <div class="leaders">
+      <details class="leader"><summary><span>Painting &amp; Drawing</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Paintings and drawings in roughly equal numbers, each with its size and the year. Sketchbook pages count.</p></div></details>
+      <details class="leader"><summary><span>Print &amp; Book Arts</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Editions, books or posters, with one spread or close-up of each, and at least one project nobody asked you to make.</p></div></details>
+      <details class="leader"><summary><span>Photography &amp; Moving Image</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Pictures in the order you want them seen, or up to twelve minutes of film. Say which pictures are a sequence and which stand alone.</p></div></details>
+      <details class="leader"><summary><span>Sculpture &amp; Ceramics</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Three views of each piece, with a line on what it is made of and how big it is.</p></div></details>
+    </div></section>
+  <section id="ask"><h2 class="ital">Ask Admissions</h2>
+    <div class="col prose"><p class="center">Write to us here and one of the three people in the admissions office will answer, usually within two working days.</p></div>
+    <form class="form" data-form="inquiry" novalidate style="margin-top:2.5rem">
+      <div class="field"><label for="a-name">Your name</label><input id="a-name" name="name" type="text" autocomplete="name" required aria-describedby="a-name-err" data-value-missing="Please tell us your name."><p class="err" id="a-name-err" aria-live="polite"></p></div>
+      <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="a-email-err"><p class="err" id="a-email-err" aria-live="polite"></p></div>
+      <div class="field sel"><label for="a-program">Program</label><select id="a-program" name="program" required aria-describedby="a-program-err" data-value-missing="Please choose a program."><option value="">Choose one</option><option value="painting">Painting &amp; Drawing MFA</option><option value="print">Print &amp; Book Arts MFA</option><option value="image">Photography &amp; Moving Image MFA</option><option value="sculpture">Sculpture &amp; Ceramics MFA</option><option value="foundation">Foundation Year</option><option value="unsure">Not sure yet</option></select><p class="err" id="a-program-err" aria-live="polite"></p></div>
+      <div class="field"><label for="a-question">Your question</label><textarea id="a-question" name="question" required minlength="10" aria-describedby="a-question-err" data-too-short="A little more detail, please (ten characters or more)."></textarea><p class="err" id="a-question-err" aria-live="polite"></p></div>
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <div class="success" data-success="inquiry" tabindex="-1" hidden><p class="big">Thank you, <span data-echo="name"></span>.</p><p>We will write back to <span class="blue" data-echo="email"></span> within two working days.</p><button type="button" class="link" data-again>Ask something else</button></div>
+  </section>
+</section>
+
+<!-- ============ Visit ============ -->
+<section data-view="visit" aria-labelledby="h-visit">
+  <h1 id="h-visit" class="title">Visit</h1>
+  <p class="jump"><a href="#tours">Seeing the Studios</a> <a href="#open-studios-visit">Open Studios</a> <a href="#directions">Getting Here</a> <a href="#stay">Where to Stay</a></p>
+  <figure class="slides" data-slides>
+    <div class="slide-nav"><button type="button" data-prev>Previous</button><span data-count>1 of 2</span><button type="button" data-next>Next</button></div>
+    <div class="slide-track">
+      <img class="on" src="illustrations/atrium.svg" width="720" height="480" alt="The atrium seen from the red door on Larch Street" data-cap="Inside the red door at the west end of Larch Street.">
+      <img src="illustrations/lecture.svg" width="720" height="480" alt="Ropewalk Hall set up for a lecture" data-cap="Ropewalk Hall, ready for a Thursday lecture.">
+    </div>
+    <figcaption data-caption>Inside the red door at the west end of Larch Street.</figcaption>
+  </figure>
+  <section id="tours"><h2 class="ital">Seeing the Studios</h2>
+    <div class="col prose"><p>Studios are private working rooms, so outside Open Studios the only way to see them is with a student. If you are thinking of applying, write to <a href="mailto:admissions@wrenmoor.example">admissions@wrenmoor.example</a> with two weekday afternoons that suit you, and someone from the program you have in mind will take you round.</p><p>If you cannot travel, join the evening for applicants online; it ends with a walk through the building on camera.</p></div>
+    <a class="evb" href="#/calendar/applicants"><span class="t">An evening for applicants</span><span>Questions for the faculty, by video call</span><span class="blue">Fri, Dec 11, 5 – 6:30 PM</span><span class="blue">Free, open to all</span></a></section>
+  <section id="open-studios-visit"><h2 class="ital">Open Studios</h2>
+    <div class="col prose"><p>Twice a year, in December and in May, every studio door is propped open and the people inside are glad to talk. The winter weekend is December 12 and 13, from noon to 7 PM, and the book fair fills the atrium the Saturday before. The rest of the year, the <a href="#/calendar">calendar</a> lists the lectures and shows anyone can come to.</p></div></section>
+  <section id="directions"><h2 class="ital">Getting Here</h2>
+    <div class="col prose"><p>Take the harbour tram to the Larch Street stop and walk uphill; the way in is the red door at the west end of the long brick building. Bicycles can be left in the yard. There is no parking for visitors.</p></div>
+    <address class="addr"><span class="red">The Ropewalk Building</span><br>1180 Larch Street, Port Calder<br><br><span class="red">Letters and Parcels</span><br>PO Box 4410<br>Port Calder</address></section>
+  <section id="stay"><h2 class="ital">Where to Stay</h2>
+    <div class="col prose"><p>Our visiting artists have liked these. We have no arrangement with any of them.</p></div>
+    <ul class="stars stays">
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>The Chandlery Inn<br>14 Harbor Row</li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>Larch House<br>220 Larch Street</li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>The Tram Stop Rooms<br>2 Quay Road</li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>The Netloft<br>9 Rope Lane</li>
+    </ul></section>
+</section>
+
+<!-- ============ About ============ -->
+<section data-view="about" aria-labelledby="h-about">
+  <h1 id="h-about" class="title">About</h1>
+  <h2 class="big"><a href="#mission">What We Do</a>, <a href="#history">A Short History</a>, <a href="#contact">Write to Us</a>, <a href="#/visit">Visit</a>, <a href="#support">Giving</a></h2>
+  <div class="col prose" id="mission">
+    <p>Wrenmoor teaches artists to keep a studio going for a lifetime: to make work most days, to talk about it plainly, and to find the people who will look at it hard. The presses, the kilns and the lectures are all there to serve that.</p>
+    <p>Groups stay small. No seminar takes more than twelve students, and nobody learns from one teacher alone: every student has an advisor in their own department and a second reader in another.</p>
+    <p>Part of the school belongs to the town. The galleries, the Thursday lectures and the library are open to anyone in Port Calder who walks in.</p>
+  </div>
+  <section id="history"><h2 class="ital">A Short History</h2>
+    <div class="col prose"><p>The school began as evening classes for sign painters and engravers, in two rented floors of a rope works that had just closed. These years changed what it could teach.</p></div>
+    <div class="leaders">
+      <details class="leader"><summary><span>1891</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>Evening classes in lettering, drawing and engraving begin on Larch Street.</p></div></details>
+      <details class="leader"><summary><span>1934</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>The school buys the whole rope works and opens its first gallery on the old spinning floor.</p></div></details>
+      <details class="leader"><summary><span>1962</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>The first MFA students arrive: eleven painters and three printmakers.</p></div></details>
+      <details class="leader"><summary><span>2024</span><i class="dots"></i><span class="v"></span></summary><div class="leader-body"><p>The foundry and the kiln yard reopen, and ceramics joins sculpture as one department.</p></div></details>
+    </div></section>
+  <section id="contact"><h2 class="ital">Write to Us</h2>
+    <address class="addr"><span class="red">Anything at All</span><br><a href="mailto:hello@wrenmoor.example">hello@wrenmoor.example</a><br>+1 555 0148<br><br><span class="red">Applying</span><br><a href="mailto:admissions@wrenmoor.example">admissions@wrenmoor.example</a><br><br><span class="red">The Ropewalk Building</span><br>1180 Larch Street, Port Calder</address></section>
+  <section id="support"><h2 class="ital">Giving</h2>
+    <div class="col prose"><p>Gifts pay for scholarships, for the Thursday speakers and for the slow upkeep of old presses and kilns. Tell us which of these your gift is for, and that is where it will go.</p></div>
+    <a class="big" href="#/newsletter">Get the Letter</a></section>
+  <section id="access"><h2 class="ital">Access</h2>
+    <div class="col prose"><p>The galleries, the atrium and Ropewalk Hall have step-free entrances from Larch Street, and large-print guides are kept at the front desk. Write to <a href="mailto:access@wrenmoor.example">access@wrenmoor.example</a> before you come and we will plan the visit with you.</p></div></section>
+</section>
+
+<!-- ============ The letter ============ -->
+<section data-view="newsletter" aria-labelledby="h-newsletter">
+  <h1 id="h-newsletter" class="title">The Ropewalk Letter</h1>
+  <div class="col prose">
+    <p>Every other Monday in term the school sends one short email. It has three parts, and you can leave out any of them:</p>
+    <ul class="stars">
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>what is on the walls of the two galleries, and when each show closes;</li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>who is speaking at the Thursday lectures;</li>
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>admissions dates, for anyone thinking of applying.</li>
+    </ul>
+  </div>
+  <h2 class="big">Get the Letter</h2>
+  <form class="form" data-form="newsletter" novalidate>
+    <div class="field"><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="n-email-err"><p class="err" id="n-email-err" aria-live="polite"></p></div>
+    <div class="field"><label for="n-name">First name (optional)</label><input id="n-name" name="name" type="text" autocomplete="given-name"></div>
+    <fieldset class="checks"><legend class="legend">Include</legend>
+      <label class="check"><input type="checkbox" name="galleries" checked>The galleries</label>
+      <label class="check"><input type="checkbox" name="lectures" checked>Thursday lectures</label>
+      <label class="check"><input type="checkbox" name="admissions">Admissions dates</label>
+    </fieldset>
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+  <div class="success" data-success="newsletter" tabindex="-1" hidden><p class="big">You are on the list.</p><p>The next letter goes to <span class="blue" data-echo="email"></span> on a Monday. <button type="button" class="link" data-again>Add another address</button></p></div>
+</section>
+
+<!-- ============ Not found ============ -->
+<section data-view="404" aria-labelledby="h-404">
+  <h1 id="h-404" class="title">Page Not Found</h1>
+  <p class="big">Nothing lives at this address any more.</p>
+  <p class="col center">Try the <a href="#/calendar">calendar</a>, the <a href="#/news">news</a> or the <a href="#/">front page</a>.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <a class="foot-mark" href="#/">Wrenmoor School of Art</a>
+  <address>1180 Larch Street<br>PO Box 4410<br>Port Calder</address>
+  <p>© 2026, <a href="#/calendar">Calendar</a>, <a href="#/visit">Visit</a>, <a href="#/newsletter">The Letter</a>, <a href="#contact">Write to Us</a>, <a href="#support">Giving</a>, <a href="#access">Access</a></p>
+</footer>
+<nav class="crumbs-foot is-empty" aria-label="Breadcrumb, bottom of page"><a class="crumb-mark" href="#/" aria-label="Front page"><img src="illustrations/mark.svg" width="22" height="22" alt=""></a><span data-crumbs-foot></span></nav>
+</div>
+
+<!-- ============ Notices: a column on wide screens, a sheet behind the badge on phones ============ -->
+<aside class="feed" id="feed" aria-label="Notices">
+  <div class="feed-head"><button type="button" data-feed-close>Close</button></div>
+  <a class="w w-cal" href="#/calendar"><h2 class="w-head">Calendar</h2><span class="sr-only">December 2026. Open the calendar.</span><span class="w-days" aria-hidden="true"><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="today">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></span></a>
+  <div class="w w-weather"><h2>Weather</h2><p><span>Light snow</span><span>31°</span></p></div>
+  <a class="w w-shape" href="#/calendar/open-studios"><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#i-drop"/></svg><span>Open Studios next weekend!</span></a>
+  <a class="w w-note" href="#/calendar/duarte"><span class="c">Thursday Lectures</span><span class="in">Ama Duarte: Notes on Clay</span><span>Ropewalk Hall</span><span>1180 Larch Street</span><span class="in blue">Thu, Dec 10, 6:30 – 7:30 PM</span></a>
+  <a class="w w-browser" href="#/people/ruth-okafor-sand"><span class="bar"><i></i><i></i><i></i><span>field-notes.example</span></span><img src="illustrations/field-notes.svg" width="480" height="270" alt="The front page of a teacher’s own website, with a round landscape drawing"></a>
+  <div class="w w-dark"><p>Studio keys, room bookings and the print shop rota are on the student portal.</p><a href="#/students">Sign In</a></div>
+  <div class="feed-actions"><button type="button" class="btn" data-feed-close>Close</button><a class="btn" href="#/calendar">View All</a></div>
+</aside>
+
+<div class="ticker" role="region" aria-label="Notices">
+  <div class="ticker-track">
+    <a href="#/calendar/duarte"><b>Thursday Lectures</b> Ama Duarte: Notes on Clay, Thu, Dec 10</a>
+    <a href="#/calendar/first-light"><b>Shows</b> First Light, until Dec 9</a>
+    <a href="#/calendar/open-studios"><b>Open Studios</b> Sat and Sun, Dec 12 – 13</a>
+  </div>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button type="button" class="m-close" data-menu-close>Close</button>
+  <div class="m-sec"><button type="button" class="m-head" id="search-btn" aria-expanded="false" aria-controls="search">Search</button>
+    <div class="m-search" id="search" hidden><label class="sr-only" for="q">Search this site</label><input id="q" type="search" autocomplete="off" placeholder="A name or a word"><ul class="results" id="results" aria-live="polite"></ul></div></div>
+  <div class="m-sec"><h2>Calendar</h2><p><a href="#/calendar">Month</a>, <a href="#/calendar/list">List</a></p></div>
+  <div class="m-sec"><h2>Study</h2><p><a href="#/program/painting-drawing">Painting &amp; Drawing MFA</a>, <a href="#/program/print-book-arts">Print &amp; Book Arts MFA</a>, <a href="#/program/photography-moving-image">Photography &amp; Moving Image MFA</a>, <a href="#/program/sculpture-ceramics">Sculpture &amp; Ceramics MFA</a>, <a href="#/apply">Applying</a>, <a href="#deadlines">Key Dates</a></p></div>
+  <div class="m-sec"><h2>Shows</h2><p><a href="#/exhibitions">Exhibitions</a>, <a href="#open-studios-visit">Open Studios</a></p></div>
+  <div class="m-sec"><h2>People</h2><p><a href="#/people">Teachers &amp; Staff</a>, <a href="#/students">Students</a></p></div>
+  <div class="m-sec"><h2>News</h2><p><a href="#/news">Everything</a>, <a href="#/news?cat=Prizes">Prizes</a>, <a href="#/news?cat=Vacancies">Vacancies</a></p></div>
+  <div class="m-sec"><h2>The School</h2><p><a href="#mission">What We Do</a>, <a href="#history">A Short History</a>, <a href="#contact">Write to Us</a>, <a href="#/visit">Visit</a>, <a href="#support">Giving</a>, <a href="#/newsletter">The Ropewalk Letter</a></p></div>
+</div>
+
+<div class="tint" hidden></div>
+<dialog class="ev-dialog" id="ev-dialog" aria-labelledby="ev-t">
+  <div class="ev-in">
+    <div class="ev-top"><span class="c" data-e="c"></span><button type="button" data-close-ev>Close</button></div>
+    <h2 id="ev-t" data-e="t" tabindex="-1" autofocus></h2>
+    <p data-e="s"></p>
+    <p class="host" data-e="h"></p>
+    <p class="blue" data-e="w"></p>
+    <p data-e="p"></p>
+    <p class="blue" data-e="a"></p>
+    <img data-e="img" src="illustrations/drawing.svg" width="560" height="420" alt="">
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* one() returns the first match (or null); all() returns an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* Until the first view has rendered, any error drops the js class so every view shows in order */
+  let started = false;
+  const bail = () => { if (!started) root.classList.remove("js"); };
+  window.addEventListener("error", bail);
+  try {
+
+  /* ---------- Sample data. TODAY pins the calendar to the sample events; use new Date() once the events are real ---------- */
+  const TODAY = new Date(2026, 11, 5);
+  const SITE = "Wrenmoor School of Art";
+  const IMAGES = {
+    atrium: ["illustrations/atrium.svg", 720, 480], gallery: ["illustrations/gallery.svg", 720, 480], sculpture: ["illustrations/sculpture-room.svg", 720, 480],
+    print: ["illustrations/print-shop.svg", 720, 540], vitrine: ["illustrations/vitrine.svg", 720, 900], drawing: ["illustrations/drawing.svg", 560, 420],
+    lecture: ["illustrations/lecture.svg", 720, 480], poster: ["illustrations/poster.svg", 480, 640],
+  };
+  const CAT_IMAGE = { Workshops: "drawing", "Thursday Lectures": "lecture", Shows: "gallery", "Wednesday Crits": "sculpture", "Open Studios": "atrium", Admissions: "atrium", Gatherings: "print" };
+  const DEPTS = { all: "Whole school", painting: "Painting & Drawing", print: "Print & Book Arts", image: "Photography & Moving Image", sculpture: "Sculpture & Ceramics", foundation: "Foundation Year" };
+  const PROGRAMS = {
+    "painting-drawing": { title: "Painting & Drawing MFA", dept: "painting", intro: "Painting & Drawing gives each student a studio with north light and the time to fill it. Work is made every day and talked about every Wednesday; drawing is taught alongside painting rather than before it, and the print shop is two floors down for anyone who wants it." },
+    "print-book-arts": { title: "Print & Book Arts MFA", dept: "print", intro: "Print & Book Arts is built around the presses: etching, relief, litho, letterpress and riso, with a bindery next door. Students learn to edition, bind and publish, and finish with a show and a book they have printed themselves." },
+    "photography-moving-image": { title: "Photography & Moving Image MFA", dept: "image", intro: "Photography & Moving Image treats the still and the moving picture as one practice. There is a darkroom, two edit suites and a small screening room, and each student is asked to make one long body of work rather than many short ones." },
+    "sculpture-ceramics": { title: "Sculpture & Ceramics MFA", dept: "sculpture", intro: "Sculpture & Ceramics works from the foundry, the kiln yard and four project rooms. Students learn metal, clay, wood and the digital router in their first term, then spend the rest of the degree finding out which of them their work needs." },
+  };
+  const POSTS = {
+    "building-notes": { img: "atrium", body: ["First Light closes on December 9, so there is a week left to see the first-year work before the walls are painted for the thesis shows. Loose Ends, the Foundation Year show, stays up in Gallery Two until the end of term.", "Open Studios is on December 12 and 13 from noon. The book fair takes over the atrium on the Saturday before, and the soup pot moves to the print shop on Tuesdays until the break."] },
+    "harvest-supper": { img: "print", body: ["Forty chairs, one table the length of the atrium and a menu cooked by the Foundation Year: the harvest supper filled the building on the Monday before the holiday.", "The bindery printed the menus, the foundry lent its trestles, and the washing-up rota was drawn by lot."] },
+    "winter-lectures": { img: "lecture", body: ["Six artists speak in Ropewalk Hall on Thursday evenings this winter, starting with Marta Lindgren on December 3 and Ama Duarte on December 10.", "Lectures begin at half past six, cost nothing and end with questions from the floor. Recordings stay on the school’s video page for a month."] },
+    "kiln-technician": { img: "sculpture", body: ["Sculpture & Ceramics is looking for a technician to look after the foundry, the two gas kilns and the wood kiln, and to teach students to use them safely.", "The post is four days a week from February. Send a letter and a short account of the kilns you have fired to the department office by January 15."] },
+    "harbor-mill": { img: "gallery", body: ["Seven painters from the class of 2027 have filled the old grain floor of the Harbor Mill with new work, on show until the middle of November.", "They hung it themselves over two weekends, with ladders borrowed from the mill’s volunteers."] },
+    residencies: { img: "vitrine", body: ["Two graduates from the class of 2026 have been given four-month residencies at studios along the northern coast.", "Each comes with a studio, a small grant and a show at the end of the stay."] },
+    "riso-room": { img: "print", body: ["The print shop has a new room on the lower floor for risograph printing, with two machines and nine drums of colour.", "Arlo Mendel runs a first-steps session every other Wednesday; the room is open to anyone who has taken it."] },
+    "new-faculty": { img: "atrium", body: ["Four artists join the faculty this autumn: Sun-Hee Park in Print & Book Arts, Kofi Mensah-Hale in Painting & Drawing, Yuki Tanabe in Photography & Moving Image and Mateo Quiroga in Sculpture & Ceramics.", "Each takes on a group of advisees now and a seminar in the spring."] },
+  };
+  const BIOS = {
+    "ruth-okafor-sand": ["Ruth Okafor-Sand paints rooms she has lived in, from memory and at full size, often keeping one canvas going for a year. She trained as a scene painter before coming to Wrenmoor as a student in 2003.", "She has led Painting & Drawing since 2019 and still teaches the first-term drawing seminar herself."],
+    "odile-marchetti": ["Odile Marchetti has been dean since 2022. She makes very large drawings in charcoal and egg tempera, and taught painting here for twelve years before taking the job.", "She keeps one seminar a year for herself, on the school’s own collection of prints."],
+    "tomasz-brenner": ["Tomasz Brenner prints books on the school’s oldest press and draws typefaces for small publishers. He has led Print & Book Arts since 2019.", "His course on making a book in a week has produced fourteen titles so far."],
+    "arlo-mendel": ["Arlo Mendel has run the print shop since 2008. He looks after the three presses, the litho stones and the riso room, and teaches anyone in the school who wants to use them."],
+  };
+  const SHOW_NOTES = {
+    "pressure-points": ["Four printmakers and book artists end their five terms with work from every press in the building: editions, artists’ books, a wallpaper and one scroll long enough to need its own table.", "Late opening on Thursday, May 6, with the gallery open until 9 PM.", "The artists take visitors round the show every Saturday at noon.", "With work by Nell Aubrey, Idris Coyle, Marisol Teague and Pieter Vanholt."],
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ymd = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const paras = (list) => list.map((t) => Object.assign(document.createElement("p"), { textContent: t }));
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const body = document.body;
+
+  /* ---------- Storage that survives a sandboxed frame ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: follows the system until the toggle is used ---------- */
+  const themeBtn = one("#theme-toggle");
+  const sysDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
+  }
+  const saved = store.get("wrenmoor-theme");
+  applyTheme(saved === "light" || saved === "dark" ? saved : sysDark.matches ? "dark" : "light");
+  themeBtn.addEventListener("click", () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; applyTheme(next); store.set("wrenmoor-theme", next); });
+  sysDark.addEventListener("change", (event) => { if (!store.get("wrenmoor-theme")) applyTheme(event.matches ? "dark" : "light"); });
+
+  /* ---------- Notices: a column on wide screens, a full sheet on phones; the red badge counts them ---------- */
+  const feed = one("#feed");
+  const badge = one(".badge");
+  const wide = matchMedia("(min-width: 1024px)");
+  const FEED_VIEWS = new Set(["home", "news", "post", "person"]);
+  let feedOpen = false;
+  badge.textContent = String(all(".w", feed).length);
+  function setFeed(open) {
+    feedOpen = open;
+    body.classList.toggle("feed-open", open && wide.matches);
+    feed.classList.toggle("is-sheet", open && !wide.matches);
+    badge.setAttribute("aria-expanded", String(open));
+    badge.setAttribute("aria-label", `${open ? "Hide" : "Show"} ${badge.textContent} notices`);
+  }
+  badge.addEventListener("click", () => { setFeed(!feedOpen); if (feedOpen && !wide.matches) one("[data-feed-close]", feed).focus(); });
+  all("[data-feed-close]").forEach((button) => button.addEventListener("click", () => { setFeed(false); if (!wide.matches) badge.focus(); }));
+  wide.addEventListener("change", () => setFeed(wide.matches && FEED_VIEWS.has(body.dataset.page)));
+  const track = one(".ticker-track");
+  track.append(...all("a", track).map((a) => { const copy = a.cloneNode(true); copy.setAttribute("aria-hidden", "true"); copy.tabIndex = -1; return copy; }));
+
+  /* ---------- Menu: the grey panel on the left; Esc and Close shut it; Tab stays inside ---------- */
+  const menu = one("#menu");
+  const menuBtn = one(".menu-btn");
+  let menuReturn = null;
+  function openMenu() {
+    menuReturn = document.activeElement;
+    menu.hidden = false;
+    body.classList.add("menu-open");
+    menuBtn.setAttribute("aria-expanded", "true");
+    one(".m-close", menu).focus();
+  }
+  function closeMenu(restore = true) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    body.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    if (restore && menuReturn) menuReturn.focus();
+  }
+  menuBtn.addEventListener("click", () => (menu.hidden ? openMenu() : closeMenu()));
+  one("[data-menu-close]").addEventListener("click", () => closeMenu());
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const stops = all("button, a, input", menu).filter((el) => !el.closest("[hidden]"));
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Search inside the menu: every link on the site, matched by its words ---------- */
+  const searchBtn = one("#search-btn");
+  const searchBox = one("#search");
+  const query = one("#q");
+  const results = one("#results");
+  let index = null;
+  searchBtn.addEventListener("click", () => {
+    const open = searchBox.hidden;
+    searchBox.hidden = !open;
+    searchBtn.setAttribute("aria-expanded", String(open));
+    if (open) query.focus();
+  });
+  query.addEventListener("input", () => {
+    index ??= [...new Map(all("main a[href], #menu .m-sec a[href]").map((a) => {
+      const text = a.textContent.replace(/\s+/g, " ").trim();
+      return [a.getAttribute("href") + text, { href: a.getAttribute("href"), text }];
+    })).values()].filter((item) => item.text.length > 2 && !item.href.startsWith("mailto:"));
+    const term = query.value.trim().toLowerCase();
+    const hits = term.length < 2 ? [] : index.filter((item) => item.text.toLowerCase().includes(term)).slice(0, 8);
+    results.replaceChildren(...hits.map((item) => {
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("a"), { href: item.href, textContent: item.text }));
+      return li;
+    }));
+    if (term.length >= 2 && !hits.length) results.replaceChildren(Object.assign(document.createElement("li"), { textContent: "Nothing found. Try another word." }));
+  });
+
+  /* ---------- Slideshows: Previous, n of N, Next; a click on the picture moves on ---------- */
+  all("[data-slides]").forEach((fig) => {
+    const imgs = all(".slide-track img", fig);
+    const count = one("[data-count]", fig);
+    const caption = one("[data-caption]", fig);
+    let at = 0;
+    const set = (n) => {
+      at = (n + imgs.length) % imgs.length;
+      imgs.forEach((img, i) => img.classList.toggle("on", i === at));
+      count.textContent = `${at + 1} of ${imgs.length}`;
+      if (caption) caption.textContent = imgs[at].dataset.cap || "";
+    };
+    one("[data-prev]", fig).addEventListener("click", () => set(at - 1));
+    one("[data-next]", fig).addEventListener("click", () => set(at + 1));
+    imgs.forEach((img) => img.addEventListener("click", () => set(at + 1)));
+    set(0);
+  });
+
+  /* ---------- Calendar: the list in the page is the data; the month grid is drawn from it ---------- */
+  const calList = one("#cal-list");
+  const grid = one("#cal-grid");
+  const monthLabel = one("#cal-month");
+  const modeBtn = one("#cal-mode");
+  const calEmpty = one("#cal-empty");
+  const fbar = one("#filterbar");
+  const fpanel = one("#fpanel");
+  const midScreen = matchMedia("(min-width: 768px)");
+  const EVENTS = all("li", calList).map((li) => ({
+    li, id: li.dataset.id, start: ymd(li.dataset.d), end: ymd(li.dataset.end || li.dataset.d), dept: li.dataset.dept, aud: li.dataset.aud, host: li.dataset.host || "",
+    c: one(".c", li).textContent, t: one(".t", li).textContent, s: one(".s", li)?.textContent || "", p: one(".p", li)?.textContent || "", w: one(".w", li).textContent,
+  }));
+  let month = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+  let listMode = false;
+  const filter = { facet: "", value: "" };
+  const cycle = new Map();
+  const passes = (e) => !filter.facet || e[filter.facet] === filter.value;
+  const facetName = (facet, value) => (facet === "dept" ? DEPTS[value] || value : value);
+  function renderCal() {
+    const y = month.getFullYear();
+    const m = month.getMonth();
+    const first = new Date(y, m, 1);
+    const last = new Date(y, m + 1, 0);
+    monthLabel.textContent = month.toLocaleString("en-US", { month: "short", year: "numeric" });
+    const useList = listMode || !midScreen.matches;
+    let any = false;
+    EVENTS.forEach((e) => { const on = e.start <= last && e.end >= first && passes(e); e.li.hidden = !on; any ||= on; });
+    calEmpty.hidden = any;
+    calList.hidden = !useList;
+    grid.hidden = useList;
+    modeBtn.textContent = listMode ? "Grid View" : "List View";
+    if (useList) return;
+    const shown = EVENTS.filter(passes);
+    const cells = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<div class="cal-dow" aria-hidden="true">${d}</div>`);
+    const weeks = Math.ceil((first.getDay() + last.getDate()) / 7);
+    for (let i = 0; i < weeks * 7; i += 1) {
+      const d = new Date(y, m, 1 - first.getDay() + i);
+      const key = iso(d);
+      const evs = shown.filter((e) => e.start <= d && e.end >= d).sort((a, b) => (a.end - a.start) - (b.end - b.start));
+      const k = (cycle.get(key) || 0) % (evs.length || 1);
+      const ev = evs[k];
+      const out = d.getMonth() !== m;
+      const cls = ["cal-day", out && "out", +d === +TODAY && "today"].filter(Boolean).join(" ");
+      const num = out ? `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })}` : d.getDate();
+      cells.push(`<div class="${cls}"><span class="n">${num}</span>${ev ? `<button type="button" class="ev${ev.c === "Term Dates" ? " acad" : ""}" data-ev="${ev.id}"><span class="c">${esc(ev.c)}</span><span class="t">${esc(ev.t)}</span></button>` : ""}${evs.length > 1 ? `<button type="button" class="more" data-day="${key}" aria-label="Event ${k + 1} of ${evs.length} on ${d.toDateString()}: show the next one">${k + 1} of ${evs.length}</button>` : ""}</div>`);
+    }
+    grid.innerHTML = cells.join("");
+  }
+  all("[data-cal]").forEach((button) => button.addEventListener("click", () => { month = new Date(month.getFullYear(), month.getMonth() + Number(button.dataset.cal), 1); renderCal(); }));
+  modeBtn.addEventListener("click", () => { listMode = !listMode; renderCal(); });
+  midScreen.addEventListener("change", renderCal);
+  grid.addEventListener("click", (event) => {
+    const ev = event.target.closest(".ev");
+    if (ev) { openEvent(ev.dataset.ev, ev); return; }
+    const more = event.target.closest(".more");
+    if (!more) return;
+    cycle.set(more.dataset.day, (cycle.get(more.dataset.day) || 0) + 1);
+    renderCal();
+    one(`.more[data-day="${more.dataset.day}"]`, grid)?.focus();
+  });
+
+  /* The black filter bar: one facet at a time, chosen from a panel above it */
+  function renderFilterBar() {
+    const active = one("[data-active]", fbar);
+    active.hidden = !filter.facet;
+    one("[data-active-label]", fbar).textContent = filter.facet ? facetName(filter.facet, filter.value) : "";
+  }
+  function closePanel() { fpanel.hidden = true; all("[data-facet]", fbar).forEach((b) => b.setAttribute("aria-expanded", "false")); }
+  function clearFilter() { filter.facet = ""; filter.value = ""; closePanel(); renderFilterBar(); renderCal(); }
+  fbar.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-clear")) { clearFilter(); return; }
+    const facet = button.dataset.facet;
+    if (!fpanel.hidden && fpanel.dataset.facet === facet) { closePanel(); return; }
+    const values = [...new Set(EVENTS.map((e) => e[facet]))].sort();
+    fpanel.dataset.facet = facet;
+    fpanel.innerHTML = `${esc(button.textContent)}: ` + values.map((v) => `<button type="button" data-v="${esc(v)}" aria-pressed="${filter.facet === facet && filter.value === v}">${esc(facetName(facet, v))}</button>`).join(" ");
+    closePanel();
+    fpanel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    one("button", fpanel).focus();
+  });
+  fpanel.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-v]");
+    if (!choice) return;
+    filter.facet = fpanel.dataset.facet;
+    filter.value = choice.dataset.v;
+    cycle.clear();
+    closePanel();
+    renderFilterBar();
+    renderCal();
+    one(`[data-facet="${filter.facet}"]`, fbar).focus();
+  });
+  one("[data-clear]", calEmpty).addEventListener("click", clearFilter);
+  document.addEventListener("click", (event) => { if (!fpanel.hidden && !event.target.closest("#fpanel, #filterbar")) closePanel(); });
+
+  /* The event card: white, while the page behind turns blue */
+  const dlg = one("#ev-dialog");
+  const tint = one(".tint");
+  let dlgReturn = null;
+  function openEvent(id, from) {
+    const e = EVENTS.find((x) => x.id === id);
+    if (!e) return false;
+    const set = (key, text) => { const el = one(`[data-e="${key}"]`, dlg); el.textContent = text; el.hidden = !text; };
+    set("c", e.c); set("t", e.t); set("s", e.s); set("h", e.host); set("w", e.w); set("p", e.p);
+    set("a", e.aud === "Public" ? "Free, open to all" : "For students and staff");
+    const img = one("[data-e='img']", dlg);
+    const pic = IMAGES[CAT_IMAGE[e.c]];
+    img.hidden = !pic;
+    if (pic) { [img.src, img.width, img.height] = pic; }
+    dlgReturn = from || document.activeElement;
+    tint.hidden = false;
+    if (!dlg.open) dlg.showModal();
+    return true;
+  }
+  dlg.addEventListener("close", () => { if (dlg.open) return; tint.hidden = true; if (dlgReturn && document.contains(dlgReturn)) dlgReturn.focus(); dlgReturn = null; });
+  dlg.addEventListener("click", (event) => { if (event.target === dlg) dlg.close(); });
+  one("[data-close-ev]").addEventListener("click", () => dlg.close());
+
+  /* ---------- Notice cards at the foot of the people pages, drawn from the next events ---------- */
+  const next = EVENTS.filter((e) => e.end >= TODAY && e.c !== "Term Dates").sort((a, b) => a.start - b.start).slice(0, 6);
+  all("[data-notices]").forEach((box) => {
+    box.innerHTML = next.map((e) => `<a class="nc" href="#/calendar/${e.id}"><span class="c">${esc(e.c)}</span><span class="nc-t">${esc(e.t)}</span><span>${esc(e.p)}</span><span class="blue">${esc(e.w)}</span><span class="blue">${e.aud === "Public" ? "Free, open to all" : "Students and staff"}</span><span class="nc-band" aria-hidden="true">${esc(e.t)}</span></a>`).join("");
+  });
+
+  /* ---------- News: sort, filter by category, Load More ---------- */
+  const newsList = one("#news-list");
+  const NEWS = all("li", newsList);
+  const news = { cat: "all", sort: "new", limit: 5 };
+  function renderNews() {
+    const list = NEWS.filter((li) => news.cat === "all" || li.dataset.cat === news.cat)
+      .sort((a, b) => (news.sort === "new" ? b.dataset.date.localeCompare(a.dataset.date) : a.dataset.date.localeCompare(b.dataset.date)));
+    newsList.replaceChildren(...list);
+    list.forEach((li, i) => { li.hidden = i >= news.limit; });
+    one("#news-more").hidden = list.length <= news.limit;
+    one("#news-empty").hidden = list.length > 0;
+    all("button[data-cat]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === news.cat)));
+    all("[data-news-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.newsSort === news.sort)));
+  }
+  all("button[data-cat]").forEach((b) => b.addEventListener("click", () => { news.cat = b.dataset.cat; news.limit = 5; renderNews(); }));
+  all("[data-news-sort]").forEach((b) => b.addEventListener("click", () => { news.sort = b.dataset.newsSort; renderNews(); }));
+  one("#news-more").addEventListener("click", () => { news.limit = Infinity; renderNews(); });
+
+  /* ---------- Exhibitions: past shows regrouped by year after each sort or filter ---------- */
+  const past = one("#past");
+  const PAST = all("li", past);
+  const shows = { disc: "all", sort: "new" };
+  function renderShows() {
+    const list = PAST.filter((li) => shows.disc === "all" || li.dataset.disc === shows.disc)
+      .sort((a, b) => (shows.sort === "new" ? b.dataset.start.localeCompare(a.dataset.start) : a.dataset.start.localeCompare(b.dataset.start)));
+    const groups = [];
+    list.forEach((li) => {
+      let group = groups[groups.length - 1];
+      if (!group || group.year !== li.dataset.year) { group = { year: li.dataset.year, items: [] }; groups.push(group); }
+      group.items.push(li);
+    });
+    past.replaceChildren(...groups.flatMap((g) => {
+      const h = Object.assign(document.createElement("h3"), { className: "year", textContent: g.year });
+      const ul = Object.assign(document.createElement("ul"), { className: "shows" });
+      ul.append(...g.items);
+      return [h, ul];
+    }));
+    one("#shows-empty").hidden = list.length > 0;
+    all("button[data-disc]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.disc === shows.disc)));
+    all("[data-show-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.showSort === shows.sort)));
+  }
+  all("button[data-disc]").forEach((b) => b.addEventListener("click", () => { shows.disc = b.dataset.disc; renderShows(); }));
+  all("[data-show-sort]").forEach((b) => b.addEventListener("click", () => { shows.sort = b.dataset.showSort; renderShows(); }));
+
+  /* ---------- Detail renderers: each returns false for an unknown slug, which shows the 404 view ---------- */
+  let dynTitle = "";
+  let dynCrumb = null; /* [label, route] of the detail shown, for the breadcrumb */
+  const SHOW_ITEMS = all("[data-view='exhibitions'] .shows li");
+  const showItem = (slug) => SHOW_ITEMS.find((li) => one("a", li)?.getAttribute("href") === `#/exhibitions/${slug}`);
+  function renderShow(slug) {
+    const li = showItem(slug);
+    if (!li) return false;
+    const [title, sub, when] = all("a span", li).map((s) => s.textContent);
+    one("[data-x-title]").textContent = SHOW_NOTES[slug] ? `${title}: ${sub}` : title;
+    one("[data-x-when]").textContent = when;
+    const notes = SHOW_NOTES[slug] || [sub, "Late opening on the first Thursday of the show, until 9 PM."];
+    one("[data-x-body]").replaceChildren(...paras([...notes, `${li.dataset.place}: open Wednesday to Sunday, noon to 6 PM. Entry is free.`]));
+    const pic = one("img", li);
+    const img = one("[data-x-img]");
+    const [src, w, h] = pic ? [pic.getAttribute("src"), pic.width, pic.height] : IMAGES.poster;
+    Object.assign(img, { src, width: w, height: h, alt: pic ? pic.alt : "The show poster: a black field with lettering made of white dots" });
+    dynTitle = title; dynCrumb = [title, `#/exhibitions/${slug}`];
+    return true;
+  }
+  function renderPost(slug) {
+    const li = NEWS.find((x) => one("a", x).getAttribute("href") === `#/news/${slug}`);
+    const post = POSTS[slug];
+    if (!li || !post) return false;
+    const title = one(".t", li).textContent;
+    one("[data-post-title]").textContent = title;
+    one("[data-post-date]").textContent = one(".d", li).textContent;
+    const cat = one("[data-post-cat]");
+    cat.textContent = li.dataset.cat;
+    cat.setAttribute("href", `#/news?cat=${encodeURIComponent(li.dataset.cat)}`);
+    const img = one("[data-post-img]");
+    [img.src, img.width, img.height] = IMAGES[post.img];
+    one("[data-post-body]").replaceChildren(...paras(post.body));
+    dynTitle = title;
+    return true;
+  }
+  function renderPerson(slug) {
+    const li = all("[data-view='people'] li[data-p]").find((x) => x.dataset.p === slug);
+    if (!li) return false;
+    const name = one("a", li).textContent;
+    const role = one("i", li).textContent;
+    const dept = one("h2", li.closest(".dept")).textContent;
+    one("#h-person").textContent = name;
+    one("[data-p-dept]").textContent = dept;
+    one("[data-p-role]").textContent = role;
+    const address = `${slug.replace(/-/g, ".")}@wrenmoor.example`;
+    const mail = one("[data-p-mail]");
+    mail.textContent = address;
+    mail.href = `mailto:${address}`;
+    const where = dept === "The Dean’s Office" || dept === "Workshops & Office" ? "across the school" : `in ${dept}`;
+    one("[data-p-bio]").replaceChildren(...paras(BIOS[slug] || [`${name}: ${role}, ${where}.`, "Studio visits and office hours are booked through the front desk; Wednesday crits are on the calendar."]));
+    dynTitle = name; dynCrumb = [name, `#/people/${slug}`];
+    return true;
+  }
+  const progView = one("[data-view='program']");
+  function renderProgram(slug) {
+    const p = PROGRAMS[slug];
+    if (!p) return false;
+    dynTitle = p.title; dynCrumb = [p.title, `#/program/${slug}`];
+    if (progView.dataset.slug === slug) return true;
+    progView.dataset.slug = slug;
+    one("#h-program").textContent = p.title;
+    one("[data-prog-intro]").textContent = p.intro;
+    const faculty = one(`[data-view='people'] .dept[data-dept="${p.dept}"]`);
+    one("[data-prog-faculty]").replaceChildren(...all(".label, .names", faculty).map((n) => n.cloneNode(true)));
+    const students = one(`[data-view='students'] .dept[data-dept="${p.dept}"]`);
+    one("[data-prog-students]").replaceChildren(...all(".label, .roster", students).map((n) => n.cloneNode(true)));
+    const picks = SHOW_ITEMS.filter((li) => li.dataset.disc === p.dept).slice(0, 2);
+    one("[data-prog-show]").replaceChildren(...picks.map((li) => { const copy = li.cloneNode(true); one("img", copy)?.remove(); return copy; }));
+    return true;
+  }
+
+  /* ---------- Router: #/view, #/view/slug, ?query; a plain #id shows the view that holds it ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const TITLES = { calendar: "Calendar", exhibitions: "Exhibitions", news: "News", people: "Teachers & Staff", students: "Students", apply: "Applying", visit: "Visit", about: "About", newsletter: "The Ropewalk Letter", "404": "Page Not Found" };
+  const CRUMBS = {
+    program: [["Study", "#/program"]], exhibitions: [["Exhibitions", "#/exhibitions"]], exhibition: [["Exhibitions", "#/exhibitions"]],
+    news: [["News", "#/news"]], post: [["News", "#/news"]], people: [["People", "#/people"], ["Teachers & Staff", "#/people"]],
+    person: [["People", "#/people"], ["Teachers & Staff", "#/people"]], students: [["People", "#/people"], ["Students", "#/students"]],
+    apply: [["Study", "#/apply"], ["Applying", "#/apply"]], visit: [["About", "#/about"], ["Visit", "#/visit"]], about: [["About", "#/about"]],
+    newsletter: [["About", "#/about"], ["The Ropewalk Letter", "#/newsletter"]],
+  };
+  const CHILD = { news: "post", exhibitions: "exhibition", people: "person" };
+  let current = null;
+  function parse(hash) {
+    const params = new URLSearchParams();
+    if (!hash || hash === "#" || hash === "#/") return { view: "home", slug: "", params };
+    if (!hash.startsWith("#/")) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return { view: "404", slug: "", params };
+      const host = target.closest("[data-view]");
+      return host ? { view: host.dataset.view, slug: host.dataset.slug || "", params, target } : null;
+    }
+    const [path, search = ""] = hash.slice(2).split("?");
+    const [view = "", slug = ""] = path.split("/").map(decodeURIComponent);
+    const child = CHILD[view];
+    return { view: slug && child ? child : view || "home", slug, params: new URLSearchParams(search) };
+  }
+  function renderCrumbs(name) {
+    const items = [...(CRUMBS[name] || [])];
+    if (dynCrumb) items.push(dynCrumb);
+    const trail = () => items.flatMap(([label, href]) => [" / ", Object.assign(document.createElement("a"), { href, textContent: label })]);
+    one("[data-crumbs]").replaceChildren(...trail());
+    one("[data-crumbs-foot]").replaceChildren(...trail());
+    all(".crumbs, .crumbs-foot").forEach((nav) => nav.classList.toggle("is-empty", !items.length));
+  }
+  function show(route, { scroll = true } = {}) {
+    dynTitle = ""; dynCrumb = null;
+    let name = views.has(route.view) ? route.view : "404";
+    if (name === "post" && !renderPost(route.slug)) name = "404";
+    if (name === "person" && !renderPerson(route.slug)) name = "404";
+    if (name === "exhibition" && !renderShow(route.slug)) name = "404";
+    if (name === "program" && !renderProgram(route.slug || "painting-drawing")) name = "404";
+    const same = current === views.get(name);
+    closeMenu(false);
+    if (dlg.open) dlg.close();
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    body.dataset.page = name;
+    views.get("news").inert = name === "post"; /* the list stays visible, dimmed, behind the sheet */
+    const title = dynTitle || TITLES[name];
+    document.title = name === "home" ? SITE : `${title} | ${SITE}`;
+    renderCrumbs(name);
+    setFeed(wide.matches && FEED_VIEWS.has(name));
+    fbar.hidden = name !== "calendar";
+    closePanel();
+    if (name === "news") { const cat = route.params.get("cat"); news.cat = cat && NEWS.some((li) => li.dataset.cat === cat) ? cat : "all"; news.limit = 5; renderNews(); }
+    if (name === "calendar") {
+      if (route.slug === "list") listMode = true;
+      const e = EVENTS.find((x) => x.id === route.slug);
+      if (e) month = new Date(e.start.getFullYear(), e.start.getMonth(), 1);
+      renderCal();
+      if (e) openEvent(e.id);
+    }
+    if (route.target) requestAnimationFrame(() => route.target.scrollIntoView({ behavior: same && !still.matches ? "smooth" : "auto" }));
+    else if (scroll && !(same && name === "calendar")) window.scrollTo(0, 0);
+  }
+  function go(hash) {
+    const route = parse(hash);
+    if (!route) return;
+    if (route.target && current === views.get(route.view)) route.target.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+    else show(route);
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: the view changes without the address */ }
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
+    const href = link.getAttribute("href");
+    if (href === "#main") return;
+    event.preventDefault();
+    go(href);
+  });
+  /* A click on the dimmed list beside the sheet closes the article */
+  views.get("post").addEventListener("click", (event) => { if (event.target === views.get("post")) go("#/news"); });
+  window.addEventListener("hashchange", () => { const route = parse(location.hash); if (route) show(route); });
+  window.addEventListener("popstate", () => { const route = parse(location.hash); if (route) show(route, { scroll: false }); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!menu.hidden) closeMenu();
+    else if (!fpanel.hidden) { closePanel(); one(`[data-facet="${fpanel.dataset.facet}"]`, fbar).focus(); }
+    else if (feed.classList.contains("is-sheet")) { setFeed(false); badge.focus(); }
+  });
+
+  /* ---------- Forms: checked on blur and on the button's click (sandboxed frames never fire submit) ---------- */
+  const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please check this address.", tooShort: "A little more, please." };
+  function checkField(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (!error) return true;
+    const value = field.value.trim();
+    const tooShort = field.minLength > 0 && value.length > 0 && value.length < field.minLength;
+    const problem = tooShort ? "tooShort" : Object.keys(messages).find((key) => field.validity[key]);
+    error.textContent = problem ? field.dataset[problem] || messages[problem] : "";
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form);
+    fields.forEach((field) => {
+      field.addEventListener(field.tagName === "SELECT" ? "change" : "blur", () => checkField(field));
+      field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+    });
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const button = one("[type=submit]", form);
+    const label = button.textContent;
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const valid = fields.map(checkField).every(Boolean);
+      if (!valid) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => { el.textContent = form.elements[el.dataset.echo]?.value.trim() || "you"; });
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        button.disabled = false;
+        button.textContent = label;
+      }, 600);
+    });
+    one("[data-again]", success).addEventListener("click", () => {
+      form.reset();
+      fields.forEach((field) => { field.removeAttribute("aria-invalid"); document.getElementById(field.getAttribute("aria-describedby")).textContent = ""; });
+      success.hidden = true;
+      form.hidden = false;
+      one("input, select, textarea", form).focus();
+    });
+  });
+
+  /* ---------- Start ---------- */
+  renderNews();
+  renderShows();
+  show(parse(location.hash) || parse("#/"), { scroll: false });
+  started = true;
+  window.removeEventListener("error", bail);
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows in order */
+    root.classList.remove("js");
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

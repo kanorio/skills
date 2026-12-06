@@ -16,14 +16,14 @@ Motion in this style feels like paper being slapped onto a board: letters drop i
 
 | Element | Effect | Trigger |
 |---|---|---|
-| Shout letters (`.ch`) | drop 0.3em from above with four times their resting tilt, staggered 14ms per letter | each time a view is shown |
+| Shout letters (`.ch`) | drop 0.3em from above with four times their resting tilt, staggered 14ms per letter | the first time a headline is shown (a later re-fit after a resize does not replay it) |
 | `.reveal` cards and split rows | land from 26px below with a 2.5 degree twist | entering the viewport, once |
 | Buttons | the yellow block tilts 1.6 degrees and grows 5%; press shrinks it | hover, active |
 | Product art in a tile | tilts 4 degrees and grows 6% | tile hover |
 | Nav links | a 3px underline grows from the left | hover, current page |
 | Basket count | pops to 1.4 times with a small tilt | an item is added |
 | Toast | rises 24px and fades in, leaves after 3.6 seconds | an item is added |
-| Rows | plus rotates into a cross | open |
+| Rows | the chevron flips | open |
 | Menu sheet | drops 16px and fades in | open |
 | Rail | smooth scroll by 80% of its width | arrow buttons |
 

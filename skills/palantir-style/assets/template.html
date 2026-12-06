@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tessellar · Operating software for the physical economy</title>
+<meta name="description" content="Tessellar builds operating software for ports, power grids, hospitals and water utilities: one live model of the operation, decisions written back, agents that draft the routine work.">
+<meta property="og:title" content="Tessellar · Operating software for the physical economy">
+<meta property="og:description" content="One live model of the operation for ports, grids, hospitals and water utilities.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url("fonts/martian-mono-latin-wdth-wght.woff2") format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+:root{color-scheme:light dark;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+--bg:oklch(100% 0 0);--band:oklch(95.2% 0 0);--bar:oklch(88.5% 0 0);--text:oklch(24.6% 0.007 248);--muted:oklch(48% 0 0);--faint:oklch(76% 0 0);--line:oklch(89% 0 0);--accent:oklch(24.6% 0.007 248);--accent-text:oklch(100% 0 0);
+--ink:oklch(24.6% 0.007 248);--ink-2:oklch(30.5% 0.008 256);--ink-text:oklch(97% 0 0);--ink-muted:oklch(72% 0 0);--ink-line:oklch(38% 0.01 261);--signal:oklch(50% 0.2 290);--danger:oklch(52% 0.19 27);
+--gut:clamp(1rem,2.1vw,1.875rem);--sec:clamp(4rem,2.8rem + 3.4vw,6.25rem);
+--t-page:clamp(3rem,1.5rem + 5.2vw,6.25rem);--t-sec:clamp(2.25rem,1.5rem + 2vw,3.125rem);--t-sub:clamp(1.5rem,1.1rem + 1.1vw,2.125rem);--t-mid:clamp(1.25rem,1.05rem + .6vw,1.625rem);--t-index:clamp(3rem,1.2rem + 4.4vw,5rem);
+--fast:140ms;--base:280ms;--slow:700ms;--ease:cubic-bezier(.2,.7,.1,1)}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark;--bg:oklch(22% 0.007 250);--band:oklch(27% 0.008 256);--bar:oklch(36% 0.009 260);--text:oklch(96% 0 0);--muted:oklch(74% 0 0);--faint:oklch(44% 0.006 258);--line:oklch(35% 0.01 260);--accent:oklch(96% 0 0);--accent-text:oklch(22% 0.007 250);--ink:oklch(16.5% 0.006 258);--ink-2:oklch(27% 0.008 256);--ink-line:oklch(32% 0.01 261);--signal:oklch(72% 0.14 290);--danger:oklch(72% 0.15 27)}
+.ink{--bg:var(--ink);--band:var(--ink-2);--bar:var(--ink-2);--text:var(--ink-text);--muted:var(--ink-muted);--faint:oklch(46% 0.006 258);--line:var(--ink-line);--accent:var(--ink-text);--accent-text:var(--ink);--signal:oklch(72% 0.14 290);background:var(--bg);color:var(--text)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--gut);top:-4rem;z-index:80;background:var(--accent);color:var(--accent-text);padding:.75rem 1rem}
+.skip:focus{top:.5rem}
+.wrap{width:100%;max-width:100rem;margin-inline:auto;padding-inline:var(--gut)}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.12em;flex:none}
+.cap{font:500 .625rem/1.5 var(--mono);font-stretch:100%;text-transform:uppercase;letter-spacing:.04em}
+.t-page{font-size:var(--t-page);line-height:1.08;letter-spacing:-.02em}
+.t-sec{font-size:var(--t-sec);line-height:1.04;letter-spacing:-.02em}
+.t-sub{font-size:var(--t-sub);line-height:1.18;letter-spacing:-.01em}
+.t-mid{font-size:var(--t-mid);line-height:1.25;letter-spacing:-.01em}
+.lead{font-size:1.125rem;line-height:1.4}
+.muted{color:var(--muted)}
+.sec{padding-block:var(--sec)}
+.band{background:var(--band)}
+.center{text-align:center}
+.num{display:block;color:var(--muted);margin-bottom:.75rem}
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.5rem;padding:0 1.5rem;border:1px solid currentColor;background:var(--bg);color:var(--text);transition:background var(--fast),color var(--fast)}
+.btn:hover{background:var(--text);color:var(--bg)}
+.btn.fill{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.btn.fill:hover{background:var(--bg);color:var(--text)}
+.btn.lg{min-height:3.25rem;min-width:13rem}
+.sq{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid currentColor;background:var(--bg);color:var(--text);transition:background var(--fast),color var(--fast)}
+.sq:hover{background:var(--text);color:var(--bg)}
+.sq .i{width:1.125rem;height:1.125rem}
+.tag{display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem;padding:.375rem 1.125rem;border:1px solid currentColor;border-radius:4px;font-size:.75rem;text-transform:uppercase;transition:background var(--fast),color var(--fast)}
+.tag:hover{background:var(--text);color:var(--bg)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:0 1.25rem;border:1px solid var(--faint);border-radius:60px;font-size:.875rem;white-space:nowrap;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+.chip:hover{border-color:var(--text)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;border-bottom:1px solid currentColor;font-size:.875rem}
+.ln .i{transition:transform var(--base) var(--ease)}
+.ln:hover .i,.bar:hover .i,.c2:hover .circ .i{transform:translateX(.3rem)}
+.more{display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;font-size:.8125rem;color:var(--muted)}
+.more::before{content:"\21B3"}
+.more:hover{color:var(--text)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-block:1.25rem;border-block:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;min-height:11.75rem;padding:.75rem 1rem;border-radius:4px;background:var(--bar);color:var(--text);font-size:clamp(1.75rem,1rem + 2vw,2.5rem);line-height:1.2;letter-spacing:-.02em}
+.bar.dark{background:var(--ink);color:var(--ink-text)}
+.ink .bar.dark,[data-theme=dark] .bar.dark{background:oklch(10% 0.005 258)}
+.bar .i{width:1.6rem;height:1.6rem;margin-top:.55rem;stroke-width:1.25;transition:transform var(--base) var(--ease)}
+/* header */
+.mast{position:relative;z-index:30}
+.strip{display:flex;align-items:center;gap:1rem;min-height:2.5rem;padding-left:var(--gut);font-size:.8125rem}
+.strip p{flex:1}
+.strip a{text-decoration:underline;text-underline-offset:2px}
+.strip .x{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+.top{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.25rem 1rem;padding:1rem var(--gut) 0}
+.brand{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;font-size:1.0625rem;letter-spacing:-.02em}
+.brand .mark{width:1.125rem;height:1.125rem}
+.crumb{font-size:.875rem;color:var(--muted)}
+.crumb:not(:empty)::before{content:"/ "}
+.acts{display:flex;align-items:center}
+.acts .get{min-width:12.8rem;margin-right:1.5rem}
+.acts .sq+.sq,#theme-toggle{margin-left:-1px}
+.subnav{grid-column:1/-1;display:flex;gap:1.5rem;font-size:.75rem;color:var(--muted);overflow-x:auto;scrollbar-width:none}
+.subnav a{display:inline-flex;align-items:center;min-height:2.25rem;white-space:nowrap}
+.subnav a:hover,.subnav a[aria-current]{color:var(--text)}
+html.over .mast{position:absolute;inset:0 0 auto}
+html.over .top{--bg:transparent;--text:oklch(97% 0 0);--muted:oklch(80% 0 0);color:var(--text)}
+html.over .top .get{background:oklch(97% 0 0);color:var(--ink);border-color:oklch(97% 0 0)}
+/* menu and search */
+dialog.sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto}
+dialog.sheet::backdrop{background:oklch(0% 0 0/.4)}
+dialog.sheet[open]{animation:show var(--base) var(--ease) both}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.sheet-acts{display:flex;align-items:center}
+.sheet-acts .get{min-width:12.8rem;margin-right:1.5rem}
+.sheet-acts .sq+.sq{margin-left:-1px}
+.mgrid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:2rem;padding-block:1.5rem 4rem}
+.mcol{border-top:1px solid var(--line);padding-top:.75rem}
+.mh{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);margin-bottom:1.5rem}
+.mnav a{display:block;padding-block:.3rem;font-size:clamp(1.625rem,1rem + 1.4vw,2.125rem);line-height:1.2;letter-spacing:-.01em}
+.mnav .sub a{padding-left:.25rem}
+.mnav a:hover{color:var(--muted)}
+.mnews{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.mnews a{display:grid;gap:.6rem;font-size:.875rem}
+.mquick{display:grid;gap:.4rem;font-size:.875rem;margin-top:1rem}
+.sfield{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--text);margin-top:2rem}
+.sfield input{flex:1;min-width:0;background:none;border:0;padding:.75rem 0;font-size:var(--t-sub);outline:none}
+.sres{margin-block:1.5rem 4rem}
+.sres a{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:3.25rem;border-bottom:1px solid var(--line);font-size:1.125rem}
+.sres a:hover{color:var(--muted)}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(40rem,100svh);display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(oklch(0% 0 0/.35),transparent 30%,transparent 55%,oklch(0% 0 0/.6))}
+.hero-in{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding-bottom:var(--gut)}
+.word{font-size:clamp(3.25rem,.5rem + 14.5vw,13rem);font-weight:500;line-height:.8;letter-spacing:-.05em;margin-bottom:-.1em}
+.capstack{display:grid;gap:.75rem;width:13rem;flex:none}
+.capstack li{border-left:1px solid currentColor;padding-left:.6rem}
+/* featured panel */
+.feat{padding-block:4.5rem 3.5rem}
+.ftabs{display:flex;align-items:center;gap:.25rem;margin-bottom:1.25rem}
+.ftabs [role=tablist]{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;flex:1}
+.ftabs [role=tab]{min-height:2.75rem;padding:0 .75rem;font-size:1.125rem;color:var(--muted);border-radius:2px;white-space:nowrap}
+.ftabs [role=tab]:hover{color:var(--text)}
+.ftabs [aria-selected=true]{background:var(--bg);color:var(--text)}
+.panel{--pad:clamp(1.25rem,2vw,1.75rem);position:relative;overflow:hidden;border-radius:2px;background:var(--ink-2);padding:var(--pad) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.5rem 2rem}
+.panel.swap>*{animation:show var(--base) var(--ease) both}
+.plabel{font-size:1rem;text-transform:uppercase}
+.ptitle{font-size:var(--t-sub);line-height:1.12;letter-spacing:-.05em;max-width:20ch;margin-top:.5rem}
+.ptitle a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.art{grid-row:span 2;display:grid;gap:1.25rem;align-content:center;color:var(--text)}
+.dr{display:grid;grid-template-columns:7.5rem minmax(0,1fr);align-items:end}
+.dr .lbl{font-size:.875rem;border-bottom:1px solid currentColor;padding-bottom:.3rem;margin-bottom:1.1rem}
+.d{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.trio{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:end;gap:1rem;text-align:center;font-size:.875rem}
+.trio .d{margin-bottom:.75rem}
+.legend{display:grid;grid-template-columns:8rem minmax(0,1fr);align-items:center;gap:1rem}
+.legend ul{display:grid;gap:2.5rem;font-size:.875rem}
+.legend li{border-bottom:1px solid currentColor;padding-bottom:.3rem}
+.sw{grid-column:1/-1;grid-row:auto;display:grid;gap:1.5rem;align-self:end}
+.sw p{font-size:clamp(2rem,.5rem + 4.2vw,4rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.sw .sig{color:var(--signal)}
+.pb{position:relative;height:2rem;border-radius:2rem;background:oklch(100% 0 0/.14);display:grid;place-items:center;overflow:hidden}
+.pb i{position:absolute;left:0;top:0;bottom:0;border-radius:2rem;background:linear-gradient(90deg,oklch(100% 0 0/.05),oklch(100% 0 0/.55))}
+.pb.sig i{background:linear-gradient(90deg,oklch(72% 0.14 290/.4),oklch(72% 0.14 290))}
+.pb span{position:relative;font:500 .75rem/1 var(--mono);text-transform:uppercase}
+.parrows{grid-column:1/-1;display:flex;justify-content:space-between}
+.parrows .sq{border:0;width:3.125rem;height:2.75rem;background:oklch(100% 0 0/.12);color:var(--text)}
+.parrows .sq:hover{background:oklch(100% 0 0/.25)}
+.capstrip{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:1.5rem;border-top:1px solid var(--line);margin-inline:calc(var(--pad)*-1);padding:1rem var(--pad) 0}
+.capstrip li{font-weight:700;font-stretch:112.5%;letter-spacing:.12em;font-size:.5625rem}
+.capstrip span{display:inline-block;vertical-align:top}
+.giant{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.06em;white-space:nowrap;font-size:clamp(4.5rem,1rem + 13.5vw,13.5rem);font-weight:560;line-height:.8;letter-spacing:-.045em;margin:0 calc(var(--pad)*-1) -.13em}
+.giant .i{width:.5em;height:.5em;stroke-width:1;flex:none}
+/* statement, index, duo, quotes */
+.say{max-width:52rem;margin-inline:auto;text-align:center;font-size:var(--t-sec);line-height:1.12;letter-spacing:-.02em}
+.js .say .w{color:var(--faint);transition:color var(--slow) var(--ease)}
+.js .say .w.on{color:var(--text)}
+.index h2{font-size:1.25rem;letter-spacing:-.02em;padding-bottom:.75rem}
+.index a{display:grid;grid-template-columns:1fr auto;column-gap:1rem;border-top:1px solid var(--line);padding:.5rem 0 2rem}
+.ixn{font-size:var(--t-index);font-weight:300;line-height:1.1;letter-spacing:-.025em;transition:transform var(--base) var(--ease)}
+.ixd{grid-column:1;font-size:1.125rem}
+.ixo{grid-column:2;grid-row:1;color:var(--muted);padding-top:.5rem}
+.index a:hover .ixn{transform:translateX(.6rem)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-block:3rem}
+.duo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.wcard{display:grid;place-content:center;justify-items:center;gap:1.25rem;padding:2rem;background:var(--bg);border-radius:2px;text-align:center}
+.wcard p{max-width:26rem}
+.qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-top:1px solid var(--line);padding-top:1.5rem;margin-bottom:3.5rem}
+.arrows{display:flex;gap:.5rem}
+.arrows .sq{border-radius:50%;border-color:var(--faint)}
+.qrow{display:grid;grid-auto-flow:column;grid-auto-columns:18.5rem;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.q{scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:16rem;padding:1.25rem;background:var(--band);font-size:.875rem;clip-path:polygon(0 0,calc(100% - 2rem) 0,100% 2rem,100% 100%,0 100%)}
+.q-org{font-size:1rem;text-transform:uppercase;letter-spacing:.03em;max-width:14rem}
+.q footer{margin-top:1rem;color:var(--muted)}
+.q footer b{display:block;font-weight:400;color:var(--text)}
+.qrow.wide{grid-auto-columns:min(28rem,86vw)}
+.qrow.wide .q{min-height:19rem;font-size:1.0625rem;line-height:1.45}
+.qrow.wide .q-org{max-width:none;padding-bottom:.75rem;border-bottom:1px solid currentColor}
+.qrow.wide .q footer{font-size:.875rem}
+/* page heads, media, rows */
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27.5rem);gap:1rem 2rem;align-items:start;padding-block:clamp(2rem,3vw,3rem) clamp(2.5rem,4vw,4rem)}
+.phead .lead{padding-top:.6em}
+.media{position:relative;margin-bottom:var(--sec)}
+.media img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.media figcaption{display:flex;align-items:center;gap:.75rem;margin-top:.75rem;color:var(--muted)}
+.overword{position:absolute;inset:0;display:grid;place-content:center;color:oklch(97% 0 0);font-size:clamp(2.5rem,1rem + 5vw,6rem);line-height:.95;letter-spacing:-.04em;text-align:center;pointer-events:none}
+.rows li{border-top:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem) 12.8rem;gap:1rem 2.5rem;align-items:center;min-height:7.25rem;padding-block:1.25rem}
+.rows h2{font-size:var(--t-sub);line-height:1.18}
+.rows p{font-size:.875rem}
+.rows .ln{color:var(--muted);border-color:var(--muted)}
+.rows a:hover .ln{color:var(--text);border-color:var(--text)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;border-top:1px solid var(--line);padding-block:2rem 4.5rem}
+.pair>h2,.pair>h3{font-size:var(--t-mid);line-height:1.25;max-width:24ch}
+.body{display:grid;gap:1rem;max-width:30rem;align-content:start}
+.body .small{font-size:.875rem;color:var(--muted)}
+.body .ln{margin-top:1rem}
+.bul{display:grid;gap:.5rem;font-size:.875rem}
+.bul li::before{content:"\21B3  ";white-space:pre}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 1.25rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{display:grid;align-content:start;gap:.6rem}
+.card>.cap{color:var(--muted)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card h3{font-size:.9375rem;line-height:1.35}
+.card>p{font-size:.8125rem;color:var(--muted)}
+.card:hover h3{text-decoration:underline;text-underline-offset:.2em}
+.poster{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:.75rem;background:var(--pc);color:var(--pt)}
+.pm{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid;padding-bottom:.35rem;font:500 .5rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.pm span{white-space:nowrap}
+.pt{max-width:10ch;font-size:clamp(1.05rem,.6rem + 1vw,1.5rem);line-height:1.05;letter-spacing:-.03em}
+.pt span{background:linear-gradient(var(--pc),var(--pc)) 0 .2em/100% calc(100% - .2em) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.poster::after{content:"";position:absolute;z-index:-1;right:-8%;bottom:-24%;width:62%;aspect-ratio:1;border-radius:50%;opacity:.6;background:radial-gradient(circle,currentColor 1.1px,transparent 1.7px) 0 0/9px 9px}
+.poster[data-m=ring]::after{background:repeating-radial-gradient(circle,transparent 0 9px,currentColor 9.5px 10.5px)}
+.poster[data-m=bars]::after{border-radius:0;right:6%;bottom:12%;width:44%;aspect-ratio:1.4;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 9px)}
+.poster.big{aspect-ratio:16/10}
+.poster.big .pt,.poster.wide .pt{font-size:clamp(1.75rem,1rem + 2vw,3rem)}
+.poster.wide{aspect-ratio:21/9;margin-bottom:3rem}
+/* light product screens inside a dark page */
+.paper{--bg:oklch(100% 0 0);--band:oklch(95.2% 0 0);--text:oklch(24.6% 0.007 248);--muted:oklch(48% 0 0);--faint:oklch(76% 0 0);--line:oklch(89% 0 0);--accent:oklch(24.6% 0.007 248);--accent-text:oklch(100% 0 0);--signal:oklch(50% 0.2 290);background:var(--band);color:var(--text)}
+[data-theme=dark] .paper{--bg:oklch(22% 0.007 250);--band:oklch(27% 0.008 256);--text:oklch(96% 0 0);--muted:oklch(74% 0 0);--faint:oklch(44% 0.006 258);--line:oklch(35% 0.01 260);--accent:oklch(96% 0 0);--accent-text:oklch(22% 0.007 250);--signal:oklch(72% 0.14 290)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem 4rem;padding-block:calc(var(--sec)*1.5)}
+.shots>div:first-child{display:grid;gap:1rem;align-content:start;align-self:start;position:sticky;top:2rem}
+.shots ul{display:grid;gap:9rem}
+.shot{display:grid;gap:1rem}
+.shot>p{font-size:.9375rem;max-width:34rem}
+.seg{justify-self:start;display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:60px;background:var(--bg)}
+.seg button{min-height:2.75rem;padding:0 1.25rem;border-radius:60px;font-size:.875rem;color:var(--muted);transition:background var(--fast),color var(--fast)}
+.seg button:hover{color:var(--text)}
+.seg [aria-selected=true],.seg [aria-selected=true]:hover{background:var(--text);color:var(--bg)}
+.screen{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:.8125rem}
+.s-bar{display:flex;gap:.6rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--line);color:var(--muted)}
+.s-bar i{width:.5rem;height:.5rem;border-radius:2px;background:var(--signal)}
+.s-bar .s-t{margin-left:auto;font-family:var(--mono)}
+.s-body{padding:1.25rem;min-height:24rem}
+.s-row{display:grid;grid-template-columns:3.5rem minmax(0,1fr) minmax(0,1fr) 5.5rem;gap:.75rem;align-items:center;padding:.9rem .5rem;border-bottom:1px solid var(--line)}
+.s-row.h{color:var(--muted);font:500 .625rem/1.4 var(--mono);text-transform:uppercase}
+.s-row.on{background:var(--band)}
+.s-tag{justify-self:start;padding:.05rem .4rem;border:1px solid var(--line);border-radius:3px}
+.s-tag.is-draft{border-color:var(--signal);color:var(--signal)}
+.s-bars{position:relative;display:flex;align-items:flex-end;gap:4px;height:21rem;border-bottom:1px solid var(--line)}
+.s-bars i{flex:1;background:var(--faint)}
+.s-bars i.hi{background:var(--text)}
+.s-bars::after{content:"";position:absolute;left:0;right:0;bottom:80%;border-top:1px dashed var(--signal)}
+.s-rec{display:grid;grid-template-columns:10rem 1fr;gap:1.25rem 1.5rem;padding-top:.5rem}
+.s-rec dt{color:var(--muted)}
+.s-scrub{height:3px;background:var(--line)}
+.s-scrub i{display:block;height:100%;background:var(--text)}
+.s-play{position:absolute;right:.75rem;bottom:1rem;width:2.25rem;height:2.25rem;border-radius:50%;background:oklch(0% 0 0/.6)}
+.s-play::after{content:"";position:absolute;left:.85rem;top:.65rem;border-left:.75rem solid #fff;border-block:.475rem solid transparent}
+.globe{margin-top:3rem}
+.globe img{width:100%}
+[data-theme=dark] .globe img{filter:invert(1)}
+/* product console */
+.console{--c-line:oklch(34% 0.01 260);overflow:hidden;border:1px solid var(--c-line);border-radius:6px;background:oklch(18% 0.008 260);color:oklch(88% 0 0);font-size:.75rem;box-shadow:0 40px 90px -40px oklch(0% 0 0/.8)}
+.c-bar{display:flex;align-items:center;gap:1rem;padding:.55rem .8rem;border-bottom:1px solid var(--c-line)}
+.c-bar i{width:.6rem;height:.6rem;background:var(--signal);border-radius:2px}
+.c-tabs{margin-left:auto;display:flex;gap:.25rem}
+.c-tabs b{font-weight:400;padding:.15rem .5rem;border:1px solid var(--c-line);border-radius:3px}
+.c-tabs b:first-child{background:oklch(30% 0.01 260)}
+.c-body{display:grid;grid-template-columns:9rem minmax(0,1fr) 13rem;min-height:21rem}
+.c-side{border-right:1px solid var(--c-line);padding:.75rem;display:grid;align-content:start;gap:.15rem}
+.c-side li{padding:.3rem .45rem;border-radius:3px;color:oklch(70% 0 0)}
+.c-side .on{background:oklch(30% 0.01 260);color:oklch(95% 0 0)}
+.c-side em{font-style:normal;color:var(--signal);float:right}
+.c-map{position:relative;background:oklch(15% 0.008 260)}
+.c-map svg{width:100%;height:100%;fill:none;stroke:oklch(42% 0.01 260)}
+.c-pop{position:absolute;left:52%;top:20%;width:11rem;padding:.6rem;display:grid;gap:.35rem;background:oklch(23% 0.01 260);border:1px solid var(--c-line);border-radius:4px}
+.c-pop .go{justify-self:start;padding:.2rem .5rem;border-radius:3px;background:var(--signal);color:oklch(18% 0.01 260)}
+.c-feed{border-left:1px solid var(--c-line);padding:.75rem;display:grid;align-content:start;gap:.75rem}
+.c-feed li{display:grid;gap:.15rem;color:oklch(78% 0 0);border-bottom:1px solid var(--c-line);padding-bottom:.6rem}
+.phero{position:relative;overflow:hidden;min-height:max(44rem,100svh);padding:clamp(8rem,12vw,10rem) var(--gut) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:1.5rem;background:radial-gradient(70% 60% at 60% 30%,oklch(32% 0.05 290/.55),transparent),var(--bg)}
+.phero .console{grid-column:1/-1;width:min(100%,62rem);justify-self:center;align-self:start;transform:perspective(1800px) rotateX(10deg);transform-origin:50% 0}
+.phero .word{align-self:end}
+.phero .capstack{align-self:end}
+.huge{font-size:clamp(2.75rem,1rem + 5.4vw,6rem);line-height:1;letter-spacing:-.04em;max-width:14ch;padding-block:var(--sec) calc(var(--sec)*.75)}
+.bthead{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.btabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.btabs button{display:grid;gap:.25rem;min-width:9rem;min-height:2.75rem;padding:.4rem .6rem;border:1px solid var(--line);color:var(--muted);font:500 .625rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.btabs button span{color:var(--faint)}
+.btabs [aria-selected=true]{color:var(--text);border-color:var(--text)}
+.btpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem;border:1px solid var(--line);padding:clamp(1.25rem,3vw,2.5rem);min-height:24rem}
+.btpanel .body{max-width:28rem}
+.btpanel .d{align-self:center;max-height:20rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem;padding-block:var(--sec)}
+.split>div{display:grid;gap:1.5rem;align-content:start;justify-items:start}
+.nlist li{display:flex;gap:1.5rem;border-top:1px solid var(--line);padding-block:.75rem;font-size:var(--t-sub);line-height:1.18;text-transform:uppercase}
+.nlist li:last-child{border-bottom:1px solid var(--line)}
+.nlist .n{min-width:1.5rem;padding-top:.35rem;font-size:.625rem;color:var(--muted)}
+.js .nlist li{color:var(--faint);transition:color var(--slow) var(--ease)}
+.js .nlist li.on{color:var(--text)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.feats li{display:grid;gap:.75rem;align-content:start}
+.feats p{font-size:.875rem;color:var(--muted)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,22rem));justify-content:center;gap:1.5rem;margin-top:2.5rem}
+.c2{display:grid;gap:3rem;min-height:11rem;padding:1rem;border:1px solid var(--line);border-radius:4px;transition:border-color var(--base)}
+.c2:hover{border-color:var(--text)}
+.c2h{display:flex;justify-content:space-between;align-items:center;font-size:1.125rem}
+.c2 p{font-size:.875rem;color:var(--muted)}
+.circ{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid currentColor;border-radius:50%}
+.bmark{width:4rem;height:4rem;margin:1.5rem auto 0;color:var(--faint)}
+/* forms */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;align-content:start}
+.fld{position:relative;display:grid;gap:.2rem;padding-bottom:1.6rem}
+.fld.full,.form .chk,.form .fend{grid-column:1/-1}
+.fld label{font:500 .625rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:2.75rem;padding:.5rem 0;border:0;border-bottom:1px solid var(--muted);border-radius:0;background:transparent;font-size:1rem}
+.fld select{appearance:none;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right .35rem center/.35rem .35rem no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 0 center/.35rem .35rem no-repeat}
+.fld select option{background:var(--bg);color:var(--text)}
+.fld textarea{min-height:7rem;padding:.75rem;border:1px solid var(--muted);resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--text)}
+.fld [aria-invalid=true]{border-color:var(--danger)}
+.err{position:absolute;left:0;bottom:.2rem;font-size:.75rem;color:var(--danger)}
+.chk{position:relative;display:flex;gap:.75rem;align-items:flex-start;padding-bottom:1.6rem;font-size:.875rem}
+.chk input{width:1.125rem;height:1.125rem;margin:.1rem 0 0;accent-color:var(--text);flex:none}
+.fend{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.8125rem;color:var(--muted)}
+.okp{display:grid;gap:1rem;align-content:start;border-top:1px solid var(--text);padding-top:1.5rem}
+.okp:focus{outline:none}
+.inline{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap}
+.inline .fld{flex:1;min-width:14rem}
+/* accordion, values, jobs, offices, prose */
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem;font-size:var(--t-mid);cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .i{transition:transform var(--base) var(--ease)}
+.acc [open] summary .i{transform:rotate(45deg)}
+.acc .ans{max-width:44rem;padding-bottom:2rem;color:var(--muted)}
+.typed{padding-block:clamp(4rem,9vw,9rem) clamp(3rem,6vw,6rem);font-size:clamp(3rem,1rem + 6.6vw,7rem);font-weight:500;line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
+.typed span{display:block;width:fit-content;animation:type 1.6s steps(14,end) both}
+.typed span+span{animation-delay:1.5s;animation-timing-function:steps(18,end)}
+.typed span+span::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.05em;background:currentColor;animation:caret .9s step-end infinite 3.2s}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3rem}
+.vcard{display:grid;gap:.6rem;align-content:start;padding:1.25rem 1.25rem 2.75rem;background:var(--band)}
+.vcard .i{width:1.25rem;height:1.25rem}
+.vcard h3{font-size:var(--t-mid);margin-top:1.25rem}
+.vcard p{font-size:.875rem;color:var(--muted);max-width:34rem}
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:3rem}
+.rtabs{display:grid;align-content:start;max-width:20rem}
+.rtabs button{display:flex;justify-content:space-between;align-items:baseline;min-height:2.75rem;border-bottom:1px solid var(--line);color:var(--muted)}
+.rtabs button sup{font-size:.625rem}
+.rtabs [aria-selected=true]{color:var(--text);border-color:var(--text)}
+.jfilter{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-end;margin-block:2rem 1rem}
+.jfilter .fld{min-width:12rem;padding-bottom:0}
+.jfilter output{margin-left:auto;color:var(--muted);font-size:.875rem}
+.jobs a{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:1rem;align-items:center;min-height:4rem;border-top:1px solid var(--line)}
+.jobs a:hover{color:var(--muted)}
+.jobs span{font-size:.875rem;color:var(--muted)}
+.reg{display:grid;grid-template-columns:1fr 2fr;gap:2rem;border-top:1px solid var(--line);padding-block:1.5rem 3.5rem}
+.reg h3{font-size:1.25rem}
+.cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.5rem}
+.cities .cap{display:block;color:var(--muted)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem;padding-left:clamp(0rem,3vw,3rem);margin-top:3rem}
+.ways h3{font-size:var(--t-mid);margin-bottom:1.25rem}
+.prose{max-width:42rem;font-size:1.125rem;line-height:1.55}
+.prose>*+*{margin-top:1.1em}
+.prose h2{font-size:var(--t-mid);line-height:1.25;margin-top:2em}
+.prose a{text-decoration:underline;text-underline-offset:.2em}
+.bq{max-width:52rem;margin-inline:auto;font-size:var(--t-mid);line-height:1.3;display:grid;grid-template-columns:auto 1fr;gap:1rem}
+.bq::before{content:"\201C";font-size:3rem;line-height:.8}
+.bq footer{grid-column:2;font-size:.875rem;color:var(--muted)}
+.series{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;border-top:1px solid var(--line);padding-block:2rem 4rem}
+.series h2{font-size:var(--t-sec);line-height:1.04;letter-spacing:-.02em}
+.series .body{align-self:center}
+/* footer */
+.foot{padding-block:3.5rem 4rem;font-size:.8125rem;border-top:1px solid var(--line)}
+.foot.ink{border-top:0}
+.foot-in{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.5rem 5rem}
+.foot-l>*{padding-block:1rem;border-bottom:1px solid var(--line)}
+.foot-l>:first-child{padding-top:0}
+.foot-l>:last-child{border:0}
+.regions{display:flex;gap:.75rem}
+.socials{display:grid;gap:.5rem;justify-items:start}
+.socials .chip{min-width:7.5rem;text-transform:uppercase;font-size:.8125rem}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.fcols .cap{display:block;color:var(--muted);margin-bottom:.75rem}
+.fcols a{display:block;padding-block:.2rem}
+.fcols a:hover{color:var(--muted)}
+/* views and motion */
+.js [data-view]:not(.is-active){display:none}
+.js .is-active{animation:show var(--base) var(--ease) both}
+@keyframes show{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes caret{50%{opacity:0}}
+@media (max-width:63.99rem){
+.panel{grid-template-columns:1fr}.art{grid-row:auto}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{min-height:max(36rem,calc(100svh - 7rem))}
+.rows a{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rows .ln{grid-column:2}
+.mgrid{grid-template-columns:1fr 1fr}.mgrid>:last-child{grid-column:1/-1}
+.c-body{grid-template-columns:8rem minmax(0,1fr)}.c-feed{display:none}
+.split,.btpanel{grid-template-columns:1fr}
+.series{grid-template-columns:1fr 1fr}.series h2{grid-column:1/-1}
+}
+@media (max-width:47.99rem){
+body{padding-bottom:4.5rem}
+.top{grid-template-columns:auto 1fr auto}
+.acts{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-between;gap:0;padding:.75rem var(--gut);background:var(--bg);border-top:1px solid var(--line)}
+html.over .acts{--bg:var(--ink);--text:oklch(97% 0 0);background:var(--ink);color:var(--text)}
+.acts .get{order:3;min-width:0;margin:0 0 0 auto}
+.acts [data-open=menu]{order:1}.acts [data-open=search]{order:2}
+.crumb{display:none}
+.phead,.pair,.duo,.bars,.foot-in,.form,.reg,.ways,.roles,.series,.grid3,.feats,.shots{grid-template-columns:minmax(0,1fr)}
+.shots>div:first-child{position:static}
+.sheet-acts .get{min-width:0;margin-right:.5rem;padding:0 .9rem}
+.hero-in{flex-direction:column;align-items:flex-start}
+.capstack{width:auto;grid-template-columns:1fr 1fr}
+.ftabs .tag{display:none}
+.capstrip{grid-template-columns:1fr}
+.dr{grid-template-columns:5rem minmax(0,1fr)}
+.legend{grid-template-columns:5.5rem minmax(0,1fr)}
+.bar{min-height:3.75rem;align-items:center;font-size:1.75rem}.bar .i{margin:0}
+.rows a{grid-template-columns:minmax(0,1fr);gap:.75rem}.rows .ln{grid-column:1}
+.cities{grid-template-columns:1fr 1fr}
+.fcols{grid-template-columns:1fr 1fr}
+.mgrid{grid-template-columns:minmax(0,1fr)}.mnews{grid-template-columns:1fr 1fr}
+.jobs a{grid-template-columns:1fr auto;padding-block:.75rem}.jobs a span:nth-child(3){grid-column:1}
+.c-body{grid-template-columns:minmax(0,1fr)}.c-side{display:none}
+.phero{grid-template-columns:minmax(0,1fr);min-height:auto}.phero .console{transform:none}
+.media img{aspect-ratio:4/3}
+.grid4{grid-template-columns:minmax(0,1fr);gap:2rem}
+.shots ul{gap:5rem}
+.s-body{min-height:16rem}
+.s-bars{height:14rem}
+.qhead{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" fill="currentColor"/><path d="M7 7H24L7 24ZM25 11V25H11Z" style="fill:var(--bg)"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></symbol>
+<symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="i-se" viewBox="0 0 24 24"><path d="M7 7l10 10M17 8v9H8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="13" cy="10" r="6"/><path d="M9 14l-5 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></symbol>
+<symbol id="d-ship" viewBox="0 0 400 100"><path d="M12 60H394L385 76Q379 88 362 88H30Q18 88 14 78Z"/><path d="M2 81H398" stroke-dasharray="3 3"/><path d="M17 83H371M78 36H372V60H78ZM78 44H372M78 52H372M98 36V60M118 36V60M138 36V60M158 36V60M178 36V60M198 36V60M218 36V60M238 36V60M258 36V60M278 36V60M298 36V60M318 36V60M338 36V60M358 36V60M30 60V24H66V60M24 28H72M33 32H63M33 38H63M33 44H63M48 24V8M42 13H54M18 60V34H28V60M18 38H28M384 60V44M378 48H390"/><circle cx="378" cy="68" r="2"/><circle cx="120" cy="70" r="1.5"/><circle cx="200" cy="70" r="1.5"/><circle cx="280" cy="70" r="1.5"/></symbol>
+<symbol id="d-plane" viewBox="0 0 400 110"><path d="M42 66L70 78H352Q384 78 390 66Q388 56 370 52L360 50H84L46 56ZM46 56L32 16H48L86 50M26 56L68 52L72 57L30 60ZM362 56H372L379 60H366ZM168 66L250 61L262 65L176 70ZM200 70H236Q242 70 242 75Q242 80 236 80H202Q196 75 200 70ZM214 66V70M222 66V70M352 78V90M220 80V92M226 80V92M298 54H326V72H298Z"/><circle cx="352" cy="93" r="3"/><circle cx="217" cy="95" r="3.4"/><circle cx="229" cy="95" r="3.4"/><path d="M96 60H286" stroke-dasharray="2 5"/><path d="M130 50V78M280 50V78" stroke-dasharray="2 3"/><path d="M0 104H400" stroke-dasharray="1 6"/></symbol>
+<symbol id="d-train" viewBox="0 0 400 84"><path d="M0 74H400"/><path d="M0 78H400" stroke-dasharray="2 7"/><path d="M288 30H374Q390 30 393 44L396 62H288ZM372 35H385L389 45H372ZM300 30V23H344V30M288 52H396M310 36V48M326 36V48M342 36V48M358 36V48M8 58H140M150 58H282M140 56H150M282 56H288M12 28H72V58H12ZM76 28H136V58H76ZM154 32H214V58H154ZM218 28H278V58H218ZM20 34V52M28 34V52M36 34V52M44 34V52M52 34V52M60 34V52M84 34V52M92 34V52M100 34V52M108 34V52M116 34V52M124 34V52M162 38V52M170 38V52M178 38V52M186 38V52M194 38V52M202 38V52M226 34V52M234 34V52M242 34V52M250 34V52M258 34V52M266 34V52"/><circle cx="302" cy="67" r="5"/><circle cx="318" cy="67" r="5"/><circle cx="364" cy="67" r="5"/><circle cx="380" cy="67" r="5"/><circle cx="22" cy="65" r="5"/><circle cx="126" cy="65" r="5"/><circle cx="164" cy="65" r="5"/><circle cx="268" cy="65" r="5"/></symbol>
+<symbol id="d-turbine" viewBox="0 0 160 260"><path d="M76 256L78 92H86L88 256M60 256H104M74 84H100V96H74ZM75 85L70 8L76 6L79 84M72 93L6 128L4 122L70 88M80 94L138 136L134 140L76 96"/><circle cx="76" cy="90" r="5"/><path d="M60 256Q82 250 104 256" stroke-dasharray="2 3"/></symbol>
+<symbol id="d-iso" viewBox="0 0 400 270"><path d="M200 22L330 82L200 142L70 82ZM200 142L330 202L200 262L70 202ZM150 70L170 61L190 70L170 79ZM150 70V78L170 87L190 78V70M170 79V87M218 92L238 83L258 92L238 101ZM218 92V100L238 109L258 100V92M238 101V109M170 190L120 198M170 190L210 230M238 174L280 208M238 174L210 230"/><path d="M200 82L330 142L200 202L70 142Z" stroke-dasharray="3 3"/><path d="M70 82V202M330 82V202M200 142V262" stroke-dasharray="1 4"/><path d="M170 87V188M238 109V172" stroke-dasharray="3 3"/><circle cx="170" cy="190" r="4"/><circle cx="238" cy="174" r="4"/><circle cx="120" cy="198" r="3"/><circle cx="280" cy="208" r="3"/><circle cx="210" cy="230" r="3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mast">
+  <div class="strip ink" data-strip>
+    <p>Our 2026 <a href="#/newsroom/letter-2026">letter to customers</a> is out.</p>
+    <button class="x" type="button" aria-label="Dismiss the announcement" data-strip-close><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Tessellar, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Tessellar</span></a>
+    <span class="crumb" data-crumb></span>
+    <div class="acts">
+      <a class="btn get" href="#/contact">Get Started</a>
+      <button class="sq" type="button" data-open="search" aria-label="Search the site"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="sq" type="button" data-open="menu" aria-label="Open the menu" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+    <button class="sq" id="theme-toggle" type="button" aria-label="Switch to the dark theme"><svg class="i"><use href="#i-moon"/></svg></button>
+    <nav class="subnav" aria-label="In this section" data-subnav hidden></nav>
+  </header>
+</div>
+
+<dialog class="sheet ink" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="sheet-top"><a class="brand" href="#/"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Tessellar</span></a><div class="sheet-acts"><a class="btn get" href="#/contact">Get Started</a><button class="sq" type="button" data-open="search" aria-label="Search the site"><svg class="i"><use href="#i-search"/></svg></button><button class="sq" type="button" data-close aria-label="Close the menu"><svg class="i"><use href="#i-x"/></svg></button></div></div>
+    <div class="mgrid">
+      <nav class="mcol" aria-label="Main">
+        <p class="cap mh">Navigation</p>
+        <ul class="mnav">
+          <li><a href="#/platform">Platform</a></li><li class="sub"><a href="#/platform">&#8627; Keelson</a></li><li class="sub"><a href="#/platform?to=bt">&#8627; Ternwise</a></li><li class="sub"><a href="#/platform?to=caps">&#8627; Wharfline</a></li>
+          <li><a href="#/industries">Industries</a></li><li><a href="#/impact">Impact Stories</a></li><li><a href="#/newsroom">Newsroom</a></li><li><a href="#/careers">Careers</a></li><li><a href="#/about">About</a></li><li><a href="#/explained">Tessellar Explained</a></li><li><a href="#/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mcol"><p class="cap mh"><span>Latest news</span><a href="#/newsroom">Newsroom <svg class="i"><use href="#i-ne"/></svg></a></p><div class="mnews" data-mnews></div></div>
+      <div class="mcol">
+        <p class="cap mh"><span>Industries</span><a href="#/industries">All industries <svg class="i"><use href="#i-ne"/></svg></a></p>
+        <p>63 sites in nine industries, from a grain terminal in Larchfield to the wards of Saint Brennan.</p>
+        <a class="more" href="#/industries">See every industry</a>
+        <p class="cap mh" style="margin-top:2rem">Quick links</p>
+        <ul class="mquick"><li><a href="#/about">About Tessellar</a></li><li><a href="#/newsroom/letter-2026">Letter to customers</a></li><li><a href="#/explained">Privacy and access</a></li><li><a href="#/legal">Terms and privacy</a></li></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet ink" id="search" aria-label="Search">
+  <div class="wrap">
+    <div class="sheet-top"><span class="cap">Search</span><button class="sq" type="button" data-close aria-label="Close search"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="sfield"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="q">Search Tessellar</label><input id="q" type="search" placeholder="Search industries, stories, news" autocomplete="off" data-q></div>
+    <ul class="sres" data-sres aria-live="polite"></ul>
+  </div>
+</dialog>
+
+<main id="main">
+
+<!-- ========== Home ========== -->
+<section data-view="home" data-head="over" aria-labelledby="h-home">
+  <div class="hero ink">
+    <img src="images/port-dusk.svg" alt="Container cranes and stacked boxes on a quay at dusk, with lights coming on" width="1600" height="900">
+    <div class="wrap hero-in">
+      <h1 class="word" id="h-home">Tessellar<span class="sr-only">: operating software for ports, grids, hospitals and water</span></h1>
+      <ul class="capstack cap"><li>Software for ports, grids,<br>wards and water</li><li>63 sites<br>9 countries</li><li>Founded 2019<br>Rotterdam</li><li>&copy; 2026 Tessellar Inc.</li></ul>
+    </div>
+  </div>
+
+  <div class="feat band">
+    <div class="wrap">
+      <div class="ftabs">
+        <div role="tablist" aria-label="Featured work" data-ftabs><button role="tab" type="button" aria-selected="true">Harbor Hours</button><button role="tab" type="button" aria-selected="false">Grid Week</button><button role="tab" type="button" aria-selected="false">Ward Flow</button><button role="tab" type="button" aria-selected="false">Switchover</button></div>
+        <a class="tag" href="#/newsroom">See all</a>
+      </div>
+      <article class="panel ink" data-panel aria-labelledby="f-title">
+        <div>
+          <p class="plabel" data-f="label">Harbor Hours</p>
+          <h2 class="ptitle" id="f-title"><a href="#/impact/port-of-varrow" data-f="link"><span data-f="title">The Operating Layer for Ports, Rail and Air Freight</span> <svg class="i"><use href="#i-ne"/></svg></a></h2>
+        </div>
+        <div class="art" data-f="art">
+          <div class="dr"><span class="lbl">Air freight</span><svg class="d" viewBox="0 0 400 110" role="img" aria-label="Line drawing of a cargo aircraft"><use href="#d-plane"/></svg></div>
+          <div class="dr"><span class="lbl">Maritime</span><svg class="d" viewBox="0 0 400 100" role="img" aria-label="Line drawing of a container ship"><use href="#d-ship"/></svg></div>
+          <div class="dr"><span class="lbl">Rail</span><svg class="d" viewBox="0 0 400 84" role="img" aria-label="Line drawing of a freight train"><use href="#d-train"/></svg></div>
+        </div>
+        <div class="parrows"><button class="sq" type="button" data-fstep="-1" aria-label="Previous feature"><svg class="i"><use href="#i-left"/></svg></button><button class="sq" type="button" data-fstep="1" aria-label="Next feature"><svg class="i"><use href="#i-arr"/></svg></button></div>
+        <ul class="capstrip cap" data-f="caps"><li>Freight planning across quay, rail and air on Keelson.</li><li>Built on: <span>&rarr; Keelson<br>&rarr; Ternwise</span></li><li>Harbor Hours &rarr; <span>shorter dwell time for every container,<br>from quay to inland depot.</span></li></ul>
+        <p class="giant" aria-hidden="true" data-f="giant">Harbor<svg class="i"><use href="#i-x"/></svg>Hours</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap sec"><p class="say" data-say>Since 2019 Tessellar has gone live at 63 sites in nine countries: eighteen ports, eleven power grids, nine hospital networks and the water utility that serves two million people around Ostmere.</p></div>
+
+  <div class="wrap index" aria-labelledby="h-soft">
+    <h2 id="h-soft">Our Software</h2>
+    <ol>
+      <li><a href="#/platform"><span class="ixn">Keelson</span><span class="ixd">One live model of every plant, fleet and ward, shared by people and agents</span><span class="ixo">/0.1</span></a></li>
+      <li><a href="#/platform?to=bt"><span class="ixn">Ternwise</span><span class="ixd">Agents that draft, check and file routine work, with a person in the loop</span><span class="ixo">/0.2</span></a></li>
+      <li><a href="#/platform?to=caps"><span class="ixn">Wharfline</span><span class="ixd">Reads 140 kinds of operational system and leaves each one as the record</span><span class="ixo">/0.3</span></a></li>
+      <li><a href="#/platform?to=caps"><span class="ixn">Skerry</span><span class="ixd">Runs on a rack in a substation or on a ship, and catches up when the link returns</span><span class="ixo">/0.4</span></a></li>
+      <li><a href="#/impact"><span class="ixn">Tallymark</span><span class="ixd">Measure every decision against the outcome it promised</span><span class="ixo">/0.5</span></a></li>
+    </ol>
+  </div>
+
+  <div class="band" style="margin-top:var(--sec)">
+    <div class="wrap duo">
+      <img src="images/rail-night.svg" alt="A rail yard at night under tall floodlights, with freight wagons waiting on the tracks" width="1600" height="900">
+      <div class="wcard"><h2 class="t-sub">Ten Days on Site, Then Everything Else</h2><p>Every new hire starts on a live shift: at a berth in Varrow, a control room in Halvik or a ward desk in Saint Brennan.</p><a class="tag" href="#/careers">See careers</a></div>
+    </div>
+  </div>
+
+  <div class="wrap sec" data-rail>
+    <div class="qhead"><h2 class="t-sec">Notes From Five Control Rooms</h2><div class="arrows"><button class="sq" type="button" data-qstep="-1" aria-label="Previous quotes"><svg class="i"><use href="#i-left"/></svg></button><button class="sq" type="button" data-qstep="1" aria-label="Next quotes"><svg class="i"><use href="#i-arr"/></svg></button></div></div>
+    <ul class="qrow" data-qrow>
+      <li class="q"><p class="q-org">Northgate Rail</p><blockquote><p>&ldquo;We used to plan the week on Thursday and rebuild it by Monday. Now the plan updates when a train runs late, and controllers approve the changes.&rdquo;</p><footer><b>Ines Albright</b>Director of Operations, Northgate Rail</footer></blockquote></li>
+      <li class="q"><p class="q-org">Ostmere Water</p><blockquote><p>&ldquo;Leak reports, pump telemetry and work orders finally live in one place. Our crews reach the right street first.&rdquo;</p><footer><b>Tomas Revel</b>Head of Network, Ostmere Water</footer></blockquote></li>
+      <li class="q"><p class="q-org">Saint Brennan Hospital</p><blockquote><p>&ldquo;Bed managers stopped phoning wards for updates. The morning huddle takes ten minutes instead of forty.&rdquo;</p><footer><b>Priya Castellan</b>Chief Nursing Officer, Saint Brennan Hospital</footer></blockquote></li>
+      <li class="q"><p class="q-org">Port of Varrow</p><blockquote><p>&ldquo;Crane plans that took a full shift to draft are ready before the vessel is alongside.&rdquo;</p><footer><b>Joel Marrow</b>Harbour Master, Port of Varrow</footer></blockquote></li>
+      <li class="q"><p class="q-org">Halvik Grid</p><blockquote><p>&ldquo;We test a dispatch change on the live model before it touches a single substation.&rdquo;</p><footer><b>Hana Eriksen</b>Head of Control Room, Halvik Grid</footer></blockquote></li>
+    </ul>
+  </div>
+
+  <nav class="wrap" aria-label="Next steps"><div class="bars"><a class="bar" href="#/contact?to=form&amp;topic=business">Book a Site Visit <svg class="i"><use href="#i-arr"/></svg></a><a class="bar dark" href="#/contact?to=form&amp;topic=build">Try It on Sample Data <svg class="i"><use href="#i-arr"/></svg></a></div></nav>
+</section>
+
+<!-- ========== Platform (dark product page) ========== -->
+<section class="ink" data-view="platform" data-head="over" aria-labelledby="h-plat">
+  <div class="phero">
+    <div class="console" aria-hidden="true">
+      <div class="c-bar"><i></i><span>Keelson &middot; Port of Varrow &middot; Harbour operations</span><span class="c-tabs"><b>Map</b><b>Queue</b><b>Agents</b></span></div>
+      <div class="c-body">
+        <ul class="c-side"><li class="on">Berths</li><li>Cranes</li><li>Yard blocks</li><li>Rail slots</li><li>Gate</li><li>Alerts <em>3</em></li></ul>
+        <div class="c-map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><path d="M0 250C80 230 120 260 200 240S330 200 380 210 520 260 600 230M0 300C120 280 220 310 330 290S520 300 600 285"/><path d="M180 60H420V120H180ZM200 130H300V180H200ZM320 130H420V180H320ZM440 70H560V170H440Z" stroke-dasharray="3 3"/><path d="M60 40L180 90L300 150L450 120L560 60" stroke="oklch(72% 0.14 290)"/><circle cx="180" cy="90" r="5" fill="oklch(72% 0.14 290)"/><circle cx="300" cy="150" r="5" fill="oklch(72% 0.14 290)"/><circle cx="450" cy="120" r="5" fill="oklch(80% 0.12 70)"/><circle cx="560" cy="60" r="4" fill="oklch(70% 0 0)"/></svg>
+          <div class="c-pop"><span class="cap">Berth 4 &middot; 06:40</span><span>Vessel arriving. Crane split drafted for review.</span><span class="go">Approve plan</span></div></div>
+        <ul class="c-feed"><li><span class="cap">06:12</span>Agent drafted crane split for berth 4</li><li><span class="cap">05:58</span>Rail slot 7 moved to 09:10</li><li><span class="cap">05:41</span>Yard block C at 86%</li></ul>
+      </div>
+    </div>
+    <h1 class="word" id="h-plat">Keelson<span class="sr-only">: the operating platform</span></h1>
+    <ul class="capstack cap"><li>The Tessellar platform</li><li>Five products<br>One live model</li><li>Release 26.4<br>November 2026</li><li>&copy; 2026 Tessellar Inc.</li></ul>
+  </div>
+  <div class="wrap">
+    <h2 class="huge">Plan the Shift. Approve the Change. Measure What Happened.</h2>
+    <div class="bthead" id="bt"><h3 class="t-sub">How Keelson Works</h3><div class="btabs" role="tablist" aria-label="Platform parts" data-btabs><button role="tab" type="button" aria-selected="true">Live model<span>01</span></button><button role="tab" type="button" aria-selected="false">Actions<span>02</span></button><button role="tab" type="button" aria-selected="false">Agents<span>03</span></button></div></div>
+    <div class="btpanel" role="tabpanel" data-btpanel>
+      <div class="body"><h4 class="t-mid" data-b="t">Every asset, order and person as one shared model</h4><p data-b="p">Keelson joins the records your systems already keep into objects people recognise: berths, feeders, beds and mains. Each one shows its live state and its history.</p><ul class="bul" data-b="li"><li>Objects and links, not tables</li><li>Changes stream in within seconds</li><li>Access rules travel with the data</li></ul></div>
+      <svg class="d" viewBox="0 0 400 270" data-b="art" role="img" aria-label="Isometric drawing of three connected data layers"><use href="#d-iso"/></svg>
+    </div>
+    <ul class="feats sec" id="caps" style="margin-top:var(--sec)">
+      <li><span class="cap">/0.3 Wharfline</span><h3 class="t-mid">Connect without migrating</h3><p>Read from the systems you already run, keep them as the record, and add new sources in days.</p></li>
+      <li><span class="cap">/0.4 Skerry</span><h3 class="t-mid">Run it anywhere</h3><p>Ship updates to the cloud, a control room or a vessel with weak links, and roll back in one step.</p></li>
+      <li><span class="cap">/0.5 Tallymark</span><h3 class="t-mid">Measure what changed</h3><p>Every decision keeps a record of what was expected and what happened, so teams learn from both.</p></li>
+    </ul>
+  </div>
+  <div class="paper" id="screens">
+    <div class="wrap shots">
+      <div><p class="cap muted">Product screens</p><h2 class="t-sec">Inside Keelson</h2><p class="muted" style="max-width:24rem">Three short recordings from release 26.4, made at Port of Varrow, Halvik Grid and Saint Brennan with their permission.</p></div>
+      <ul>
+        <li class="shot" data-shot><p>The duty planner opens berth 4, changes one crane in the drafted split and approves it. Drivers see the plan on their tablets within a second.</p><div class="seg" role="tablist" aria-label="Crane plan"><button role="tab" type="button" aria-selected="true">Video</button><button role="tab" type="button" aria-selected="false">Details</button></div><div class="screen" role="img" aria-label="Still from a recording: berth plan with a drafted crane split for berth 4" data-shot-panel><div class="s-bar"><i></i><span>Keelson &middot; Berth plan</span><span class="s-t">00:48</span></div><div class="s-body"><div class="s-row h"><span>Berth</span><span>Arrives</span><span>Cranes</span><span>State</span></div><div class="s-row"><span>B2</span><span>05:20</span><span>2</span><span class="s-tag">Working</span></div><div class="s-row on"><span>B4</span><span>06:40</span><span>3</span><span class="s-tag is-draft">Draft</span></div><div class="s-row"><span>B6</span><span>09:10</span><span>2</span><span class="s-tag">Planned</span></div><div class="s-row"><span>B7</span><span>11:30</span><span>1</span><span class="s-tag">Planned</span></div></div><span class="s-play"></span><div class="s-scrub"><i style="width:38%"></i></div></div><ul class="bul" data-shot-panel><li>Berth, vessel and crane objects joined from four systems</li><li>Draft written by a Ternwise agent at 06:12</li><li>Approval logged with a name and a reason</li></ul></li>
+        <li class="shot" data-shot><p>Before a switching plan runs, the control room replays it against the last 24 hours of load on a copy of the network.</p><div class="seg" role="tablist" aria-label="Switching plan"><button role="tab" type="button" aria-selected="true">Video</button><button role="tab" type="button" aria-selected="false">Details</button></div><div class="screen" role="img" aria-label="Still from a recording: hourly load on feeder 11 with three hours above the limit line" data-shot-panel><div class="s-bar"><i></i><span>Keelson &middot; Feeder 11 replay</span><span class="s-t">01:12</span></div><div class="s-body"><div class="s-bars"><i style="height:16%"></i><i style="height:24%"></i><i style="height:35%"></i><i style="height:29%"></i><i style="height:43%"></i><i style="height:58%"></i><i style="height:55%"></i><i style="height:69%"></i><i class="hi" style="height:81%"></i><i style="height:74%"></i><i class="hi" style="height:82%"></i><i class="hi" style="height:87%"></i><i style="height:72%"></i><i style="height:73%"></i><i style="height:72%"></i><i style="height:52%"></i><i style="height:49%"></i><i style="height:47%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:29%"></i><i style="height:16%"></i><i style="height:23%"></i><i style="height:33%"></i></div></div><span class="s-play"></span><div class="s-scrub"><i style="width:64%"></i></div></div><ul class="bul" data-shot-panel><li>Load per feeder, hour by hour</li><li>Hours above the limit flagged before a breaker moves</li><li>Plan and replay stored together</li></ul></li>
+        <li class="shot" data-shot><p>When a ward releases a bed, the change goes straight back to the hospital&rsquo;s own record. Nobody types it twice.</p><div class="seg" role="tablist" aria-label="Bed release"><button role="tab" type="button" aria-selected="true">Video</button><button role="tab" type="button" aria-selected="false">Details</button></div><div class="screen" role="img" aria-label="Still from a recording: bed 14 on ward C marked as released and written back" data-shot-panel><div class="s-bar"><i></i><span>Keelson &middot; Ward C</span><span class="s-t">00:36</span></div><div class="s-body"><dl class="s-rec"><dt>Bed</dt><dd>14, Ward C</dd><dt>Status</dt><dd>Released 10:42</dd><dt>Cleaning</dt><dd>Requested</dd><dt>Written back</dt><dd>Patient record, 10:42:02</dd><dt>Approved by</dt><dd>Nurse in charge</dd></dl></div><span class="s-play"></span><div class="s-scrub"><i style="width:82%"></i></div></div><ul class="bul" data-shot-panel><li>Written back to the patient administration system</li><li>Visible to bed managers within two seconds</li><li>Every field change has an author</li></ul></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="split">
+      <div><h2 class="t-sub">Nine Industries, 63 Sites, One Model</h2><a class="tag" href="#/industries">Explore industries <svg class="i"><use href="#i-ne"/></svg></a></div>
+      <ol class="nlist" data-nlist><li><span class="n">1</span>Energy &amp; Utilities</li><li><span class="n">2</span>Water</li><li><span class="n">3</span>Freight &amp; Ports</li><li><span class="n">4</span>Rail</li><li><span class="n">5</span>Hospitals</li><li><span class="n">6</span>Food &amp; Agriculture</li><li><span class="n">7</span>Manufacturing</li><li><span class="n">8</span>Airports</li><li><span class="n">9</span>Cities &amp; Public Works</li></ol>
+    </div>
+    <div class="sec center" id="begin">
+      <h2 class="t-sec">Two Ways to Begin</h2>
+      <svg class="bmark" aria-hidden="true"><use href="#mark"/></svg>
+      <div class="cards2"><a class="c2" href="#/contact?to=form&amp;topic=build"><span class="c2h">Sample Workspace <span class="circ"><svg class="i"><use href="#i-arr"/></svg></span></span><p>A model of a fictional port with 40 days of data and every building block switched on.</p></a><a class="c2" href="#/contact?to=form&amp;topic=business"><span class="c2h">Site Walkthrough <span class="circ"><svg class="i"><use href="#i-arr"/></svg></span></span><p>Send one export from your planning system and we load it before the first call.</p></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Industries (dark list) ========== -->
+<section class="ink" data-view="industries" aria-labelledby="h-ind">
+  <div class="wrap phead"><h1 class="t-page" id="h-ind">Industries</h1><p class="lead">Tessellar runs at 63 sites in nine countries. Each industry below lists where a first deployment usually begins and what it changed.</p></div>
+  <div class="wrap sec" style="padding-top:0">
+    <ul class="rows" data-indlist>
+      <li><a href="#/industries/energy"><h2>&#8627; Energy &amp; Utilities</h2><p>Balance generation, storage and demand on one live model of the grid.</p><span class="ln">Learn more <svg class="i"><use href="#i-arr"/></svg></span></a></li>
+      <li><a href="#/industries/water"><h2>&#8627; Water</h2><p>See every main, pump and work order, and send crews to the right street first.</p><span class="ln">Learn more <svg class="i"><use href="#i-arr"/></svg></span></a></li>
+      <li><a href="#/industries/freight"><h2>&#8627; Freight &amp; Ports</h2><p>Plan berths, cranes, yards and rail slots from one shared picture.</p><span class="ln">Learn more <svg class="i"><use href="#i-arr"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Industry detail ========== -->
+<section data-view="industry" aria-labelledby="h-indd">
+  <div class="wrap phead"><h1 class="t-page" id="h-indd" data-i="title">Keelson for Energy &amp; Utilities</h1><p class="lead" data-i="lead">Balance generation, storage and demand on one live model of the grid.</p></div>
+  <figure class="wrap media"><img src="images/wind-sea.svg" alt="Offshore wind turbines over a grey sea" width="1600" height="900" data-i="img"><figcaption class="cap"><svg class="i" aria-hidden="true"><use href="#i-se"/></svg>Illustration of a typical site</figcaption></figure>
+  <div class="wrap">
+    <div class="pair"><h2>Why operators start here</h2><div class="body"><p class="lead">Operators already hold the data they need. It sits in a dozen systems that were never meant to talk to each other.</p><p class="small">Keelson connects them into one model of the operation, so planners, field teams and agents work from the same picture and every change goes back to the system it came from.</p></div></div>
+    <div class="pair"><svg class="d" viewBox="0 0 400 270" role="img" aria-label="Isometric drawing of connected operational layers" style="max-width:26rem"><use href="#d-iso"/></svg><div class="body"><h3 class="t-mid">Thirty-four days to a first workflow</h3><p class="small">That was the median across 2026 deployments, from the first call to operators using it on shift. Sources and sites are added after that, one at a time.</p><a class="ln" href="#/industries/energy?to=talk" data-i="talk">Start the conversation <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <h2 class="t-sec" style="margin-block:2rem 3rem">Where It Runs</h2>
+    <div class="grid3" data-i="segs"><div class="body"><h3 class="t-mid">Generation <svg class="i"><use href="#i-se"/></svg></h3><ul class="bul"><li>Live output and condition of every asset</li><li>Maintenance windows planned around forecasts</li><li>Changes logged with who approved them</li></ul></div><div class="body"><h3 class="t-mid">Networks <svg class="i"><use href="#i-se"/></svg></h3><ul class="bul"><li>Agents that draft the next switching plan</li><li>Crews routed to the right place first</li><li>One view shared by control and field</li></ul></div><div class="body"><h3 class="t-mid">Retail <svg class="i"><use href="#i-se"/></svg></h3><ul class="bul"><li>Decisions written back to existing systems</li><li>Outcomes measured against the plan</li><li>Access rules that follow each record</li></ul></div></div>
+    <blockquote class="bq sec"><p data-i="quote">We test a dispatch change on the live model before it touches a single substation.</p><footer data-i="who">Hana Eriksen, Head of Control Room, Halvik Grid</footer></blockquote>
+    <div class="pair" id="talk">
+      <div><h2 class="t-sec">Book a Site Visit</h2><p class="muted" style="margin-top:1rem">Tell us which site and which shift. An engineer who has worked in your industry replies within two working days.</p></div>
+      <div>
+        <form class="form" data-form="inquiry" novalidate>
+          <div class="fld"><label for="iq-name">Full name</label><input id="iq-name" name="name" autocomplete="name" required aria-describedby="iq-name-e"><span class="err" id="iq-name-e"></span></div>
+          <div class="fld"><label for="iq-email">Work email</label><input id="iq-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="iq-email-e"><span class="err" id="iq-email-e"></span></div>
+          <div class="fld full"><label for="iq-org">Organisation</label><input id="iq-org" name="org" autocomplete="organization" required aria-describedby="iq-org-e"><span class="err" id="iq-org-e"></span></div>
+          <div class="fend"><button class="btn lg" type="submit">Submit</button><span>We only use these details to reply.</span></div>
+        </form>
+        <div class="okp" data-success="inquiry" tabindex="-1" hidden><p class="cap">Received</p><p class="t-mid">Thank you, <span data-echo="name"></span>. A specialist will write to <span data-echo="email"></span> within two working days.</p><button class="more" type="button" data-again>Send another request</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Impact ========== -->
+<section data-view="impact" aria-labelledby="h-imp">
+  <div class="wrap phead"><h1 class="t-page" id="h-imp">Results, Site by Site</h1><p class="lead">Forty-one customers shared before-and-after numbers with us in 2026. These are the ones they agreed to publish.</p></div>
+  <figure class="wrap media"><img src="images/solar-field.svg" alt="Rows of solar panels in a field at sunset" width="1600" height="900"></figure>
+  <div class="wrap">
+    <div class="pair" style="border:0;padding-top:0"><h2 class="t-sec">In Focus</h2><div class="chips" role="tablist" aria-label="Spotlight" data-spots><button class="chip" role="tab" type="button" aria-selected="true">Port of Varrow</button><button class="chip" role="tab" type="button" aria-selected="false">Saint Brennan</button><button class="chip" role="tab" type="button" aria-selected="false">Halvik Grid</button><button class="chip" role="tab" type="button" aria-selected="false">Ostmere Water</button></div></div>
+    <div class="grid3" data-spot style="padding-bottom:var(--sec)">
+      <blockquote class="bq" style="margin:0"><p data-s="q">Crane plans that took a full shift to draft are ready before the vessel is alongside.</p><footer data-s="who">Joel Marrow, Harbour Master</footer></blockquote>
+      <div class="body"><p class="cap muted">Results</p><ul class="bul" data-s="res"><li>Crane plans drafted by agents, approved by staff</li><li>Rail slots rebooked when a vessel runs late</li><li>One picture shared by quay, yard and gate</li></ul></div>
+      <a class="card" href="#/impact/port-of-varrow" data-s="link"><img src="images/port-dusk.svg" alt="Container cranes on a quay at dusk" width="1600" height="900" data-s="img"><span class="ln">Read the story <svg class="i"><use href="#i-arr"/></svg></span></a>
+    </div>
+    <div class="qhead" style="margin-bottom:2rem"><h2 class="t-sec">Impact Stories</h2></div>
+    <div class="chips" role="group" aria-label="Filter stories by industry" data-sfilter style="margin-bottom:2.5rem"><button class="chip" type="button" aria-pressed="true" data-k="all">All</button><button class="chip" type="button" aria-pressed="false" data-k="Energy">Energy</button><button class="chip" type="button" aria-pressed="false" data-k="Water">Water</button><button class="chip" type="button" aria-pressed="false" data-k="Freight">Freight</button><button class="chip" type="button" aria-pressed="false" data-k="Rail">Rail</button><button class="chip" type="button" aria-pressed="false" data-k="Health">Health</button><button class="chip" type="button" aria-pressed="false" data-k="Food">Food</button></div>
+    <ul class="grid4" data-stories style="padding-bottom:var(--sec)">
+      <li><a class="card" href="#/impact/halvik-grid"><span class="cap">Energy</span><img src="images/wind-sea.svg" alt="Offshore wind turbines over a grey sea" width="1600" height="900"><p>Halvik Grid tests dispatch changes on a live model of its network before they reach a substation.</p></a></li>
+      <li><a class="card" href="#/impact/port-of-varrow"><span class="cap">Freight</span><img src="images/port-dusk.svg" alt="Container cranes on a quay at dusk" width="1600" height="900"><p>Crane plans are drafted by agents and approved before the vessel is alongside.</p></a></li>
+    </ul>
+    <div data-rail style="padding-bottom:var(--sec)">
+      <div class="qhead"><h2 class="t-sec">In Their Own Words</h2><div class="arrows"><button class="sq" type="button" data-qstep="-1" aria-label="Previous quotes"><svg class="i"><use href="#i-left"/></svg></button><button class="sq" type="button" data-qstep="1" aria-label="Next quotes"><svg class="i"><use href="#i-arr"/></svg></button></div></div>
+      <ul class="qrow wide" data-qrow>
+        <li class="q"><p class="q-org">Larchfield Foods</p><blockquote><p>&ldquo;We can trace a batch from the field to the shelf while the customer is still on the phone.&rdquo;</p><footer><b>Mara Lindell</b>Head of Quality, Larchfield Foods</footer></blockquote></li>
+        <li class="q"><p class="q-org">Corran Freight</p><blockquote><p>&ldquo;Our depots finally see the same plan as the quay. Empty truck runs fell by a fifth in the first quarter.&rdquo;</p><footer><b>Owen Thale</b>Network Planner, Corran Freight</footer></blockquote></li>
+        <li class="q"><p class="q-org">Wexley Dairy Co-op</p><blockquote><p>&ldquo;Routes now follow the milk, not last year&rsquo;s timetable. Drivers get the morning plan at 04:30.&rdquo;</p><footer><b>Ruth Calder</b>Operations Manager, Wexley Dairy Co-op</footer></blockquote></li>
+        <li class="q"><p class="q-org">Northgate Rail</p><blockquote><p>&ldquo;A late train used to cost us the afternoon. Now controllers approve a new plan before the next departure.&rdquo;</p><footer><b>Ines Albright</b>Director of Operations, Northgate Rail</footer></blockquote></li>
+        <li class="q"><p class="q-org">Saint Brennan Hospital</p><blockquote><p>&ldquo;Discharges are planned the evening before, so the beds we count at eight are beds we can use.&rdquo;</p><footer><b>Priya Castellan</b>Chief Nursing Officer, Saint Brennan Hospital</footer></blockquote></li>
+        <li class="q"><p class="q-org">Halvik Grid</p><blockquote><p>&ldquo;Eleven substations, one switching plan, replayed against yesterday&rsquo;s load before anyone touches a breaker.&rdquo;</p><footer><b>Hana Eriksen</b>Head of Control Room, Halvik Grid</footer></blockquote></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Story detail ========== -->
+<section data-view="story" aria-labelledby="h-story">
+  <div class="wrap phead"><h1 class="t-page" id="h-story"><span data-st="org">Port of Varrow</span> + Tessellar</h1><p class="lead" data-st="lead">Crane plans are drafted by agents and approved before the vessel is alongside.</p></div>
+  <figure class="wrap media"><img src="images/port-dusk.svg" alt="Container cranes on a quay at dusk" width="1600" height="900" data-st="img"><p class="overword" aria-hidden="true"><span>Tessellar/<br>/<span data-st="org">Port of Varrow</span></span></p></figure>
+  <div class="wrap">
+    <span class="cap num">01 /</span>
+    <div class="pair" style="border:0;padding-top:0"><h2 class="t-sec" style="max-width:none">One Shared Picture of the Operation</h2><div class="body"><p class="lead"><span data-st="org">Port of Varrow</span> kept its plans in six systems and a wall of spreadsheets. Teams met twice a shift to reconcile them.</p><p class="small">With Keelson, every asset, order and crew is one object with a live state. Planners, field teams and agents now work from the same picture, and the morning reconciliation is gone.</p><p class="cap muted">Impact</p><ul class="bul"><li>Planning time cut from a shift to minutes</li><li>Fewer handovers between control and field</li><li>Every change logged with who approved it</li></ul></div></div>
+    <span class="cap num">02 /</span>
+    <div class="pair" style="border:0;padding-top:0"><h2 class="t-sec" style="max-width:none">Decisions Written Back, Not Re-Keyed</h2><div class="body"><p class="lead">When a planner approves a change, it goes straight back to the system of record.</p><p class="small">Ternwise agents draft the routine updates and wait for a person to approve them. Each draft shows the data it used, so reviewers can check it in seconds.</p></div></div>
+    <blockquote class="bq sec"><p data-st="quote">Crane plans that took a full shift to draft are ready before the vessel is alongside.</p><footer data-st="who">Joel Marrow, Harbour Master, Port of Varrow</footer></blockquote>
+    <h2 class="t-mid" style="margin-bottom:1rem">More Stories</h2>
+    <div class="grid3" data-st="more" style="padding-bottom:var(--sec)"><a class="ln" href="#/impact/halvik-grid">Halvik Grid <svg class="i"><use href="#i-arr"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ========== Newsroom ========== -->
+<section data-view="newsroom" aria-labelledby="h-news">
+  <div class="wrap phead"><h1 class="t-page" id="h-news">Newsroom</h1><p class="lead">Release notes, customer results and the yearly letter, written by the people who built the work.</p></div>
+  <div class="wrap">
+    <div class="pair"><p class="small muted" style="max-width:24rem">Tessellar builds operating software for organisations that run essential services. This is where we write about the work.</p><ul data-cats><li><button class="ln" type="button" aria-pressed="true" data-k="all" style="width:100%">All posts <svg class="i"><use href="#i-arr"/></svg></button></li><li><button class="ln" type="button" aria-pressed="false" data-k="Letters" style="width:100%">Letters <svg class="i"><use href="#i-arr"/></svg></button></li><li><button class="ln" type="button" aria-pressed="false" data-k="Product" style="width:100%">Product <svg class="i"><use href="#i-arr"/></svg></button></li><li><button class="ln" type="button" aria-pressed="false" data-k="Customers" style="width:100%">Customers <svg class="i"><use href="#i-arr"/></svg></button></li><li><button class="ln" type="button" aria-pressed="false" data-k="Engineering" style="width:100%">Engineering <svg class="i"><use href="#i-arr"/></svg></button></li><li><button class="ln" type="button" aria-pressed="false" data-k="Company" style="width:100%">Company <svg class="i"><use href="#i-arr"/></svg></button></li></ul></div>
+    <h2 class="t-sec" style="margin-bottom:2rem" data-feat-h>Featured</h2>
+    <div class="pair" style="border:0;padding-top:0" data-featpost><a href="#/newsroom/letter-2026" aria-label="Our 2026 Letter to Customers"><div class="poster big" data-m="ring" style="--pc:oklch(34% 0.02 260);--pt:#fff"><p class="pm"><span>Letters</span><span>Nov 18, 2026</span></p><p class="pt"><span>Our 2026 Letter to Customers &rarr;</span></p></div></a><div class="body"><h3 class="t-sub">Our 2026 Letter to Customers</h3><p class="small">What we built this year, what broke, and what we will fix next.</p><a class="ln" href="#/newsroom/letter-2026">Read more <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <ul class="grid4" data-posts style="padding-block:2rem var(--sec)"><li><a class="card" href="#/newsroom/keelson-streams"><div class="poster" data-m="dots" style="--pc:oklch(56% 0.19 262);--pt:#fff"><p class="pm"><span>Product</span><span>Nov 6, 2026</span></p><p class="pt"><span>Keelson Now Streams Changes in Under a Second &rarr;</span></p></div><h3>Keelson Now Streams Changes in Under a Second</h3><p>Nov 6, 2026</p></a></li></ul>
+    <div class="pair" id="press">
+      <h2 class="t-sub">Press Releases by Email</h2>
+      <div>
+        <form class="inline" data-form="newsletter" novalidate><div class="fld"><label for="nl-email">Work email</label><input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="nl-email-e"><span class="err" id="nl-email-e"></span></div><button class="btn lg" type="submit" style="margin-bottom:1.6rem">Subscribe</button></form>
+        <div class="okp" data-success="newsletter" tabindex="-1" hidden><p class="t-mid">Subscribed. The next release goes to <span data-echo="email"></span>.</p><button class="more" type="button" data-again>Use another address</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Post ========== -->
+<article data-view="post" aria-labelledby="h-post">
+  <div class="wrap" style="padding-top:clamp(3rem,6vw,6rem)">
+    <p class="cap muted"><span data-p="cat">Letters</span> &middot; <span data-p="date">Nov 18, 2026</span></p>
+    <h1 class="t-sec" id="h-post" style="max-width:20ch;margin-block:1rem" data-p="title">Our 2026 Letter to Customers</h1>
+    <p class="lead muted" style="max-width:36rem;margin-bottom:3rem" data-p="dek">What we built this year, what broke, and what we will fix next.</p>
+    <div data-p="poster"><div class="poster wide" data-m="ring" style="--pc:oklch(34% 0.02 260);--pt:#fff"><p class="pm"><span>Letters</span><span>Nov 18, 2026</span></p><p class="pt"><span>Our 2026 Letter to Customers &rarr;</span></p></div></div>
+    <div class="prose">
+      <p>Most of the organisations we work with run something that cannot stop: a grid, a port, a hospital, a water network. That shapes how we build. We ship small changes often, we test them on a copy of the live model first, and we write down what we expected so we can check it later.</p>
+      <h2>What changed this year</h2>
+      <p>The live model now streams changes in under a second for most sources. Agents draft more of the routine work, and every draft shows the records it used. Access rules travel with each record instead of living in a dashboard.</p>
+      <h2>What we got wrong</h2>
+      <p>We moved too slowly on offline sites. Crews at sea and in tunnels still wait too long for updates. Fixing that is the first item on next year&rsquo;s list.</p>
+      <p>Thank you for building with us. Write to us at any time from the <a href="#/contact">contact page</a>.</p>
+    </div>
+    <div class="fend" style="max-width:42rem;margin-block:3rem;border-top:1px solid var(--line);padding-top:1rem"><button class="tag" type="button" data-copy>Copy link</button><span data-copied role="status"></span><a class="more" href="#/newsroom">Back to the newsroom</a></div>
+    <h2 class="t-mid" style="margin-bottom:1.5rem">Related</h2>
+    <ul class="grid3" data-p="related" style="padding-bottom:var(--sec)"></ul>
+  </div>
+</article>
+
+<!-- ========== Careers ========== -->
+<section data-view="careers" aria-labelledby="h-car">
+  <div class="wrap">
+    <h1 class="typed" id="h-car" aria-label="Careers at Tessellar: the work happens on site"><span aria-hidden="true">The work</span><span aria-hidden="true">happens on site</span></h1>
+    <div class="center" style="display:grid;justify-items:center;gap:1rem;padding-bottom:var(--sec)"><h2 class="t-sec">Ten Open Roles, Four Locations</h2><a class="btn fill" href="#/careers?to=roles">See the List <svg class="i"><use href="#i-arr"/></svg></a></div>
+    <div class="pair sec" id="teams"><h2 class="t-sec">Three Teams, One Site</h2><p class="t-sub">Of our 540 people, 210 work at customer sites, 190 build the platform and 140 keep support, hiring and finance running.</p></div>
+    <div class="roles" style="margin-top:0">
+      <div class="rtabs" role="tablist" aria-label="Teams" data-rtabs><button role="tab" type="button" aria-selected="true">Site teams <sup>01</sup></button><button role="tab" type="button" aria-selected="false">Platform teams <sup>02</sup></button><button role="tab" type="button" aria-selected="false">Operations <sup>03</sup></button></div>
+      <div class="body" role="tabpanel" data-rpanel><p class="cap muted" data-r="k">01 &middot; Site teams</p><p class="t-mid" data-r="t">Site teams start where the work is.</p><p class="small" data-r="p">You spend your first ten days on a customer&rsquo;s shift, pick the one decision that costs them the most hours, and have operators using a first version by week six.</p></div>
+    </div>
+    <div class="pair sec" id="programmes" style="margin-top:var(--sec)"><h2 class="t-sub">Programmes for 2027</h2><div class="grid3"><div class="body"><span class="cap muted">Graduates</span><p>Graduate Site Programme, 24 places, starts 6 September 2027</p><a class="more" href="#/contact?to=form&amp;topic=careers">Read more</a></div><div class="body"><span class="cap muted">After a break</span><p>Return to Engineering, sixteen paid weeks with a mentor</p><a class="more" href="#/contact?to=form&amp;topic=careers">Read more</a></div><div class="body"><span class="cap muted">Residency</span><p>Control Room Residency, six weeks of night shifts beside an operator</p><a class="more" href="#/contact?to=form&amp;topic=careers">Read more</a></div></div></div>
+    <div id="work" style="border-top:1px solid var(--line);padding-top:1.5rem"><h2 class="t-sec">How We Work</h2>
+      <div class="vcards">
+        <div class="vcard"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><h3>Ten days on site</h3><p>Everyone starts on a live shift, including finance and design. Last year new hires logged 3,900 hours at berths, substations and ward desks.</p></div>
+        <div class="vcard"><svg class="i" aria-hidden="true"><use href="#i-talk"/></svg><h3>Two-page notes</h3><p>Any change that takes more than a week gets a two-page note. We wrote 1,140 of them in 2026, and every one is open to the whole company.</p></div>
+        <div class="vcard"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><h3>Fixes from the field</h3><p>Site engineers ship small platform fixes themselves and tell the platform team afterwards. In 2026, 38 percent of platform changes started that way.</p></div>
+        <div class="vcard"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><h3>Friday shift lessons</h3><p>Two in three of us came from outside energy, freight or health. Every Friday an operator from a customer site teaches an hour on how their shift really runs.</p></div>
+      </div>
+    </div>
+    <div id="roles" style="padding-top:var(--sec)"><h2 class="t-sec">Open Roles</h2>
+      <div class="jfilter"><div class="fld"><label for="jf-team">Team</label><select id="jf-team" data-jf="team"><option value="">All teams</option><option>Engineering</option><option>Site</option><option>Operations</option><option>Design</option></select></div><div class="fld"><label for="jf-loc">Location</label><select id="jf-loc" data-jf="loc"><option value="">All locations</option><option>London</option><option>Rotterdam</option><option>Singapore</option><option>Remote</option></select></div><output data-jcount>3 roles</output></div>
+      <ul class="jobs" data-jobs><li><a href="#/contact?to=form&amp;topic=careers">Site Engineer, Energy<span>Site</span><span>Rotterdam</span><svg class="i"><use href="#i-arr"/></svg></a></li><li><a href="#/contact?to=form&amp;topic=careers">Product Engineer, Live Model<span>Engineering</span><span>London</span><svg class="i"><use href="#i-arr"/></svg></a></li><li><a href="#/contact?to=form&amp;topic=careers">Product Designer<span>Design</span><span>London</span><svg class="i"><use href="#i-arr"/></svg></a></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== About ========== -->
+<section data-view="about" aria-labelledby="h-about">
+  <div class="wrap phead"><h1 class="t-page" id="h-about">Since 2019</h1><p class="lead">Four engineers from a grain terminal started Tessellar in Rotterdam. Seven years later we are 540 people in ten offices.</p></div>
+  <figure class="wrap media"><img src="images/sky.svg" alt="A clear evening sky above a layer of cloud" width="1600" height="900"></figure>
+  <div class="wrap">
+    <div class="pair"><h2>2019: A Whiteboard at a Grain Terminal</h2><div class="body"><p class="lead">Larchfield Foods wanted a ship-loading plan that survived a late train. We built it on the quay in eleven weeks, and the model of silos, belts and berths became Keelson.</p><p class="small">That first deployment still runs. It has been updated 412 times without stopping a single loading.</p><a class="ln" href="#/platform">Our platform <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="pair"><h2>2021: The First Hospital Network</h2><div class="body"><p class="lead">Saint Brennan Hospital put beds, theatres and discharges on the same model. Permissions moved into each record so a ward sees only its own patients.</p><p class="small">Every action since then has left a trail that a nurse in charge can read.</p><a class="ln" href="#/explained">Tessellar explained <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="pair"><h2>2024: Offices Near the Sites</h2><div class="body"><p class="lead">We opened in Singapore, Perth and Halifax so that engineers live within a short flight of the sites they look after.</p><a class="ln" href="#/careers">Careers <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="pair"><h2>2026: Agents Under Supervision</h2><div class="body"><p class="lead">Ternwise agents now draft 31 percent of routine plans across our customers. A named person approves each one, and Tallymark records what happened next.</p><a class="ln" href="#/impact">Impact stories <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="sec" style="border-top:1px solid var(--line)"><span class="cap num">01 /</span><h2 class="t-page" style="max-width:12ch">Where We Are Going</h2><div class="pair" style="border:0"><span></span><div class="body"><p class="lead">By 2030 we want every customer to be able to switch off at least one system older than its staff, without a night of downtime.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ========== Contact ========== -->
+<section data-view="contact" aria-labelledby="h-con">
+  <div class="wrap phead"><h1 class="t-page" id="h-con">Contact Us</h1></div>
+  <figure class="wrap media"><img src="images/room.svg" alt="An empty meeting room at dusk, its tall windows looking over a harbour" width="1600" height="900"></figure>
+  <div class="wrap">
+    <div id="ways" style="border-top:1px solid var(--line);padding-top:1.5rem"><h2 class="t-sec">Where to Start</h2>
+      <div class="ways"><div><h3>New project</h3><a class="ln" href="#/contact?to=form&amp;topic=business">Plan a pilot at one site <svg class="i"><use href="#i-arr"/></svg></a></div><div><h3>Existing customer</h3><a class="ln" href="#/contact?to=form&amp;topic=support">Report a fault, any hour of the day <svg class="i"><use href="#i-arr"/></svg></a></div><div><h3>Press</h3><a class="ln" href="#/contact?to=form&amp;topic=press">Interviews, images and site visits <svg class="i"><use href="#i-arr"/></svg></a></div><div><h3>Careers</h3><a class="ln" href="#/contact?to=form&amp;topic=careers">Questions about a role or your application <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    </div>
+    <div class="pair sec" id="form" style="margin-top:var(--sec)">
+      <div><h2 class="t-sec">Get Started</h2><p class="muted" style="margin-top:1rem;max-width:24rem">Name the site and the decision that costs you the most time. An engineer from the nearest office replies within two working days.</p></div>
+      <div>
+        <form class="form" data-form="contact" novalidate>
+          <div class="fld"><label for="c-first">First name</label><input id="c-first" name="first" autocomplete="given-name" required aria-describedby="c-first-e"><span class="err" id="c-first-e"></span></div>
+          <div class="fld"><label for="c-last">Last name</label><input id="c-last" name="last" autocomplete="family-name" required aria-describedby="c-last-e"><span class="err" id="c-last-e"></span></div>
+          <div class="fld"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="c-email-e"><span class="err" id="c-email-e"></span></div>
+          <div class="fld"><label for="c-org">Organisation</label><input id="c-org" name="org" autocomplete="organization" required aria-describedby="c-org-e"><span class="err" id="c-org-e"></span></div>
+          <div class="fld"><label for="c-ind">Industry</label><select id="c-ind" name="industry" required aria-describedby="c-ind-e" data-indselect><option value="">Select</option><option>Energy &amp; Utilities</option><option>Water</option><option>Freight &amp; Ports</option><option>Rail</option><option>Hospitals</option><option>Other</option></select><span class="err" id="c-ind-e"></span></div>
+          <div class="fld"><label for="c-topic">Topic</label><select id="c-topic" name="topic" required aria-describedby="c-topic-e"><option value="">Select</option><option value="business">Becoming a customer</option><option value="build">Building on the platform</option><option value="support">Support</option><option value="press">Press</option><option value="careers">Careers</option></select><span class="err" id="c-topic-e"></span></div>
+          <div class="fld full"><label for="c-msg">How can we help?</label><textarea id="c-msg" name="message" required minlength="20" aria-describedby="c-msg-e"></textarea><span class="err" id="c-msg-e"></span></div>
+          <label class="chk"><input type="checkbox" name="consent" required aria-describedby="c-consent-e"><span>I agree that Tessellar may use these details to reply to me.</span><span class="err" id="c-consent-e"></span></label>
+          <div class="fend"><button class="btn lg" type="submit">Submit</button><span>See our <a href="#/legal?to=privacy" style="text-decoration:underline">privacy notice</a>.</span></div>
+        </form>
+        <div class="okp" data-success="contact" tabindex="-1" hidden><p class="cap">Received</p><p class="t-sub">Thank you, <span data-echo="first"></span>.</p><p>We will reply to <span data-echo="email"></span> within two working days.</p><button class="more" type="button" data-again>Send another message</button></div>
+      </div>
+    </div>
+    <div id="offices" style="padding-bottom:var(--sec)"><h2 class="t-sec" style="margin-bottom:2.5rem">Ten Offices</h2>
+      <div class="reg"><h3>Europe</h3><ul class="cities"><li><span class="cap">United Kingdom</span>London</li><li><span class="cap">Netherlands</span>Rotterdam</li><li><span class="cap">Denmark</span>Aarhus</li><li><span class="cap">Spain</span>Bilbao</li></ul></div>
+      <div class="reg"><h3>Asia &amp; Pacific</h3><ul class="cities"><li><span class="cap">Singapore</span>Singapore</li><li><span class="cap">Japan</span>Osaka</li><li><span class="cap">Australia</span>Perth</li><li><span class="cap">New Zealand</span>Wellington</li></ul></div>
+      <div class="reg"><h3>North America</h3><ul class="cities"><li><span class="cap">Canada</span>Halifax</li><li><span class="cap">United States</span>Pittsburgh</li></ul></div>
+      <figure class="globe"><img src="images/globe.svg" alt="Two line-drawn globes with a dot on each office city" width="1600" height="760"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Explained (FAQ) ========== -->
+<section data-view="explained" aria-labelledby="h-exp">
+  <div class="wrap phead"><h1 class="t-page" id="h-exp">Tessellar, Explained</h1><p class="lead">Three notes our engineers wrote in 2026, each answering a question customers ask on the first site visit.</p></div>
+  <div class="wrap">
+    <div class="series"><h2>How a Live Model Is Built (Part 1)</h2><a href="#/newsroom/keelson-streams" aria-label="Read part one"><div class="poster" data-m="dots" style="--pc:oklch(56% 0.19 262);--pt:#fff"><p class="pm"><span>Explained &middot; 01</span><span>2026</span></p><p class="pt"><span>Objects, not tables &rarr;</span></p></div></a><div class="body"><p class="t-mid">One container at Port of Varrow is known to fourteen systems. Part one follows it into a single object.</p><a class="ln" href="#/newsroom/keelson-streams">Read part one <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="series"><h2>Switching Off a 1996 System (Part 2)</h2><a href="#/newsroom/switchover" aria-label="Read part two"><div class="poster" data-m="ring" style="--pc:oklch(58% 0.2 28);--pt:#fff"><p class="pm"><span>Explained &middot; 02</span><span>2026</span></p><p class="pt"><span>Forty-one nights &rarr;</span></p></div></a><div class="body"><p class="t-mid">Ostmere Water retired its old work-order system one district per night. This is the plan, step by step.</p><a class="ln" href="#/newsroom/switchover">Read part two <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <div class="series"><h2>What Agents May Do Alone (Part 3)</h2><a href="#/newsroom/varrow-cranes" aria-label="Read part three"><div class="poster" data-m="bars" style="--pc:oklch(56% 0.14 152);--pt:#fff"><p class="pm"><span>Explained &middot; 03</span><span>2026</span></p><p class="pt"><span>Draft, then approve &rarr;</span></p></div></a><div class="body"><p class="t-mid">Ternwise can take 23 actions at Port of Varrow. Only four run without a person, and part three explains who agreed that list.</p><a class="ln" href="#/newsroom/varrow-cranes">Read part three <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+    <h2 class="t-sec" style="margin-block:var(--sec) 2rem">Common Questions</h2>
+    <div class="acc" style="padding-bottom:var(--sec)">
+      <details><summary>Who owns the data? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">You do. Your data stays yours, in the environment you choose, and you can export or delete it at any time.</p></details>
+      <details><summary>Where does the software run? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">In your cloud account, ours, or on your own hardware, including sites with weak or intermittent links.</p></details>
+      <details><summary>How long does a first deployment take? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">The median in 2026 was 34 days from the first call to operators using a workflow on shift. The fastest, at Port of Varrow, took 26.</p></details>
+      <details><summary>Do agents act on their own? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">Not by default. Agents draft the next step and a person approves it. You decide which routine steps, if any, can run without review.</p></details>
+      <details><summary>Which systems do you connect to? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">Most operational systems: asset registers, work orders, telemetry, scheduling and finance. Your existing systems stay the record.</p></details>
+      <details><summary>How is it priced? <svg class="i"><use href="#i-plus"/></svg></summary><p class="ans">Per deployment, agreed with each customer. <a href="#/contact?to=form&amp;topic=business" style="text-decoration:underline">Ask us</a> for details.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Legal ========== -->
+<section data-view="legal" aria-labelledby="h-legal">
+  <div class="wrap phead"><h1 class="t-page" id="h-legal">Terms and Privacy</h1><p class="lead">Sample text for a template. Replace it with your own terms, privacy notice and cookie policy.</p></div>
+  <div class="wrap prose" style="padding-bottom:var(--sec)">
+    <h2 id="terms">Terms of use</h2><p>These terms govern the use of this website. The software products described here are provided under separate agreements with each customer.</p>
+    <h2 id="privacy">Privacy notice</h2><p>We use the details you send through our forms only to reply to you. We do not sell personal data. You can ask us to see, correct or delete what we hold about you at any time.</p>
+    <h2 id="cookies">Cookies</h2><p>This site uses only the storage needed to remember your theme choice. No advertising or tracking cookies are set.</p>
+  </div>
+</section>
+
+<!-- ========== 404 ========== -->
+<section data-view="404" aria-labelledby="h-404">
+  <div class="wrap phead" style="min-height:60svh"><div><p class="cap muted">Error 404</p><h1 class="t-page" id="h-404" style="margin-top:1rem">This Page Is Not on the Map</h1></div><div class="body" style="padding-top:2rem"><p class="lead">The address may have changed, or the page was retired.</p><a class="ln" href="#/">Back to the home page <svg class="i"><use href="#i-arr"/></svg></a><a class="ln" href="#/industries">Browse industries <svg class="i"><use href="#i-arr"/></svg></a></div></div>
+</section>
+
+</main>
+
+<footer class="foot" data-foot>
+  <div class="wrap foot-in">
+    <div class="foot-l">
+      <p>&copy; 2026 Tessellar Inc.<br>All rights reserved.</p>
+      <p><a href="#/legal?to=cookies">Cookie settings</a></p>
+      <p class="regions"><a href="#/contact?to=form">UK</a><a href="#/contact?to=form">NL</a><a href="#/contact?to=form">SG</a><a href="#/contact?to=form">US</a></p>
+      <ul class="socials"><li><a class="chip" href="#/newsroom">Newsroom</a></li><li><a class="chip" href="#/newsroom?to=press">Press</a></li><li><a class="chip" href="#/careers">Careers</a></li><li><a class="chip" href="#/contact">Contact</a></li></ul>
+    </div>
+    <div class="fcols">
+      <div><span class="cap">Industries</span><a href="#/industries/energy">Energy &amp; Utilities</a><a href="#/industries/water">Water</a><a href="#/industries/freight">Freight &amp; Ports</a><a href="#/industries/rail">Rail</a><a href="#/industries/health">Hospitals</a><a href="#/industries/food">Food &amp; Agriculture</a><a href="#/industries">All industries</a></div>
+      <div><span class="cap">Impact stories</span><a href="#/impact/halvik-grid">Halvik Grid</a><a href="#/impact/ostmere-water">Ostmere Water</a><a href="#/impact/port-of-varrow">Port of Varrow</a><a href="#/impact/northgate-rail">Northgate Rail</a><a href="#/impact/saint-brennan">Saint Brennan Hospital</a><a href="#/impact">All stories</a></div>
+      <div><span class="cap">Platform</span><a href="#/platform">Keelson</a><a href="#/platform?to=bt">Ternwise</a><a href="#/platform?to=caps">Wharfline</a><a href="#/platform?to=caps">Skerry</a><a href="#/platform?to=caps">Tallymark</a></div>
+      <div><span class="cap">Documents</span><a href="#/about">About</a><a href="#/explained">Tessellar Explained</a><a href="#/legal">Terms of use</a><a href="#/legal?to=privacy">Privacy notice</a><a href="#/legal?to=cookies">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  let shown = false;
+  const fail = () => { if (!shown) root.classList.remove("js"); };
+  window.addEventListener("error", fail);
+  try { start(); } catch (error) { root.classList.remove("js"); console.error(error); }
+
+  function start() {
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const icon = (id) => `<svg class="i"><use href="#${id}"/></svg>`;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Data: replace with the brief. Picture paths are full quoted strings so inline.mjs can embed them ---------- */
+  const IMG = { port: "images/port-dusk.svg", wind: "images/wind-sea.svg", solar: "images/solar-field.svg", rail: "images/rail-night.svg", ward: "images/ward.svg", sky: "images/sky.svg", room: "images/room.svg" };
+  const ALT = { port: "Container cranes on a quay at dusk", wind: "Offshore wind turbines over a grey sea", solar: "Rows of solar panels in a field at sunset", rail: "A rail yard at night under floodlights", ward: "A bright hospital corridor with doors on both sides", sky: "A clear evening sky above a layer of cloud", room: "An empty meeting room at dusk above a harbour" };
+  const COLOR = { blue: ["oklch(56% 0.19 262)", "#fff"], red: ["oklch(58% 0.2 28)", "#fff"], green: ["oklch(56% 0.14 152)", "#fff"], orange: ["oklch(68% 0.16 52)", "#1e2124"], lavender: ["oklch(80% 0.08 295)", "#1e2124"], tan: ["oklch(78% 0.05 70)", "#1e2124"], slate: ["oklch(34% 0.02 260)", "#fff"] };
+  /* [slug, name, short description, three segments, picture key] */
+  const INDUSTRIES = [
+    ["energy", "Energy & Utilities", "Balance generation, storage and demand on one live model of the grid.", ["Generation", "Networks", "Retail"], "wind"],
+    ["water", "Water", "See every main, pump and work order, and send crews to the right street first.", ["Supply", "Networks", "Customers"], "sky"],
+    ["freight", "Freight & Ports", "Plan berths, cranes, yards and rail slots from one shared picture.", ["Quay", "Yard", "Gate"], "port"],
+    ["rail", "Rail", "Rebuild the plan when a train runs late, before the platform fills up.", ["Timetable", "Rolling stock", "Stations"], "rail"],
+    ["health", "Hospitals", "Track beds, theatres and discharges in real time across a whole network.", ["Beds", "Theatres", "Discharge"], "ward"],
+    ["food", "Food & Agriculture", "Follow every batch from field to shelf and catch cold-chain breaks within minutes.", ["Farms", "Processing", "Cold chain"], "solar"],
+    ["manufacturing", "Manufacturing", "Connect machines, quality and suppliers so a stoppage is a decision, not a surprise.", ["Lines", "Quality", "Suppliers"], "room"],
+    ["airports", "Airports", "Turn aircraft, stands and baggage on time with one operational view.", ["Stands", "Baggage", "Passengers"], "sky"],
+    ["cities", "Cities & Public Works", "Run roads, waste collection and repairs with data residents can see.", ["Roads", "Waste", "Repairs"], "rail"],
+    ["retail", "Retail", "Match stock to demand store by store, every morning.", ["Stores", "Warehouses", "Suppliers"], "room"],
+    ["insurance", "Insurance", "Assess claims after a storm in days, with field reports in one place.", ["Claims", "Site", "Recovery"], "sky"],
+    ["telecom", "Telecommunications", "Find faults before customers do and send the right engineer.", ["Network", "Site", "Customers"], "port"],
+  ];
+  const SEG_POINTS = [
+    ["Live status of every asset and crew", "Maintenance planned around forecasts", "Changes logged with who approved them"],
+    ["Agents that draft the next plan for review", "Crews routed to the right place first", "One view shared by control and field"],
+    ["Decisions written back to existing systems", "Outcomes measured against the plan", "Access rules that follow each record"],
+  ];
+  /* [slug, organisation, industry filter, summary, picture key or poster colour, quote, who, results] */
+  const STORIES = [
+    ["halvik-grid", "Halvik Grid", "Energy", "Halvik Grid tests dispatch changes on a live model of its network before they reach a substation.", "wind", "We test a dispatch change on the live model before it touches a single substation.", "Hana Eriksen, Head of Control Room", ["Switching plans checked on a copy of the live network", "Forecasts and maintenance in one plan", "Every change traceable to a person"]],
+    ["port-of-varrow", "Port of Varrow", "Freight", "Crane plans are drafted by agents and approved before the vessel is alongside.", "port", "Crane plans that took a full shift to draft are ready before the vessel is alongside.", "Joel Marrow, Harbour Master", ["Crane plans drafted by agents, approved by staff", "Rail slots rebooked when a vessel runs late", "One picture shared by quay, yard and gate"]],
+    ["saint-brennan", "Saint Brennan Hospital", "Health", "Bed managers at four sites see 1,180 beds, 46 theatres and every planned discharge on one screen.", "ward", "Bed managers stopped phoning wards for updates. The morning huddle takes ten minutes instead of forty.", "Priya Castellan, Chief Nursing Officer", ["Bed status live across four sites", "Discharges planned the evening before", "Huddles focused on exceptions"]],
+    ["ostmere-water", "Ostmere Water", "Water", "Leak reports, telemetry and work orders in one view, so crews reach the right street first.", "blue", "Leak reports, pump telemetry and work orders finally live in one place. Our crews reach the right street first.", "Tomas Revel, Head of Network", ["Leak reports matched to pump telemetry", "Crews dispatched from one queue", "Customers told before they call"]],
+    ["northgate-rail", "Northgate Rail", "Rail", "When a train runs late, the plan for the rest of the day rebuilds and controllers approve the changes.", "rail", "We used to plan the week on Thursday and rebuild it by Monday. Now the plan updates when a train runs late.", "Ines Albright, Director of Operations", ["Plans rebuilt within minutes of a delay", "Crew and stock moves proposed together", "Controllers approve, agents file"]],
+    ["larchfield-foods", "Larchfield Foods", "Food", "Every batch is traceable from field to shelf, and cold-chain breaks are caught within minutes.", "solar", "We can trace a batch from the field to the shelf while the customer is still on the phone.", "Mara Lindell, Head of Quality", ["Batch trace in minutes, not days", "Cold-chain alerts routed to the right site", "Waste measured week by week"]],
+    ["corran-freight", "Corran Freight", "Freight", "Inland depots and trucking slots planned from the same picture as the port.", "orange", "Our depots finally see the same plan as the quay.", "Owen Thale, Network Planner", ["Truck slots matched to vessel times", "Depot space planned a day ahead", "Fewer empty runs"]],
+    ["wexley-dairy", "Wexley Dairy Co-op", "Food", "Collection routes rebuilt each morning from farm volumes and plant capacity.", "green", "Routes now follow the milk, not last year's timetable.", "Ruth Calder, Operations Manager", ["Routes rebuilt every morning", "Plant intake balanced across sites", "Farmers see pickup times in advance"]],
+  ];
+  /* [slug, category, date, title, dek, colour, motif] */
+  const POSTS = [
+    ["letter-2026", "Letters", "Nov 18, 2026", "Our 2026 Letter to Customers", "What we built this year, what broke, and what we will fix next.", "slate", "ring"],
+    ["keelson-streams", "Product", "Nov 6, 2026", "Keelson Now Streams Changes in Under a Second", "Live objects now update as fast as the systems behind them.", "blue", "dots"],
+    ["field-day-26", "Company", "Oct 28, 2026", "Field Day 26: Three Utilities, One Room", "Notes from five days of building next to grid operators.", "orange", "bars"],
+    ["varrow-cranes", "Customers", "Oct 15, 2026", "How a Port Plans Cranes Before Arrival", "Agents draft, harbour staff approve.", "green", "dots"],
+    ["access-rules", "Engineering", "Sep 30, 2026", "Access Rules That Travel With the Data", "Ward staff at Saint Brennan see 212 fields; agency nurses see 38. This is how the rules are stored.", "lavender", "ring"],
+    ["switchover", "Engineering", "Sep 12, 2026", "Retiring a Thirty-Year-Old System Without a Freeze", "A switchover plan that keeps the lights on.", "red", "bars"],
+    ["brennan-beds", "Customers", "Aug 27, 2026", "A Shorter Morning Huddle at Saint Brennan", "What changed when bed status went live.", "tan", "dots"],
+    ["tallymark", "Product", "Aug 8, 2026", "Tallymark: Measure Decisions Against Outcomes", "Every decision now keeps a record of what was expected.", "blue", "ring"],
+    ["hiring-field", "Company", "Jul 22, 2026", "We Are Hiring Site Engineers in Four Cities", "Rotterdam, London, Singapore and Perth.", "green", "bars"],
+  ];
+  /* [title, team, location] */
+  const JOBS = [
+    ["Site Engineer, Energy", "Site", "Rotterdam"], ["Site Engineer, Health", "Site", "London"], ["Product Engineer, Live Model", "Engineering", "London"],
+    ["Product Engineer, Agents", "Engineering", "Remote"], ["Infrastructure Engineer, Edge", "Engineering", "Singapore"], ["Operations Lead, Ports", "Operations", "Rotterdam"],
+    ["Product Designer", "Design", "London"], ["Network Planner, Water", "Site", "Singapore"], ["Security Engineer", "Engineering", "Remote"], ["Programme Manager, Rail", "Operations", "London"],
+  ];
+  const ROLES = [
+    ["01 · Site teams", "Site teams start where the work is.", "You spend your first ten days on a customer's shift, pick the one decision that costs them the most hours, and have operators using a first version by week six."],
+    ["02 · Platform teams", "Platform teams make it repeatable.", "You turn what worked at one site into parts every site can use. In 2026 that meant 61 new object types and a model that streams changes in under a second."],
+    ["03 · Operations", "Operations keeps 63 sites running.", "You look after deployments after go-live: upgrades, on-call rotas and the monthly review where each customer checks the numbers with us."],
+  ];
+  const PLATFORM_TABS = [
+    ["Every asset, order and person as one shared model", "Keelson joins the records your systems already keep into objects people recognise: berths, feeders, beds and mains. Each one shows its live state and its history.", ["Objects and links, not tables", "Changes stream in within seconds", "Access rules travel with the data"], ["d-iso", "0 0 400 270", "Isometric drawing of three connected data layers"]],
+    ["Decisions written back where the work happens", "Approve a crane plan, reroute a crew or release a bed, and the change goes straight back to the system of record, with a log of who decided and why.", ["Write-back to existing systems", "Approvals with a readable trail", "Undo within the same shift"], ["d-ship", "0 0 400 100", "Line drawing of a container ship"]],
+    ["Agents that draft the routine work", "Ternwise agents watch the model, draft the next step and wait for a person to approve it. Every draft shows the records it used.", ["Drafts, not decisions", "Sources shown on every draft", "You choose what can run unattended"], ["d-train", "0 0 400 84", "Line drawing of a freight train"]],
+  ];
+  const FEATURES = [
+    { label: "Harbor Hours", title: "The Operating Layer for Ports, Rail and Air Freight", href: "#/impact/port-of-varrow", art: "freight", caps: ["Freight planning across quay, rail and air on Keelson.", "Built on: <span>&rarr; Keelson<br>&rarr; Ternwise</span>", "Harbor Hours &rarr; <span>shorter dwell time for every container,<br>from quay to inland depot.</span>"], giant: ["Harbor", "Hours"] },
+    { label: "Grid Week", title: "Balancing a Grid That Changes Every Five Minutes", href: "#/industries/energy", art: "grid", caps: ["Forecast, dispatch and maintenance on one live model.", "Built on: <span>&rarr; Keelson<br>&rarr; Tallymark</span>", "Grid Week &rarr; <span>five days with three utilities,<br>open to control-room teams.</span>"], giant: ["Grid", "Week"] },
+    { label: "Ward Flow", title: "Every Bed, Theatre and Discharge on One Screen", href: "#/impact/saint-brennan", art: "ward", caps: ["Patient flow for hospital networks on Keelson.", "Built on: <span>&rarr; Keelson<br>&rarr; Wharfline</span>", "Ward Flow &rarr; <span>bed status live across every site,<br>discharges planned the night before.</span>"], giant: ["Ward", "Flow"] },
+    { label: "Switchover", title: "Retire a Thirty-Year-Old System Without a Freeze", href: "#/newsroom/switchover", art: "switch", caps: ["Run old and new side by side until the numbers match.", "Built on: <span>&rarr; Wharfline<br>&rarr; Skerry</span>", "Switchover &rarr; <span>no freeze window,<br>no lost records.</span>"], giant: null },
+  ];
+
+  /* ---------- Storage (sandbox-safe) ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: follows the system until the toggle is used ---------- */
+  const themeButton = one("#theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.innerHTML = icon(theme === "dark" ? "i-sun" : "i-moon");
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme");
+  }
+  const savedTheme = store.get("ts-theme");
+  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : systemDark.matches ? "dark" : "light");
+  themeButton.addEventListener("click", () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; applyTheme(next); store.set("ts-theme", next); });
+  systemDark.addEventListener("change", (event) => { if (!store.get("ts-theme")) applyTheme(event.matches ? "dark" : "light"); });
+
+  /* ---------- Announcement strip ---------- */
+  const strip = one("[data-strip]");
+  if (store.get("ts-strip") === "closed") strip.hidden = true;
+  one("[data-strip-close]").addEventListener("click", () => { strip.hidden = true; store.set("ts-strip", "closed"); });
+
+  /* ---------- Builders ---------- */
+  const poster = (p, cls = "") => { const [bg, fg] = COLOR[p[5]]; return `<div class="poster ${cls}" data-m="${p[6]}" style="--pc:${bg};--pt:${fg}"><p class="pm"><span>${esc(p[1])}</span><span>${esc(p[2])}</span></p><p class="pt"><span>${esc(p[3])} &rarr;</span></p></div>`; };
+  const storyMedia = (s) => IMG[s[4]] ? `<img src="${IMG[s[4]]}" alt="${esc(ALT[s[4]])}" width="1600" height="900">` : poster([s[0], s[2], "Impact story", s[1], "", s[4], "dots"]);
+  const postCard = (p) => `<li><a class="card" href="#/newsroom/${p[0]}">${poster(p)}<h3>${esc(p[3])}</h3><p>${esc(p[2])}</p></a></li>`;
+  const lnLink = (route, text) => `<a class="ln" href="#/${route}">${esc(text)} ${icon("i-arr")}</a>`;
+
+  /* ---------- Featured panel ---------- */
+  const panel = one("[data-panel]");
+  const slot = (name) => one(`[data-f="${name}"]`, panel);
+  const ART = {
+    freight: slot("art").innerHTML,
+    grid: `<div class="trio"><div><svg class="d" viewBox="0 0 160 260" style="height:9rem"><use href="#d-turbine"/></svg><span class="lbl">Onshore</span></div><div><svg class="d" viewBox="0 0 160 260" style="height:14rem"><use href="#d-turbine"/></svg><span class="lbl">Offshore</span></div><div><svg class="d" viewBox="0 0 160 260" style="height:7rem"><use href="#d-turbine"/></svg><span class="lbl">Community</span></div></div>`,
+    ward: `<div class="legend"><ul><li>Beds</li><li>Theatres</li><li>Discharge</li></ul><svg class="d" viewBox="0 0 400 270" role="img" aria-label="Isometric drawing of three connected hospital layers"><use href="#d-iso"/></svg></div>`,
+    switch: `<div class="sw"><p>Legacy systems switchover</p><div class="pb"><i style="width:9%"></i><span>Progress: loading</span></div><p class="sig">With Wharfline</p><div class="pb sig"><i style="width:100%"></i><span>Progress: 100%</span></div></div>`,
+  };
+  const ftabs = all("[data-ftabs] [role=tab]");
+  let featureIndex = 0;
+  function setFeature(index) {
+    featureIndex = (index + FEATURES.length) % FEATURES.length;
+    const f = FEATURES[featureIndex];
+    ftabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === featureIndex)));
+    slot("label").textContent = f.label;
+    slot("title").textContent = f.title;
+    slot("link").setAttribute("href", f.href);
+    const art = slot("art");
+    art.innerHTML = ART[f.art];
+    art.className = f.art === "switch" ? "art sw-host" : "art";
+    art.style.gridColumn = f.art === "switch" ? "1 / -1" : "";
+    slot("caps").innerHTML = f.caps.map((c) => `<li>${c}</li>`).join("");
+    const giant = slot("giant");
+    giant.hidden = !f.giant;
+    if (f.giant) giant.innerHTML = `${esc(f.giant[0])}${icon("i-x")}${esc(f.giant[1])}`;
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+  }
+  ftabs.forEach((tab, i) => tab.addEventListener("click", () => setFeature(i)));
+  all("[data-fstep]").forEach((b) => b.addEventListener("click", () => setFeature(featureIndex + Number(b.dataset.fstep))));
+  one("[data-ftabs]").addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    setFeature(featureIndex + (event.key === "ArrowRight" ? 1 : -1));
+    ftabs[featureIndex].focus();
+  });
+
+  /* ---------- Quotes scroller ---------- */
+  all("[data-qstep]").forEach((b) => b.addEventListener("click", () => {
+    const qrow = one("[data-qrow]", b.closest("[data-rail]"));
+    qrow.scrollBy({ left: Number(b.dataset.qstep) * (qrow.firstElementChild.offsetWidth + 12), behavior: reduce.matches ? "auto" : "smooth" });
+  }));
+
+  /* ---------- Product screens: a video still or the details ---------- */
+  all("[data-shot]").forEach((item) => {
+    const tabs = all("[role=tab]", item);
+    const panels = all("[data-shot-panel]", item);
+    const pick = (index) => { tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index))); panels.forEach((p, i) => { p.hidden = i !== index; }); };
+    tabs.forEach((t, i) => t.addEventListener("click", () => pick(i)));
+    pick(0);
+  });
+
+  /* ---------- Statement and numbered list: ink follows the reader ---------- */
+  const say = one("[data-say]");
+  say.innerHTML = say.textContent.trim().split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
+  const words = all(".w", say);
+  const nrows = all("[data-nlist] li");
+  function reveal() {
+    if (reduce.matches) { words.concat(nrows).forEach((w) => w.classList.add("on")); return; }
+    const r = say.getBoundingClientRect();
+    if (r.height) {
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      const lit = Math.ceil(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    }
+    nrows.forEach((li) => { const t = li.getBoundingClientRect().top; if (t) li.classList.toggle("on", t < innerHeight * 0.72); });
+  }
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; reveal(); }); } }, { passive: true });
+  addEventListener("resize", reveal);
+
+  /* ---------- Platform tabs ---------- */
+  const btabs = all("[data-btabs] [role=tab]");
+  const btpanel = one("[data-btpanel]");
+  function setPlatformTab(index) {
+    const [t, p, li, art] = PLATFORM_TABS[index];
+    btabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === index)));
+    one('[data-b="t"]', btpanel).textContent = t;
+    one('[data-b="p"]', btpanel).textContent = p;
+    one('[data-b="li"]', btpanel).innerHTML = li.map((x) => `<li>${esc(x)}</li>`).join("");
+    const svg = one('[data-b="art"]', btpanel);
+    svg.setAttribute("viewBox", art[1]); svg.setAttribute("aria-label", art[2]);
+    svg.innerHTML = `<use href="#${art[0]}"/>`;
+  }
+  btabs.forEach((tab, i) => tab.addEventListener("click", () => setPlatformTab(i)));
+
+  /* ---------- Industries ---------- */
+  one("[data-indlist]").innerHTML = INDUSTRIES.map((d) => `<li><a href="#/industries/${d[0]}"><h2>&#8627; ${esc(d[1])}</h2><p>${esc(d[2])}</p><span class="ln">Learn more ${icon("i-arr")}</span></a></li>`).join("");
+  one("[data-indselect]").innerHTML = `<option value="">Select</option>${INDUSTRIES.map((d) => `<option>${esc(d[1])}</option>`).join("")}<option>Other</option>`;
+  const storyFor = { energy: "halvik-grid", water: "ostmere-water", freight: "port-of-varrow", rail: "northgate-rail", health: "saint-brennan", food: "larchfield-foods" };
+  function renderIndustry(slug) {
+    const d = INDUSTRIES.find((x) => x[0] === slug);
+    if (!d) return false;
+    const view = views.get("industry");
+    const set = (k, v) => { one(`[data-i="${k}"]`, view).textContent = v; };
+    set("title", `Keelson for ${d[1]}`);
+    set("lead", d[2]);
+    const img = one('[data-i="img"]', view);
+    img.src = IMG[d[4]]; img.alt = ALT[d[4]];
+    one('[data-i="talk"]', view).setAttribute("href", `#/industries/${d[0]}?to=talk`);
+    one('[data-i="segs"]', view).innerHTML = d[3].map((seg, i) => `<div class="body"><h3 class="t-mid">${esc(seg)} ${icon("i-se")}</h3><ul class="bul">${SEG_POINTS[i].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+    const s = STORIES.find((x) => x[0] === storyFor[d[0]]) || STORIES[0];
+    set("quote", s[5]);
+    set("who", `${s[6]}, ${s[1]}`);
+    titles.industry = `${d[1]} · Tessellar`;
+    return true;
+  }
+
+  /* ---------- Impact: spotlight and stories ---------- */
+  const SPOTS = ["port-of-varrow", "saint-brennan", "halvik-grid", "ostmere-water"].map((slug) => STORIES.find((s) => s[0] === slug));
+  const spotTabs = all("[data-spots] [role=tab]");
+  const spot = one("[data-spot]");
+  function setSpot(index) {
+    const s = SPOTS[index];
+    spotTabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === index)));
+    one('[data-s="q"]', spot).textContent = s[5];
+    one('[data-s="who"]', spot).textContent = `${s[6]}, ${s[1]}`;
+    one('[data-s="res"]', spot).innerHTML = s[7].map((x) => `<li>${esc(x)}</li>`).join("");
+    const link = one('[data-s="link"]', spot);
+    link.setAttribute("href", `#/impact/${s[0]}`);
+    link.innerHTML = `${storyMedia(s)}<span class="ln">Read the story ${icon("i-arr")}</span>`;
+  }
+  spotTabs.forEach((tab, i) => tab.addEventListener("click", () => setSpot(i)));
+  const storyGrid = one("[data-stories]");
+  const sfilter = all("[data-sfilter] button");
+  function renderStories(key) {
+    sfilter.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === key)));
+    storyGrid.innerHTML = STORIES.filter((s) => key === "all" || s[2] === key).map((s) => `<li><a class="card" href="#/impact/${s[0]}"><span class="cap">${esc(s[2])}</span>${storyMedia(s)}<p>${esc(s[3])}</p></a></li>`).join("");
+  }
+  sfilter.forEach((b) => b.addEventListener("click", () => renderStories(b.dataset.k)));
+  renderStories("all");
+  function renderStory(slug) {
+    const s = STORIES.find((x) => x[0] === slug);
+    if (!s) return false;
+    const view = views.get("story");
+    all('[data-st="org"]', view).forEach((el) => { el.textContent = s[1]; });
+    one('[data-st="lead"]', view).textContent = s[3];
+    const img = one('[data-st="img"]', view);
+    const key = IMG[s[4]] ? s[4] : "port";
+    img.src = IMG[key]; img.alt = ALT[key];
+    one('[data-st="quote"]', view).textContent = s[5];
+    one('[data-st="who"]', view).textContent = `${s[6]}, ${s[1]}`;
+    one('[data-st="more"]', view).innerHTML = STORIES.filter((x) => x[0] !== slug).slice(0, 3).map((x) => lnLink(`impact/${x[0]}`, x[1])).join("");
+    titles.story = `${s[1]} · Impact · Tessellar`;
+    return true;
+  }
+
+  /* ---------- Newsroom and posts ---------- */
+  const postGrid = one("[data-posts]");
+  const cats = all("[data-cats] button");
+  function renderPosts(key) {
+    cats.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === key)));
+    const list = POSTS.filter((p) => key === "all" || p[1] === key);
+    const [first, ...rest] = list;
+    one("[data-featpost]").innerHTML = first ? `<a href="#/newsroom/${first[0]}" aria-label="${esc(first[3])}">${poster(first, "big")}</a><div class="body"><h3 class="t-sub">${esc(first[3])}</h3><p class="small">${esc(first[4])}</p>${lnLink(`newsroom/${first[0]}`, "Read more")}</div>` : "";
+    postGrid.innerHTML = rest.map(postCard).join("");
+  }
+  cats.forEach((b) => b.addEventListener("click", () => renderPosts(b.dataset.k)));
+  renderPosts("all");
+  one("[data-mnews]").innerHTML = POSTS.slice(0, 2).map((p) => `<a href="#/newsroom/${p[0]}">${poster(p)}<span class="cap muted">${esc(p[2])}</span><span>${esc(p[3])}</span></a>`).join("");
+  function renderPost(slug) {
+    const p = POSTS.find((x) => x[0] === slug);
+    if (!p) return false;
+    const view = views.get("post");
+    const set = (k, v) => { one(`[data-p="${k}"]`, view).textContent = v; };
+    set("cat", p[1]); set("date", p[2]); set("title", p[3]); set("dek", p[4]);
+    one('[data-p="poster"]', view).innerHTML = poster(p, "wide");
+    one('[data-p="related"]', view).innerHTML = POSTS.filter((x) => x[0] !== slug && x[1] === p[1]).concat(POSTS.filter((x) => x[0] !== slug && x[1] !== p[1])).slice(0, 3).map(postCard).join("");
+    one("[data-copied]").textContent = "";
+    titles.post = `${p[3]} · Tessellar`;
+    return true;
+  }
+  one("[data-copy]").addEventListener("click", async () => {
+    const status = one("[data-copied]");
+    try { await navigator.clipboard.writeText(location.href); status.textContent = "Link copied."; } catch { status.textContent = "Copy the address from the browser bar."; }
+  });
+
+  /* ---------- Careers ---------- */
+  const rtabs = all("[data-rtabs] [role=tab]");
+  rtabs.forEach((tab, i) => tab.addEventListener("click", () => {
+    rtabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+    const [k, t, p] = ROLES[i];
+    const panelEl = one("[data-rpanel]");
+    one('[data-r="k"]', panelEl).textContent = k; one('[data-r="t"]', panelEl).textContent = t; one('[data-r="p"]', panelEl).textContent = p;
+  }));
+  const jobList = one("[data-jobs]");
+  function renderJobs() {
+    const team = one('[data-jf="team"]').value;
+    const loc = one('[data-jf="loc"]').value;
+    const list = JOBS.filter((j) => (!team || j[1] === team) && (!loc || j[2] === loc));
+    jobList.innerHTML = list.length ? list.map((j) => `<li><a href="#/contact?to=form&amp;topic=careers">${esc(j[0])}<span>${esc(j[1])}</span><span>${esc(j[2])}</span>${icon("i-arr")}</a></li>`).join("") : `<li class="muted" style="padding-block:1.5rem;border-top:1px solid var(--line)">No open roles match. Try another team or location.</li>`;
+    one("[data-jcount]").textContent = `${list.length} ${list.length === 1 ? "role" : "roles"}`;
+  }
+  all("[data-jf]").forEach((s) => s.addEventListener("change", renderJobs));
+  renderJobs();
+
+  /* ---------- Menu and search ---------- */
+  const openSheet = (sheet) => { if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", ""); };
+  const closeSheet = (sheet) => { if (sheet.open) { if (typeof sheet.close === "function") sheet.close(); else sheet.removeAttribute("open"); } };
+  all("[data-open]").forEach((b) => b.addEventListener("click", () => { const host = b.closest("dialog.sheet"); if (host) closeSheet(host); const sheet = one(`#${b.dataset.open}`); openSheet(sheet); if (b.dataset.open === "search") { runSearch(""); one("[data-q]").focus(); } }));
+  all("dialog.sheet").forEach((sheet) => {
+    all("[data-close]", sheet).forEach((b) => b.addEventListener("click", () => closeSheet(sheet)));
+    sheet.addEventListener("click", (event) => { if (event.target.closest("a[href^='#/']")) closeSheet(sheet); });
+  });
+  const INDEX = [
+    ["Platform", "#/platform", "Page"], ["Industries", "#/industries", "Page"], ["Impact stories", "#/impact", "Page"], ["Newsroom", "#/newsroom", "Page"], ["Careers", "#/careers", "Page"], ["About", "#/about", "Page"], ["Tessellar explained", "#/explained", "Page"], ["Contact", "#/contact", "Page"],
+    ...INDUSTRIES.map((d) => [d[1], `#/industries/${d[0]}`, "Industry"]), ...STORIES.map((s) => [s[1], `#/impact/${s[0]}`, "Story"]), ...POSTS.map((p) => [p[3], `#/newsroom/${p[0]}`, p[1]]),
+  ];
+  function runSearch(query) {
+    const q = query.trim().toLowerCase();
+    const hits = (q ? INDEX.filter((x) => x[0].toLowerCase().includes(q) || x[2].toLowerCase().includes(q)) : INDEX.slice(0, 6)).slice(0, 8);
+    one("[data-sres]").innerHTML = hits.length ? hits.map((x) => `<li><a href="#${x[1].slice(1)}"><span>${esc(x[0])}</span><span class="cap muted">${esc(x[2])}</span></a></li>`).join("") : `<li class="muted" style="padding-top:1rem">Nothing matches "${esc(query)}".</li>`;
+  }
+  one("[data-q]").addEventListener("input", (event) => runSearch(event.target.value));
+
+  /* ---------- Forms: run from the submit button's click (sandboxed frames block native submit) ---------- */
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function checkField(field) {
+    const box = document.getElementById(field.getAttribute("aria-describedby"));
+    const value = field.type === "checkbox" ? field.checked : field.value.trim();
+    let message = "";
+    if (field.required && !value) message = field.type === "checkbox" ? "Please confirm to continue." : field.tagName === "SELECT" ? "Choose an option." : "This field is required.";
+    else if (field.type === "email" && value && !EMAIL.test(value)) message = "Enter an email address like name@company.com.";
+    else if (field.minLength > 0 && value && value.length < field.minLength) message = `Write at least ${field.minLength} characters.`;
+    field.setAttribute("aria-invalid", String(Boolean(message)));
+    if (box) box.textContent = message;
+    return !message;
+  }
+  all("form[data-form]").forEach((form) => {
+    const button = one("[type=submit]", form);
+    const fields = all("[aria-describedby]", form);
+    const success = one(`[data-success="${form.dataset.form}"]`);
+    const label = button.textContent;
+    fields.forEach((field) => {
+      field.addEventListener(field.tagName === "SELECT" || field.type === "checkbox" ? "change" : "blur", () => checkField(field));
+      field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+    });
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    const send = (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      if (!fields.map(checkField).every(Boolean)) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true; button.textContent = "Sending";
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => { const f = form.elements[el.dataset.echo]; el.textContent = f ? f.value.trim() : ""; });
+        form.hidden = true; success.hidden = false; success.focus();
+        button.disabled = false; button.textContent = label;
+      }, 600);
+    };
+    button.addEventListener("click", send);
+    form.addEventListener("submit", send);
+    one("[data-again]", success)?.addEventListener("click", () => {
+      form.reset();
+      fields.forEach((f) => { f.removeAttribute("aria-invalid"); const box = document.getElementById(f.getAttribute("aria-describedby")); if (box) box.textContent = ""; });
+      success.hidden = true; form.hidden = false; one("input, select", form).focus();
+    });
+  });
+
+  /* ---------- Router: #/view, #/view/<slug>, ?to=<id>; state first, so it works when the frame refuses URL changes ---------- */
+  const views = new Map(all("[data-view]").map((v) => [v.dataset.view, v]));
+  const CHILD = { industries: "industry", impact: "story", newsroom: "post" };
+  const RENDER = { industry: renderIndustry, story: renderStory, post: renderPost };
+  const CRUMB = { platform: "Platform", industries: "Industries", industry: "Industries", impact: "Impact", story: "Impact", newsroom: "Newsroom", post: "Newsroom", careers: "Careers", about: "About", contact: "Contact", explained: "Explained", legal: "Legal" };
+  const NAV = { industry: "industries", story: "impact", post: "newsroom" };
+  const titles = {
+    home: "Tessellar · Operating software for the physical economy", platform: "Keelson platform · Tessellar", industries: "Industries · Tessellar", impact: "Impact stories · Tessellar",
+    newsroom: "Newsroom · Tessellar", careers: "Careers · Tessellar", about: "About · Tessellar", contact: "Contact · Tessellar", explained: "Tessellar explained", legal: "Terms and privacy · Tessellar", 404: "Page not found · Tessellar",
+  };
+  const foot = one("[data-foot]");
+  const head = one(".top");
+  const crumb = one("[data-crumb]");
+  let current = null;
+  function parse(hash) {
+    const raw = (hash || "").replace(/^#\/?/, "");
+    const [path, query = ""] = raw.split("?");
+    const [view = "", slug = ""] = path.split("/");
+    const params = new URLSearchParams(query);
+    if (!view) return { view: "home", slug: "", params };
+    return { view: slug ? CHILD[view] || "404" : view, slug, params };
+  }
+  /* Header subnav: the pages of the current section; none on the front page and the 404 */
+  const subnav = one("[data-subnav]");
+  const SUB = {
+    platform: () => [["Overview", "#/platform"], ["How Keelson works", "#/platform?to=bt"], ["Capabilities", "#/platform?to=caps"], ["Product screens", "#/platform?to=screens"], ["Two ways to begin", "#/platform?to=begin"]],
+    industries: () => [["All industries", "#/industries"], ...INDUSTRIES.map((d) => [d[1], `#/industries/${d[0]}`])],
+    impact: () => [["All stories", "#/impact"], ...STORIES.map((x) => [x[1], `#/impact/${x[0]}`])],
+    newsroom: () => [["All posts", "#/newsroom"], ...cats.slice(1).map((b) => [b.textContent.trim(), `#/newsroom?cat=${b.dataset.k}`])],
+    careers: () => [["Overview", "#/careers"], ["Teams", "#/careers?to=teams"], ["Programmes", "#/careers?to=programmes"], ["How we work", "#/careers?to=work"], ["Open roles", "#/careers?to=roles"]],
+    about: () => [["About", "#/about"], ["Tessellar explained", "#/explained"], ["Terms and privacy", "#/legal"]],
+    contact: () => [["Where to start", "#/contact?to=ways"], ["Send a message", "#/contact?to=form"], ["Offices", "#/contact?to=offices"]],
+  };
+  const SECTION = { industry: "industries", story: "impact", post: "newsroom", explained: "about", legal: "about" };
+  function renderSubnav(name, route) {
+    const make = SUB[SECTION[name] || name];
+    const items = make ? make() : [];
+    subnav.hidden = !items.length;
+    const base = route.slug ? `#/${NAV[name]}/${route.slug}` : `#/${name}`;
+    const to = route.params.get("to"), cat = route.params.get("cat");
+    const full = base + (to ? `?to=${to}` : cat ? `?cat=${cat}` : "");
+    const here = items.some((item) => item[1] === full) ? full : base;
+    subnav.innerHTML = items.map(([text, href]) => `<a href="#${href.slice(1)}"${href === here ? ' aria-current="page"' : ""}>${esc(text)}</a>`).join("");
+  }
+  function show(route, { scroll = true } = {}) {
+    let name = views.has(route.view) ? route.view : "404";
+    if (RENDER[name] && !RENDER[name](route.slug)) name = "404";
+    if (name === "contact") { const topic = route.params.get("topic"); if (topic) one("#c-topic").value = topic; }
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    root.classList.toggle("over", current.dataset.head === "over");
+    foot.classList.toggle("ink", current.classList.contains("ink"));
+    head.classList.toggle("ink", current.classList.contains("ink"));
+    crumb.textContent = CRUMB[name] || "";
+    document.title = titles[name] || titles.home;
+    renderSubnav(name, route);
+    if (name === "newsroom") renderPosts(route.params.get("cat") || "all");
+    const to = route.params.get("to");
+    const anchor = to && document.getElementById(to);
+    if (anchor) anchor.scrollIntoView({ block: "start" }); else if (scroll) window.scrollTo(0, 0);
+    shown = true;
+    reveal();
+  }
+  function go(hash) {
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) { event.preventDefault(); go(href); }
+    else if (href.length > 1) { const target = document.querySelector(href); if (target) { event.preventDefault(); target.scrollIntoView({ block: "start" }); } }
+  });
+  addEventListener("popstate", () => show(parse(location.hash)));
+  show(parse(location.hash), { scroll: false });
+  }
+})();
+</script>
+</body>
+</html>

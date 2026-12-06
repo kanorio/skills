@@ -4,7 +4,7 @@ This skill includes the third-party material below, such as fonts used by `asset
 
 ## SIL Open Font License 1.1
 
-- **Alfa Slab One**: Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab". (https://github.com/google/fonts/tree/main/ofl/alfaslabone)
+- **Bitter**: Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro), with Reserved Font Name "Bitter Pro". (https://github.com/solmatas/BitterPro)
 - **Zilla Slab**: Copyright 2017, The Mozilla Foundation (https://github.com/mozilla/zilla-slab)
 
 ```text

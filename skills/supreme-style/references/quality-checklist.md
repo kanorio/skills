@@ -4,11 +4,15 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
+- [ ] The front page is near-black with the wordmark and clock centred, and the drop line, list of words and small icons left-aligned in a centred column; every other page is white.
+- [ ] The row (shop left, season right) and three short columns of pages sit under the content, not under the header.
+- [ ] On phones every page but home has the pale header bar (back arrow and small name at the left, cart and theme at the right, no clock) and the black footer of centred white words.
+
 - [ ] The page is white (near-black in dark) everywhere: no coloured sections, banners or cards.
-- [ ] One typewriter monospace family, everything lowercase; 14px body, 12px small, 16px only for story and product names, 24px only for the wordmark and the 404.
-- [ ] The wordmark is typed text with its rule underneath, centred, with the live clock and place code under it. It is not in a box, a badge or on a coloured block, and it does not imitate any real brand's logo.
+- [ ] Body text in Cutive Mono 400, everything bold in Courier Prime Bold 700, no third font; everything lowercase; 12px body, 11px small, 16px only for story and product names, 24px only for the wordmark and the 404.
+- [ ] The wordmark is typed text with its red rule underneath, centred (at the left of the bar on phones), with the live clock and place code under it. It is not in a box, a badge or on a coloured block, and it does not imitate any real brand's logo.
 - [ ] The current page is bold in the row, the category list, the footer and the filter words; there are no pills, underline bars or colour changes for "current".
-- [ ] The accent appears only as a thin mark (picked thumbnail ring, "new", "open now", "live now"), never as a fill.
+- [ ] The accent appears only as a thin mark (the rule under the wordmark, the picked look's 1px frame, "new", "open now", "live now"), never as a fill.
 - [ ] Buttons are flat slabs with small bold lowercase words; sold out is the grey slab and italic "sold out" under the tile.
 - [ ] Copy is terse and factual. No hype words, no exclamation marks, no em dashes.
 
@@ -43,7 +47,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
 - [ ] No horizontal scrolling at any width (check `document.documentElement.scrollWidth <= innerWidth` in a normal, non-emulated 390px window too).
-- [ ] On phones the pairs stack picture first, the wall is four across, the shop three across with the categories above, the lookbook thumbnails one row of eight.
+- [ ] On phones the pairs stack picture first, the wall is four across, the shop front the category list alone, the shop three across with the categories above, the stores three across, the lookbook thumbnails one row of eight.
 - [ ] On touch screens every word link, button and field is at least 44px (the `pointer: coarse` block).
 
 ## Accessibility
@@ -56,7 +60,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Performance and sandbox
 
 - [ ] The single-file page makes no network requests and runs inside `<iframe sandbox="allow-scripts">`.
-- [ ] One font family, Latin subset, three files; pictures small (SVG, WebP or AVIF under 200 KB each).
+- [ ] Two font files (Cutive Mono 400, Courier Prime 700), Latin subset; pictures small (SVG, WebP or AVIF under 200 KB each).
 - [ ] No `alert`, `confirm`, `prompt`, `window.open` or top navigation.
 
 ## Real brief

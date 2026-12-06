@@ -4,12 +4,13 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 ## Look and feel
 
-- [ ] The page is white with light gray bands; the hero, banners, help band, section bar and footer are dark in both themes.
+- [ ] The page is white with light gray bands; the hero, banners, help band, FAQ band and footer are dark in both themes; the section bar and breadcrumb are white.
 - [ ] Banners have 20px corners, one product lit from behind, one headline and one pale button.
 - [ ] The category strip, the support topics and the steps are split by thin vertical rules that line up.
-- [ ] Buttons are small and square-ish (4px), blue, with uppercase labels for commerce actions; no pill buttons.
-- [ ] Yellow appears only on offers and flags, raspberry only on prices, green only on stock and success; stars are blue.
-- [ ] Product titles are long and factual at regular weight; headlines are short, bold and carry a number where it helps.
+- [ ] Buttons have 8px corners, sentence case at 400 and are sized to their words; nothing on the page is set in uppercase; no pill buttons.
+- [ ] Range and product heads stand on slanted blue stripes; compare cards are white without borders on a gray band.
+- [ ] Blue is the only accent (actions, labels, stars, stripes), green appears only on stock and success, prices are ink; there are no yellow badges.
+- [ ] Product titles are long and factual at regular weight; headlines are short, medium weight with normal letter-spacing, and carry a number where it helps.
 - [ ] No card shadows, no gradients on buttons, no emoji or icon fonts, no em dashes or exclamation marks.
 
 ## Images
@@ -30,7 +31,8 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Theme toggle works and remembers the choice; the default follows the system.
 - [ ] Search, category links, every filter group with counts, the offers checkbox, sort and the empty state work, and `?cat=`, `?q=`, `?deal=1` and `?sort=` land filtered.
 - [ ] Compare takes up to three products, says so when a fourth is ticked, and the sheet lists every spec label.
-- [ ] Product page: thumbnails and arrows change the view, swatches recolour the art, "Add to cart" opens the panel and updates the count, the section bar scrolls to its sections.
+- [ ] Product page: thumbnails and arrows change the view, swatches recolour the art, "Add to cart" opens the panel and updates the count, the section bar scrolls to its sections, marks the current one and folds into a drop-down on phones; the disclaimers box closes.
+- [ ] Footer: "Related links" opens, and on phones each link column opens and closes.
 - [ ] Cart: steppers, removal at one, totals, the free delivery meter, the checkout note and the empty state all work.
 - [ ] Business: the term switch changes every plan price; "Get a quote" preselects the plan.
 - [ ] Every form validates inline, shows a sending state and a success state, and runs from the submit button and the Enter key (sandboxed frames block native submission).

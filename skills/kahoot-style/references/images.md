@@ -20,6 +20,7 @@ Pictures are cropped with `object-fit: cover`, so keep the subject in the middle
 | Slanted card picture | 16:10 | 1200 x 750 | `.spic img` | The panel's tilted edge covers about 22px at the bottom. |
 | Featured note | 16:10, filling the left half | 1600 x 1000 | `.feature img` | The panel overlaps the right edge by 26px. |
 | Note article | 16:10 | 1600 x 1000 | `.apic img` | The same picture as the card. |
+| Photo with a product screen | 4:3 | 1600 x 1200 | `.shot > img` | The phone screen covers the lower-left 45% and the toast the top-right edge, so put the people in the right half. |
 | Tile art | square, cropped by the tile | SVG | `.tile-art` | A sprite symbol or a white cut-out on transparent. |
 | Track card head | square, cropped | SVG | `.ttop svg` | A sprite symbol. |
 | Open Graph | 1200 x 630 | 1200 x 630 | `og:image` | The purple gradient, the wordmark, the tagline and the five mode colours. Export as PNG for production. |
@@ -28,7 +29,7 @@ Every `<img>` has `alt`, `width` and `height`. Describe the scene ("Three cheerf
 
 ## The sample pictures
 
-`assets/images/*.svg` are original flat scenes: a winners' podium (`podium`), a picture question with four answers (`question`), a laptop showing results (`results`), a microphone under a spotlight (`mic`), books and a question card (`books`) and players around a table (`huddle`). `assets/illustrations/` holds the favicon mark and the Open Graph image. They are free to use, but they are placeholders: replace them with the user's own pictures when they have them and list every remaining placeholder in your reply.
+`assets/images/*.svg` are original flat scenes: a winners' podium (`podium`), a picture question with four answers (`question`), a laptop showing results (`results`), a microphone under a spotlight (`mic`), books and a question card (`books`), players around a table (`huddle`) and colleagues cheering under a wall screen (`office`, behind the product screen on the teams view). `assets/illustrations/` holds the favicon mark and the Open Graph image. They are free to use, but they are placeholders: replace them with the user's own pictures when they have them and list every remaining placeholder in your reply.
 
 ## Generating pictures
 

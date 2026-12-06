@@ -11,7 +11,7 @@ Almost nothing moves. Pages swap the way a printed sheet is replaced: a short fa
 | `--dur-slow` | 420ms | a status line typing itself out |
 | `--ease` | `steps(4, end)` | the default; the typed line uses `steps(28, end)` |
 
-Hover states (underlines, the ink frame on a wall square, the outline on a tile, the name appearing under a tile) change instantly, without a transition.
+Hover states (underlines, the ink frame on a wall square or a shop strip, a store square lightening, the outline on a tile, the name appearing under a tile) change instantly, without a transition.
 
 ## What moves
 

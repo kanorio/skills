@@ -12,9 +12,11 @@
 <meta property="og:image" content="illustrations/og.svg">
 <link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ---------- Font: one neutral grotesque for everything, at two weights ---------- */
+/* ---------- Fonts: one neutral grotesque for every word of the interface, at two weights; a high-contrast serif for the wordmark only ---------- */
 @font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 
 /* ---------- Tokens: white canvas (light, default) ---------- */
 :root {
@@ -27,21 +29,24 @@
   --border: oklch(88% 0 0);           /* hairlines */
   --accent: oklch(17% 0 0);           /* the one solid button, pressed chips */
   --accent-text: oklch(100% 0 0);
-  --band: oklch(21% 0 0);             /* the dark feature band */
+  --band: oklch(25% 0 0);             /* the dark feature bands */
   --band-inset: oklch(11% 0 0);       /* the panel inside the band */
   --band-text: oklch(97% 0 0);
   --band-muted: oklch(73% 0 0);
   --tile: oklch(93% 0 0);             /* behind pictures while they load */
-  --pill: oklch(100% 0 0 / 0.82);     /* the sentence pill over the wall */
+  --pill: oklch(92% 0 0 / 0.8);       /* the sentence pill and its panel */
+  --fog: oklch(100% 0 0 / 0.42);      /* the frosted layer over the whole page while the sentence panel is open */
+  --foot: oklch(0% 0 0);              /* the footer and the menu sheet, black in both themes */
   --error: oklch(51% 0.19 27);
   --focus: oklch(17% 0 0);
   --sans: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --fs-display: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
-  --fs-h1: clamp(2.25rem, 1.55rem + 2.6vw, 3.875rem);
-  --fs-h2: clamp(1.625rem, 1.25rem + 1.4vw, 2.5rem);
-  --fs-h3: 1.0625rem;
-  --fs-lead: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
-  --fs-body: 1.0625rem;
+  --serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif; /* the wordmark and the footer name, nothing else */
+  --fs-display: clamp(2.125rem, 1.5rem + 2.1vw, 3.25rem);
+  --fs-h1: clamp(2.125rem, 1.5rem + 2.1vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+  --fs-h3: 1rem;
+  --fs-lead: clamp(1.0625rem, 0.95rem + 0.4vw, 1.1875rem);
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
   --gutter: clamp(16px, 1.7vw, 24px);
   --gap: clamp(8px, 0.85vw, 12px);
@@ -62,7 +67,7 @@
   --text: oklch(95% 0 0); --text-muted: oklch(71% 0 0); --border: oklch(31% 0 0);
   --accent: oklch(95% 0 0); --accent-text: oklch(16.5% 0 0);
   --band: oklch(9.5% 0 0); --band-inset: oklch(19% 0 0); --band-text: oklch(96% 0 0); --band-muted: oklch(72% 0 0);
-  --tile: oklch(24% 0 0); --pill: oklch(16.5% 0 0 / 0.82); --error: oklch(72% 0.15 27); --focus: oklch(95% 0 0);
+  --tile: oklch(24% 0 0); --pill: oklch(27% 0 0 / 0.82); --fog: oklch(16.5% 0 0 / 0.5); --error: oklch(72% 0.15 27); --focus: oklch(95% 0 0);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -71,7 +76,7 @@
     --text: oklch(95% 0 0); --text-muted: oklch(71% 0 0); --border: oklch(31% 0 0);
     --accent: oklch(95% 0 0); --accent-text: oklch(16.5% 0 0);
     --band: oklch(9.5% 0 0); --band-inset: oklch(19% 0 0); --band-text: oklch(96% 0 0); --band-muted: oklch(72% 0 0);
-    --tile: oklch(24% 0 0); --pill: oklch(16.5% 0 0 / 0.82); --error: oklch(72% 0.15 27); --focus: oklch(95% 0 0);
+    --tile: oklch(24% 0 0); --pill: oklch(27% 0 0 / 0.82); --fog: oklch(16.5% 0 0 / 0.5); --error: oklch(72% 0.15 27); --focus: oklch(95% 0 0);
   }
 }
 
@@ -79,7 +84,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.3 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -103,12 +108,10 @@ button { cursor: pointer; }
 
 /* ---------- Type: regular weight everywhere, hierarchy from size and grey ---------- */
 .label { margin: 0 0 14px; font-size: var(--fs-small); color: var(--text-muted); }
-.display { font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.035em; }
-.h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.03em; }
-.h2 { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.02em; }
-.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.35; }
-.lead { font-size: var(--fs-lead); line-height: 1.38; letter-spacing: -0.01em; }
-.statement { font-size: clamp(1.75rem, 1.15rem + 2.2vw, 3.25rem); line-height: 1.1; letter-spacing: -0.028em; max-width: 19em; margin: 0; }
+.display, .h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -0.02em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.01em; }
+.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.3; }
+.lead { font-size: var(--fs-lead); line-height: 1.32; }
 
 /* ---------- Buttons, tags and chips: grey rectangles with a small radius ---------- */
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border: 0; border-radius: var(--r-control); background: var(--surface); color: var(--text); text-decoration: none; line-height: 1.2; transition: background-color var(--dur-fast) var(--ease); }
@@ -129,79 +132,92 @@ button { cursor: pointer; }
 .chip:hover { background: var(--surface-2); }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
 .count { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
-.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: none; color: var(--text); }
-.icon-btn:hover { background: var(--surface); }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: none; color: var(--text); transition: color var(--dur-fast) var(--ease); }
+.icon-btn:hover { color: var(--text-muted); }
 .icon-btn svg { width: 20px; height: 20px; }
 .linkish { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
 
-/* ---------- Header: wordmark left, grey links right; folds into the menu sheet when they do not fit ---------- */
-.site-header { position: relative; z-index: 20; display: flex; align-items: center; gap: 24px; height: 64px; padding-inline: var(--gutter); background: var(--bg); }
-.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.035em; text-decoration: none; white-space: nowrap; }
-.brand svg { width: 20px; height: 20px; fill: currentColor; }
-.nav { flex: 1; display: flex; justify-content: flex-end; gap: clamp(16px, 1.9vw, 30px); min-width: 0; overflow: hidden; }
-.nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; white-space: nowrap; transition: color var(--dur-fast) var(--ease); }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
+/* ---------- Header: the serif wordmark left, small links right (the current page black, the rest grey); folds into the black menu sheet when they do not fit ---------- */
+.site-header { position: relative; z-index: 20; display: flex; align-items: center; gap: 24px; height: 60px; padding-inline: var(--gutter); background: var(--bg); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1; letter-spacing: -0.02em; text-transform: lowercase; text-decoration: none; white-space: nowrap; }
+.nav { flex: 1; display: flex; justify-content: flex-end; gap: clamp(16px, 1.6vw, 26px); min-width: 0; overflow: hidden; }
+.nav a { padding: 12px 0; font-size: var(--fs-body); text-decoration: none; white-space: nowrap; transition: color var(--dur-fast) var(--ease); }
+.nav a:hover { color: var(--text-muted); }
+.nav:has(a[aria-current]) a:not([aria-current]) { color: var(--text-muted); }
+.nav:has(a[aria-current]) a:hover { color: var(--text); }
 .header-end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 #menu-open { display: none; }
 .compact .nav { display: none; }
 .compact #menu-open { display: grid; }
 @media (max-width: 720px) { .nav { display: none; } #menu-open { display: grid; } }
+.sheet, .site-footer { --bg: var(--foot); --text: oklch(97% 0 0); --text-muted: oklch(68% 0 0); --surface: oklch(100% 0 0 / 0.1); --surface-2: oklch(100% 0 0 / 0.17); --border: oklch(100% 0 0 / 0.18); --accent: oklch(97% 0 0); --accent-text: oklch(0% 0 0); --error: oklch(74% 0.15 27); --focus: oklch(97% 0 0); color-scheme: dark; }
 .sheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); }
+.sheet[open] { display: flex; flex-direction: column; animation: fade var(--dur-base) var(--ease); }
 .sheet::backdrop { background: transparent; }
-.sheet[open] { animation: fade var(--dur-base) var(--ease); }
-.sheet-top { display: flex; align-items: center; justify-content: space-between; height: 64px; padding-inline: var(--gutter); }
-.sheet-links { padding: clamp(24px, 6vw, 64px) var(--gutter); }
-.sheet-links a { display: block; padding: 4px 0; font-size: var(--fs-h1); line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; height: 60px; padding-inline: var(--gutter); }
+.sheet-links { flex: 1; padding: clamp(24px, 5vw, 56px) var(--gutter); }
+.sheet-links a { display: block; padding: 2px 0; font-size: var(--fs-h2); line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
 .sheet-links a[aria-current="page"] { color: var(--text-muted); }
-.sheet-foot { padding: 0 var(--gutter) 32px; color: var(--text-muted); }
+.sheet-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0 var(--gutter) 28px; color: var(--text-muted); }
+.sheet-foot a { text-decoration: none; }
 
-/* ---------- The wall: a full-bleed mosaic of work in mixed sizes (signature) ---------- */
-.wall { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 10px) / 6 * 0.64); gap: var(--seam); }
-.wall > a { position: relative; display: block; overflow: hidden; background: var(--tile); animation: tile-in var(--dur-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
-.wall img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.wall > a:hover img { transform: scale(1.03); }
-.wa { grid-area: 1 / 1 / 4 / 4; } .wb { grid-area: 1 / 4 / 3 / 6; } .wc { grid-area: 1 / 6 / 3 / 7; } .wd { grid-area: 4 / 1 / 5 / 2; }
-.we { grid-area: 4 / 2 / 5 / 4; } .wf { grid-area: 3 / 4 / 5 / 5; } .wg { grid-area: 3 / 5 / 5 / 7; }
-.wall .label { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); margin: 0; padding: 5px 9px 6px; border-radius: var(--r-control); background: var(--bg); color: var(--text); line-height: 1.3; opacity: 0; transform: translateY(6px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
-.wall .label span { color: var(--text-muted); }
-.wall > a:hover .label, .wall > a:focus-visible .label { opacity: 1; transform: none; }
-.wall > a:focus-visible { outline-offset: -4px; }
-@media (hover: none) { .wall .label { opacity: 1; transform: none; } }
+/* ---------- Home hero: one project at a time, full bleed, caption in white bottom left, dots bottom right (signature) ---------- */
+.hero { position: relative; height: clamp(420px, 43vw, 880px); }
+.slides { position: absolute; inset: 0; overflow: hidden; background: var(--tile); }
+.slide { position: absolute; inset: 0; display: block; text-decoration: none; color: oklch(100% 0 0); }
+.slide:not(:first-child) { visibility: hidden; }
+.js .slide { opacity: 0; visibility: hidden; transition: opacity var(--dur-slow) var(--ease), visibility 0s var(--dur-slow); }
+.js .slide.on { opacity: 1; visibility: visible; transition: opacity var(--dur-slow) var(--ease); }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide .cap { position: absolute; left: var(--gutter); bottom: 22px; max-width: min(64%, 46em); margin: 0; font-size: var(--fs-lead); line-height: 1.32; text-shadow: 0 1px 14px oklch(0% 0 0 / 0.45); }
+.slide .cap span { display: block; }
+.dots { position: absolute; z-index: 2; right: calc(var(--gutter) - 5px); bottom: 12px; display: flex; }
+.dots button { display: grid; place-items: center; width: 22px; height: 44px; padding: 0; border: 0; background: none; }
+.dots button::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: oklch(100% 0 0 / 0.5); box-shadow: 0 0 0 1px oklch(0% 0 0 / 0.08); transition: background-color var(--dur-fast) var(--ease); }
+.dots button[aria-current="true"]::before { background: oklch(100% 0 0); }
 @media (max-width: 760px) {
-  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 2px) / 2 * 0.72); grid-auto-flow: dense; }
-  .wall > a { grid-area: auto; }
-  .wall > .wa { grid-column: span 2; grid-row: span 2; } .wall > .wc { grid-row: span 2; } .wall > .we { grid-column: span 2; }
-  .wall .label { left: 8px; bottom: 8px; padding: 3px 7px 4px; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wall > a:not(.wa, .we):not(:focus-visible) .label { opacity: 0; }
+  .hero { height: min(128vw, 620px); }
+  .slide .cap { max-width: none; right: var(--gutter); bottom: 52px; font-size: var(--fs-body); }
+  .dots { left: calc(var(--gutter) - 5px); right: auto; bottom: 2px; }
 }
 
 /* ---------- The sentence: words you can swap to filter the work (signature) ---------- */
 .sentence-wrap { position: relative; }
-.sentence { margin: 0; }
-.word { display: inline-flex; align-items: baseline; gap: 0.16em; padding: 0; border: 0; background: none; font-weight: inherit; line-height: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--border); text-decoration-thickness: max(1px, 0.045em); text-underline-offset: 0.14em; transition: text-decoration-color var(--dur-fast) var(--ease); }
-.word:hover, .word[aria-expanded="true"] { text-decoration-color: currentColor; }
-.word .chev { width: 0.4em; height: 0.4em; align-self: center; flex: none; transition: transform var(--dur-base) var(--ease); }
+.sentence { margin: 0; white-space: nowrap; }
+.word { display: inline-flex; align-items: center; gap: 0.2em; min-height: 36px; padding: 0 2px; border: 0; background: none; color: var(--text); font-weight: inherit; line-height: inherit; text-align: left; }
+.word .chev { width: 12px; height: 12px; flex: none; transition: transform var(--dur-base) var(--ease); }
 .word[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.word:hover .w { text-decoration: underline; text-underline-offset: 0.2em; }
 .w { display: inline-block; }
 .w.swap { animation: roll var(--dur-base) var(--ease); }
-.options { position: absolute; z-index: 40; top: 0; left: 0; width: max-content; min-width: 240px; max-width: min(340px, calc(100vw - 32px)); margin: 0; padding: 6px; border-radius: var(--r-panel); background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border), 0 18px 40px -14px oklch(0% 0 0 / 0.28); font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; line-height: 1.3; text-align: left; animation: drop var(--dur-fast) var(--ease); }
-.options [role="option"] { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; padding: 8px 10px 8px 12px; border-radius: var(--r-control); cursor: pointer; }
-.options [role="option"]:hover, .options [role="option"]:focus { background: var(--surface); outline: none; }
-.options [role="option"]:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
-.options [aria-selected="true"] { font-weight: 500; }
-.options .n { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
-.options .n svg { width: 14px; height: 14px; color: var(--text); }
+.pill { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2 * var(--gutter)); padding: 4px 12px; border-radius: var(--r-control); background: var(--pill); color: var(--text-muted); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); animation: fade var(--dur-slow) var(--ease) 400ms both; }
+.pill .sentence { font-size: var(--fs-body); }
+.pill.dock { position: fixed; top: auto; bottom: 20px; transform: translateX(-50%); z-index: 30; box-shadow: 0 1px 2px oklch(0% 0 0 / 0.08); animation: fade var(--dur-base) var(--ease) both; }
+/* Open: the whole page, header included, fogs over, and the sentence moves into a large frosted panel at the bottom centre with its grey tags stacked above it */
+.fog { position: fixed; inset: 0; z-index: 40; background: var(--fog); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: fade var(--dur-base) var(--ease); }
+.sentence-wrap.is-open { position: fixed; z-index: 45; top: auto; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 22px; width: min(900px, calc(100vw - 2 * var(--gutter))); max-width: none; height: min(630px, calc(100dvh - 140px)); margin: 0; padding: 24px 20px 12px; border-radius: var(--r-panel); background: var(--pill); color: var(--text-muted); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); box-shadow: 0 18px 40px -18px oklch(0% 0 0 / 0.35); font-size: var(--fs-body); text-align: center; animation: rise var(--dur-base) var(--ease); }
+.sentence-wrap.is-open .sentence { font-size: var(--fs-body); }
+.options { order: -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 640px; margin: 0; color: var(--text); font-size: var(--fs-small); }
+.options [role="option"] { position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 9px; border-radius: var(--r-control); background: oklch(0% 0 0 / 0.07); cursor: pointer; }
+.options [role="option"]::after { content: ""; position: absolute; inset: -3px 0; }
+[data-theme="dark"] .options [role="option"] { background: oklch(100% 0 0 / 0.1); }
+.options [role="option"]:hover, .options [role="option"]:focus { background: oklch(0% 0 0 / 0.14); outline: none; }
+[data-theme="dark"] .options [role="option"]:hover, [data-theme="dark"] .options [role="option"]:focus { background: oklch(100% 0 0 / 0.18); }
+.options [role="option"]:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+.options [role="option"][aria-selected="true"] { background: oklch(0% 0 0 / 0.22); }
+[data-theme="dark"] .options [role="option"][aria-selected="true"] { background: oklch(100% 0 0 / 0.3); }
 .options .none { color: var(--text-muted); }
-.pill { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2 * var(--gutter)); padding: 10px 18px; border-radius: var(--r-panel); background: var(--pill); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 2px oklch(0% 0 0 / 0.1); animation: fade var(--dur-slow) var(--ease) 500ms both; }
-.pill .sentence { font-size: 1.1875rem; }
-.pill .word { min-height: 36px; }
-.pill .word .chev { width: 12px; height: 12px; }
+@media (max-width: 560px) { .pill.dock, .sentence-wrap.is-open { bottom: 12px; } .sentence-wrap.is-open { height: min(560px, calc(100dvh - 96px)); padding-inline: 12px; } }
+@media (pointer: coarse) { .options [role="option"] { min-height: 38px; } }
 
-/* ---------- Home ---------- */
-.intro { padding-block: var(--sec) calc(var(--sec) * 0.75); }
-.intro .btn { margin-top: clamp(24px, 3vw, 40px); }
-.row-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px); }
+/* ---------- Home: centred cues between sections; the cue sentences ("3 latest [print] projects") swap the row beneath them ---------- */
+.cue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 auto clamp(28px, 3.5vw, 48px); color: var(--text-muted); font-size: var(--fs-lead); text-align: center; text-decoration: none; }
+.cue svg { width: 16px; height: 16px; }
+.cue-line { display: flex; justify-content: center; min-height: 36px; margin: 0 auto clamp(28px, 3.5vw, 48px); color: var(--text-muted); font-size: var(--fs-lead); text-align: center; }
+.cue-line .sentence { white-space: normal; }
 .more { display: flex; justify-content: center; margin-top: var(--row); }
+.btn.bar { justify-content: center; width: calc(50% - var(--gap) / 2); }
+@media (max-width: 760px) { .btn.bar { width: 100%; } }
 
 /* ---------- Work tiles: big pictures, small two-line captions, staggered rows ---------- */
 .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--row); align-items: start; }
@@ -213,14 +229,15 @@ button { cursor: pointer; }
 .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .tile.tall .ph { aspect-ratio: 4 / 5; }
 .tile > a:hover img, .card > a:hover img { transform: scale(1.025); }
-.t { display: block; margin-top: 12px; font-size: var(--fs-h3); line-height: 1.35; }
-.d { display: block; color: var(--text-muted); font-size: var(--fs-h3); line-height: 1.35; }
+.t { display: block; margin-top: 10px; font-size: var(--fs-h3); line-height: 1.25; }
+.d { display: block; color: var(--text-muted); font-size: var(--fs-h3); line-height: 1.25; }
 .tile.enter { animation: rise var(--dur-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms); }
 @media (max-width: 760px) { .tile, .tile.s8, .tile.s6 { grid-column: 1 / -1; } .tile.drop { margin-top: 0; } .tile.tall .ph { aspect-ratio: 4 / 4.4; } }
 
 /* ---------- Work view: the big sentence, a count, tiles or index ---------- */
 .page-head { padding-top: clamp(40px, 6vw, 96px); padding-bottom: clamp(32px, 4vw, 64px); }
-.work-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: clamp(28px, 3.5vw, 56px); }
+.work-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: clamp(28px, 4vw, 64px); }
+.btn.big { min-height: 55px; padding-inline: 20px; }
 .work-bar .chips { gap: 12px 16px; }
 .seg { display: inline-flex; padding: 3px; border-radius: var(--r-control); background: var(--surface); }
 .seg button { min-height: 38px; padding: 6px 14px; border: 0; border-radius: 3px; background: none; color: var(--text-muted); font-size: var(--fs-small); }
@@ -237,55 +254,60 @@ button { cursor: pointer; }
 .empty { padding-block: var(--row); }
 .empty .h2 { margin-bottom: 12px; }
 
-/* ---------- The dark band: one feature per page (signature) ---------- */
-.band { --focus: var(--band-text); background: var(--band); color: var(--band-text); padding-block: var(--sec); }
+/* ---------- Dark bands: features that alternate with white rows of work (signature) ---------- */
+.band { --focus: var(--band-text); background: var(--band); color: var(--band-text); padding-block: clamp(56px, 7vw, 112px); }
 .band .muted, .band .d, .band .label { color: var(--band-muted); }
 .band-head { margin-bottom: clamp(32px, 4vw, 56px); }
-.band-head .h1 { max-width: 14em; margin-bottom: 20px; }
-.band-head p { max-width: 38em; }
+.band-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.band-head .h1 { max-width: 18em; margin-bottom: 20px; }
+.band-title .h1 { margin-bottom: 0; }
+.band-head p { max-width: 36em; }
 .inset { padding: var(--gutter); border-radius: var(--r-panel); background: var(--band-inset); }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .cards .ph { aspect-ratio: 4 / 5; }
 .cards .d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.years { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+.years .label { margin-bottom: 8px; }
+.years .ph { aspect-ratio: 5 / 7; }
+.quote { max-width: 30em; margin: clamp(56px, 7vw, 112px) auto 0; }
+.quote blockquote { font-size: var(--fs-h2); line-height: 1.22; letter-spacing: -0.01em; text-indent: -0.4em; }
+.quote figcaption { margin-top: 14px; color: var(--band-muted); font-size: var(--fs-small); }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .principles li { padding: clamp(16px, 2vw, 28px); border-radius: var(--r-control); background: oklch(100% 0 0 / 0.05); }
 .principles .n { display: block; margin-bottom: clamp(32px, 5vw, 72px); color: var(--band-muted); font-variant-numeric: tabular-nums; }
-.principles h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 400; letter-spacing: -0.01em; }
+.principles h3 { margin-bottom: 8px; font-size: var(--fs-lead); font-weight: 400; }
 .principles p { margin: 0; color: var(--band-muted); }
 @media (max-width: 900px) {
-  .cards { position: relative; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px, 72%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .cards > * { scroll-snap-align: start; }
+  .cards, .years { position: relative; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 70%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .years { grid-auto-columns: minmax(150px, 44%); }
+  .cards > *, .years > * { scroll-snap-align: start; }
   .principles { grid-template-columns: 1fr; }
 }
-.next { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; text-decoration: none; }
-.next > div { grid-column: 1 / 7; }
-.next .ph { grid-column: 8 / 13; aspect-ratio: 4 / 3; }
-.next .h1 { margin-bottom: 12px; }
-.next:hover img { transform: scale(1.025); }
-@media (max-width: 760px) { .next > div, .next .ph { grid-column: 1 / -1; } .next .ph { margin-top: 24px; } }
 
-/* ---------- Project page ---------- */
-.project-sub { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: clamp(20px, 2.5vw, 36px); }
-.project-sub .lead { max-width: 30em; margin-bottom: 14px; }
+/* ---------- Project page: a head, then the pictures do the talking ---------- */
+.project-sub { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: clamp(16px, 2vw, 28px); }
+.project-sub .lead { max-width: 34em; margin-bottom: 14px; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px var(--gap); margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
 .facts dt { color: var(--text-muted); font-size: var(--fs-small); }
 .facts dd { margin-top: 4px; }
+.facts .wide-fact { grid-column: span 2; }
 .facts:not([hidden]) { animation: drop var(--dur-base) var(--ease); }
+.facts { scroll-margin-top: 16px; }
 [aria-expanded="true"] .plus { transform: rotate(45deg); }
-.p-hero { margin-top: clamp(24px, 3vw, 40px); aspect-ratio: 16 / 9; }
-.p-text { row-gap: 32px; padding-block: clamp(48px, 7vw, 112px); }
-.p-text > div { grid-column: span 5; }
-.p-text > div + div { grid-column: 7 / span 5; }
-.p-text .h3 { margin-bottom: 10px; }
-.p-text p { max-width: 34em; }
-.p-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.p-pair > * { aspect-ratio: 4 / 5; }
+.gallery { display: grid; gap: var(--gap); margin-top: clamp(24px, 3vw, 40px); }
+.gallery .full { aspect-ratio: 16 / 9; }
+.g-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.g-pair > * { aspect-ratio: 4 / 5; }
+.g-note { padding-block: clamp(24px, 3vw, 48px); }
+.g-note > p { grid-column: 9 / 13; margin: 0; font-size: var(--fs-body); }
 .crop img { transform: scale(1.9); transform-origin: 62% 56%; }
-.palette { display: flex; flex-direction: column; overflow: hidden; background: var(--tile); }
-.palette div { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 14px; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
-.palette div:first-child { flex: 2.4; }
-.p-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: var(--row); }
-@media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } .p-text > div, .p-text > div + div { grid-column: 1 / -1; } .p-pair { grid-template-columns: 1fr; } .p-hero { aspect-ratio: 4 / 3; } }
+.crop.b img { transform: scale(2.6); transform-origin: 28% 30%; }
+.p-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: var(--row); border-bottom: 1px solid var(--border); }
+.next { display: block; padding-block: clamp(32px, 4vw, 56px) var(--sec); text-decoration: none; }
+.next .h1 { margin-bottom: clamp(20px, 2.5vw, 32px); }
+.next .ph { aspect-ratio: 21 / 9; }
+.next:hover img { transform: scale(1.02); }
+@media (max-width: 760px) { #facts-toggle { position: fixed; z-index: 25; left: 50%; bottom: 12px; transform: translateX(-50%); background: var(--pill); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 1px 2px oklch(0% 0 0 / 0.08); white-space: nowrap; } .facts { grid-template-columns: 1fr 1fr; } .g-note > p { grid-column: 1 / -1; } .g-pair { grid-template-columns: 1fr; } .gallery .full, .next .ph { aspect-ratio: 4 / 3; } }
 
 /* ---------- Studio, people, journal ---------- */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); align-items: start; }
@@ -293,7 +315,7 @@ button { cursor: pointer; }
 .wide { aspect-ratio: 21 / 9; }
 .rows { border-top: 1px solid var(--border); }
 .rows li { border-bottom: 1px solid var(--border); }
-.rows a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; }
+.rows a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; }
 .rows a > span { display: inline-flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: var(--fs-small); letter-spacing: 0; }
 .rows svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
 .rows a:hover svg, .rows a:focus-visible svg { opacity: 1; transform: none; }
@@ -304,33 +326,58 @@ button { cursor: pointer; }
 .people p { margin: 0; }
 .people .t { margin-top: 12px; }
 .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--row) var(--gap); }
-.card .meta { display: block; margin-top: 12px; color: var(--text-muted); font-size: var(--fs-small); }
-.card .title { display: block; margin-top: 6px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.015em; }
+.card .meta { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--text-muted); font-size: var(--fs-small); }
+.card .meta .tag { min-height: 24px; padding: 2px 7px; }
+.card .title { display: block; margin-top: 8px; font-size: var(--fs-lead); line-height: 1.32; }
+.radios { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 clamp(40px, 8vw, 160px); align-content: start; }
+.radio { position: relative; display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 0; border: 0; background: none; color: var(--text-muted); text-align: left; }
+.radio::after { content: ""; position: absolute; inset: -6px -4px; }
+.radio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor; }
+.radio:hover, .radio[aria-pressed="true"] { color: var(--text); }
+.radio[aria-pressed="true"]::before { background: currentColor; }
+.events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--border); margin-bottom: clamp(32px, 4vw, 56px); }
+.events p { margin: 0; }
+.events .h2 { margin-bottom: 8px; }
+.names { columns: 4 180px; column-gap: var(--gap); line-height: 2; }
+.offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--row) var(--gap); padding-bottom: var(--sec); }
+.offices .ph { aspect-ratio: 4 / 5; }
+.offices .h2 { margin: 16px 0 14px; }
+.offices p { margin: 0 0 12px; }
+@media (max-width: 1000px) { .events { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .offices { grid-template-columns: 1fr; } .radios { grid-template-columns: 1fr 1fr; gap: 0 24px; } }
 .card .d { margin-top: 6px; }
+.posts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) var(--gap); }
+.card.row { padding-top: 16px; border-top: 1px solid var(--border); }
+.card.row > a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; column-gap: 16px; align-items: start; }
+.card.row .ph { grid-row: 1 / span 2; aspect-ratio: 1; }
+.card.row .meta, .card.row .title { grid-column: 2; }
+.card.row .meta { margin-top: 0; }
+.card.row .d { display: none; }
 @media (max-width: 1000px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .posts { grid-template-columns: 1fr; } .wide { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .posts, .posts.two { grid-template-columns: 1fr; } .wide { aspect-ratio: 4 / 3; } }
 
-/* ---------- Article ---------- */
-.article-head { padding-top: clamp(40px, 6vw, 96px); }
-.article-head .h1 { max-width: 17em; margin-bottom: 20px; }
-.article-head .lead { max-width: 32em; color: var(--text-muted); }
-.article-wide { margin-block: clamp(24px, 3vw, 48px) clamp(40px, 6vw, 96px); }
-.article-body { align-items: start; }
-.byline { grid-column: 1 / 4; color: var(--text-muted); font-size: var(--fs-small); }
-.byline strong { display: block; color: var(--text); font-weight: 500; }
-.prose { grid-column: 4 / 11; max-width: 680px; font-size: 1.1875rem; line-height: 1.6; }
-.prose h2 { margin: 1.6em 0 0.5em; font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.02em; }
-.prose .pull { margin: 1.4em 0; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.02em; }
-.prose figure { margin: 2em 0; }
-.prose figcaption { margin-top: 10px; color: var(--text-muted); font-size: var(--fs-small); }
-.article-foot { padding-block: var(--row) var(--sec); }
-@media (max-width: 900px) { .byline, .prose { grid-column: 1 / -1; } .byline { margin-bottom: 24px; } }
+/* ---------- Article: the title, date and lead on the left; the pictures and the text under them on the right ---------- */
+.post { align-items: start; row-gap: 40px; padding-block: clamp(32px, 4vw, 64px) var(--sec); }
+.post-head { grid-column: 1 / 7; padding-right: clamp(0px, 3vw, 48px); }
+.post-main { grid-column: 7 / 13; }
+.post-title { margin-bottom: 18px; }
+.post-meta { margin-bottom: clamp(28px, 3vw, 44px); color: var(--text-muted); font-size: var(--fs-small); }
+.post-head .lead { max-width: 22em; margin: 0; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.01em; }
+.post-main figure { margin-bottom: 28px; }
+.post-main figcaption { margin-top: 8px; color: var(--text-muted); font-size: var(--fs-small); }
+.byline { margin-bottom: 16px; color: var(--text-muted); font-size: var(--fs-small); }
+.byline strong { color: var(--text); font-weight: 500; }
+.prose { max-width: 36em; margin-bottom: 36px; line-height: 1.45; }
+.prose h2 { margin: 1.6em 0 0.5em; font-size: var(--fs-lead); font-weight: 500; }
+.prose .pull { margin: 1.4em 0; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .post-head, .post-main { grid-column: 1 / -1; } }
 
 /* ---------- Forms: grey fields, errors floating under them ---------- */
 .contact { align-items: start; row-gap: 48px; padding-bottom: var(--sec); }
 .contact .form-wrap { grid-column: 1 / 8; }
 .contact aside { grid-column: 9 / 13; display: grid; gap: 28px; }
 .contact aside p { margin: 0; }
+.contact aside a, .offices a, .ftable a { overflow-wrap: anywhere; } /* long email addresses wrap instead of widening the page */
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 4px; }
 .field { position: relative; display: grid; gap: 6px; padding-bottom: 26px; }
 .field.full { grid-column: 1 / -1; }
@@ -355,24 +402,36 @@ textarea.input { min-height: 168px; resize: vertical; }
 @media (max-width: 900px) { .contact .form-wrap, .contact aside { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
 
-/* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--border); }
-.foot { row-gap: 48px; padding-block: clamp(48px, 6vw, 96px); }
-.foot-letter { grid-column: 1 / 6; }
-.foot-letter .h2 { margin-bottom: 12px; }
-.foot-col { grid-column: span 2; }
-.foot-col.first { grid-column: 7 / span 2; }
-.foot-col li { padding-block: 3px; }
-.foot-col a { text-decoration: none; }
-.foot-col a:hover { text-decoration: underline; }
-.letter { display: flex; gap: 8px; align-items: flex-start; margin-top: 20px; }
+/* ---------- Footer: black, labelled rows, the name across the whole width (signature) ---------- */
+.site-footer { background: var(--bg); color: var(--text); }
+.site-footer .wrap { padding-top: clamp(24px, 3vw, 40px); }
+.frow { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: 18px 26px; border-top: 1px solid var(--border); }
+.frow:first-child { border-top: 0; }
+.frow > .flabel { grid-column: 1 / 5; margin: 0 0 12px; color: var(--text); font-size: var(--fs-body); }
+.frow > :not(.flabel) { grid-column: 5 / 13; }
+.frow p { margin: 0; }
+.fnews li { border-bottom: 1px solid var(--border); }
+.fnews li:last-child { border-bottom: 0; }
+.fnews a { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding-block: 12px; text-decoration: none; }
+.fnews .ph { aspect-ratio: 4 / 3; }
+.fnews .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; color: var(--text-muted); font-size: var(--fs-small); }
+.fnews .tag { min-height: 22px; padding: 1px 6px; }
+.ftable { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 40px; }
+.ftable a, .frow a { text-underline-offset: 0.18em; }
+.fabout { max-width: 34em; }
+.letter { display: flex; gap: 8px; align-items: flex-start; max-width: 40em; }
 .letter .field { flex: 1; }
-.letter .success { margin-top: 20px; padding: 16px 18px; }
+.letter .success { padding: 16px 18px; }
+.giant { margin: clamp(24px, 4vw, 56px) 0 0; padding-bottom: 0.12em; font-family: var(--serif); font-size: calc((100vw - 2 * var(--gutter)) / 5.22); font-weight: 400; line-height: 1; letter-spacing: -0.035em; text-transform: lowercase; white-space: nowrap; transform: translateX(-0.03em); user-select: none; }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 20px 28px; color: var(--text-muted); font-size: var(--fs-small); }
-.foot-bottom p { margin: 0; }
-.foot-bottom a { margin-left: 16px; }
-@media (max-width: 1200px) { .foot-letter { grid-column: 1 / -1; } .foot-col, .foot-col.first { grid-column: span 4; } }
-@media (max-width: 560px) { .foot-col, .foot-col.first { grid-column: span 6; } .letter { flex-direction: column; align-items: stretch; } }
+.foot-bottom p { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
+.foot-bottom a { text-decoration: none; }
+.foot-bottom a:hover { color: var(--text); }
+@media (max-width: 760px) {
+  .frow > .flabel, .frow > :not(.flabel) { grid-column: 1 / -1; }
+  .fnews a { grid-template-columns: 88px 1fr; }
+  .letter { flex-direction: column; align-items: stretch; }
+}
 
 /* ---------- Legal and 404 ---------- */
 .legal { max-width: 44em; }
@@ -394,7 +453,7 @@ textarea.input { min-height: 168px; resize: vertical; }
 }
 @media (max-width: 760px) {
   .split .h1 { margin-bottom: 8px; }
-  .contact aside { grid-template-columns: 1fr 1fr; }
+  .contact aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -414,7 +473,7 @@ textarea.input { min-height: 168px; resize: vertical; }
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <a class="brand" href="#/"><svg aria-hidden="true"><use href="#i-mark"/></svg>Quoin</a>
+  <a class="brand" href="#/">Quoin</a>
   <nav class="nav" aria-label="Main">
     <a href="#/work">Work</a>
     <a href="#/studio">Studio</a>
@@ -430,7 +489,7 @@ textarea.input { min-height: 168px; resize: vertical; }
 
 <dialog class="sheet" id="menu" aria-label="Menu">
   <div class="sheet-top">
-    <a class="brand" href="#/"><svg aria-hidden="true"><use href="#i-mark"/></svg>Quoin</a>
+    <a class="brand" href="#/">Quoin</a>
     <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <nav class="sheet-links" aria-label="Menu">
@@ -440,40 +499,34 @@ textarea.input { min-height: 168px; resize: vertical; }
     <a href="#/journal">Journal</a>
     <a href="#/contact">Contact</a>
   </nav>
-  <p class="sheet-foot">studio@quoin.example</p>
+  <p class="sheet-foot"><a href="mailto:studio@quoin.example">studio@quoin.example</a><a href="#/contact?topic=jobs">Jobs</a><a href="#/privacy">Privacy</a><span>© 2026 Quoin Studio</span></p>
 </dialog>
 
 <main id="main">
 
 <!-- ================= HOME ================= -->
 <div data-view="home">
-  <section class="wall" aria-label="Selected work">
-    <a class="wa" style="--i:0" href="#/work/harrow-garden"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"><p class="label">Harrow Botanic Garden <span>Identities</span></p></a>
-    <a class="wb" style="--i:1" href="#/work/vesper-opera"><img src="illustrations/vesper-opera.svg" alt="" width="1200" height="1200"><p class="label">Vesper Opera House <span>Posters</span></p></a>
-    <a class="wc" style="--i:2" href="#/work/saltwork-ferments"><img src="illustrations/saltwork-ferments.svg" alt="" width="1200" height="1200"><p class="label">Saltwork Ferments <span>Packaging</span></p></a>
-    <a class="wd" style="--i:3" href="#/work/marlow-tram"><img src="illustrations/marlow-tram.svg" alt="" width="1200" height="1200"><p class="label">Marlow Tramways <span>Typeface</span></p></a>
-    <a class="we" style="--i:4" href="#/work/saltmere-ferries"><img src="illustrations/saltmere-ferries.svg" alt="" width="1200" height="1200"><p class="label">Saltmere Ferries <span>Wayfinding</span></p></a>
-    <a class="wf" style="--i:5" href="#/work/ordinal-library"><img src="illustrations/ordinal-library.svg" alt="" width="1200" height="1200"><p class="label">The Ordinal Library <span>Signs</span></p></a>
-    <a class="wg" style="--i:6" href="#/work/kilnhouse-records"><img src="illustrations/kilnhouse-records.svg" alt="" width="1200" height="1200"><p class="label">Kilnhouse Records <span>Sleeves</span></p></a>
+  <section class="hero" aria-label="Selected work">
+    <h1 class="sr">Quoin is a design studio of six partners in Lisbon, Osaka and Toronto.</h1>
+    <div class="slides" id="slides">
+      <a class="slide on" href="#/work/harrow-garden"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"><p class="cap"><span>Harrow Botanic Garden</span><span>One mark for a garden of nine glasshouses, in four seasonal colours.</span></p></a>
+      <a class="slide" href="#/work/vesper-opera"><img src="illustrations/vesper-opera.svg" alt="" width="1200" height="1200"><p class="cap"><span>Vesper Opera House</span><span>Posters for a season of twelve new productions.</span></p></a>
+      <a class="slide" href="#/work/saltmere-ferries"><img src="illustrations/saltmere-ferries.svg" alt="" width="1200" height="1200"><p class="cap"><span>Saltmere Ferries</span><span>Identity and wayfinding for six crossings and two harbours.</span></p></a>
+      <a class="slide" href="#/work/kilnhouse-records"><img src="illustrations/kilnhouse-records.svg" alt="" width="1200" height="1200"><p class="cap"><span>Kilnhouse Records</span><span>Sleeves for an independent label's first fifty releases.</span></p></a>
+      <a class="slide" href="#/work/saltwork-ferments"><img src="illustrations/saltwork-ferments.svg" alt="" width="1200" height="1200"><p class="cap"><span>Saltwork Ferments</span><span>Jars, labels and a shop for a kitchen that pickles everything.</span></p></a>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="Choose a project" hidden></div>
     <div class="pill sentence-wrap" data-sentence="route">
       <p class="sentence">We make <button class="word" type="button" data-pick="make" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-hero"><span class="w">anything</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button> for <button class="word" type="button" data-pick="for" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-hero"><span class="w">anyone</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></p>
       <div class="options" id="lb-hero" role="listbox" tabindex="-1" hidden></div>
     </div>
   </section>
 
-  <section class="intro wrap">
-    <p class="label">The studio</p>
-    <h1 class="statement">Quoin is a design studio of six partners in Lisbon, Osaka and Toronto. We make identities, posters, packaging, books, typefaces, websites and the signs that help people find their way.</h1>
-    <a class="btn" href="#/studio">About the studio <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </section>
-
   <section class="band">
     <div class="wrap">
       <div class="band-head reveal">
-        <p class="label">In focus</p>
         <h2 class="h1">Things you can hold</h2>
         <p class="muted">Jars, sleeves, covers and posters still do the first and the last work of a brand: they are where people actually meet it. This year a third of our projects ended in something printed, folded, cut or filled.</p>
-        <a class="btn" href="#/work?make=print">All printed work <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="inset reveal">
         <ul class="cards">
@@ -487,9 +540,9 @@ textarea.input { min-height: 168px; resize: vertical; }
   </section>
 
   <section class="sec wrap" id="latest">
-    <div class="row-head"><h2 class="h2">Latest work</h2><a class="btn" href="#/work">All work <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <a class="cue" href="#/work">See the latest work <svg aria-hidden="true"><use href="#i-down"/></svg></a>
     <ul class="tiles">
-      <li class="tile tall reveal"><a href="#/work/harrow-garden"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span class="t">Harrow Botanic Garden</span><span class="d">One mark for a garden of nine glasshouses, in four seasonal colours.</span></a></li>
+      <li class="tile reveal"><a href="#/work/harrow-garden"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span class="t">Harrow Botanic Garden</span><span class="d">One mark for a garden of nine glasshouses, in four seasonal colours.</span></a></li>
       <li class="tile s8 reveal" style="--i:1"><a href="#/work/orwin-cinema"><span class="ph"><img src="illustrations/orwin-cinema.svg" alt="" width="1200" height="1200"></span><span class="t">Orwin Cinema</span><span class="d">A website and listings that change with every screening.</span></a></li>
       <li class="tile reveal"><a href="#/work/marlow-tram"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="" width="1200" height="1200"></span><span class="t">Marlow Tramways</span><span class="d">A typeface for stops, timetables and tickets.</span></a></li>
       <li class="tile drop reveal" style="--i:1"><a href="#/work/ordinal-library"><span class="ph"><img src="illustrations/ordinal-library.svg" alt="" width="1200" height="1200"></span><span class="t">The Ordinal Library</span><span class="d">Signs, shelves and a floor plan you can read from the door.</span></a></li>
@@ -497,12 +550,49 @@ textarea.input { min-height: 168px; resize: vertical; }
     </ul>
   </section>
 
+  <section class="sec tight wrap" data-latest="print">
+    <div class="cue-line"><div class="sentence-wrap" data-sentence="row"><p class="sentence"><span data-latest-n>3</span> latest <button class="word" type="button" data-pick="make" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-row-print"><span class="w">print</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button> <span data-latest-noun>projects</span></p><div class="options" id="lb-row-print" role="listbox" tabindex="-1" hidden></div></div></div>
+    <ul class="tiles" data-latest-tiles>
+      <li class="tile reveal"><a href="#/work/vesper-opera"><span class="ph"><img src="illustrations/vesper-opera.svg" alt="" width="1200" height="1200"></span><span class="t">Vesper Opera House</span><span class="d">Posters for a season of twelve new productions.</span></a></li>
+      <li class="tile drop reveal" style="--i:1"><a href="#/work/kilnhouse-records"><span class="ph"><img src="illustrations/kilnhouse-records.svg" alt="" width="1200" height="1200"></span><span class="t">Kilnhouse Records</span><span class="d">Sleeves for an independent label's first fifty releases.</span></a></li>
+      <li class="tile reveal" style="--i:2"><a href="#/work/north-quay-market"><span class="ph"><img src="illustrations/north-quay-market.svg" alt="" width="1200" height="1200"></span><span class="t">North Quay Market</span><span class="d">A name, a mark and forty stall signs for a covered market.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head reveal">
+        <div class="band-title"><h2 class="h1">Retrospective: six years on the wall</h2><span class="muted">(6)</span></div>
+        <p class="muted">Every year since the studio opened, one poster, sleeve or cover has hung by the front door until the next one replaced it. Together they are the shortest history of the studio we have.</p>
+      </div>
+      <ol class="years reveal">
+          <li><p class="label">2026</p><a href="#/work/vesper-opera"><span class="ph"><img src="illustrations/vesper-opera.svg" alt="" width="1200" height="1200"></span></a></li>
+          <li><p class="label">2025</p><a href="#/work/alderleaf-press"><span class="ph"><img src="illustrations/alderleaf-press.svg" alt="" width="1200" height="1200"></span></a></li>
+          <li><p class="label">2024</p><a href="#/work/kilnhouse-records"><span class="ph"><img src="illustrations/kilnhouse-records.svg" alt="" width="1200" height="1200"></span></a></li>
+          <li><p class="label">2023</p><a href="#/work/fen-observatory"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="" width="1200" height="1200"></span></a></li>
+          <li><p class="label">2022</p><a href="#/work/orwin-cinema"><span class="ph"><img src="illustrations/orwin-cinema.svg" alt="" width="1200" height="1200"></span></a></li>
+          <li><p class="label">2021</p><a href="#/work/marlow-tram"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="" width="1200" height="1200"></span></a></li>
+      </ol>
+      <div class="more"><a class="btn" href="#/work?make=print">Show more <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <figure class="quote reveal"><blockquote>“We start with the thing someone will hold in their hand on the first day. The rest of the identity has to earn its place next to it.”</blockquote><figcaption>Teo Lindqvist, partner</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec wrap" data-latest="identities">
+    <div class="cue-line"><div class="sentence-wrap" data-sentence="row"><p class="sentence"><span data-latest-n>3</span> latest <button class="word" type="button" data-pick="make" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-row-identities"><span class="w">identity</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button> <span data-latest-noun>projects</span></p><div class="options" id="lb-row-identities" role="listbox" tabindex="-1" hidden></div></div></div>
+    <ul class="tiles" data-latest-tiles>
+      <li class="tile reveal"><a href="#/work/harrow-garden"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span class="t">Harrow Botanic Garden</span><span class="d">One mark for a garden of nine glasshouses, in four seasonal colours.</span></a></li>
+      <li class="tile drop reveal" style="--i:1"><a href="#/work/orwin-cinema"><span class="ph"><img src="illustrations/orwin-cinema.svg" alt="" width="1200" height="1200"></span><span class="t">Orwin Cinema</span><span class="d">A website and listings that change with every screening.</span></a></li>
+      <li class="tile reveal" style="--i:2"><a href="#/work/saltwork-ferments"><span class="ph"><img src="illustrations/saltwork-ferments.svg" alt="" width="1200" height="1200"></span><span class="t">Saltwork Ferments</span><span class="d">Jars, labels and a shop for a kitchen that pickles everything.</span></a></li>
+    </ul>
+  </section>
+
   <section class="sec tight wrap">
-    <div class="row-head"><h2 class="h2">Journal</h2><a class="btn" href="#/journal">All writing <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <a class="cue" href="#/journal">From the journal <svg aria-hidden="true"><use href="#i-down"/></svg></a>
     <ul class="posts">
-      <li class="card reveal"><a href="#/journal/logo-smallest-part"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span class="meta">Essay · 12 November 2026</span><span class="title">A logo is the smallest part of an identity</span></a></li>
-      <li class="card reveal" style="--i:1"><a href="#/journal/fen-opens"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="" width="1200" height="1200"></span><span class="meta">Studio news · 28 October 2026</span><span class="title">The Fen Observatory exhibition is open</span></a></li>
-      <li class="card reveal" style="--i:2"><a href="#/journal/timetable-figures"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="" width="1200" height="1200"></span><span class="meta">Talk · 9 October 2026</span><span class="title">Drawing figures for a timetable</span></a></li>
+      <li class="card reveal"><a href="#/journal/logo-smallest-part"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span class="meta"><span class="tag">Essay</span><time>12 November 2026</time></span><span class="title">A logo is the smallest part of an identity</span></a></li>
+      <li class="card reveal" style="--i:1"><a href="#/journal/fen-opens"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="" width="1200" height="1200"></span><span class="meta"><span class="tag">Studio news</span><time>28 October 2026</time></span><span class="title">The Fen Observatory exhibition is open</span></a></li>
+      <li class="card reveal" style="--i:2"><a href="#/journal/timetable-figures"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="" width="1200" height="1200"></span><span class="meta"><span class="tag">Talk</span><time>9 October 2026</time></span><span class="title">Drawing figures for a timetable</span></a></li>
     </ul>
   </section>
 </div>
@@ -510,11 +600,7 @@ textarea.input { min-height: 168px; resize: vertical; }
 <!-- ================= WORK (tiles are the data for the project view: slug, client, line, picture, data-make, data-for, data-year) ================= -->
 <div data-view="work">
   <section class="page-head wrap">
-    <p class="label">Work</p>
-    <div class="sentence-wrap" data-sentence="filter">
-      <h1 class="sentence display">We make <button class="word" type="button" data-pick="make" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-work"><span class="w">anything</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button> for <button class="word" type="button" data-pick="for" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-work"><span class="w">anyone</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></h1>
-      <div class="options" id="lb-work" role="listbox" tabindex="-1" hidden></div>
-    </div>
+    <h1 class="h1">Work</h1>
     <div class="work-bar">
       <div class="chips"><p class="count" id="work-count" aria-live="polite">Showing all 12 projects</p><button class="linkish small" type="button" data-reset-work hidden>Show everything</button></div>
       <div class="seg" role="group" aria-label="Show work as"><button type="button" data-mode="tiles" aria-pressed="true">Tiles</button><button type="button" data-mode="index" aria-pressed="false">Index</button></div>
@@ -540,6 +626,7 @@ textarea.input { min-height: 168px; resize: vertical; }
       <p class="h2">Nothing yet for that pairing.</p>
       <p class="muted">Try another word, or <button class="linkish" type="button" data-reset-work>show all the work</button>.</p>
     </div>
+    <div class="more" id="work-more" hidden><button class="btn big bar" type="button">Load more <svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
   </section>
 </div>
 
@@ -560,34 +647,27 @@ textarea.input { min-height: 168px; resize: vertical; }
         <div><dt>Year</dt><dd data-p="year">2026</dd></div>
         <div><dt>Partner</dt><dd data-p="partner">Ines Corvo</dd></div>
         <div><dt>Scope</dt><dd data-p="scope">Identity, signs, tickets, website</dd></div>
+        <div class="wide-fact"><dt>The brief</dt><dd data-p="brief">The garden had eleven logos, one for each glasshouse and shop, and visitors could not tell the café from the herbarium. It needed one name on the gate and one voice on every sign.</dd></div>
+        <div class="wide-fact"><dt>The idea</dt><dd data-p="idea">We drew one mark from four quarter circles, a seed seen from above, and let it change colour with the season. Signs, tickets and the website all switch on the first day of spring, summer, autumn and winter.</dd></div>
       </dl>
-      <figure class="ph p-hero"><img data-p="hero" src="illustrations/harrow-garden.svg" alt="A seed-shaped mark of four quarter circles in cream, green and ochre on deep green" width="1200" height="1200"></figure>
     </header>
-    <section class="wrap g12 p-text">
-      <div><h2 class="h3">The brief</h2><p data-p="brief">The garden had eleven logos, one for each glasshouse and shop, and visitors could not tell the café from the herbarium. It needed one name on the gate and one voice on every sign.</p></div>
-      <div><h2 class="h3">The idea</h2><p data-p="idea">We drew one mark from four quarter circles, a seed seen from above, and let it change colour with the season. Signs, tickets and the website all switch on the first day of spring, summer, autumn and winter.</p></div>
-    </section>
-    <section class="wrap p-pair">
-      <div class="ph crop"><img data-p="crop" src="illustrations/harrow-garden.svg" alt="A close view of the mark's ochre circle and cream quarter" width="1200" height="1200"></div>
-      <div class="palette" data-p="palette" aria-label="The project's colours">
-        <div style="background:#1d4a37;color:#fff"><span>Glasshouse green</span><span>#1D4A37</span></div>
-        <div style="background:#f2ecdc;color:#111"><span>Seed cream</span><span>#F2ECDC</span></div>
-        <div style="background:#86b46e;color:#111"><span>Leaf</span><span>#86B46E</span></div>
-        <div style="background:#e3a83b;color:#111"><span>Ochre</span><span>#E3A83B</span></div>
-      </div>
+    <section class="wrap gallery">
+      <figure class="ph full"><img data-p="hero" src="illustrations/harrow-garden.svg" alt="A seed-shaped mark of four quarter circles in cream, green and ochre on deep green" width="1200" height="1200"></figure>
+      <div class="g12 g-note"><p data-p="quote">“The mark changes colour on the first day of each season, so the garden's signs tell you the date before the plants do.”</p></div>
+      <div class="g-pair"><div class="ph crop"><img data-p="crop" src="illustrations/harrow-garden.svg" alt="A close view of the mark's ochre circle and cream quarter" width="1200" height="1200"></div><div class="ph crop b"><img data-p="crop-b" src="illustrations/harrow-garden.svg" alt="A close view of the mark's green quarter" width="1200" height="1200"></div></div>
+      <div class="g12 g-note"><p data-p="note">Signs, tickets and the website all switch on the same morning, from one file the garden's own team updates.</p></div>
     </section>
     <section class="wrap p-cta">
       <p class="lead" style="margin:0">Planning something like this?</p>
       <a class="btn solid" data-p="cta" href="#/contact?topic=project&amp;make=identities">Start a project <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
   </article>
-  <section class="band">
-    <div class="wrap">
-      <a class="next" data-p="next" href="#/work/orwin-cinema">
-        <div><p class="label">Next project</p><p class="h1" data-p="next-client">Orwin Cinema</p><p class="lead muted" data-p="next-line">A website and listings that change with every screening.</p></div>
-        <span class="ph"><img data-p="next-img" src="illustrations/orwin-cinema.svg" alt="" width="1200" height="1200"></span>
-      </a>
-    </div>
+  <section class="wrap">
+    <a class="next" data-p="next" href="#/work/orwin-cinema">
+      <p class="label">Next project</p>
+      <p class="h1" data-p="next-client">Orwin Cinema</p>
+      <span class="ph"><img data-p="next-img" src="illustrations/orwin-cinema.svg" alt="" width="1200" height="1200"></span>
+    </a>
   </section>
 </div>
 
@@ -665,6 +745,10 @@ textarea.input { min-height: 168px; resize: vertical; }
     </ul>
     <div class="empty" data-empty="studio" hidden><p class="h2">No partners there yet.</p></div>
   </section>
+  <section class="wrap" style="padding-bottom:var(--sec)">
+    <h2 class="h2" style="margin-bottom:20px">Associates</h2>
+    <ul class="names"><li>Ada Brennick</li><li>Bruno Saltz</li><li>Carmo Leal</li><li>Dov Arenson</li><li>Elif Taner</li><li>Fumi Okabe</li><li>Gus Whitcombe</li><li>Hana Riedel</li><li>Iker Mendia</li><li>Jun Sakaguchi</li><li>Lea Varga</li><li>Mo Achterberg</li><li>Nuno Pires</li><li>Oona Fell</li><li>Rafe Kinsey</li><li>Yuki Tamba</li></ul>
+  </section>
   <section class="band">
     <div class="wrap split">
       <h2 class="h1">Work with us</h2>
@@ -680,24 +764,30 @@ textarea.input { min-height: 168px; resize: vertical; }
 <div data-view="journal">
   <section class="page-head wrap split">
     <h1 class="h1">Journal</h1>
-    <p class="lead copy">Essays, talks and news from the three studios.</p>
+    <div class="radios" data-filter="kind" role="group" aria-label="Kind of writing">
+      <button class="radio" type="button" data-value="all" aria-pressed="true">Everything</button>
+      <button class="radio" type="button" data-value="essay" aria-pressed="false">Essays</button>
+      <button class="radio" type="button" data-value="news" aria-pressed="false">Studio news</button>
+      <button class="radio" type="button" data-value="talk" aria-pressed="false">Talks</button>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2 class="label">Coming up</h2>
+    <ul class="events">
+      <li><p class="h2">14 January</p><p class="muted">Lisbon</p><p>Ines Corvo on series design at the Book Fair</p></li>
+      <li><p class="h2">2 – 4 February</p><p class="muted">Osaka</p><p>Open studio: the Marlow figures at full size</p></li>
+      <li><p class="h2">19 March</p><p class="muted">Toronto</p><p>Pia Halvorsen at the Wayfinding Forum</p></li>
+      <li><p class="h2">8 – 12 April</p><p class="muted">Lisbon</p><p>Twelve seasons of opera posters, on show</p></li>
+    </ul>
   </section>
   <section class="wrap" style="padding-bottom:var(--sec)">
-    <div class="list-bar">
-      <div class="chips" data-filter="kind" role="group" aria-label="Kind of writing">
-        <button class="chip" type="button" data-value="all" aria-pressed="true">Everything</button>
-        <button class="chip" type="button" data-value="essay" aria-pressed="false">Essays</button>
-        <button class="chip" type="button" data-value="news" aria-pressed="false">Studio news</button>
-        <button class="chip" type="button" data-value="talk" aria-pressed="false">Talks</button>
-      </div>
-      <p class="count" data-count="kind" data-one="piece" data-many="pieces" aria-live="polite">5 pieces</p>
-    </div>
-    <ul class="posts" id="journal-list">
-      <li class="card" data-kind="essay" data-slug="logo-smallest-part" data-author="Ines Corvo"><a href="#/journal/logo-smallest-part"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="The garden's seed mark in its spring colours" width="1200" height="1200"></span><span class="meta">Essay · 12 November 2026</span><span class="title">A logo is the smallest part of an identity</span><span class="d">What people remember is the voice, the rhythm and the way a place is signed. The mark is only where that starts.</span></a></li>
-      <li class="card" data-kind="news" data-slug="fen-opens" data-author="Pia Halvorsen"><a href="#/journal/fen-opens"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="Dotted orbits around a yellow sun above three exhibition panels" width="1200" height="1200"></span><span class="meta">Studio news · 28 October 2026</span><span class="title">The Fen Observatory exhibition is open</span><span class="d">Eleven rooms about the night sky, designed to be read in daylight.</span></a></li>
-      <li class="card" data-kind="talk" data-slug="timetable-figures" data-author="Kenji Arata"><a href="#/journal/timetable-figures"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="A capital R over its construction lines on yellow" width="1200" height="1200"></span><span class="meta">Talk · 9 October 2026</span><span class="title">Drawing figures for a timetable</span><span class="d">Why a 1 and a 7 should never look alike at six point.</span></a></li>
-      <li class="card" data-kind="essay" data-slug="print-the-season" data-author="Teo Lindqvist"><a href="#/journal/print-the-season"><span class="ph"><img src="illustrations/vesper-opera.svg" alt="Three posters on a wall in black, red and cream" width="1200" height="1200"></span><span class="meta">Essay · 17 September 2026</span><span class="title">Why we still print the whole season</span><span class="d">Twelve posters, one grid and a long wall outside the opera house.</span></a></li>
-      <li class="card" data-kind="news" data-slug="toronto-move" data-author="The studio"><a href="#/journal/toronto-move"><span class="ph"><img src="illustrations/studio-table.svg" alt="Proofs, swatches and a ruler on a cutting mat" width="1200" height="1200"></span><span class="meta">Studio news · 2 September 2026</span><span class="title">Our Toronto studio has moved</span><span class="d">Same street, more daylight, and a workshop for making things at full size.</span></a></li>
+    <div class="list-bar"><p class="count" data-count="kind" data-one="piece" data-many="pieces" aria-live="polite">5 pieces</p></div>
+    <ul class="posts two" id="journal-list">
+      <li class="card" data-kind="essay" data-slug="logo-smallest-part" data-author="Ines Corvo"><a href="#/journal/logo-smallest-part"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="The garden's seed mark in its spring colours" width="1200" height="1200"></span><span class="meta"><span class="tag">Essay</span><time>12 November 2026</time></span><span class="title">A logo is the smallest part of an identity</span><span class="d">What people remember is the voice, the rhythm and the way a place is signed. The mark is only where that starts.</span></a></li>
+      <li class="card" data-kind="news" data-slug="fen-opens" data-author="Pia Halvorsen"><a href="#/journal/fen-opens"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="Dotted orbits around a yellow sun above three exhibition panels" width="1200" height="1200"></span><span class="meta"><span class="tag">Studio news</span><time>28 October 2026</time></span><span class="title">The Fen Observatory exhibition is open</span><span class="d">Eleven rooms about the night sky, designed to be read in daylight.</span></a></li>
+      <li class="card" data-kind="talk" data-slug="timetable-figures" data-author="Kenji Arata"><a href="#/journal/timetable-figures"><span class="ph"><img src="illustrations/marlow-tram.svg" alt="A capital R over its construction lines on yellow" width="1200" height="1200"></span><span class="meta"><span class="tag">Talk</span><time>9 October 2026</time></span><span class="title">Drawing figures for a timetable</span><span class="d">Why a 1 and a 7 should never look alike at six point.</span></a></li>
+      <li class="card" data-kind="essay" data-slug="print-the-season" data-author="Teo Lindqvist"><a href="#/journal/print-the-season"><span class="ph"><img src="illustrations/vesper-opera.svg" alt="Three posters on a wall in black, red and cream" width="1200" height="1200"></span><span class="meta"><span class="tag">Essay</span><time>17 September 2026</time></span><span class="title">Why we still print the whole season</span><span class="d">Twelve posters, one grid and a long wall outside the opera house.</span></a></li>
+      <li class="card" data-kind="news" data-slug="toronto-move" data-author="The studio"><a href="#/journal/toronto-move"><span class="ph"><img src="illustrations/studio-table.svg" alt="Proofs, swatches and a ruler on a cutting mat" width="1200" height="1200"></span><span class="meta"><span class="tag">Studio news</span><time>2 September 2026</time></span><span class="title">Our Toronto studio has moved</span><span class="d">Same street, more daylight, and a workshop for making things at full size.</span></a></li>
     </ul>
     <div class="empty" data-empty="kind" hidden><p class="h2">Nothing here yet.</p></div>
   </section>
@@ -705,14 +795,14 @@ textarea.input { min-height: 168px; resize: vertical; }
 
 <!-- ================= POST (filled from the chosen card and the posts data; shows the essay without JavaScript) ================= -->
 <div data-view="post">
-  <article>
-    <header class="article-head wrap">
-      <p class="label" data-a="meta">Essay · 12 November 2026</p>
-      <h1 class="h1" data-a="title">A logo is the smallest part of an identity</h1>
+  <article class="wrap g12 post">
+    <header class="post-head">
+      <h1 class="h1 post-title" data-a="title">A logo is the smallest part of an identity</h1>
+      <p class="post-meta" data-a="meta">Essay — 12 November 2026</p>
       <p class="lead" data-a="dek">What people remember is the voice, the rhythm and the way a place is signed. The mark is only where that starts.</p>
-      <figure class="ph wide article-wide"><img data-a="img" src="illustrations/harrow-garden.svg" alt="The garden's seed mark in its spring colours" width="1200" height="1200"></figure>
     </header>
-    <div class="wrap g12 article-body">
+    <div class="post-main">
+      <figure><div class="ph"><img data-a="img" src="illustrations/harrow-garden.svg" alt="The garden's seed mark in its spring colours" width="1200" height="1200"></div><figcaption>Picture: the studio</figcaption></figure>
       <p class="byline">Written by <strong data-a="author">Ines Corvo</strong></p>
       <div class="prose" data-a="body">
         <p>Every new client asks to see the logo first. We understand why: it is the part you can point at. But in our experience it does the least work of anything we make.</p>
@@ -722,19 +812,29 @@ textarea.input { min-height: 168px; resize: vertical; }
         <p class="pull">Design the voice first. The mark is the signature at the bottom of the letter.</p>
         <h2>Rules people can keep</h2>
         <p>An identity is only as good as the person setting a poster at five o'clock on a Friday. Our guidelines are short, they live in the tools people already use, and every rule comes with the reason for it.</p>
-        <figure><div class="ph"><img src="illustrations/studio-table.svg" alt="Poster proofs and colour swatches on a cutting mat" width="1200" height="1200"></div><figcaption>Proofs of the spring palette, checked at full size before anything is printed.</figcaption></figure>
         <p>When a rule is broken often, we treat it as a design problem rather than a discipline problem, and redraw the rule.</p>
       </div>
+      <figure><div class="ph"><img src="illustrations/studio-table.svg" alt="Poster proofs and colour swatches on a cutting mat" width="1200" height="1200"></div><figcaption>Proofs checked at full size before anything is printed.</figcaption></figure>
+      <a class="btn" href="#/journal">Back to the journal <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="wrap article-foot"><a class="btn" href="#/journal">Back to the journal <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </article>
 </div>
 
 <!-- ================= CONTACT ================= -->
 <div data-view="contact">
-  <section class="page-head wrap split">
+  <section class="page-head wrap">
     <h1 class="h1">Contact</h1>
-    <p class="lead copy">New projects, press, jobs or a visit to one of the studios. Write to us and a partner will reply.</p>
+  </section>
+  <section class="wrap">
+    <ul class="offices">
+      <li><div class="ph"><img src="illustrations/office-lisbon.svg" alt="The front of the Lisbon studio" width="960" height="1200"></div><h2 class="h2">Lisbon<br><span class="muted" data-tz="Europe/Lisbon">Lisbon time</span></h2><p>4 Cordage Yard<br>1200 Lisbon</p><p><a href="mailto:lisbon@quoin.example">lisbon@quoin.example</a></p><p class="muted">In a former rope works by the river, with the print room on the ground floor.</p></li>
+      <li><div class="ph"><img src="illustrations/office-osaka.svg" alt="The front of the Osaka studio" width="960" height="1200"></div><h2 class="h2">Osaka<br><span class="muted" data-tz="Asia/Tokyo">Osaka time</span></h2><p>2-8 Hamaguri-cho<br>Kita-ku, Osaka</p><p><a href="mailto:osaka@quoin.example">osaka@quoin.example</a></p><p class="muted">Two floors above a stationer, ten minutes from the station.</p></li>
+      <li><div class="ph"><img src="illustrations/office-toronto.svg" alt="The front of the Toronto studio" width="960" height="1200"></div><h2 class="h2">Toronto<br><span class="muted" data-tz="America/Toronto">Toronto time</span></h2><p>61 Tannery Row<br>Toronto, Ontario</p><p><a href="mailto:toronto@quoin.example">toronto@quoin.example</a></p><p class="muted">North light upstairs and a workshop for building things at full size.</p></li>
+    </ul>
+  </section>
+  <section class="wrap split" style="padding-bottom:clamp(28px,3vw,48px)">
+    <h2 class="h2">Write to us</h2>
+    <p class="lead copy">New projects, press, jobs or a visit to one of the studios. A partner will reply.</p>
   </section>
   <section class="wrap g12 contact">
     <div class="form-wrap">
@@ -758,9 +858,6 @@ textarea.input { min-height: 168px; resize: vertical; }
       </div>
     </div>
     <aside aria-label="Studios">
-      <div><h2 class="h3">Lisbon</h2><p class="muted">4 Cordage Yard<br>1200 Lisbon</p></div>
-      <div><h2 class="h3">Osaka</h2><p class="muted">2-8 Hamaguri-cho<br>Kita-ku, Osaka</p></div>
-      <div><h2 class="h3">Toronto</h2><p class="muted">61 Tannery Row<br>Toronto, Ontario</p></div>
       <div><h2 class="h3">Write or call</h2><p class="muted"><a href="mailto:studio@quoin.example">studio@quoin.example</a><br>+1 555 0172</p></div>
     </aside>
   </section>
@@ -792,28 +889,46 @@ textarea.input { min-height: 168px; resize: vertical; }
 <div data-view="404">
   <section class="wrap notfound">
     <p class="label">Page not found</p>
-    <h1 class="display">This page has moved, or never existed.</h1>
+    <h1 class="h1">This page has moved, or never existed.</h1>
     <div class="chips"><a class="btn solid" href="#/work">See the work</a><a class="btn" href="#/">Go home</a></div>
   </section>
 </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap g12 foot">
-    <div class="foot-letter">
-      <h2 class="h2">The studio letter</h2>
-      <p class="muted">New work, one essay and what we are reading, four times a year.</p>
-      <form class="letter" data-form="newsletter" novalidate>
-        <div class="field"><label class="sr" for="n-email">Email address</label><input class="input" id="n-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" required aria-describedby="n-email-error"><p class="error" id="n-email-error" aria-live="polite"></p></div>
-        <button class="btn solid" type="submit">Subscribe</button>
-      </form>
-      <div class="success" data-success="newsletter" tabindex="-1" hidden><p style="margin:0">Thank you. The next letter goes to <span data-echo="email"></span>.</p></div>
+<div class="fog" id="fog" aria-hidden="true" hidden></div>
+<div class="pill dock sentence-wrap" data-sentence="route" hidden>
+      <p class="sentence">We make <button class="word" type="button" data-pick="make" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-dock"><span class="w">anything</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button> for <button class="word" type="button" data-pick="for" aria-haspopup="listbox" aria-expanded="false" aria-controls="lb-dock"><span class="w">anyone</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button></p>
+      <div class="options" id="lb-dock" role="listbox" tabindex="-1" hidden></div>
     </div>
-    <nav class="foot-col first" aria-label="Footer"><p class="label">Quoin</p><ul><li><a href="#/work">Work</a></li><li><a href="#/studio">Studio</a></li><li><a href="#/people">People</a></li><li><a href="#/journal">Journal</a></li><li><a href="#/contact">Contact</a></li></ul></nav>
-    <div class="foot-col"><p class="label">Studios</p><ul><li>Lisbon</li><li>Osaka</li><li>Toronto</li></ul></div>
-    <div class="foot-col"><p class="label">Write to us</p><ul><li><a href="mailto:studio@quoin.example">studio@quoin.example</a></li><li><a href="#/contact?topic=press">Press</a></li><li><a href="#/contact?topic=jobs">Jobs</a></li></ul></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="frow"><p class="flabel">Journal</p>
+      <ul class="fnews">
+        <li><a href="#/journal/logo-smallest-part"><span class="ph"><img src="illustrations/harrow-garden.svg" alt="" width="1200" height="1200"></span><span><span class="meta"><span class="tag">Essay</span>12 November 2026</span>A logo is the smallest part of an identity</span></a></li>
+        <li><a href="#/journal/fen-opens"><span class="ph"><img src="illustrations/fen-observatory.svg" alt="" width="1200" height="1200"></span><span><span class="meta"><span class="tag">Studio news</span>28 October 2026</span>The Fen Observatory exhibition is open</span></a></li>
+      </ul>
+    </div>
+    <div class="frow"><p class="flabel">New projects</p>
+      <dl class="ftable"><dt>Lisbon</dt><dd><a href="mailto:lisbon@quoin.example">lisbon@quoin.example</a></dd><dt>Osaka</dt><dd><a href="mailto:osaka@quoin.example">osaka@quoin.example</a></dd><dt>Toronto</dt><dd><a href="mailto:toronto@quoin.example">toronto@quoin.example</a></dd><dt>Press</dt><dd><a href="#/contact?topic=press">Write to the studio</a></dd></dl>
+    </div>
+    <div class="frow"><p class="flabel">Open positions</p><p>Type designer, mid-level · Osaka<br><a href="#/contact?topic=jobs">Apply, or ask about jobs</a></p></div>
+    <div class="frow"><p class="flabel">The studio letter</p>
+      <div>
+        <form class="letter" data-form="newsletter" novalidate>
+          <div class="field"><label class="sr" for="n-email">Email address</label><input class="input" id="n-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" required aria-describedby="n-email-error"><p class="error" id="n-email-error" aria-live="polite"></p></div>
+          <button class="btn solid" type="submit">Subscribe</button>
+        </form>
+        <div class="success" data-success="newsletter" tabindex="-1" hidden><p style="margin:0">Thank you. The next letter goes to <span data-echo="email"></span>.</p></div>
+      </div>
+    </div>
+    <div class="frow"><p class="flabel">About</p><p class="fabout">Quoin is an independent design studio of six partners in Lisbon, Osaka and Toronto. We make identities, posters, packaging, books, typefaces, websites and the signs that help people find their way.</p></div>
+    <p class="giant" aria-hidden="true">Quoin Studio</p>
+    <div class="foot-bottom">
+      <nav aria-label="Footer"><p><a href="#/work">Work</a><a href="#/studio">Studio</a><a href="#/people">People</a><a href="#/journal">Journal</a><a href="#/contact">Contact</a></p></nav>
+      <p><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><span>© 2026 Quoin Studio</span></p>
+    </div>
   </div>
-  <div class="wrap foot-bottom"><p>© 2026 Quoin Studio</p><p><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></p></div>
 </footer>
 
 <script>
@@ -821,15 +936,17 @@ textarea.input { min-height: 168px; resize: vertical; }
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
-  const $ = (sel, el = document) => el.querySelector(sel);
-  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* one() returns the first match, all() an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  try {
 
-  /* ---------- The two vocabularies of the sentence: [word in the sentence, label on tags] ---------- */
+  /* ---------- The two vocabularies of the sentence: [word in the sentence, label on tags, word before "projects" in the home cues] ---------- */
   const VOCAB = {
     make: {
-      all: ["anything", "All work"], identities: ["identities", "Identities"], print: ["posters and print", "Posters and print"],
-      spaces: ["spaces and signs", "Spaces and signs"], packaging: ["packaging", "Packaging"], type: ["typefaces", "Typefaces"],
-      books: ["books", "Books"], digital: ["websites", "Websites"],
+      all: ["anything", "All work"], identities: ["identities", "Identities", "identity"], print: ["posters and print", "Posters and print", "print"],
+      spaces: ["spaces and signs", "Spaces and signs", "wayfinding"], packaging: ["packaging", "Packaging", "packaging"], type: ["typefaces", "Typefaces", "type"],
+      books: ["books", "Books", "book"], digital: ["websites", "Websites", "website"],
     },
     for: {
       all: ["anyone", "Everyone"], culture: ["the arts", "Arts and culture"], food: ["food and drink", "Food and drink"],
@@ -837,20 +954,20 @@ textarea.input { min-height: 168px; resize: vertical; }
     },
   };
 
-  /* ---------- Case studies: what the tile does not say. p: partner, s: scope, c: colours [hex, name], b: brief, i: idea ---------- */
+  /* ---------- Case studies: what the tile does not say. p: partner, s: scope, b: brief, i: idea, q: the line set between the pictures ---------- */
   const cases = {
-    "harrow-garden": { p: "Ines Corvo", s: "Identity, signs, tickets, website", c: [["#1D4A37", "Glasshouse green"], ["#F2ECDC", "Seed cream"], ["#86B46E", "Leaf"], ["#E3A83B", "Ochre"]], b: "The garden had eleven logos, one for each glasshouse and shop, and visitors could not tell the café from the herbarium. It needed one name on the gate and one voice on every sign.", i: "We drew one mark from four quarter circles, a seed seen from above, and let it change colour with the season. Signs, tickets and the website all switch on the first day of spring, summer, autumn and winter." },
-    "orwin-cinema": { p: "Kenji Arata", s: "Identity, website, listings", c: [["#2B1D33", "Projection plum"], ["#F0E6D8", "Screen"], ["#E2553B", "Usher red"], ["#F2B880", "Foyer"]], b: "A two-screen cinema showing forty films a month, with a programme that used to live in a spreadsheet and a website nobody could update on a Sunday.", i: "Listings that build themselves from the programme, a poster grid that takes any film still, and one red that marks tonight." },
-    "vesper-opera": { p: "Teo Lindqvist", s: "Season posters, programmes", c: [["#141414", "Stage black"], ["#D8342B", "Curtain red"], ["#E6E1D7", "House lights"]], b: "Twelve productions in a season, from a two-hander in the studio theatre to a five-hour cycle, and one poster template for all of them.", i: "Each production gets one circle and one cut. The circle is the voice, the cut is the drama, and their places on a twelve-column grid change with every opening night." },
-    "alderleaf-press": { p: "Ines Corvo", s: "Series design, covers", c: [["#233A5E", "Ink navy"], ["#E9B949", "Mustard"], ["#F4EFE6", "Paper"]], b: "A publisher of short essays with forty titles in print and no two covers alike.", i: "A series design built on four shapes and three colours, so a new cover takes an afternoon and still looks like it belongs on the shelf." },
-    "saltwork-ferments": { p: "Maren Oduya", s: "Identity, jars, labels, shop", c: [["#C9542F", "Chilli"], ["#E2B33C", "Turmeric"], ["#6F8F3F", "Greens"], ["#F5EFE3", "Label"]], b: "Forty recipes, three jar sizes and a label printer in the back of the kitchen.", i: "Labels the cooks set themselves: one colour band per family of flavours, the batch date written large, and a seal that tears when the jar is first opened." },
-    "marlow-tram": { p: "Kenji Arata", s: "Typeface, timetables, stop signs", c: [["#F2C230", "Tram yellow"], ["#151515", "Rail black"], ["#FFFFFF", "Ticket white"]], b: "Timetables printed at six point, stop names read from forty metres, and a ticket machine with a screen the size of a postcard.", i: "One family in three widths, with open shapes that survive rain on glass and figures that never collide in a timetable column." },
-    "ordinal-library": { p: "Sol Ferreira", s: "Wayfinding, shelf system, floor plans", c: [["#1B1B1B", "Sign black"], ["#D9D4CB", "Stone"], ["#C8553D", "Brick"], ["#3B5A7A", "Reading blue"]], b: "Four floors, half a million books and a catalogue system that only the librarians understood.", i: "Every shelf, sign and floor plan counts in the same order. Find your number once and the building reads like a book." },
-    "kilnhouse-records": { p: "Teo Lindqvist", s: "Identity, sleeves", c: [["#E0672C", "Kiln orange"], ["#22303F", "Night"], ["#E9C46A", "Label gold"]], b: "An independent label about to release its fiftieth record, with fifty different sleeves.", i: "A sleeve system with one fixed corner and one free square, so every artist gets their own cover and the shelf still reads as one label." },
-    "north-quay-market": { p: "Maren Oduya", s: "Name, identity, stall signs", c: [["#C8372D", "Awning red"], ["#F4EFE6", "Canvas"], ["#1E1E1E", "Counter"]], b: "A covered market reopening after three years, with forty traders and no name anyone agreed on.", i: "A short name, a mark built from the awning stripes and forty stall signs the traders paint and repaint themselves." },
-    "saltmere-ferries": { p: "Pia Halvorsen", s: "Identity, wayfinding, timetables", c: [["#12305A", "Deep water"], ["#F4F1EA", "Hull"], ["#6FA8DC", "Shallows"], ["#E5533D", "Buoy"]], b: "Six crossings, two harbours and departure boards that changed with every tide.", i: "One emblem, a colour for each crossing and signs that read the same from the quay, the deck and a phone." },
-    "fen-observatory": { p: "Pia Halvorsen", s: "Exhibition, graphics, guide", c: [["#0F1D3A", "Night sky"], ["#F5D76E", "Sun"], ["#9DB4E8", "Orbit"]], b: "An exhibition about the night sky in a building that is only open during the day.", i: "Eleven rooms that darken one step at a time, with panels that read from five metres and a printed guide you can take outside after dark." },
-    "brook-lane-housing": { p: "Sol Ferreira", s: "Identity, website, signs", c: [["#2C7A7B", "Door teal"], ["#E9785E", "Brick coral"], ["#F4EFE6", "Render"]], b: "Four hundred homes run by their tenants, and notices that were mostly photocopies.", i: "An identity the tenants' committee can use without us: one door shape, three colours and a website where every notice has a date and a name." },
+    "harrow-garden": { p: "Ines Corvo", s: "Identity, signs, tickets, website", b: "The garden had eleven logos, one for each glasshouse and shop, and visitors could not tell the café from the herbarium. It needed one name on the gate and one voice on every sign.", i: "We drew one mark from four quarter circles, a seed seen from above, and let it change colour with the season. Signs, tickets and the website all switch on the first day of spring, summer, autumn and winter.", q: "The mark changes colour on the first day of each season, so the garden's signs tell you the date before the plants do." },
+    "orwin-cinema": { p: "Kenji Arata", s: "Identity, website, listings", b: "A two-screen cinema showing forty films a month, with a programme that used to live in a spreadsheet and a website nobody could update on a Sunday.", i: "Listings that build themselves from the programme, a poster grid that takes any film still, and one red that marks tonight.", q: "Tonight is always the red one. Everything else on the page can wait." },
+    "vesper-opera": { p: "Teo Lindqvist", s: "Season posters, programmes", b: "Twelve productions in a season, from a two-hander in the studio theatre to a five-hour cycle, and one poster template for all of them.", i: "Each production gets one circle and one cut. The circle is the voice, the cut is the drama, and their places on a twelve-column grid change with every opening night.", q: "Twelve openings, twelve places for the same circle. Seen together on the wall, they read as one season." },
+    "alderleaf-press": { p: "Ines Corvo", s: "Series design, covers", b: "A publisher of short essays with forty titles in print and no two covers alike.", i: "A series design built on four shapes and three colours, so a new cover takes an afternoon and still looks like it belongs on the shelf.", q: "A new cover takes an afternoon now, and it still looks like it belongs on the shelf." },
+    "saltwork-ferments": { p: "Maren Oduya", s: "Identity, jars, labels, shop", b: "Forty recipes, three jar sizes and a label printer in the back of the kitchen.", i: "Labels the cooks set themselves: one colour band per family of flavours, the batch date written large, and a seal that tears when the jar is first opened.", q: "The cooks set the labels themselves, so the label printer became part of the identity." },
+    "marlow-tram": { p: "Kenji Arata", s: "Typeface, timetables, stop signs", b: "Timetables printed at six point, stop names read from forty metres, and a ticket machine with a screen the size of a postcard.", i: "One family in three widths, with open shapes that survive rain on glass and figures that never collide in a timetable column.", q: "A timetable column is where a typeface earns its keep: six point, wet glass, a tram about to leave." },
+    "ordinal-library": { p: "Sol Ferreira", s: "Wayfinding, shelf system, floor plans", b: "Four floors, half a million books and a catalogue system that only the librarians understood.", i: "Every shelf, sign and floor plan counts in the same order. Find your number once and the building reads like a book.", q: "Find your number once and the building reads like a book." },
+    "kilnhouse-records": { p: "Teo Lindqvist", s: "Identity, sleeves", b: "An independent label about to release its fiftieth record, with fifty different sleeves.", i: "A sleeve system with one fixed corner and one free square, so every artist gets their own cover and the shelf still reads as one label.", q: "One fixed corner keeps the label together; one free square lets every artist in." },
+    "north-quay-market": { p: "Maren Oduya", s: "Name, identity, stall signs", b: "A covered market reopening after three years, with forty traders and no name anyone agreed on.", i: "A short name, a mark built from the awning stripes and forty stall signs the traders paint and repaint themselves.", q: "The traders repaint their own signs every spring, and the market looks more like itself each time." },
+    "saltmere-ferries": { p: "Pia Halvorsen", s: "Identity, wayfinding, timetables", b: "Six crossings, two harbours and departure boards that changed with every tide.", i: "One emblem, a colour for each crossing and signs that read the same from the quay, the deck and a phone.", q: "A colour for each crossing, the same from the quay, the deck and the phone in your pocket." },
+    "fen-observatory": { p: "Pia Halvorsen", s: "Exhibition, graphics, guide", b: "An exhibition about the night sky in a building that is only open during the day.", i: "Eleven rooms that darken one step at a time, with panels that read from five metres and a printed guide you can take outside after dark.", q: "Each room is a little darker than the last, until the sky outside makes sense." },
+    "brook-lane-housing": { p: "Sol Ferreira", s: "Identity, website, signs", b: "Four hundred homes run by their tenants, and notices that were mostly photocopies.", i: "An identity the tenants' committee can use without us: one door shape, three colours and a website where every notice has a date and a name.", q: "Every notice has a date and a name now. That alone changed how the meetings went." },
   };
 
   /* ---------- Journal bodies (the first essay is written in the page itself) ---------- */
@@ -869,12 +986,12 @@ textarea.input { min-height: 168px; resize: vertical; }
   };
 
   /* ---------- Theme: follows the system until the toggle is used ---------- */
-  const themeButton = $("#theme-toggle");
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const saved = store.get("quoin-theme");
   applyTheme(saved === "light" || saved === "dark" ? saved : systemDark.matches ? "dark" : "light");
@@ -886,7 +1003,7 @@ textarea.input { min-height: 168px; resize: vertical; }
   systemDark.addEventListener("change", (event) => { if (!store.get("quoin-theme")) applyTheme(event.matches ? "dark" : "light"); });
 
   /* ---------- Router: #/view, #/work/<slug>, #/journal/<slug>; state first, so it works when the frame refuses URL changes ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
   const titles = {
     home: "Quoin: a design studio in Lisbon, Osaka and Toronto",
     work: "Work · Quoin", studio: "About the studio · Quoin", people: "People · Quoin", journal: "Journal · Quoin",
@@ -911,10 +1028,11 @@ textarea.input { min-height: 168px; resize: vertical; }
     current.classList.add("is-active");
     if (titles[name]) document.title = titles[name];
     const active = section[name] || name;
-    $$(".nav a, .sheet-links a").forEach((a) => {
+    all(".nav a, .sheet-links a").forEach((a) => {
       if (parse(a.getAttribute("href")).view === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const p = route.params;
+    if (name === "work") state.limit = 9;
     if (name === "work") applyWork({ make: p.get("make") || "all", for: p.get("for") || "all", mode: p.get("view") || "tiles" });
     if (name === "people") applyFilter("studio", p.get("studio") || "all");
     if (name === "journal") applyFilter("kind", p.get("kind") || "all");
@@ -922,6 +1040,7 @@ textarea.input { min-height: 168px; resize: vertical; }
     closeOptions();
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     observeReveals(current);
+    window.dispatchEvent(new Event("routechange"));
   }
   function go(hash) {
     const same = parse(hash).view === parse(location.hash).view && current === views.get(parse(hash).view);
@@ -948,11 +1067,11 @@ textarea.input { min-height: 168px; resize: vertical; }
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Header: the menu sheet whenever the links do not fit on one line ---------- */
-  const header = $(".site-header");
-  const nav = $(".nav", header);
-  const menu = $("#menu");
-  $("#menu-open").addEventListener("click", () => menu.showModal());
-  $("#menu-close").addEventListener("click", () => menu.close());
+  const header = one(".site-header");
+  const nav = one(".nav", header);
+  const menu = one("#menu");
+  one("#menu-open").addEventListener("click", () => menu.showModal());
+  one("#menu-close").addEventListener("click", () => menu.close());
   function fitNav() {
     header.classList.remove("compact");
     if (getComputedStyle(nav).display !== "none" && nav.scrollWidth > nav.clientWidth + 1) header.classList.add("compact");
@@ -965,39 +1084,41 @@ textarea.input { min-height: 168px; resize: vertical; }
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -6% 0px" }) : null;
-  function observeReveals(scope) { $$(".reveal:not(.in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
-  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("in")), 2500);
+  function observeReveals(scope) { all(".reveal:not(.in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("in"))); }
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("in")), 1200);
 
   /* ---------- Work: filter by the sentence, lay the visible tiles out in a repeating rhythm, or list them ---------- */
-  const tiles = $$("#work-tiles > .tile");
-  const state = { make: "all", for: "all", mode: "tiles" };
+  const tiles = all("#work-tiles > .tile");
+  const state = { make: "all", for: "all", mode: "tiles", limit: 9 };
+  const moreWork = one("#work-more");
   /* Row rhythm: a tall third beside two thirds, three thirds with the middle dropped, two thirds beside a dropped third, two halves */
   const PATTERN = ["tall", "s8", "", "drop", "", "s8", "drop", "s6", "s6 drop"];
   const matches = (tile, make, sector) => (make === "all" || tile.dataset.make.split(" ").includes(make)) && (sector === "all" || tile.dataset.for === sector);
   const countFor = (key, value) => tiles.filter((tile) => matches(tile, key === "make" ? value : state.make, key === "for" ? value : state.for)).length;
-  const index = $("#work-index");
+  const index = one("#work-index");
   index.innerHTML = `<li class="index-head" aria-hidden="true"><span>Client</span><span class="m">Project</span><span class="m">Work</span><span class="m">For</span><span class="y">Year</span></li>` +
-    tiles.map((tile) => `<li data-slug="${tile.dataset.slug}"><a href="#/work/${tile.dataset.slug}"><span>${$(".t", tile).textContent}</span><span class="m">${$(".d", tile).textContent}</span><span class="m">${tile.dataset.make.split(" ").map((m) => VOCAB.make[m][1]).join(", ")}</span><span class="m">${VOCAB.for[tile.dataset.for][1]}</span><span class="y">${tile.dataset.year}</span></a></li>`).join("");
+    tiles.map((tile) => `<li data-slug="${tile.dataset.slug}"><a href="#/work/${tile.dataset.slug}"><span>${one(".t", tile).textContent}</span><span class="m">${one(".d", tile).textContent}</span><span class="m">${tile.dataset.make.split(" ").map((m) => VOCAB.make[m][1]).join(", ")}</span><span class="m">${VOCAB.for[tile.dataset.for][1]}</span><span class="y">${tile.dataset.year}</span></a></li>`).join("");
   function applyWork(next) {
     state.make = VOCAB.make[next.make] ? next.make : "all";
     state.for = VOCAB.for[next.for] ? next.for : "all";
     state.mode = next.mode === "index" ? "index" : "tiles";
     const shown = tiles.filter((tile) => matches(tile, state.make, state.for));
-    tiles.forEach((tile) => { tile.hidden = !shown.includes(tile); tile.classList.remove("enter"); });
+    tiles.forEach((tile) => { tile.hidden = !shown.slice(0, state.limit).includes(tile); tile.classList.remove("enter"); });
+    moreWork.hidden = state.mode !== "tiles" || shown.length <= state.limit;
     shown.forEach((tile, i) => {
       tile.className = `tile ${PATTERN[i % PATTERN.length]}`.trim();
       tile.style.setProperty("--i", String(i % 6));
       void tile.offsetWidth;
       tile.classList.add("enter");
     });
-    $$("li[data-slug]", index).forEach((row) => { row.hidden = !shown.some((tile) => tile.dataset.slug === row.dataset.slug); });
+    all("li[data-slug]", index).forEach((row) => { row.hidden = !shown.some((tile) => tile.dataset.slug === row.dataset.slug); });
     const filtered = state.make !== "all" || state.for !== "all";
-    $("#work-count").textContent = filtered ? `Showing ${shown.length} ${shown.length === 1 ? "project" : "projects"}` : `Showing all ${tiles.length} projects`;
-    $$("[data-reset-work]").forEach((button) => { if (button.closest(".work-bar")) button.hidden = !filtered; });
-    $("#work-empty").hidden = shown.length > 0;
-    $("#work-tiles").hidden = state.mode !== "tiles" || shown.length === 0;
+    one("#work-count").textContent = filtered ? `Showing ${shown.length} ${shown.length === 1 ? "project" : "projects"}` : shown.length > state.limit ? `Showing the latest ${state.limit} of ${tiles.length} projects` : `Showing all ${tiles.length} projects`;
+    all("[data-reset-work]").forEach((button) => { if (button.closest(".work-bar")) button.hidden = !filtered; });
+    one("#work-empty").hidden = shown.length > 0;
+    one("#work-tiles").hidden = state.mode !== "tiles" || shown.length === 0;
     index.hidden = state.mode !== "index" || shown.length === 0;
-    $$(".seg button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode)));
+    all(".seg button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode)));
     setWords();
   }
   const workHash = (patch) => {
@@ -1008,73 +1129,78 @@ textarea.input { min-height: 168px; resize: vertical; }
     if (next.mode === "index") q.set("view", "index");
     return `#/work${q.size ? `?${q}` : ""}`;
   };
-  $$(".seg button").forEach((button) => button.addEventListener("click", () => go(workHash({ mode: button.dataset.mode }))));
-  $$("[data-reset-work]").forEach((button) => button.addEventListener("click", () => go(workHash({ make: "all", for: "all" }))));
-  $$("[data-count-make]").forEach((el) => {
+  one("button", moreWork).addEventListener("click", () => { state.limit = Infinity; applyWork({ ...state }); });
+  all(".seg button").forEach((button) => button.addEventListener("click", () => go(workHash({ mode: button.dataset.mode }))));
+  all("[data-reset-work]").forEach((button) => button.addEventListener("click", () => go(workHash({ make: "all", for: "all" }))));
+  all("[data-count-make]").forEach((el) => {
     const n = tiles.filter((tile) => matches(tile, el.dataset.countMake, "all")).length;
     el.textContent = `${n} ${n === 1 ? "project" : "projects"}`;
   });
 
-  /* ---------- The sentence: each word opens a list of alternatives with counts; arrow keys, Enter and Escape work ---------- */
+  /* ---------- The sentence: each word fogs the page and opens a panel of alternatives; arrow keys, Enter and Escape work ---------- */
   let open = null;
+  const fog = one("#fog");
+  function roll(word, text) {
+    if (word.textContent === text) return;
+    word.textContent = text;
+    word.classList.remove("swap");
+    void word.offsetWidth;
+    word.classList.add("swap");
+  }
   function setWords() {
-    $$("[data-pick]").forEach((button) => {
-      const word = $(".w", button);
-      const text = VOCAB[button.dataset.pick][state[button.dataset.pick]][0];
-      if (word.textContent === text) return;
-      word.textContent = text;
-      word.classList.remove("swap");
-      void word.offsetWidth;
-      word.classList.add("swap");
-    });
+    all('[data-sentence="route"] [data-pick]').forEach((button) => roll(one(".w", button), VOCAB[button.dataset.pick][state[button.dataset.pick]][0]));
   }
   function closeOptions(focusButton) {
     if (!open) return;
     open.list.hidden = true;
+    open.wrap.classList.remove("is-open");
+    fog.hidden = true;
     open.button.setAttribute("aria-expanded", "false");
     if (focusButton) open.button.focus();
     open = null;
   }
   function openOptions(button) {
     const wrap = button.closest("[data-sentence]");
-    const list = $(".options", wrap);
+    const list = one(".options", wrap);
     const key = button.dataset.pick;
     closeOptions();
+    const row = wrap.dataset.sentence === "row";
     list.setAttribute("aria-label", key === "make" ? "Kind of work" : "Kind of client");
-    list.innerHTML = Object.entries(VOCAB[key]).map(([value, [word]]) => {
-      const n = countFor(key, value);
-      const on = state[key] === value;
-      return `<div role="option" tabindex="-1" data-value="${value}" aria-selected="${on}"${n ? "" : ` class="none"`}><span>${word}</span><span class="n">${n}${on ? `<svg aria-hidden="true"><use href="#i-check"/></svg>` : ""}</span></div>`;
+    /* A home cue lists only the kinds that have work; the route sentences list every value and grey out the empty ones */
+    list.innerHTML = Object.entries(VOCAB[key]).map(([value, [, label]]) => {
+      const n = row ? (value === "all" ? 0 : tiles.filter((tile) => matches(tile, value, "all")).length) : countFor(key, value);
+      if (row && !n) return "";
+      const on = (row ? wrap.closest("[data-latest]").dataset.latest : state[key]) === value;
+      return `<div role="option" tabindex="-1" data-value="${value}" aria-selected="${on}"${n ? "" : ` class="none"`}>${label}</div>`;
     }).join("");
     list.hidden = false;
+    wrap.classList.add("is-open");
+    fog.hidden = false;
     button.setAttribute("aria-expanded", "true");
-    const wr = wrap.getBoundingClientRect();
-    const br = button.getBoundingClientRect();
-    list.style.top = `${br.bottom - wr.top + 8}px`;
-    list.style.left = `${Math.max(0, Math.min(br.left - wr.left, wrap.clientWidth - list.offsetWidth))}px`;
     open = { button, list, key, wrap };
-    ($("[aria-selected='true']", list) || list.firstElementChild).focus();
+    (one("[aria-selected='true']", list) || list.firstElementChild).focus();
   }
   function choose(value) {
     const { key, wrap } = open;
     closeOptions(true);
+    if (wrap.dataset.sentence === "row") { renderLatest(wrap.closest("[data-latest]"), value); return; }
     const patch = { [key]: value };
     if (wrap.dataset.sentence === "route") patch.mode = "tiles";
     go(workHash(patch));
   }
-  $$("[data-pick]").forEach((button) => button.addEventListener("click", (event) => {
+  all("[data-pick]").forEach((button) => button.addEventListener("click", (event) => {
     event.stopPropagation();
     if (open && open.button === button) closeOptions(); else openOptions(button);
   }));
-  $$(".options").forEach((list) => {
+  all(".options").forEach((list) => {
     list.addEventListener("click", (event) => {
       const option = event.target.closest("[role='option']");
       if (option) choose(option.dataset.value);
     });
     list.addEventListener("keydown", (event) => {
-      const options = $$("[role='option']", list);
+      const options = all("[role='option']", list);
       const i = options.indexOf(document.activeElement);
-      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
       if (step) { event.preventDefault(); options[(i + step + options.length) % options.length].focus(); }
       else if (event.key === "Home" || event.key === "End") { event.preventDefault(); options[event.key === "Home" ? 0 : options.length - 1].focus(); }
       else if ((event.key === "Enter" || event.key === " ") && i > -1) { event.preventDefault(); choose(options[i].dataset.value); }
@@ -1085,63 +1211,81 @@ textarea.input { min-height: 168px; resize: vertical; }
   document.addEventListener("click", (event) => { if (open && !open.wrap.contains(event.target)) closeOptions(); });
   window.addEventListener("resize", () => closeOptions());
 
+  /* ---------- Home cue rows: "3 latest [print] projects" shows the newest work of that kind, cloned from the work tiles ---------- */
+  function renderLatest(section, value, first = false) {
+    const shown = tiles.filter((tile) => matches(tile, value, "all")).slice(0, 3);
+    const layout = [["s8"], ["s6", "s6 drop"], ["", "drop", ""]][shown.length - 1] || [];
+    one("[data-latest-tiles]", section).replaceChildren(...shown.map((tile, i) => {
+      const item = document.createElement("li");
+      item.className = `tile ${layout[i]} ${first ? "reveal" : "enter"}`.replace(/ +/g, " ");
+      item.style.setProperty("--i", String(i));
+      const link = one("a", tile).cloneNode(true);
+      one("img", link).alt = "";
+      item.append(link);
+      return item;
+    }));
+    section.dataset.latest = value;
+    one("[data-latest-n]", section).textContent = String(shown.length);
+    one("[data-latest-noun]", section).textContent = shown.length === 1 ? "project" : "projects";
+    roll(one(".w", section), VOCAB.make[value][2]);
+  }
+  all("[data-latest]").forEach((section) => renderLatest(section, section.dataset.latest, true));
+
   /* ---------- Project view: built from the tile (name, line, picture, tags, year) and the cases entry ---------- */
-  const P = (key) => $$(`[data-p="${key}"]`);
-  const factsToggle = $("#facts-toggle");
-  const facts = $("#p-facts");
+  const P = (key) => all(`[data-p="${key}"]`);
+  const factsToggle = one("#facts-toggle");
+  const facts = one("#p-facts");
   function setFacts(on) { facts.hidden = !on; factsToggle.setAttribute("aria-expanded", String(on)); }
-  factsToggle.addEventListener("click", () => setFacts(facts.hidden));
+  factsToggle.addEventListener("click", () => {
+    setFacts(facts.hidden);
+    /* On phones the button is docked at the bottom of the window: bring the facts it opened into view */
+    if (!facts.hidden && matchMedia("(max-width: 760px)").matches) facts.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   setFacts(false);
-  const ink = (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#111" : "#fff";
-  };
   function renderProject(slug) {
     const i = tiles.findIndex((tile) => tile.dataset.slug === slug);
     const data = cases[slug];
     if (i < 0 || !data) return false;
     const tile = tiles[i];
-    const img = $("img", tile);
+    const img = one("img", tile);
     const makes = tile.dataset.make.split(" ");
-    P("client").forEach((el) => { el.textContent = $(".t", tile).textContent; });
-    P("line")[0].textContent = $(".d", tile).textContent;
+    P("client").forEach((el) => { el.textContent = one(".t", tile).textContent; });
+    P("line")[0].textContent = one(".d", tile).textContent;
     P("year")[0].textContent = tile.dataset.year;
     P("partner")[0].textContent = data.p;
     P("scope")[0].textContent = data.s;
     P("brief")[0].textContent = data.b;
     P("idea")[0].textContent = data.i;
+    P("quote")[0].textContent = `“${data.q}”`;
+    P("note")[0].textContent = data.i.split(". ").slice(1).join(". ") || data.s;
     P("tags")[0].innerHTML = makes.map((m) => `<li><a class="tag" href="#/work?make=${m}">${VOCAB.make[m][1]}</a></li>`).join("") +
       `<li><a class="tag" href="#/work?for=${tile.dataset.for}">${VOCAB.for[tile.dataset.for][1]}</a></li>`;
     const hero = P("hero")[0];
     hero.src = img.currentSrc || img.src;
     hero.alt = img.alt;
-    const crop = P("crop")[0];
-    crop.src = hero.src;
-    crop.alt = `A close view of the work for ${$(".t", tile).textContent}`;
-    P("palette")[0].innerHTML = data.c.map(([hex, name]) => `<div style="background:${hex};color:${ink(hex)}"><span>${name}</span><span>${hex}</span></div>`).join("");
+    P("crop").concat(P("crop-b")).forEach((crop) => { crop.src = hero.src; crop.alt = `A close view of the work for ${one(".t", tile).textContent}`; });
     P("cta")[0].setAttribute("href", `#/contact?topic=project&make=${makes[0]}`);
     const next = tiles[(i + 1) % tiles.length];
-    const nextImg = $("img", next);
+    const nextImg = one("img", next);
     P("next")[0].setAttribute("href", `#/work/${next.dataset.slug}`);
-    P("next-client")[0].textContent = $(".t", next).textContent;
-    P("next-line")[0].textContent = $(".d", next).textContent;
+    P("next-client")[0].textContent = one(".t", next).textContent;
     P("next-img")[0].src = nextImg.currentSrc || nextImg.src;
     setFacts(false);
-    titles.project = `${$(".t", tile).textContent} · Quoin`;
+    titles.project = `${one(".t", tile).textContent} · Quoin`;
     return true;
   }
 
   /* ---------- Post view: built from the journal card and the posts entry ---------- */
-  const A = (key) => $(`[data-a="${key}"]`);
+  const A = (key) => one(`[data-a="${key}"]`);
   const essayBody = A("body").innerHTML;
-  const firstPost = $("#journal-list .card").dataset.slug;
+  const firstPost = one("#journal-list .card").dataset.slug;
   function renderPost(slug) {
-    const card = $(`#journal-list .card[data-slug="${CSS.escape(slug)}"]`);
+    const card = one(`#journal-list .card[data-slug="${CSS.escape(slug)}"]`);
     if (!card || (slug !== firstPost && !posts[slug])) return false;
-    const img = $("img", card);
-    A("meta").textContent = $(".meta", card).textContent;
-    A("title").textContent = $(".title", card).textContent;
-    A("dek").textContent = $(".d", card).textContent;
+    const img = one("img", card);
+    A("meta").textContent = `${one(".tag", card).textContent} — ${one("time", card).textContent}`;
+    A("title").textContent = one(".title", card).textContent;
+    A("dek").textContent = one(".d", card).textContent;
     A("author").textContent = card.dataset.author;
     A("img").src = img.currentSrc || img.src;
     A("img").alt = img.alt;
@@ -1149,33 +1293,35 @@ textarea.input { min-height: 168px; resize: vertical; }
     else {
       A("body").replaceChildren(...posts[slug].map((text) => Object.assign(document.createElement("p"), { textContent: text })));
     }
-    titles.post = `${$(".title", card).textContent} · Quoin`;
+    titles.post = `${one(".title", card).textContent} · Quoin`;
     return true;
   }
 
   /* ---------- Chip filters: people by studio, writing by kind ---------- */
   function applyFilter(group, value) {
-    const bar = $(`[data-filter="${group}"]`);
-    const chips = $$("[data-value]", bar);
+    const bar = one(`[data-filter="${group}"]`);
+    const chips = all("[data-value]", bar);
     const chosen = chips.some((chip) => chip.dataset.value === value) ? value : "all";
     chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.value === chosen)));
     let shown = 0;
-    $$(`li[data-${group}]`).forEach((item) => {
+    all(`li[data-${group}]`).forEach((item) => {
       const match = chosen === "all" || item.dataset[group] === chosen;
       item.hidden = !match;
       if (match) shown += 1;
     });
-    const count = $(`[data-count="${group}"]`);
+    /* The journal pairs its pieces: two small rows, then two big cards, and so on */
+    if (group === "kind") all("#journal-list > .card:not([hidden])").forEach((card, i) => card.classList.toggle("row", Math.floor(i / 2) % 2 === 0));
+    const count = one(`[data-count="${group}"]`);
     count.textContent = `${shown} ${shown === 1 ? count.dataset.one : count.dataset.many}`;
-    $(`[data-empty="${group}"]`).hidden = shown > 0;
+    one(`[data-empty="${group}"]`).hidden = shown > 0;
   }
-  $$("[data-filter]").forEach((bar) => $$("[data-value]", bar).forEach((chip) => chip.addEventListener("click", () => applyFilter(bar.dataset.filter, chip.dataset.value))));
+  all("[data-filter]").forEach((bar) => all("[data-value]", bar).forEach((chip) => chip.addEventListener("click", () => applyFilter(bar.dataset.filter, chip.dataset.value))));
 
   /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
      The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
      blocks submission before the submit event fires, while the click still arrives, including the one Enter triggers. ---------- */
-  const topic = $("#c-topic");
-  function syncMake() { $("#c-make-field").hidden = topic.value !== "project"; }
+  const topic = one("#c-topic");
+  function syncMake() { one("#c-make-field").hidden = topic.value !== "project"; }
   topic.addEventListener("change", syncMake);
   syncMake();
   const messages = {
@@ -1199,17 +1345,17 @@ textarea.input { min-height: 168px; resize: vertical; }
     if (field.tagName === "SELECT") return field.selectedOptions[0]?.textContent.toLowerCase() ?? "";
     return field.value.trim();
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("[aria-describedby]", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form);
     fields.forEach((field) => {
       field.addEventListener(field.tagName === "SELECT" ? "change" : "blur", () => checkField(field));
       field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
     });
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     form.addEventListener("submit", (event) => event.preventDefault());
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const label = button.innerHTML;
-    const success = $(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
     button.addEventListener("click", (event) => {
       event.preventDefault();
       const valid = fields.map(checkField).every(Boolean);
@@ -1217,7 +1363,7 @@ textarea.input { min-height: 168px; resize: vertical; }
       button.disabled = true;
       button.textContent = "Sending…";
       setTimeout(() => {
-        $$("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
+        all("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
         form.hidden = true;
         success.hidden = false;
         success.focus();
@@ -1225,18 +1371,67 @@ textarea.input { min-height: 168px; resize: vertical; }
         button.innerHTML = label;
       }, 700);
     });
-    $("[data-again]", success)?.addEventListener("click", () => {
+    one("[data-again]", success)?.addEventListener("click", () => {
       form.reset();
       syncMake();
       fields.forEach((field) => { field.removeAttribute("aria-invalid"); document.getElementById(field.getAttribute("aria-describedby")).textContent = ""; });
       success.hidden = true;
       form.hidden = false;
-      $("input", form).focus();
+      one("input", form).focus();
     });
   });
 
+  /* ---------- Home slideshow: one project at a time; dots, arrow keys, pauses on hover, focus and reduced motion ---------- */
+  const slides = all("#slides .slide");
+  const dots = one("#dots");
+  let slide = 0;
+  let timer = null;
+  dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="Project ${i + 1} of ${slides.length}"></button>`).join("");
+  dots.hidden = false;
+  function showSlide(n) {
+    slide = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle("on", i === slide); s.tabIndex = i === slide ? 0 : -1; s.setAttribute("aria-hidden", String(i !== slide)); });
+    all("button", dots).forEach((d, i) => d.setAttribute("aria-current", String(i === slide)));
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function play() { clearInterval(timer); if (!still.matches) timer = setInterval(() => showSlide(slide + 1), 6000); }
+  all("button", dots).forEach((d, i) => d.addEventListener("click", () => { showSlide(i); play(); }));
+  dots.addEventListener("keydown", (event) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (step) { event.preventDefault(); showSlide(slide + step); all("button", dots)[slide].focus(); play(); } });
+  const hero = one(".hero");
+  hero.addEventListener("mouseenter", () => clearInterval(timer));
+  hero.addEventListener("mouseleave", play);
+  hero.addEventListener("focusin", () => clearInterval(timer));
+  showSlide(0);
+  play();
+
+  /* ---------- The docked sentence: fixed at the bottom on the work view, and on home once the hero has scrolled away ---------- */
+  const dock = one(".dock");
+  let heroInView = true;
+  function syncDock() {
+    const name = current && current.dataset.view;
+    const want = name === "work" || (name === "home" && !heroInView);
+    if (!want && open && open.wrap === dock) closeOptions();
+    dock.hidden = !want;
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { heroInView = entry.isIntersecting; syncDock(); }, { rootMargin: "-60px 0px 0px 0px" }).observe(hero);
+  window.addEventListener("routechange", syncDock);
+
+  /* ---------- Local time beside each studio ---------- */
+  function tick() {
+    all("[data-tz]").forEach((el) => {
+      try { el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: el.dataset.tz }).format(new Date()); } catch { /* keep the written fallback */ }
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+
   /* ---------- Start ---------- */
   show(parse(location.hash), { scroll: false });
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows in order */
+    root.classList.remove("js");
+    throw error;
+  }
 })();
 </script>
 </body>

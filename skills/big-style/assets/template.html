@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Quornel: architecture and landscape from the Skerrow Coast</title>
+<meta name="description" content="Quornel is a practice of architects, landscape architects, planners and makers in three studios on the Skerrow Coast. Ferry halls, libraries, shorelines, districts and the objects inside them.">
+<meta property="og:title" content="Quornel: architecture and landscape from the Skerrow Coast">
+<meta property="og:description" content="Eleven projects between land and water, from a ferry hall on piles to a pleated pendant lamp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/mark.svg">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* ---------- Tokens: white page, black type, two greys, nothing else. The pictures bring the colour. ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: oklch(100% 0 0); --surface: oklch(96.5% 0 0); --text: oklch(0% 0 0); --muted: oklch(52% 0 0); --faint: oklch(66% 0 0);
+  --line: oklch(89% 0 0); --box: oklch(0% 0 0); --box-ink: oklch(100% 0 0); --diagram: oklch(36% 0.09 252); --error: oklch(52% 0.19 28);
+  --type: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fs-title: clamp(46px, 7vw, 100px); --fs-h2: clamp(26px, 2.6vw, 36px); --fs-article: clamp(32px, 4.2vw, 60px);
+  --fs-name: 18px; --fs-place: 15px; --fs-body: 16px; --fs-small: 14px; --fs-nav: 13px; --fs-label: 12px;
+  --col: 432px; --gutter: 32px; --edge: 30px; --head: 64px; --push: 180px;
+  --fast: 150ms; --base: 300ms; --slow: 600ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(15% 0 0); --surface: oklch(20% 0 0); --text: oklch(96% 0 0); --muted: oklch(72% 0 0); --faint: oklch(58% 0 0);
+  --line: oklch(30% 0 0); --box: oklch(96% 0 0); --box-ink: oklch(15% 0 0); --diagram: oklch(30% 0.08 252); --error: oklch(72% 0.16 28);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 24px); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.32 var(--type); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; background: var(--surface); }
+/* Slots that copy a picture already in the page stay blank until the script fills them; without a script they fold away */
+.js img[data-img]:not([src]) { visibility: hidden; }
+html:not(.js) img[data-img]:not([src]) { display: none; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 1.05em; text-wrap: pretty; }
+h1, h2, h3 { font-weight: 400; margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--text); color: var(--bg); padding: 10px 14px; font-size: var(--fs-nav); text-transform: uppercase; }
+.skip:focus { top: 12px; }
+.up { text-transform: uppercase; }
+.label { font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); letter-spacing: .01em; }
+
+/* ---------- Project marks: a black square, the project drawn in fine white lines and one or two solid planes ---------- */
+.ic { width: 38px; height: 38px; background: var(--box); color: var(--box-ink); fill: none; stroke: currentColor; stroke-width: 1.25; flex: none; }
+
+/* ---------- Header: mark (menu) left, categories centred, search right ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--head); display: flex; align-items: center; padding: 0 var(--edge); background: var(--bg); }
+.mark { position: relative; width: 74px; height: 44px; display: flex; align-items: center; }
+.wordmark { display: block; width: 72px; height: 19.5px; fill: currentColor; transition: opacity var(--fast) var(--ease); }
+.bars { position: absolute; left: 0; top: 50%; width: 42px; height: 20px; margin-top: -10px; opacity: 0; transition: opacity var(--fast) var(--ease); }
+.bars::before, .bars::after, .bars i { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: var(--text); }
+.bars::before { top: 0; } .bars i { top: 8px; } .bars::after { top: 16px; }
+.scrolled .wordmark, .menu-open .wordmark, .mark:hover .wordmark, .mark:focus-visible .wordmark { opacity: 0; }
+.scrolled .bars, .menu-open .bars, .mark:hover .bars, .mark:focus-visible .bars { opacity: 1; }
+.cats { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(790px, 56vw); display: flex; justify-content: space-between; }
+.cat { position: static; }
+.cat > a { display: inline-flex; align-items: center; gap: 7px; height: var(--head); font-size: var(--fs-nav); text-transform: uppercase; color: var(--muted); letter-spacing: .02em; }
+.cat > a:hover, .cat > a[aria-current] { color: var(--text); }
+.cat > a[aria-current]::before { content: ""; width: 5px; height: 5px; background: var(--text); }
+.subs { position: absolute; left: 50%; top: calc(var(--head) - 14px); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; white-space: nowrap; padding: 4px 0 10px; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity var(--fast) var(--ease); }
+.subs::before { content: "+"; font-size: var(--fs-nav); color: var(--muted); width: 14px; }
+.subs a { font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; }
+.subs a:hover, .subs a[aria-current] { color: var(--text); }
+.subs a[aria-current]::before { content: ""; width: 4px; height: 4px; background: var(--text); }
+.cat:hover .subs, .cat:focus-within .subs, .cat.is-open .subs { visibility: visible; opacity: 1; z-index: 2; }
+.top-end { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.search { position: relative; display: flex; align-items: center; gap: 8px; width: 200px; }
+.search svg { width: 13px; height: 13px; flex: none; }
+.search input { width: 100%; min-height: 44px; border: 0; background: none; font-size: var(--fs-nav); text-transform: uppercase; letter-spacing: .02em; padding: 0; outline-offset: 2px; }
+.search input::placeholder { color: var(--faint); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.suggest { position: absolute; left: 21px; top: 40px; width: 230px; margin: 0; padding: 4px 0 10px; list-style: none; background: var(--bg); }
+.suggest li { font-size: var(--fs-nav); text-transform: uppercase; color: var(--muted); padding: 4px 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggest li[aria-selected="true"], .suggest li:hover { color: var(--text); }
+.tiny { font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); min-height: 44px; min-width: 44px; letter-spacing: .02em; }
+.tiny:hover { color: var(--text); }
+.filter-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; }
+.filter-btn svg { width: 16px; height: 16px; }
+[data-section="pages"] .cats, [data-section="pages"] .search { display: none; }
+
+/* ---------- Push menu: small grey capitals at the left, the page slides over ---------- */
+.side-nav { position: fixed; z-index: 30; left: var(--edge); top: 76px; display: grid; gap: 2px; visibility: hidden; opacity: 0; transition: opacity var(--base) var(--ease), visibility 0s linear var(--base); }
+.side-nav a { font-size: var(--fs-small); text-transform: uppercase; color: var(--muted); padding: 2px 0; }
+.side-nav a:hover, .side-nav a[aria-current] { color: var(--text); }
+.menu-open .side-nav { visibility: visible; opacity: 1; transition-delay: 0s; }
+#page { transition: transform var(--base) var(--ease); }
+.menu-open #page { transform: translateX(var(--push)); }
+/* Without a script the menu is a plain row of links under the header */
+html:not(.js) .side-nav { position: static; visibility: visible; opacity: 1; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: calc(var(--head) + 12px) var(--edge) 0; }
+html:not(.js) .view { padding-top: 24px; }
+html:not(.js) #theme-toggle, html:not(.js) .filter-btn { display: none; }
+
+/* ---------- Views ---------- */
+main { min-height: 70vh; }
+.js [data-view]:not(.is-active) { display: none; }
+.view { padding-top: var(--head); }
+
+/* ---------- Project stream: picture on the centre line, caption hanging to its left ---------- */
+.stream { list-style: none; margin: 0; padding: 28px 0 40px; display: grid; gap: 30px; }
+.work-link { display: grid; grid-template-columns: minmax(0, 1fr) var(--col) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
+.work-cap { grid-column: 1; justify-self: end; display: grid; justify-items: end; text-align: right; max-width: 240px; }
+.work-cap .ic { margin-bottom: 18px; }
+.work-name { font-size: var(--fs-name); line-height: 20px; }
+.work-place { font-size: var(--fs-place); line-height: 21px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.work-link img { grid-column: 2; grid-row: 1; width: 100%; animation: fade var(--slow) var(--ease) both; }
+.work-link:hover .work-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.stream-empty { width: var(--col); margin: 80px auto; font-size: var(--fs-name); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Project: a sideways reel on wide screens, a column on phones ---------- */
+.proj { display: grid; grid-template-columns: 136px minmax(0, 1fr); column-gap: 24px; padding: 28px 0 0 var(--edge); }
+.proj-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; text-align: right; height: var(--reel-h); }
+.proj-side h1 { font-size: var(--fs-name); line-height: 20px; margin-top: 18px; }
+.proj-place { font-size: var(--fs-place); text-transform: uppercase; color: var(--muted); margin: 2px 0 0; }
+.facts { margin: 34px 0 0; display: grid; gap: 12px; }
+.facts dt { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-size: var(--fs-label); text-transform: uppercase; line-height: 1.25; }
+.share { margin-top: auto; display: grid; justify-items: end; gap: 6px; }
+.share-row { display: flex; gap: 4px; }
+.share-row a, .share-row button { width: 22px; height: 22px; background: var(--box); color: var(--box-ink); display: grid; place-items: center; }
+.share-row svg { width: 12px; height: 12px; }
+.share-msg { font-size: 11px; text-transform: uppercase; color: var(--muted); min-height: 14px; }
+.reel { --reel-h: min(684px, calc(100svh - 150px)); display: flex; align-items: flex-start; gap: 34px; height: var(--reel-h); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding-right: 60px; position: relative; }
+.proj { --reel-h: min(684px, calc(100svh - 150px)); }
+.reel::-webkit-scrollbar { display: none; }
+.reel figure { margin: 0; height: 100%; flex: none; }
+.reel figure img { height: 100%; width: auto; max-width: none; }
+.r-text { flex: 0 0 262px; font-size: 13.5px; line-height: 1.45; }
+.r-quote { flex: 0 0 440px; align-self: center; margin: 0; font-size: 21px; line-height: 1.3; }
+.r-quote footer { margin-top: 16px; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.r-quote footer b { font-weight: 400; color: var(--text); }
+.r-diagram { background: var(--diagram); color: oklch(97% 0.02 240); }
+.r-diagram svg { height: 100%; width: auto; }
+.r-credits { flex: none; display: grid; grid-template-columns: repeat(2, 200px); gap: 26px 32px; align-self: center; font-size: var(--fs-small); }
+.r-credits h3 { font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.r-credits ul { list-style: none; margin: 0; padding: 0; line-height: 1.5; }
+.r-next { flex: none; align-self: center; font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); display: grid; gap: 10px; justify-items: start; }
+.r-next:hover { color: var(--text); }
+.reel-hint { position: absolute; right: var(--edge); bottom: -30px; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Inner pages: huge capitals, a grey side index ---------- */
+.page-head { padding: 112px var(--edge) 64px 128px; }
+.title { font-size: var(--fs-title); line-height: 1.12; text-transform: uppercase; letter-spacing: -.01em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.12; text-transform: uppercase; }
+.with-side { position: relative; }
+.side { position: absolute; left: var(--edge); top: 0; height: 100%; }
+.side-in { position: sticky; top: 140px; display: grid; gap: 4px; }
+.side a { font-size: 11.5px; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; min-height: 24px; }
+.side a:hover, .side a[aria-current] { color: var(--text); }
+.side a[aria-current]::before { content: ""; width: 4px; height: 4px; background: var(--text); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; max-width: 1184px; }
+.wrap { padding: 0 var(--edge) 0 128px; }
+.sq { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); text-transform: uppercase; }
+.sq::before { content: ""; width: 7px; height: 7px; background: var(--text); flex: none; }
+.plus { display: inline-block; margin-left: 8px; transition: transform var(--base) var(--ease); }
+
+/* ---------- News: date, picture, then a narrow column that opens in place ---------- */
+.news-list { display: grid; gap: 40px; padding-bottom: 40px; }
+.news-item { display: grid; grid-template-columns: minmax(0, 1fr) 594px 282px minmax(0, .55fr); column-gap: 24px; align-items: start; }
+.news-item time { grid-column: 1; justify-self: end; font-size: 11px; color: var(--muted); padding-top: 2px; }
+.news-pic img { width: 594px; aspect-ratio: 3 / 2; object-fit: cover; }
+.news-body h2 { font-size: var(--fs-small); line-height: 1.43; text-transform: uppercase; }
+.news-text { margin-top: 18px; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.js .news-text.clamp { max-height: 12.4em; overflow: hidden; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.more { margin-top: 10px; font-size: 11px; text-transform: uppercase; color: var(--muted); min-height: 32px; }
+.more:hover { color: var(--text); }
+.more[aria-expanded="true"] .plus { transform: rotate(45deg); }
+.no-js-hide { display: none; }
+.js .no-js-hide { display: inline-flex; }
+
+/* ---------- Single news ---------- */
+.post { padding: 112px var(--edge) 40px 300px; max-width: 1180px; }
+.post h1 { font-size: var(--fs-article); line-height: 1.12; text-transform: uppercase; max-width: 15em; }
+.post time { display: block; margin: 14px 0 34px; font-size: var(--fs-small); color: var(--muted); }
+.post-cols { columns: 2 380px; column-gap: 32px; font-size: var(--fs-body); line-height: 1.4; }
+.post-pic { margin: 40px 0 0; width: 414px; max-width: 100%; }
+.back { display: inline-block; margin-top: 40px; font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); }
+
+/* ---------- About and careers ---------- */
+.about-pic { margin: 72px 0 0; max-width: 1180px; }
+.about-pic img { width: 100%; }
+.disc { margin-top: 110px; }
+.disc .h2 { margin-bottom: 40px; }
+.strip { display: flex; gap: 24px; overflow-x: auto; margin: 56px calc(-1 * var(--edge)) 0 0; padding-right: var(--edge); scrollbar-width: thin; }
+.strip figure { margin: 0; flex: 0 0 500px; }
+.strip img { width: 500px; aspect-ratio: 500 / 346; object-fit: cover; }
+.strip figcaption { margin-top: 14px; }
+.sign { margin-top: 1.6em; }
+
+/* ---------- Climate: one centred column of commitments ---------- */
+.commit { width: min(648px, 100%); margin: 0 auto 72px; }
+.commit img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.commit h2 { margin-top: 18px; font-size: 11.5px; text-transform: uppercase; }
+.commit .news-text { margin-top: 10px; }
+
+/* ---------- People: a long roster that opens one name at a time ---------- */
+.people { width: min(664px, 100%); margin: 0 auto; padding-bottom: 40px; }
+.people-head { padding: 112px var(--edge) 64px; width: min(664px + 2 * var(--edge), 100%); margin: 0 auto; }
+.roster-label { font-size: 11px; text-transform: uppercase; color: var(--muted); margin: 8px 0 14px; }
+.roster { list-style: none; margin: 0 0 64px; padding: 0; }
+.roster summary { display: grid; grid-template-columns: 16px 1fr auto; align-items: baseline; gap: 2px; padding: 5px 0; cursor: pointer; list-style: none; font-size: var(--fs-body); }
+.roster summary::-webkit-details-marker { display: none; }
+.roster summary .plus { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+.roster details[open] .plus { transform: rotate(45deg); }
+.role { font-size: 11px; text-transform: uppercase; color: var(--muted); text-align: right; }
+.bio { padding: 6px 0 18px 18px; font-size: var(--fs-small); line-height: 1.5; max-width: 58ch; }
+
+/* ---------- Careers: open roles table and the application ---------- */
+.jobs-tools { display: flex; gap: 40px; margin: 34px 0 28px; flex-wrap: wrap; }
+.jobs-tools label { display: flex; align-items: center; gap: 14px; font-size: var(--fs-small); }
+.jobs-tools select { border: 0; border-bottom: 1px solid var(--line); background: var(--bg); min-height: 40px; min-width: 170px; color: var(--muted); font-size: var(--fs-small); }
+.jobs { width: 100%; max-width: 1184px; border-collapse: collapse; font-size: var(--fs-label); text-transform: uppercase; }
+.jobs th { text-align: left; font-weight: 400; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--text); }
+.jobs td { padding: 0 8px 0 0; border-bottom: 1px solid var(--line); height: 44px; }
+.jobs td a { display: flex; align-items: center; min-height: 44px; }
+.jobs td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; max-width: 880px; margin-top: 34px; }
+.field { position: relative; display: grid; gap: 6px; padding-bottom: 18px; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.field input, .field select, .field textarea { border: 0; border-bottom: 1px solid var(--text); border-radius: 0; background: transparent; min-height: 44px; padding: 8px 0; font-size: var(--fs-body); }
+.field textarea { min-height: 96px; resize: vertical; }
+.field [aria-invalid="true"] { border-bottom-color: var(--error); }
+.error { position: absolute; left: 0; bottom: 0; font-size: 11.5px; color: var(--error); }
+.form-end { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: var(--box); color: var(--box-ink); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .02em; }
+.btn:hover { opacity: .82; }
+.form-note { font-size: 11.5px; color: var(--muted); }
+.done { max-width: 880px; margin-top: 34px; display: grid; grid-template-columns: 38px 1fr; gap: 18px; align-items: start; }
+.done h3 { font-size: var(--fs-name); margin-bottom: 8px; }
+
+/* ---------- Legal, not found ---------- */
+.legal { max-width: 720px; }
+.legal h2 { font-size: var(--fs-small); text-transform: uppercase; margin: 40px 0 12px; }
+.nf { min-height: calc(100svh - 360px); display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding-top: 80px; }
+.nf-code { display: flex; align-items: center; gap: 14px; font-size: 22px; }
+.nf-code .ic { width: 26px; height: 26px; }
+
+/* ---------- Footer: four folded headings and a way back up ---------- */
+.foot { margin-top: 96px; padding: 40px var(--edge) 44px; }
+.foot-row { max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.acc summary { list-style: none; cursor: pointer; font-size: var(--fs-label); text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary:hover, .acc[open] > summary { color: var(--text); }
+.acc[open] > summary .plus { transform: rotate(45deg); }
+.acc-b { padding-top: 14px; display: grid; gap: 12px; font-size: var(--fs-label); animation: drop var(--base) var(--ease) both; }
+.acc-b dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; }
+.acc-b dt { text-transform: uppercase; color: var(--muted); }
+.acc-b dd { margin: 0; }
+.acc-b a { text-decoration: underline; text-underline-offset: 3px; }
+.acc-b .acc summary { color: var(--text); font-size: var(--fs-label); }
+.acc-b .acc summary::before { content: ""; width: 5px; height: 5px; background: var(--text); margin-right: 10px; }
+.acc-b address { font-style: normal; line-height: 1.45; padding: 6px 0 4px 15px; }
+.back-top { display: block; width: max-content; margin: 110px auto 0; font-size: 11px; text-transform: uppercase; min-height: 32px; }
+@keyframes drop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Filter sheet (phones and tablets) ---------- */
+.sheet { border: 0; padding: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--bg); color: var(--text); }
+.sheet::backdrop { background: transparent; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; height: var(--head); padding: 0 20px; }
+.sheet-body { padding: 8px 20px 40px; display: grid; gap: 26px; }
+.sheet .search { width: 100%; border-bottom: 1px solid var(--line); }
+.sheet .suggest { position: static; width: auto; padding-left: 21px; }
+.sheet-cat a { font-size: var(--fs-small); text-transform: uppercase; display: inline-flex; min-height: 36px; align-items: center; gap: 7px; }
+.sheet-cat a[aria-current]::before { content: ""; width: 5px; height: 5px; background: var(--text); }
+.sheet-cat div { display: flex; flex-wrap: wrap; gap: 0 18px; padding-left: 12px; }
+.sheet-cat div a { font-size: var(--fs-label); color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  :root { --col: 400px; }
+  .page-head, .wrap { padding-left: 96px; }
+  .news-item { grid-template-columns: 70px minmax(0, 1fr) 260px; }
+  .news-pic img { width: 100%; }
+  .post { padding-left: 160px; }
+}
+@media (max-width: 1080px) { .search { width: 150px; } .cats { width: 50vw; } }
+@media (max-width: 900px) {
+  :root { --edge: 20px; --head: 56px; --push: 150px; }
+  .cats, .top-end .search { display: none; }
+  .filter-btn { display: inline-flex; }
+  [data-section="pages"] .filter-btn { display: none; }
+  .top-end { gap: 4px; }
+  .stream { padding-top: 12px; gap: 34px; }
+  .work-link { display: flex; flex-direction: column; padding: 0 var(--edge); }
+  .work-link img { order: -1; }
+  .work-cap { justify-self: auto; justify-items: start; text-align: left; grid-template-columns: 38px 1fr; column-gap: 12px; max-width: none; margin-top: 10px; }
+  .work-cap .ic { grid-row: span 2; margin: 0; width: 30px; height: 30px; }
+  .work-name { font-size: 15px; line-height: 18px; }
+  .work-place { font-size: 12px; line-height: 16px; margin: 0; }
+  .stream-empty { width: auto; margin-left: var(--edge); margin-right: var(--edge); }
+  .proj { display: flex; flex-direction: column; padding: 12px var(--edge) 0; }
+  .reel { display: contents; }
+  .reel > * { order: 3; }
+  .reel .r-hero { order: 1; }
+  .proj-side { order: 2; height: auto; align-items: flex-start; text-align: left; display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; margin: 12px 0 22px; }
+  .proj-side .ic { width: 30px; height: 30px; grid-row: span 2; }
+  .proj-side h1 { margin: 0; font-size: 15px; }
+  .proj-place { font-size: 12px; margin: 0; }
+  .facts, .share { grid-column: 1 / -1; margin-top: 20px; justify-items: start; }
+  .reel figure { height: auto; margin-bottom: 24px; }
+  .reel figure img, .r-diagram svg { width: 100%; height: auto; }
+  .r-text { font-size: var(--fs-small); margin-bottom: 12px; }
+  .r-quote { font-size: 17px; text-align: center; margin: 18px 0 34px; }
+  .r-credits { grid-template-columns: 1fr 1fr; margin: 12px 0 24px; }
+  .reel-hint { display: none; }
+  .page-head, .people-head { padding: 72px var(--edge) 28px; }
+  .wrap { padding: 0 var(--edge); }
+  .side { position: static; height: auto; padding: 0 var(--edge) 24px; }
+  .side-in { position: static; display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .news-list { padding: 0 var(--edge); gap: 48px; }
+  .news-item { display: flex; flex-direction: column; }
+  .news-item time { justify-self: start; order: 0; margin-bottom: 8px; }
+  .news-pic { width: 100%; margin-bottom: 18px; }
+  .cols { grid-template-columns: 1fr; gap: 0; }
+  .post { padding: 72px var(--edge) 32px; }
+  .strip figure { flex-basis: 78vw; }
+  .strip img { width: 100%; }
+  .people { padding: 0 var(--edge) 40px; }
+  .form { grid-template-columns: 1fr; }
+  .jobs th:nth-child(2), .jobs td:nth-child(2) { display: none; }
+  .foot-row { grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .back-top { margin-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body data-section="projects">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-mark" viewBox="0 0 38 38"><path d="M7 21.5h24M10.5 25.5h17M14 29h10"/><path d="M15 15h8v8h-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-ferry" viewBox="0 0 38 38"><path d="M9.5 16v4.5h19V16M11.5 20.5V28M16 20.5V28M20.5 20.5V28M25 20.5V28M7 25c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0 4 1.2 6 0"/><path d="M7 14h24v2H7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-kiln" viewBox="0 0 38 38"><path d="M12.5 28.5l4-17h5l4 17M6.5 28.5h25M17.5 15h3"/><path d="M22.5 23h9v5.5h-9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-barns" viewBox="0 0 38 38"><path d="M7.5 27v-6l2.3-3.5 2.3 3.5 2.3-3.5 2.3 3.5 2.3-3.5 2.3 3.5 2.3-3.5 2.3 3.5 2.3-3.5 2.3 3.5v6zM12.1 21v6M16.7 21v6M21.3 21v6M25.9 21v6"/><path d="M7.5 29h23v1.6h-23z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-tower" viewBox="0 0 38 38"><path d="M15 29.5V16h8v13.5M15 20.5h8M15 25h8M9 29.5h20M13 9.5h12"/><path d="M13.5 11h11v5h-11z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-steps" viewBox="0 0 38 38"><path d="M7.5 11.5H12V15h4.5v3.5H21V22h4.5v3.5h5M18.5 28h12M23 31h7.5"/><path d="M7.5 15H12v3.5h4.5V22H21v3.5h-4.5H7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-clinic" viewBox="0 0 38 38"><path d="M8.5 8.5h21v21h-21zM13.5 13.5h11v11h-11zM8.5 13.5h5M24.5 13.5h5M8.5 24.5h5M24.5 24.5h5"/><path d="M17 17h4v4h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-pendant" viewBox="0 0 38 38"><path d="M19 7v7M13.5 14h11M13.5 14l-3 10.5M24.5 14l3 10.5M10.5 24.5l2.1-1.8 2.1 1.8 2.1-1.8 2.1 1.8 2.1-1.8 2.1 1.8 2.1-1.8 2.1 1.8M16 14l-1.4 8.6M19 14v8.6M22 14l1.4 8.6"/><path d="M14 28.5h10V30H14z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-district" viewBox="0 0 38 38"><path d="M8 8h6v4H8zM16.5 8h5v3h-5zM24 8h6v5h-6zM8 14.5h4v7H8zM26.5 15.5H30v7h-3.5zM8 24h6v6H8zM16 26.5h7V30h-7zM25 25h5v5h-5z"/><path d="M14.5 19l4-4 5 .5 2 4-2.5 4.5-5.5.5-3-2.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-halt" viewBox="0 0 38 38"><path d="M10 14.4V22M19 14.4V22M28 14.4V22M7 22h24M7 26h24M7 29.5h24M9.5 26v3.5M13.5 26v3.5M17.5 26v3.5M21.5 26v3.5M25.5 26v3.5M29.5 26v3.5"/><path d="M7 12.6h24v1.8H7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-bench" viewBox="0 0 38 38"><path d="M11.5 18.5h15v5h-15zM9 27h20M12.5 30h13"/><path d="M8 15.5h22V18H8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-studio" viewBox="0 0 38 38"><path d="M7.5 29.5v-12l11.5-8 11.5 8v12M11 25h16M12 25v4.5M26 25v4.5"/><path d="M14.5 21.5h4V25h-4zM20.5 22.5h3V25h-3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 14 14"><circle cx="8.3" cy="5.7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.8L1 13" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M1.5 2.5h13L9.5 8.5v5l-3 1.5V8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 12 12"><path d="M1 2.5h10v7H1zM1 2.5l5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 12 12"><path d="M5 7l2-2M4.2 5.6L2.6 7.2a1.6 1.6 0 0 0 2.2 2.2l1.6-1.6M7.8 6.4l1.6-1.6a1.6 1.6 0 0 0-2.2-2.2L5.6 4.2" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <button class="mark" id="menu-btn" type="button" aria-expanded="false" aria-controls="side-nav" aria-label="Quornel, open the menu"><svg class="wordmark" viewBox="71 -1504 7031 1898" aria-hidden="true" focusable="false"><path d="M863 390V-221L880 -206Q831 -88 733 -31Q635 25 519 25Q386 25 286 -43Q186 -112 130 -239Q75 -366 75 -542Q75 -717 131 -843Q187 -970 287 -1037Q387 -1105 521 -1105Q634 -1105 733 -1051Q832 -997 887 -871L876 -866V-1080H1093V390ZM594 -156Q672 -156 735 -196Q798 -237 835 -322Q872 -407 872 -538Q872 -733 792 -829Q711 -924 596 -924Q474 -924 398 -823Q322 -722 322 -536Q322 -356 396 -256Q469 -156 594 -156ZM1672 25Q1554 25 1472 -29Q1390 -83 1348 -181Q1306 -279 1306 -410V-1080H1536V-434Q1536 -303 1583 -229Q1631 -156 1744 -156Q1822 -156 1883 -196Q1944 -236 1980 -321Q2016 -407 2016 -542V-1080H2246V0H2026V-254L2033 -209Q1988 -105 1896 -40Q1804 25 1672 25ZM2944 25Q2787 25 2667 -47Q2547 -118 2480 -246Q2412 -373 2412 -540Q2412 -707 2480 -835Q2547 -962 2667 -1033Q2787 -1105 2944 -1105Q3102 -1105 3222 -1033Q3342 -962 3409 -835Q3477 -707 3477 -540Q3477 -373 3409 -245Q3342 -118 3222 -47Q3102 25 2944 25ZM2945 -153Q3078 -153 3155 -257Q3232 -361 3232 -540Q3232 -720 3155 -823Q3078 -927 2945 -927Q2811 -927 2734 -823Q2657 -720 2657 -540Q2657 -361 2734 -257Q2811 -153 2945 -153ZM3644 0V-1080H3864V-844L3855 -873Q3904 -989 3999 -1047Q4094 -1105 4198 -1105Q4228 -1105 4258 -1100Q4287 -1095 4315 -1083L4293 -879Q4233 -897 4176 -897Q4135 -897 4083 -882Q4031 -866 3983 -825Q3936 -783 3905 -705Q3874 -626 3874 -499V0ZM4449 0V-1080H4669V-834L4662 -878Q4708 -978 4799 -1041Q4891 -1105 5021 -1105Q5141 -1105 5223 -1051Q5305 -997 5347 -900Q5389 -802 5389 -670V0H5159V-654Q5159 -778 5112 -851Q5066 -924 4956 -924Q4832 -924 4756 -825Q4679 -726 4679 -532V0ZM6066 25Q5910 25 5791 -44Q5671 -113 5604 -240Q5537 -367 5537 -540Q5537 -713 5604 -840Q5670 -967 5788 -1036Q5906 -1105 6061 -1105Q6149 -1105 6238 -1078Q6327 -1050 6401 -982Q6475 -914 6520 -794Q6565 -675 6565 -491H5685V-643H6362L6322 -584Q6315 -710 6279 -787Q6242 -863 6184 -898Q6127 -932 6056 -932Q5968 -932 5907 -885Q5846 -837 5814 -749Q5782 -661 5782 -539Q5782 -357 5854 -255Q5926 -153 6065 -153Q6161 -153 6228 -202Q6294 -251 6328 -346L6543 -284Q6504 -182 6433 -113Q6363 -44 6268 -10Q6174 25 6066 25ZM6927 0Q6836 0 6780 -50Q6724 -100 6724 -187V-1500H6954V-233Q6954 -200 6964 -188Q6973 -177 7004 -177H7099V0Z"/></svg><span class="bars" aria-hidden="true"><i></i></span></button>
+  <nav class="cats" id="cats" aria-label="Work by material">
+    <div class="cat" data-material="timber"><a href="#/work/timber">Timber</a>
+      <div class="subs"><a href="#/work/timber">View all</a><a href="#/work/timber/finished">Finished</a><a href="#/work/timber/on-site">On site</a><a href="#/work/timber/in-design">In design</a></div></div>
+    <div class="cat" data-material="masonry"><a href="#/work/masonry">Masonry</a>
+      <div class="subs"><a href="#/work/masonry">View all</a><a href="#/work/masonry/on-site">On site</a><a href="#/work/masonry/in-design">In design</a></div></div>
+    <div class="cat" data-material="concrete"><a href="#/work/concrete">Concrete</a>
+      <div class="subs"><a href="#/work/concrete">View all</a><a href="#/work/concrete/finished">Finished</a></div></div>
+    <div class="cat" data-material="reuse"><a href="#/work/reuse">Reuse</a>
+      <div class="subs"><a href="#/work/reuse">View all</a><a href="#/work/reuse/finished">Finished</a></div></div>
+  </nav>
+  <div class="top-end">
+    <form class="search" role="search" id="search" action="#/">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr-only" for="q">Search the work</label>
+      <input id="q" type="search" placeholder="Harbour" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <ul class="suggest" id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+    </form>
+    <button class="tiny" id="theme-toggle" type="button" aria-label="Switch to dark colours">Dark</button>
+    <button class="filter-btn" id="filter-btn" type="button" aria-label="Filter and search the work" aria-controls="filters"><svg aria-hidden="true"><use href="#i-filter"/></svg></button>
+  </div>
+</header>
+
+<nav class="side-nav" id="side-nav" aria-label="Main">
+  <a href="#/">Work</a>
+  <a href="#/method">Method</a>
+  <a href="#/studios">Studios</a>
+  <a href="#/journal">Journal</a>
+  <a href="#/ledger">Ledger</a>
+  <a href="#/jobs">Jobs</a>
+</nav>
+
+<dialog class="sheet" id="filters" aria-label="Filter and search the work">
+  <div class="sheet-top"><span class="label">Work</span><button class="filter-btn" style="display:inline-flex" id="filters-close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+
+<div id="page">
+<main id="main">
+
+<!-- ================= HOME: the work stream (also material, stage and search results) ================= -->
+<section class="view" data-view="home" aria-labelledby="stream-title">
+  <h1 class="sr-only" id="stream-title">Work by Quornel</h1>
+  <ol class="stream" id="stream">
+    <li data-slug="larkspit-ferry-hall" data-material="timber" data-stage="on-site" data-tags="harbour water larch ferry hall transport"><a class="work-link" href="#/project/larkspit-ferry-hall"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-ferry"/></svg><span class="work-name">Larkspit Ferry Hall</span><span class="work-place">Saltrey Point, Ostral Isles</span></span><img data-pic="ferry" src="images/ferry.webp" alt="A white card and basswood model of the ferry hall, its long roof and timber deck on rows of piles over a strip of blue acrylic water, photographed close up" width="1440" height="900"></a></li>
+    <li data-slug="kiln-library" data-material="masonry" data-stage="on-site" data-tags="brick library reuse kiln archive"><a class="work-link" href="#/project/kiln-library"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-kiln"/></svg><span class="work-name">Kiln Library</span><span class="work-place">Corrowmouth, Skerrow Coast</span></span><img data-pic="kiln" src="images/kiln.webp" alt="A model of the library: a terracotta card cone beside a low white reading room with basswood fins, on a basswood base" width="900" height="1125"></a></li>
+    <li data-slug="five-barns-market" data-material="timber" data-stage="in-design" data-tags="larch market farm barns"><a class="work-link" href="#/project/five-barns-market"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-barns"/></svg><span class="work-name">Five Barns Market</span><span class="work-place">Ambrell Fen, Wendle Levels</span></span><img data-pic="barns" src="images/barns.webp" alt="A model of five walnut-brown barns in a row on a pale card yard" width="900" height="558"></a></li>
+    <li data-slug="wendrel-tower-homes" data-material="concrete" data-stage="finished" data-tags="housing tower reuse water homes"><a class="work-link" href="#/project/wendrel-tower-homes"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-tower"/></svg><span class="work-name">Wendrel Tower Homes</span><span class="work-place">Wendrel, Upper Kessa</span></span><img data-pic="tower" src="images/tower.webp" alt="A round concrete water tower with rows of small windows and a glass drum at the top, against a pale blue sky" width="900" height="1170"></a></li>
+    <li data-slug="morrin-steps" data-material="concrete" data-stage="finished" data-tags="harbour water steps shore public"><a class="work-link" href="#/project/morrin-steps"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-steps"/></svg><span class="work-name">Morrin Steps</span><span class="work-place">Morrin Bay, Hallan Sound</span></span><img data-pic="steps" src="images/steps.webp" alt="Long concrete steps running down into still water in hazy evening light, a railing along the top" width="900" height="558"></a></li>
+    <li data-slug="fallowmere-health-house" data-material="timber" data-stage="finished" data-tags="larch health courtyard garden colonnade"><a class="work-link" href="#/project/fallowmere-health-house"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-clinic"/></svg><span class="work-name">Fallowmere Health House</span><span class="work-place">Fallowmere, Wendle Levels</span></span><img data-pic="clinic" src="images/clinic.webp" alt="A covered timber colonnade along a white wall with tall windows, its shadows falling across a stone path and a strip of herbs" width="900" height="594"></a></li>
+    <li data-slug="corrow-pendant" data-material="reuse" data-stage="finished" data-tags="lamp lighting pendant paper object"><a class="work-link" href="#/project/corrow-pendant"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-pendant"/></svg><span class="work-name">Corrow Pendant</span></span><img data-pic="lamp" src="images/lamp.webp" alt="A pleated cream pendant shade glowing over a dark oak table" width="900" height="1125"></a></li>
+    <li data-slug="quarry-row" data-material="masonry" data-stage="in-design" data-tags="brick housing lake quarry district masterplan"><a class="work-link" href="#/project/quarry-row"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-district"/></svg><span class="work-name">Quarry Row</span><span class="work-place">Tarrow, Upper Kessa</span></span><img data-pic="district" src="images/district.webp" alt="A white model of low blocks around an irregular quarry lake, the homes nearest the water picked out in pale timber" width="900" height="630"></a></li>
+    <li data-slug="wendrel-halt" data-material="timber" data-stage="finished" data-tags="rail station canopy larch transport"><a class="work-link" href="#/project/wendrel-halt"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-halt"/></svg><span class="work-name">Wendrel Halt</span><span class="work-place">Wendrel, Upper Kessa</span></span><img data-pic="halt" src="images/halt.webp" alt="A long thin canopy on slender black columns along a country railway platform, fields fading into mist beyond" width="900" height="504"></a></li>
+    <li data-slug="lantern-bench" data-material="timber" data-stage="finished" data-tags="bench light furniture oak object"><a class="work-link" href="#/project/lantern-bench"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-bench"/></svg><span class="work-name">Lantern Bench</span></span><img data-pic="bench" src="images/bench.webp" alt="An oak bench on a dark plinth at dusk, a strip of warm light glowing on the paving beneath it" width="900" height="675"></a></li>
+    <li data-slug="quay-studio" data-material="reuse" data-stage="finished" data-tags="studio workplace interior models sail loft"><a class="work-link" href="#/project/quay-studio"><span class="work-cap"><svg class="ic" aria-hidden="true"><use href="#ic-studio"/></svg><span class="work-name">Quay Studio</span><span class="work-place">Callow Quay, Skerrow Coast</span></span><img data-pic="studio" src="images/studio.webp" alt="Card and basswood models on the green cutting mat of a studio table, a steel rule in front" width="900" height="630"></a></li>
+  </ol>
+  <p class="stream-empty" id="stream-empty" hidden>Nothing here yet. <button class="tiny" type="button" data-clear>Show all the work</button></p>
+</section>
+
+<!-- ================= PROJECT: the sideways reel (written out for the first project; the others are built from PROJECTS) ================= -->
+<section class="view" data-view="project">
+  <article class="proj" id="proj">
+    <aside class="proj-side" id="proj-side">
+      <svg class="ic" aria-hidden="true"><use href="#ic-ferry"/></svg>
+      <h1>Larkspit Ferry Hall</h1>
+      <p class="proj-place">Saltrey Point, Ostral Isles</p>
+      <dl class="facts">
+        <div><dt>Stage</dt><dd>On site</dd></div>
+        <div><dt>Material</dt><dd>Timber</dd></div>
+        <div><dt>Size</dt><dd>1,850 m²</dd></div>
+        <div><dt>Commissioned by</dt><dd>Ostral Isles Ferry Board</dd></div>
+      </dl>
+      <div class="share"><span class="label">Share</span><div class="share-row"><a href="mailto:?subject=Larkspit%20Ferry%20Hall" aria-label="Share by email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a><button type="button" id="copy-link" aria-label="Copy the link to this project"><svg aria-hidden="true"><use href="#i-link"/></svg></button></div><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
+    </aside>
+    <div class="reel" id="reel" tabindex="0" aria-label="Pictures and text about the project; scroll sideways">
+      <figure class="r-hero"><img data-img="ferry" alt="The ferry hall model at deck height, the roof and the row of piles running away from the lens" width="1440" height="900"></figure>
+      <div class="r-text">
+        <p>Ferries to the outer isles have left Saltrey Point from a gravel slipway since the fifties. The new hall stands on forty-two concrete piles over the sound, so passengers wait where the boats come in instead of in a car park behind the dunes.</p>
+        <p>One long roof covers a waiting room, a café, a bicycle store and a two-room harbour museum. Larch fins shade the glass in July and frame the water in January, and the deck around the hall stays open at every tide.</p>
+      </div>
+      <figure><img data-pic="ferry-hall" src="images/ferry-hall.webp" alt="Inside the large timber model of the waiting hall: a plank floor, a slatted ceiling and benches between the columns, low light through the glass wall" width="1000" height="700"></figure>
+      <blockquote class="r-quote"><p>“We asked the ferry crews where they would put a building. All six pointed at the same spot, about thirty metres out from the old slipway.”</p><footer><b>Agathe Treloar</b> · Partner in charge</footer></blockquote>
+      <figure class="r-diagram"><svg viewBox="0 0 600 684" width="600" height="684" role="img" aria-label="Site diagram: the hall on its piles, the pier back to the shore, the high and low water lines and the two ferry routes">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"><path d="M0 120c120-30 240 20 360-6s170-30 240-18" stroke-dasharray="3 5"/><path d="M0 210c140-24 260 18 380-4s160-26 220-16" stroke-dasharray="3 5"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M70 60h170v40H70z" opacity=".7"/><path d="M152 100v150"/><path d="M168 100v150"/><rect x="60" y="250" width="420" height="86"/><path d="M60 293h420" opacity=".5"/></g>
+        <g fill="currentColor"><circle cx="90" cy="350" r="3"/><circle cx="150" cy="350" r="3"/><circle cx="210" cy="350" r="3"/><circle cx="270" cy="350" r="3"/><circle cx="330" cy="350" r="3"/><circle cx="390" cy="350" r="3"/><circle cx="450" cy="350" r="3"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 6"><path d="M480 300c60 30 90 110 80 220"/><path d="M420 336c-20 90-80 170-190 230"/></g>
+        <g fill="currentColor" font-family="inherit" font-size="13" letter-spacing=".04em"><text x="72" y="52">DUNES AND CAR PARK</text><text x="186" y="180">PIER 60 M</text><text x="72" y="280">HALL</text><text x="430" y="114">HIGH WATER</text><text x="430" y="202">LOW WATER</text><text x="520" y="560">OUTER ISLES</text><text x="150" y="600">HARBOUR</text></g>
+      </svg></figure>
+      <div class="r-text">
+        <p>The piles are spaced to let the tidal current pass without scouring the bed, and the floor sits 1.8 metres above the highest water ever recorded at the point. Rain from the roof runs into the hollow pile caps and is used to rinse salt off the deck.</p>
+        <p>The hall opens in the spring of 2027, a hundred metres from the slipway it replaces.</p>
+      </div>
+      <figure><img data-pic="ferry-model" src="images/ferry-model.webp" alt="The whole ferry hall model from above: the hall, its deck and the pier back to the shore on a basswood base" width="1440" height="1008"></figure>
+      <div class="r-credits">
+        <div><h3>Drawn by</h3><ul><li>Agathe Treloar</li><li>Marit Abery</li><li>Cato Benning</li><li>Tove Ashdown</li><li>Rhoswen Lovatt</li><li>Linnea Sorensby</li></ul></div>
+        <div><h3>Engineers</h3><ul><li>Sundwell Structures</li><li>Ostral Marine Consult</li></ul></div>
+        <div><h3>Lighting</h3><ul><li>Lowe &amp; Fenner Lighting</li></ul></div>
+        <div><h3>Commissioned by</h3><ul><li>Ostral Isles Ferry Board</li></ul></div>
+      </div>
+      <a class="r-next" href="#/project/kiln-library" id="next-link"><span>Next project</span><svg width="24" height="12" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <span class="reel-hint" aria-hidden="true">Scroll sideways</span>
+    </div>
+  </article>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="view" data-view="journal">
+  <div class="page-head"><h1 class="title" id="journal-title">Journal</h1></div>
+  <div class="with-side">
+    <nav class="side" aria-label="Journal by year"><div class="side-in"><a href="#/journal" data-year="all">All years</a><a href="#/journal/2026" data-year="2026">2026</a><a href="#/journal/2025" data-year="2025">2025</a></div></nav>
+    <div class="news-list" id="news-list">
+      <article class="news-item" data-year="2026" data-slug="kiln-library-roof"><time datetime="2026-11-28">28.11.2026</time><a class="news-pic" href="#/journal/kiln-library-roof" tabindex="-1"><img data-img="kiln" alt="The library model: the brick cone and the long reading room beside it" width="900" height="1125"></a><div class="news-body"><h2><a href="#/journal/kiln-library-roof">Kiln Library: the reading room is under its roof</a></h2><div class="news-text clamp" id="nt-1"><p>The last bottle kiln in Corrowmouth fired its final load of drainpipes in 1961. This month the long reading room along its south side got its roof, and the scaffolding that had filled the brick cone for a year came down.</p><p>The kiln itself will hold the archive: four floors of shelving inside the cone, reached by a timber stair that follows the old firing chamber. The reading room will seat sixty and stay open until nine on weekdays.</p><p>The library opens in the summer of 2027. Eleven local volunteers are cataloguing the collection while the building goes up around them.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-1">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2026" data-slug="morrin-steps-waterfront-prize"><time datetime="2026-11-12">12.11.2026</time><a class="news-pic" href="#/journal/morrin-steps-waterfront-prize" tabindex="-1"><img data-img="steps" alt="The steps at Morrin Bay running down into the water" width="900" height="558"></a><div class="news-body"><h2><a href="#/journal/morrin-steps-waterfront-prize">Morrin Steps receives the Hallan Sound Waterfront Prize</a></h2><div class="news-text clamp" id="nt-2"><p>The jury of the Hallan Sound Waterfront Prize chose Morrin Steps from nineteen entries, noting how the seven concrete steps turn an old flood wall into a place where the town sits and watches the water rise.</p><p>The steps were cast in sections on the quay and lowered into place over two winters. At high water three of them disappear; at low water all seven are dry and the harbour children use them as a running track.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-2">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2026" data-slug="slack-tide-exhibition"><time datetime="2026-10-30">30.10.2026</time><a class="news-pic" href="#/journal/slack-tide-exhibition" tabindex="-1"><img data-img="studio" alt="Working models on a studio table, ready for the exhibition" width="900" height="630"></a><div class="news-body"><h2><a href="#/journal/slack-tide-exhibition">Slack Tide: working models from twelve projects at Callow Quay</a></h2><div class="news-text clamp" id="nt-3"><p>From 7 November to 24 January the ground floor of our Callow Quay studio becomes a gallery. Slack Tide shows the working models, tide tables and site sketches behind twelve projects built where the land runs out.</p><p>The exhibition is free and open Thursday to Sunday, from eleven to five. On the last Sunday of each month the project teams give a short tour of the models at two o’clock.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-3">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2026" data-slug="ferry-hall-piles"><time datetime="2026-10-09">09.10.2026</time><a class="news-pic" href="#/journal/ferry-hall-piles" tabindex="-1"><img data-img="ferry-model" alt="The ferry hall model, made for the harbour board, seen from above" width="1440" height="1008"></a><div class="news-body"><h2><a href="#/journal/ferry-hall-piles">The last pile goes in at Larkspit Ferry Hall</a></h2><div class="news-text clamp" id="nt-4"><p>The forty-second concrete pile was driven at Saltrey Point last week, completing the foundations of Larkspit Ferry Hall. Timber for the roof arrives from the Upper Kessa sawmill in December.</p><p>Ferries keep running from the old slipway throughout the works. The new hall is due to open in the spring of 2027.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-4">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2026" data-slug="building-for-rising-water"><time datetime="2026-09-18">18.09.2026</time><a class="news-pic" href="#/journal/building-for-rising-water" tabindex="-1"><img data-img="ferry-hall" alt="Inside the timber model of the ferry hall waiting room" width="1000" height="700"></a><div class="news-body"><h2><a href="#/journal/building-for-rising-water">Sigrun Ottley on building for water that keeps rising</a></h2><div class="news-text clamp" id="nt-5"><p>At the Corrowmouth School of Architecture on 2 October, founding partner Sigrun Ottley talks about fifteen years of building on foreshores, quays and flood plains, and about the projects that went wrong.</p><p>The talk starts at six and is followed by questions from the students. Seats are free; the school asks visitors to register at the door.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-5">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2025" data-slug="quarry-row-plans"><time datetime="2025-08-27">27.08.2025</time><a class="news-pic" href="#/journal/quarry-row-plans" tabindex="-1"><img data-img="district" alt="The model of the proposed district around the quarry lake" width="900" height="630"></a><div class="news-body"><h2><a href="#/journal/quarry-row-plans">Quarry Row plans go on show in Tarrow</a></h2><div class="news-text clamp" id="nt-6"><p>Six hundred homes, a school and a swimming lake: the plans for Quarry Row are on display in Tarrow Town Hall until 30 September, with a model of the whole district at a scale of one to five hundred.</p><p>Members of the team are at the hall every Wednesday evening to answer questions, and comments left at the exhibition go straight into the next round of drawings.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-6">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2025" data-slug="corrow-pendant-shortlist"><time datetime="2025-07-03">03.07.2025</time><a class="news-pic" href="#/journal/corrow-pendant-shortlist" tabindex="-1"><img data-img="lamp" alt="The pleated pendant lit over a table" width="900" height="1125"></a><div class="news-body"><h2><a href="#/journal/corrow-pendant-shortlist">Corrow Pendant shortlisted at the Skerrow Design Awards</a></h2><div class="news-text clamp" id="nt-7"><p>The pendant we drew with Ostral Light Works is one of five lights on the shortlist this year. Its shade is a single sheet of card pulped from the studio’s own drawing offcuts, folded fourteen times and held by one steel ring.</p><p>Winners are announced in Corrowmouth on 19 September.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-7">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+      <article class="news-item" data-year="2025" data-slug="barns-first-drawings"><time datetime="2025-06-12">12.06.2025</time><a class="news-pic" href="#/journal/barns-first-drawings" tabindex="-1"><img data-img="barns" alt="The first model of the five market barns" width="900" height="558"></a><div class="news-body"><h2><a href="#/journal/barns-first-drawings">Five Barns Market: the first model goes to the growers</a></h2><div class="news-text clamp" id="nt-8"><p>On 27 June the Ambrell Growers’ Cooperative sees the first model of its new market: five barns in a row, one for each season of produce and one for the café, on the field where the Saturday stalls stand now.</p><p>The growers keep the model in their packing shed for the summer, and anything they change on it goes into the next drawings.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="nt-8">Read more<span class="plus" aria-hidden="true">+</span></button></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SINGLE JOURNAL ENTRY ================= -->
+<section class="view" data-view="post">
+  <div class="with-side">
+    <nav class="side" aria-label="Journal by year"><div class="side-in" style="top:300px"><a href="#/journal" data-year="all">All years</a><a href="#/journal/2026" data-year="2026">2026</a><a href="#/journal/2025" data-year="2025">2025</a></div></nav>
+    <article class="post" id="post">
+      <h1 id="post-title">Kiln Library: the reading room is under its roof</h1>
+      <time id="post-date" datetime="2026-11-28">28.11.2026</time>
+      <div class="post-cols" id="post-body"><p>The last bottle kiln in Corrowmouth fired its final load of drainpipes in 1961. This month the long reading room along its south side got its roof, and the scaffolding that had filled the brick cone for a year came down.</p><p>The kiln itself will hold the archive: four floors of shelving inside the cone, reached by a timber stair that follows the old firing chamber. The reading room will seat sixty and stay open until nine on weekdays.</p><p>The library opens in the summer of 2027. Eleven local volunteers are cataloguing the collection while the building goes up around them.</p></div>
+      <figure class="post-pic"><img id="post-img" data-img="kiln" alt="The library model: the brick cone and the long reading room beside it" width="900" height="1125"></figure>
+      <a class="back" href="#/journal">Back to the journal</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section class="view" data-view="method">
+  <div class="page-head"><h1 class="title">Method</h1></div>
+  <div class="wrap">
+    <div class="cols">
+      <div><p>Quornel is a practice of architects, landscape architects, planners and makers working from three studios on the Skerrow Coast. We build mostly in timber, brick and concrete, and more and more often in whatever is already standing on the site.</p><p>We start every job on site with a tape measure and a tide table, and a model stays on the table until the keys are handed over. About a hundred and forty people work here, and nobody works at only one scale.</p></div>
+      <div><p>The practice is named after Quornel Lane, the alley behind the Callow Quay fish auction where the first studio was a rented room with one client and a borrowed plotter. The lane floods at spring tides, and the room above it taught us most of what we know about building near water.</p><p class="sign">Sigrun Ottley<br><span class="label">Founding partner</span></p></div>
+    </div>
+    <figure class="about-pic"><img data-img="ferry-model" alt="The ferry hall model on a basswood base before a review" width="1440" height="1008"></figure>
+    <section class="disc" aria-labelledby="d-measure">
+      <h2 class="h2" id="d-measure">Measure first</h2>
+      <div class="cols"><p>Before anyone draws, a team spends a week on the site: levels, tides, the way the wind turns at the corner, who walks through at seven in the morning. We reuse what is already standing whenever it can carry the new programme.</p><p>The survey goes to the client and the neighbours before the first sketch, so that everyone argues about the same facts.</p></div>
+      <div class="strip"><figure><a href="#/project/morrin-steps"><img data-img="steps" alt="Morrin Steps" width="900" height="558"></a><figcaption class="sq">Morrin Steps<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/wendrel-tower-homes"><img data-img="tower" alt="Wendrel Tower Homes" width="900" height="1170"></a><figcaption class="sq">Wendrel Tower Homes<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/wendrel-halt"><img data-img="halt" alt="Wendrel Halt" width="900" height="504"></a><figcaption class="sq">Wendrel Halt<span class="plus" aria-hidden="true">+</span></figcaption></figure></div>
+    </section>
+    <section class="disc" aria-labelledby="d-model">
+      <h2 class="h2" id="d-model">Model until handover</h2>
+      <div class="cols"><p>Every project has a physical model on a studio table from the first week to the last: card for the massing, basswood for the structure, acrylic for the water. The model changes whenever the drawings do.</p><p>Work that is not yet built appears on this site the way we see it every day, as photographs of those models.</p></div>
+      <div class="strip"><figure><a href="#/project/quarry-row"><img data-img="district" alt="Quarry Row" width="900" height="630"></a><figcaption class="sq">Quarry Row<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/five-barns-market"><img data-img="barns" alt="Five Barns Market" width="900" height="558"></a><figcaption class="sq">Five Barns Market<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/kiln-library"><img data-img="kiln" alt="Kiln Library" width="900" height="1125"></a><figcaption class="sq">Kiln Library<span class="plus" aria-hidden="true">+</span></figcaption></figure></div>
+    </section>
+    <section class="disc" aria-labelledby="d-make">
+      <h2 class="h2" id="d-make">Make it with the people who use it</h2>
+      <div class="cols"><p>The ferry crews chose the site of our newest hall; the librarians in Corrowmouth chose the colour of their shelves. Every building is drawn with the people who will run it.</p><p>When a building needs something nobody sells, we design it with small manufacturers on the coast: a light, a bench, a shelter.</p></div>
+      <div class="strip"><figure><a href="#/project/corrow-pendant"><img data-img="lamp" alt="Corrow Pendant" width="900" height="1125"></a><figcaption class="sq">Corrow Pendant<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/lantern-bench"><img data-img="bench" alt="Lantern Bench" width="900" height="675"></a><figcaption class="sq">Lantern Bench<span class="plus" aria-hidden="true">+</span></figcaption></figure><figure><a href="#/project/fallowmere-health-house"><img data-img="clinic" alt="Fallowmere Health House" width="900" height="594"></a><figcaption class="sq">Fallowmere Health House<span class="plus" aria-hidden="true">+</span></figcaption></figure></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= LEDGER ================= -->
+<section class="view" data-view="ledger">
+  <div class="page-head"><h1 class="title">Ledger</h1></div>
+  <div class="wrap">
+    <article class="commit"><img data-img="clinic" alt="The larch colonnade of the health house" width="900" height="594"><h2>Timber first</h2><div class="news-text clamp" id="ct-1"><p>Since 2022 every new building we design starts as a timber structure, and only changes material where timber cannot do the job. Fallowmere Health House is framed in larch grown within forty kilometres of the site, and its frame stores more carbon than the building will emit in its first twelve years.</p><p>We publish the embodied carbon of every finished building in the project credits, measured the same way each time.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="ct-1">Read more<span class="plus" aria-hidden="true">+</span></button></article>
+    <article class="commit"><img data-img="kiln" alt="The model of the brick kiln kept as the library archive" width="900" height="1125"><h2>Keep what stands</h2><div class="news-text clamp" id="ct-2"><p>Before we draw anything new we survey what is already there. The kiln in Corrowmouth, the water tower in Wendrel and the sail loft on Callow Quay were all due for demolition; each now does a job nobody had planned for it.</p><p>Reuse is rarely cheaper at the start. It is almost always cheaper by the time the building is fifty years old.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="ct-2">Read more<span class="plus" aria-hidden="true">+</span></button></article>
+    <article class="commit"><img data-img="steps" alt="The harbour steps running down into the water" width="900" height="558"><h2>Water as a neighbour</h2><div class="news-text clamp" id="ct-3"><p>Most of our sites will flood more often in the coming decades. We design for that from the first sketch: floors that sit above the water, ground that can take it in, and edges that people can still use when it arrives.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="ct-3">Read more<span class="plus" aria-hidden="true">+</span></button></article>
+    <article class="commit"><img data-img="district" alt="The district model around the quarry lake" width="900" height="630"><h2>Ground that drinks</h2><div class="news-text clamp" id="ct-4"><p>At Quarry Row every roof and street drains through planted channels into the quarry lake, which is deep enough to take a hundred-year storm. Across all our landscapes, less than a fifth of the surface is sealed.</p></div><button class="more no-js-hide" type="button" aria-expanded="false" aria-controls="ct-4">Read more<span class="plus" aria-hidden="true">+</span></button></article>
+  </div>
+</section>
+
+<!-- ================= STUDIOS ================= -->
+<section class="view" data-view="studios">
+  <div class="people-head"><h1 class="title">Studios</h1></div>
+  <div class="with-side">
+    <nav class="side" aria-label="People by discipline"><div class="side-in"><a href="#/studios" data-field="all">Everyone</a><a href="#/studios/architecture" data-field="architecture">Architecture</a><a href="#/studios/landscape" data-field="landscape">Landscape and towns</a><a href="#/studios/making" data-field="making">Making</a></div></nav>
+    <div class="people" id="people">
+      <h2 class="roster-label" id="roster-callow">Callow Quay</h2>
+      <ul class="roster" aria-labelledby="roster-callow">
+        <li data-field="architecture"><details><summary><span class="plus" aria-hidden="true">+</span><span>Sigrun Ottley</span><span class="role">Founding partner</span></summary><p class="bio">Sigrun started the practice in 2009 in a rented room above the Callow Quay fish auction. She still leads every project that touches the water.</p></details></li>
+        <li data-field="making"><details><summary><span class="plus" aria-hidden="true">+</span><span>Emeric Haldane</span><span class="role">Partner, timber and models</span></summary><p class="bio">Emeric runs the timber research group and the model workshop. He has drawn a structure for every building we have finished since 2014.</p></details></li>
+        <li data-field="making"><details><summary><span class="plus" aria-hidden="true">+</span><span>Leander Prowse</span><span class="role">Partner, objects</span></summary><p class="bio">Leander designs our lights and furniture with manufacturers on the coast, from the Corrow Pendant to the Lantern Bench.</p></details></li>
+        <li data-field="architecture"><details><summary><span class="plus" aria-hidden="true">+</span><span>Cato Benning</span><span class="role">Associate</span></summary><p class="bio">Leads the computational design group.</p></details></li>
+        <li data-field="operations"><details><summary><span class="plus" aria-hidden="true">+</span><span>Bastian Amberley</span><span class="role">Director of operations</span></summary><p class="bio">Keeps three studios, a model workshop and a hundred and forty people running.</p></details></li>
+        <li data-field="operations"><details><summary><span class="plus" aria-hidden="true">+</span><span>Maud Ellwood</span><span class="role">Head of people</span></summary><p class="bio">Runs hiring, training and the exchange between our three studios.</p></details></li>
+      </ul>
+      <h2 class="roster-label" id="roster-saltrey">Saltrey Point</h2>
+      <ul class="roster" aria-labelledby="roster-saltrey">
+        <li data-field="landscape"><details><summary><span class="plus" aria-hidden="true">+</span><span>Agathe Treloar</span><span class="role">Partner, harbours and shores</span></summary><p class="bio">Agathe trained as a landscape architect and leads our harbour and shoreline work, including Morrin Steps and Larkspit Ferry Hall.</p></details></li>
+        <li data-field="architecture"><details><summary><span class="plus" aria-hidden="true">+</span><span>Marit Abery</span><span class="role">Associate</span></summary><p class="bio">Project leader for Larkspit Ferry Hall.</p></details></li>
+        <li data-field="architecture"><details><summary><span class="plus" aria-hidden="true">+</span><span>Piran Treadwell</span><span class="role">Associate</span></summary><p class="bio">Architect for Morrin Steps and the harbour studies along Hallan Sound.</p></details></li>
+      </ul>
+      <h2 class="roster-label" id="roster-pellby">Pellby</h2>
+      <ul class="roster" aria-labelledby="roster-pellby">
+        <li data-field="architecture"><details><summary><span class="plus" aria-hidden="true">+</span><span>Greta Saunt</span><span class="role">Partner, homes and health</span></summary><p class="bio">Greta leads our housing and health buildings, and set up the Pellby studio in 2018 in a former creamery off the market square.</p></details></li>
+        <li data-field="landscape"><details><summary><span class="plus" aria-hidden="true">+</span><span>Hester Gallin</span><span class="role">Partner, towns</span></summary><p class="bio">Hester is a planner. She leads Quarry Row and spends most Wednesday evenings in town halls explaining it.</p></details></li>
+        <li data-field="landscape"><details><summary><span class="plus" aria-hidden="true">+</span><span>Isa Marrable</span><span class="role">Associate</span></summary><p class="bio">Landscape architect; planted the garden court at Fallowmere and still prunes it.</p></details></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOBS ================= -->
+<section class="view" data-view="jobs">
+  <div class="page-head"><h1 class="title">Jobs</h1></div>
+  <div class="wrap">
+    <div class="cols"><p>Most weeks here are split between a drawing desk and the model shop. We look for people who would rather test an idea at full size than draw it a third time: architects, landscape architects, planners, makers, and the coordinators who keep three studios in step.</p><p>Each studio takes two or three graduates every autumn, and anyone can ask to spend a season on another part of the coast. Show us the work you are proudest of, built, drawn or grown; a degree is the least interesting thing on a CV.</p></div>
+    <div class="strip"><figure><img data-img="studio" alt="Card models on a table in the Callow Quay studio" width="900" height="630"><figcaption class="sq">Callow Quay</figcaption></figure><figure><img data-img="ferry-model" alt="The ferry hall model at the Saltrey Point studio" width="1440" height="1008"><figcaption class="sq">Saltrey Point</figcaption></figure><figure><img data-img="barns" alt="The market barns model at the Pellby studio" width="900" height="558"><figcaption class="sq">Pellby</figcaption></figure></div>
+    <h2 class="h2" style="margin-top:96px">Open roles</h2>
+    <div class="jobs-tools">
+      <label>Studio <select id="job-studio"><option value="all">All</option><option value="callow-quay">Callow Quay</option><option value="saltrey-point">Saltrey Point</option><option value="pellby">Pellby</option></select></label>
+      <label>Level <select id="job-level"><option value="all">All</option><option value="graduate">Graduate</option><option value="experienced">Experienced</option></select></label>
+    </div>
+    <table class="jobs" id="jobs">
+      <thead><tr><th scope="col">Role</th><th scope="col">Level</th><th scope="col">Studio</th></tr></thead>
+      <tbody>
+        <tr data-studio="callow-quay" data-level="experienced"><td><a href="#apply" data-role="Architect, timber buildings">Architect, timber buildings</a></td><td>Experienced</td><td>Callow Quay</td></tr>
+        <tr data-studio="saltrey-point" data-level="experienced"><td><a href="#apply" data-role="Project architect, harbour work">Project architect, harbour work</a></td><td>Experienced</td><td>Saltrey Point</td></tr>
+        <tr data-studio="pellby" data-level="experienced"><td><a href="#apply" data-role="Landscape architect">Landscape architect</a></td><td>Experienced</td><td>Pellby</td></tr>
+        <tr data-studio="pellby" data-level="graduate"><td><a href="#apply" data-role="Graduate architect">Graduate architect</a></td><td>Graduate</td><td>Pellby</td></tr>
+        <tr data-studio="callow-quay" data-level="experienced"><td><a href="#apply" data-role="Computational designer">Computational designer</a></td><td>Experienced</td><td>Callow Quay</td></tr>
+        <tr data-studio="callow-quay" data-level="graduate"><td><a href="#apply" data-role="Model maker">Model maker</a></td><td>Graduate</td><td>Callow Quay</td></tr>
+        <tr data-studio="saltrey-point" data-level="graduate"><td><a href="#apply" data-role="Graduate landscape architect">Graduate landscape architect</a></td><td>Graduate</td><td>Saltrey Point</td></tr>
+        <tr data-studio="saltrey-point" data-level="experienced"><td><a href="#apply" data-role="Studio coordinator">Studio coordinator</a></td><td>Experienced</td><td>Saltrey Point</td></tr>
+      </tbody>
+    </table>
+    <p class="form-note" id="jobs-empty" hidden>No open roles match these filters. <button class="tiny" type="button" id="jobs-reset">Show all roles</button></p>
+    <h2 class="h2" id="apply" style="margin-top:110px">Apply</h2>
+    <form class="form" id="apply-form" data-form="application" novalidate>
+      <div class="field"><label for="a-name">Name</label><input id="a-name" name="name" type="text" autocomplete="name" required aria-describedby="a-name-err"><span class="error" id="a-name-err" aria-live="polite"></span></div>
+      <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="a-email-err"><span class="error" id="a-email-err" aria-live="polite"></span></div>
+      <div class="field"><label for="a-role">Role</label><select id="a-role" name="role" required aria-describedby="a-role-err"><option value="">Choose a role</option><option>Architect, timber buildings</option><option>Project architect, harbour work</option><option>Landscape architect</option><option>Graduate architect</option><option>Computational designer</option><option>Model maker</option><option>Graduate landscape architect</option><option>Studio coordinator</option><option>Open application</option></select><span class="error" id="a-role-err" aria-live="polite"></span></div>
+      <div class="field"><label for="a-link">Portfolio link</label><input id="a-link" name="portfolio" type="url" inputmode="url" placeholder="https://" required aria-describedby="a-link-err"><span class="error" id="a-link-err" aria-live="polite"></span></div>
+      <div class="field wide"><label for="a-note">Something you built, drew or grew (optional)</label><textarea id="a-note" name="note" rows="3" aria-describedby="a-note-err"></textarea><span class="error" id="a-note-err" aria-live="polite"></span></div>
+      <div class="form-end"><button class="btn" type="submit">Send application<svg width="24" height="12" aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="form-note">We reply to every application within three weeks.</span></div>
+    </form>
+    <div class="done" id="apply-done" hidden tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#ic-mark"/></svg><div><h3 id="done-title">Thank you.</h3><p class="form-note" id="done-text">Your application is with the hiring team at the studio you chose.</p><button class="tiny" type="button" id="apply-again">Send another</button></div></div>
+  </div>
+</section>
+
+<!-- ================= LEGAL ================= -->
+<section class="view" data-view="legal">
+  <div class="page-head"><h1 class="title">Legal</h1></div>
+  <div class="wrap legal">
+    <h2>Privacy</h2><p>We keep what you send us through this site, an application or an email, for as long as we need it to answer you, and for no more than two years. We do not sell it or share it outside Quornel. Write to privacy@quornel.example to see, correct or delete what we hold about you.</p>
+    <h2>Speaking up</h2><p>Anyone who works with us, inside or outside the practice, can report a concern in confidence to an independent officer at concerns@quornel.example. Reports are read by one person, who answers within seven days.</p>
+    <h2>Company</h2><p>Quornel Architects Ltd, registered on the Skerrow Coast, number 0000000. Registered office: 3 Sailmaker Row, Callow Quay.</p>
+  </div>
+</section>
+
+<!-- ================= 404 ================= -->
+<section class="view" data-view="404">
+  <div class="nf">
+    <p class="nf-code" aria-hidden="true">4<svg class="ic"><use href="#ic-mark"/></svg>4</p>
+    <h1 class="label">Not found</h1>
+    <a class="back" href="#/">Back to the work</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="footer">
+  <div class="foot-row">
+    <details class="acc" id="acc-email"><summary>Email<span class="plus" aria-hidden="true">+</span></summary><div class="acc-b"><dl><dt>New work</dt><dd><a href="mailto:work@quornel.example">work@quornel.example</a></dd><dt>Press</dt><dd><a href="mailto:press@quornel.example">press@quornel.example</a></dd><dt>Talks</dt><dd><a href="mailto:talks@quornel.example">talks@quornel.example</a></dd></dl></div></details>
+    <details class="acc" id="acc-office"><summary>Office<span class="plus" aria-hidden="true">+</span></summary><div class="acc-b">
+      <details class="acc" id="off-callow"><summary>Callow Quay</summary><address>3 Sailmaker Row<br>Callow Quay, Skerrow Coast<br>+00 21 555 0140<br><a href="mailto:callow@quornel.example">callow@quornel.example</a></address></details>
+      <details class="acc"><summary>Saltrey Point</summary><address>The Old Pilot House<br>Saltrey Point, Ostral Isles<br>+00 21 555 0162<br><a href="mailto:saltrey@quornel.example">saltrey@quornel.example</a></address></details>
+      <details class="acc"><summary>Pellby</summary><address>Creamery Yard 7<br>Pellby, Wendle Levels<br>+00 21 555 0188<br><a href="mailto:pellby@quornel.example">pellby@quornel.example</a></address></details>
+    </div></details>
+    <details class="acc"><summary>Social<span class="plus" aria-hidden="true">+</span></summary><div class="acc-b"><a href="https://social.example/quornel">Pictures</a><a href="https://video.example/quornel">Films</a><a href="https://jobs.example/quornel">Network</a></div></details>
+    <details class="acc"><summary>Legal<span class="plus" aria-hidden="true">+</span></summary><div class="acc-b"><a href="#/legal">Privacy</a><a href="#/legal">Speaking up</a><a href="#/legal">Company</a></div></details>
+  </div>
+  <a class="back-top" href="#top" id="back-top">Back to top</a>
+</footer>
+</div>
+
+<script>
+
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* one() returns the first match, all() an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* Until the first view is on screen, any script error drops the js class so every view shows in order */
+  let started = false;
+  const bail = () => { if (!started) root.classList.remove("js"); };
+  window.addEventListener("error", bail);
+  try {
+
+  /* ---------- Projects that are not written out in the page: the reel is built from these ---------- */
+  const PROJECTS = {
+    "kiln-library": { size: "2,400 m²", client: "Corrowmouth Borough Libraries", text: ["The last bottle kiln in Corrowmouth stopped firing in 1961 and stood empty for sixty years. Its brick cone will hold the town archive on four timber floors, and a long glass reading room runs along its sunny side.", "The fins on the reading room are cut from the same trees as the archive floors, so the two parts of the building share one timber."], quote: ["The kiln was always the tallest thing in town. Soon it will be the one everyone is allowed into.", "Emeric Haldane", "Partner"], team: ["Emeric Haldane", "Tove Ashdown", "Rhoswen Lovatt"] },
+    "five-barns-market": { size: "3,100 m²", client: "Ambrell Growers' Cooperative", text: ["Forty growers will sell from five barns joined by glass passages, one barn for each season of produce and one for the café. The barns are drawn in local larch, clad in boards charred on site.", "On market days the yard fills with stalls; on other days it is the village car park, with trees planted in every fourth bay."], quote: ["We are drawing it the way their grandparents built barns, then asking what else a barn could be.", "Greta Saunt", "Partner"], team: ["Greta Saunt", "Isa Marrable", "Rhoswen Lovatt"] },
+    "wendrel-tower-homes": { size: "2,650 m²", client: "Kessa Valley Housing Trust", text: ["A water tower that had not held water since 1988 now holds twenty-two homes, one or two to each floor, with the windows cut where the old ladders ran.", "On top, the glass drum that once hid the tank is a shared room for the residents, with a view of three valleys."], quote: ["Everyone in Wendrel gives directions from the tower. Now some of them give it as their address.", "Sigrun Ottley", "Founding partner"], team: ["Sigrun Ottley", "Cato Benning", "Linnea Sorensby"] },
+    "morrin-steps": { size: "200 m of shore", client: "City of Morrin Bay", text: ["Seven concrete steps replace a flood wall along two hundred metres of harbour. At high water three of them go under; at low water all seven are dry and the town sits on them to watch the boats.", "Each step was cast on the quay in twelve-metre sections and lowered into place over two winters."], quote: ["The wall kept the sea out and the people away. The steps only do the first part.", "Agathe Treloar", "Partner"], team: ["Agathe Treloar", "Piran Treadwell", "Rhoswen Lovatt"] },
+    "fallowmere-health-house": { size: "1,700 m²", client: "Wendle Levels Community Health", text: ["Doctors, a dentist, a pharmacy and a midwife share one timber building around a garden court. Every waiting room looks onto the court, and the colonnade means nobody waits in the rain.", "The garden is planted with herbs the pharmacy uses, labelled for anyone who wants to learn them."], quote: ["Patients asked for one thing: a window. We gave every room two.", "Greta Saunt", "Partner"], team: ["Greta Saunt", "Isa Marrable", "Tove Ashdown"] },
+    "corrow-pendant": { size: "Ø 48 cm", client: "Ostral Light Works", text: ["A pendant shade folded from one sheet of card pulped from the studio's own drawing offcuts, fourteen pleats held by a single steel ring. It ships flat in an envelope and opens in a minute.", "Designed first for the reading room of Kiln Library, where it will hang over every table."], quote: ["The pleats do the work a diffuser usually does, so there is nothing else inside.", "Leander Prowse", "Partner"], team: ["Leander Prowse", "Rhoswen Lovatt"] },
+    "quarry-row": { size: "34 ha", client: "Tarrow Town Council", text: ["Six hundred homes, a school and shops around a flooded quarry that the town has swum in for a century. No building stands within forty metres of the water, and the shore stays public all the way round.", "The blocks are low, three to five floors of brick, and turn their gardens towards the lake."], quote: ["The quarry was already the best place in Tarrow. Our job is not to spoil it.", "Hester Gallin", "Partner"], team: ["Hester Gallin", "Cato Benning", "Linnea Sorensby"] },
+    "wendrel-halt": { size: "60 m of platform", client: "Kessa Valley Railway", text: ["A country halt rebuilt with one long canopy, sixty metres of larch on slender steel columns, so that the shelter follows the train and not the other way round.", "Benches, lights and timetables hang from the same columns; there is nothing else on the platform."], quote: ["A halt should take as long to understand as the train takes to stop.", "Emeric Haldane", "Partner"], team: ["Emeric Haldane", "Piran Treadwell"] },
+    "lantern-bench": { size: "2.4 m", client: "Holmvane Outdoor", text: ["An oak bench on a dark plinth with a strip of light set into its underside, so that the ground glows at night and the bench never dazzles anyone sitting on it.", "It runs on a twelve-volt line and can be joined end to end along a promenade."], quote: ["Light the ground, not the face.", "Leander Prowse", "Partner"], team: ["Leander Prowse", "Rhoswen Lovatt"] },
+    "quay-studio": { size: "640 m²", client: "Quornel", text: ["Our own studio occupies the upper floor of an old sail loft on Callow Quay: one room, forty-two metres long, with model tables down the middle and the drawing desks along the windows.", "The ground floor is a gallery open to the public at weekends."], quote: ["One room means everyone hears every crit.", "Sigrun Ottley", "Founding partner"], team: ["Sigrun Ottley", "Emeric Haldane", "Bastian Amberley"] },
+  };
+  const ROTATE = ["Harbour", "Larch", "Library", "Wendle Levels", "Brick", "Housing"];
+  const MATERIALS = { timber: "Timber", masonry: "Masonry", concrete: "Concrete", reuse: "Reuse" };
+  const STAGES = { finished: "Finished", "on-site": "On site", "in-design": "In design" };
+  const YEARS = { 2026: "2026", 2025: "2025" };
+  const FIELDS = { architecture: "Architecture", landscape: "Landscape and towns", making: "Making" };
+
+  /* ---------- Storage (sandbox-safe) and theme ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+  const themeBtn = one("#theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
+    themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
+  }
+  const saved = store.get("quornel-theme");
+  applyTheme(saved === "light" || saved === "dark" ? saved : systemDark.matches ? "dark" : "light");
+  themeBtn.addEventListener("click", () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; applyTheme(next); store.set("quornel-theme", next); });
+  systemDark.addEventListener("change", (e) => { if (!store.get("quornel-theme")) applyTheme(e.matches ? "dark" : "light"); });
+
+  /* ---------- Pictures: each file is in the page once (data-pic); every other slot copies it (data-img) ---------- */
+  const picSrc = (key) => { const img = one(`img[data-pic="${key}"]`); return img ? img.currentSrc || img.src : ""; };
+  all("img[data-img]").forEach((img) => { const src = picSrc(img.dataset.img); if (src) img.src = src; });
+
+  /* ---------- Push menu and the mark that turns into the menu bars ---------- */
+  const menuBtn = one("#menu-btn");
+  function setMenu(open) {
+    root.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close the menu" : "Quornel, open the menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); } });
+  const onScroll = () => root.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  one("#back-top").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); menuBtn.focus({ preventScroll: true }); });
+
+  /* ---------- Stream: materials, stages and search all filter the same column (no count row: the column is the answer) ---------- */
+  const items = all("#stream > li");
+  const empty = one("#stream-empty");
+  const haystack = (li) => [li.querySelector(".work-name").textContent, li.querySelector(".work-place")?.textContent || "", MATERIALS[li.dataset.material], STAGES[li.dataset.stage], li.dataset.tags].join(" ").toLowerCase();
+  function applyStream({ material = "", stage = "", q = "" }) {
+    const term = q.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((li) => {
+      const ok = (!material || li.dataset.material === material) && (!stage || li.dataset.stage === stage) && (!term || haystack(li).includes(term));
+      li.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    empty.hidden = shown > 0;
+    one("#stream-title").textContent = term ? `Work matching “${q.trim()}”` : material ? `${MATERIALS[material]}${stage ? `, ${STAGES[stage].toLowerCase()}` : ""}` : "Work by Quornel";
+    all(".cat").forEach((c) => {
+      const on = c.dataset.material === material;
+      c.classList.toggle("is-open", on);
+      const top = c.querySelector(":scope > a");
+      if (on) top.setAttribute("aria-current", "true"); else top.removeAttribute("aria-current");
+      c.querySelectorAll(".subs a").forEach((a) => {
+        const r = parse(a.getAttribute("href"));
+        if (on && r.stage === stage) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    });
+    all(".sheet-cat a").forEach((a) => { const r = parse(a.getAttribute("href")); if (r.material === material && r.stage === stage && material) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    input.value = q;
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) { e.preventDefault(); go("#/"); } });
+
+  /* ---------- Search: a rotating example, a short list of suggestions, Enter opens the matching stream ---------- */
+  const input = one("#q");
+  const list = one("#suggest");
+  const WORDS = [...new Set(items.flatMap((li) => [li.querySelector(".work-name").textContent, li.querySelector(".work-place")?.textContent.split(",")[0] || "", ...li.dataset.tags.split(" ")]).filter(Boolean).map((w) => w.toLowerCase()))];
+  let rotateAt = 0;
+  setInterval(() => { if (document.activeElement !== input && !input.value) { rotateAt = (rotateAt + 1) % ROTATE.length; input.placeholder = ROTATE[rotateAt]; } }, 2600);
+  function suggest(field, box) {
+    const v = field.value.trim().toLowerCase();
+    box.innerHTML = "";
+    if (v.length < 2) { box.hidden = true; field.setAttribute("aria-expanded", "false"); return; }
+    WORDS.filter((w) => w.includes(v)).sort((a, b) => a.indexOf(v) - b.indexOf(v)).slice(0, 7).forEach((w, i) => {
+      const li = document.createElement("li");
+      li.id = `${box.id}-${i}`; li.setAttribute("role", "option"); li.textContent = w;
+      li.addEventListener("mousedown", (e) => { e.preventDefault(); search(w); });
+      box.append(li);
+    });
+    box.hidden = !box.children.length;
+    field.setAttribute("aria-expanded", String(!box.hidden));
+  }
+  function search(term) {
+    const t = term.trim();
+    if (!t) return;
+    if (filters.open) filters.close();
+    all(".suggest").forEach((b) => { b.hidden = true; });
+    go(`#/search/${encodeURIComponent(t)}`);
+  }
+  function wireSearch(field, box, form) {
+    field.addEventListener("input", () => suggest(field, box));
+    field.addEventListener("blur", () => setTimeout(() => { box.hidden = true; field.setAttribute("aria-expanded", "false"); }, 120));
+    field.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      const opts = [...box.children];
+      const at = opts.findIndex((o) => o.getAttribute("aria-selected") === "true");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!opts.length) return;
+        const next = e.key === "ArrowDown" ? (at + 1) % opts.length : (at - 1 + opts.length) % opts.length;
+        opts.forEach((o, i) => o.setAttribute("aria-selected", String(i === next)));
+        field.setAttribute("aria-activedescendant", opts[next].id);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        search(at >= 0 ? opts[at].textContent : field.value);
+      } else if (e.key === "Escape") { box.hidden = true; field.setAttribute("aria-expanded", "false"); }
+    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); search(field.value); });
+  }
+  wireSearch(input, list, one("#search"));
+
+  /* ---------- Filter sheet for phones: the same categories and search ---------- */
+  const filters = one("#filters");
+  const sheet = one("#sheet-body");
+  const sheetSearch = one("#search").cloneNode(true);
+  sheetSearch.id = "search-sheet";
+  const sInput = one("input", sheetSearch); sInput.id = "q2"; sInput.setAttribute("aria-controls", "suggest2");
+  one("label", sheetSearch).setAttribute("for", "q2");
+  const sList = one("ul", sheetSearch); sList.id = "suggest2";
+  sheet.append(sheetSearch);
+  all(".cat").forEach((c) => {
+    const block = document.createElement("div");
+    block.className = "sheet-cat";
+    const top = c.querySelector(":scope > a").cloneNode(true);
+    const subs = document.createElement("div");
+    c.querySelectorAll(".subs a").forEach((a, i) => { if (i) subs.append(a.cloneNode(true)); });
+    block.append(top, subs);
+    sheet.append(block);
+  });
+  wireSearch(sInput, sList, sheetSearch);
+  one("#filter-btn").addEventListener("click", () => { filters.showModal(); });
+  one("#filters-close").addEventListener("click", () => filters.close());
+
+  /* ---------- Project reel: the first project is written in the page, the rest are built from PROJECTS ---------- */
+  const side = one("#proj-side");
+  const reel = one("#reel");
+  const firstSide = side.innerHTML;
+  const firstReel = reel.innerHTML;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function renderProject(slug) {
+    const li = items.find((x) => x.dataset.slug === slug);
+    if (!li) return false;
+    const order = items.map((x) => x.dataset.slug);
+    const next = order[(order.indexOf(slug) + 1) % order.length];
+    const name = li.querySelector(".work-name").textContent;
+    const place = li.querySelector(".work-place")?.textContent || "";
+    const img = li.querySelector("img");
+    const icon = li.querySelector("use").getAttribute("href").replace(/^#/, "");
+    if (slug === items[0].dataset.slug) {
+      side.innerHTML = firstSide; reel.innerHTML = firstReel;
+    } else {
+      const p = PROJECTS[slug];
+      side.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${icon}"/></svg><h1>${esc(name)}</h1>${place ? `<p class="proj-place">${esc(place)}</p>` : ""}
+        <dl class="facts"><div><dt>Stage</dt><dd>${esc(STAGES[li.dataset.stage])}</dd></div><div><dt>Material</dt><dd>${esc(MATERIALS[li.dataset.material])}</dd></div><div><dt>Size</dt><dd>${esc(p.size)}</dd></div><div><dt>Commissioned by</dt><dd>${esc(p.client)}</dd></div></dl>
+        <div class="share"><span class="label">Share</span><div class="share-row"><a href="mailto:?subject=${encodeURIComponent(name)}" aria-label="Share by email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a><button type="button" id="copy-link" aria-label="Copy the link to this project"><svg aria-hidden="true"><use href="#i-link"/></svg></button></div><span class="share-msg" id="share-msg" aria-live="polite"></span></div>`;
+      reel.innerHTML = `<figure class="r-hero"><img src="${img.currentSrc || img.src}" alt="${esc(img.alt)}" width="${img.getAttribute("width")}" height="${img.getAttribute("height")}"></figure>
+        <div class="r-text">${p.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+        <blockquote class="r-quote"><p>“${esc(p.quote[0])}”</p><footer><b>${esc(p.quote[1])}</b> · ${esc(p.quote[2])}</footer></blockquote>
+        <div class="r-credits"><div><h3>Drawn by</h3><ul>${p.team.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div><div><h3>Commissioned by</h3><ul><li>${esc(p.client)}</li></ul></div></div>
+        <a class="r-next" href="#/project/${next}"><span>Next project</span><svg width="24" height="12" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+    }
+    const nextLink = one(".r-next", reel);
+    if (nextLink) nextLink.setAttribute("href", `#/project/${next}`);
+    all("img[data-img]", reel).forEach((i) => { const src = picSrc(i.dataset.img); if (src) i.src = src; });
+    reel.scrollLeft = 0;
+    one("#copy-link").addEventListener("click", copyLink);
+    return true;
+  }
+  function copyLink() {
+    const msg = one("#share-msg");
+    const url = location.href;
+    const done = () => { msg.textContent = "Link copied"; setTimeout(() => { msg.textContent = ""; }, 2400); };
+    try { navigator.clipboard.writeText(url).then(done, () => { msg.textContent = "Copy the address bar"; }); } catch { msg.textContent = "Copy the address bar"; }
+  }
+  const wide = matchMedia("(min-width: 901px)");
+  reel.addEventListener("wheel", (e) => {
+    if (!wide.matches || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = reel.scrollWidth - reel.clientWidth;
+    if ((e.deltaY > 0 && reel.scrollLeft < max - 1) || (e.deltaY < 0 && reel.scrollLeft > 0)) { e.preventDefault(); reel.scrollLeft += e.deltaY; }
+  }, { passive: false });
+
+  /* ---------- Journal: the side index filters by year, Read more opens in place, an entry is built from its list row ---------- */
+  const newsItems = all(".news-item");
+  const markYear = (year) => all(".side a[data-year]").forEach((a) => { if (a.dataset.year === year) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  function applyJournal(year) {
+    newsItems.forEach((a) => { a.hidden = year !== "all" && a.dataset.year !== year; });
+    one("#journal-title").textContent = YEARS[year] ? `Journal ${YEARS[year]}` : "Journal";
+    markYear(year);
+  }
+  function renderPost(slug) {
+    const item = newsItems.find((a) => a.dataset.slug === slug);
+    if (!item) return false;
+    one("#post-title").textContent = item.querySelector("h2").textContent;
+    const t = item.querySelector("time");
+    one("#post-date").textContent = t.textContent; one("#post-date").setAttribute("datetime", t.getAttribute("datetime"));
+    one("#post-body").innerHTML = item.querySelector(".news-text").innerHTML;
+    const src = item.querySelector("img"); const img = one("#post-img");
+    img.src = src.src; img.alt = src.alt; img.setAttribute("width", src.getAttribute("width")); img.setAttribute("height", src.getAttribute("height"));
+    markYear(item.dataset.year);
+    return true;
+  }
+  all(".more").forEach((btn) => btn.addEventListener("click", () => {
+    const text = document.getElementById(btn.getAttribute("aria-controls"));
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    text.classList.toggle("clamp", !open);
+    btn.firstChild.textContent = open ? "Read less" : "Read more";
+  }));
+
+  /* ---------- Studios: the roster is grouped by studio, the side index shows one discipline ---------- */
+  function applyStudios(field) {
+    all("#people .roster > li").forEach((li) => { li.hidden = field !== "all" && li.dataset.field !== field; });
+    all("#people .roster").forEach((ul) => { const any = [...ul.children].some((li) => !li.hidden); ul.hidden = !any; ul.previousElementSibling.hidden = !any; });
+    all(".side a[data-field]").forEach((a) => { if (a.dataset.field === field) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+
+  /* ---------- Jobs: filter the roles by studio and level, a role opens the application with it chosen ---------- */
+  const studio = one("#job-studio"), level = one("#job-level");
+  function applyJobs() {
+    let n = 0;
+    all("#jobs tbody tr").forEach((tr) => { const ok = (studio.value === "all" || tr.dataset.studio === studio.value) && (level.value === "all" || tr.dataset.level === level.value); tr.hidden = !ok; if (ok) n += 1; });
+    one("#jobs-empty").hidden = n > 0;
+    one("#jobs").hidden = n === 0;
+  }
+  studio.addEventListener("change", applyJobs); level.addEventListener("change", applyJobs);
+  one("#jobs-reset").addEventListener("click", () => { studio.value = "all"; level.value = "all"; applyJobs(); });
+  all("#jobs a[data-role]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    one("#a-role").value = a.dataset.role;
+    one("#apply").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => one("#a-name").focus({ preventScroll: true }), 400);
+  }));
+
+  /* ---------- Form: checks on blur and on send, errors float under the field ---------- */
+  const MESSAGES = { name: "Write your name.", email: "Write an email address we can reply to.", role: "Choose a role, or Open application.", portfolio: "Add a link that starts with https://" };
+  function check(field) {
+    const v = field.value.trim();
+    let problem = "";
+    if (field.required && !v) problem = MESSAGES[field.name] || "Fill this in.";
+    else if (field.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) problem = MESSAGES.email;
+    else if (field.type === "url" && v && !/^https?:\/\/\S+\.\S+/.test(v)) problem = MESSAGES.portfolio;
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    document.getElementById(field.getAttribute("aria-describedby")).textContent = problem;
+    return !problem;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input, select, textarea", form);
+    fields.forEach((f) => {
+      f.addEventListener("blur", () => { if (f.value.trim() || f.getAttribute("aria-invalid") === "true") check(f); });
+      f.addEventListener("input", () => { if (f.getAttribute("aria-invalid") === "true") check(f); });
+    });
+    const send = (e) => {
+      e.preventDefault();
+      const ok = fields.map(check).every(Boolean);
+      if (!ok) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      const name = one("#a-name").value.trim().split(/\s+/)[0];
+      one("#done-title").textContent = `Thank you, ${name}.`;
+      one("#done-text").textContent = `Your application for ${one("#a-role").value.toLowerCase()} is with the hiring team. We reply within three weeks.`;
+      form.hidden = true;
+      const done = one("#apply-done"); done.hidden = false; done.focus();
+    };
+    one("button[type=submit]", form).addEventListener("click", send);
+    form.addEventListener("submit", send);
+  });
+  one("#apply-again").addEventListener("click", () => {
+    const form = one("#apply-form");
+    form.reset(); all("[aria-invalid]", form).forEach((f) => f.removeAttribute("aria-invalid")); all(".error", form).forEach((s) => { s.textContent = ""; });
+    one("#apply-done").hidden = true; form.hidden = false; one("#a-name").focus();
+  });
+
+  /* ---------- Router: #/, #/work/<material>/<stage>, #/search/<term>, #/project/<slug>, #/journal/<year or slug>, #/studios/<discipline> ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const TITLES = { home: "Quornel: architecture and landscape from the Skerrow Coast", journal: "Journal · Quornel", method: "Method · Quornel", ledger: "Ledger · Quornel", studios: "Studios · Quornel", jobs: "Jobs · Quornel", legal: "Legal · Quornel", 404: "Not found · Quornel" };
+  const PROJECT_VIEWS = new Set(["home", "project"]);
+  let current = null;
+  function parse(hash) {
+    const parts = (hash || "").replace(/^#\/?/, "").split("/").map((s) => decodeURIComponent(s));
+    const [a = "", b = "", c = ""] = parts;
+    if (!a) return { view: "home" };
+    if (a === "work") return MATERIALS[b] && (!c || STAGES[c]) ? { view: "home", material: b, stage: c } : { view: "404" };
+    if (a === "search") return { view: "home", q: b };
+    if (a === "project") return { view: "project", slug: b };
+    if (a === "journal") return !b || YEARS[b] ? { view: "journal", year: b || "all" } : { view: "post", slug: b };
+    if (a === "studios") return { view: "studios", field: FIELDS[b] ? b : "all" };
+    return { view: a };
+  }
+  function show(route, { scroll = true } = {}) {
+    let name = views.has(route.view) ? route.view : "404";
+    if (name === "project" && !renderProject(route.slug)) name = "404";
+    if (name === "post" && !renderPost(route.slug)) name = "404";
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    document.body.dataset.section = PROJECT_VIEWS.has(name) ? "projects" : "pages";
+    if (name === "home") applyStream(route);
+    if (name === "journal") applyJournal(route.year);
+    if (name === "studios") applyStudios(route.field);
+    if (name === "project") document.title = `${one("#proj-side h1").textContent} · Quornel`;
+    else if (name === "post") document.title = `${one("#post-title").textContent} · Quornel`;
+    else document.title = TITLES[name] || TITLES.home;
+    if (name === "home" && route.material) document.title = `${MATERIALS[route.material]}${route.stage ? `, ${STAGES[route.stage].toLowerCase()}` : ""} · Quornel`;
+    if (name === "home" && route.q) document.title = `Search: ${route.q} · Quornel`;
+    if (name === "journal" && YEARS[route.year]) document.title = `Journal ${YEARS[route.year]} · Quornel`;
+    const section = { project: "#/", post: "#/journal" }[name] || (name === "home" ? "#/" : `#/${name}`);
+    all(".side-nav a").forEach((a) => { if (a.getAttribute("href") === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    setMenu(false);
+    if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function go(hash) {
+    show(parse(hash));
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href^='#']");
+    if (!link || e.defaultPrevented) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) {
+      e.preventDefault();
+      if (filters.open) filters.close();
+      go(href);
+    } else if (href.length > 1) {
+      const target = (current && current.querySelector(href)) || document.querySelector(href);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
+  });
+  window.addEventListener("popstate", () => show(parse(location.hash)));
+
+  /* ---------- Start ---------- */
+  show(parse(location.hash), { scroll: false });
+  started = true;
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows in order */
+    root.classList.remove("js");
+    throw error;
+  }
+})();
+
+</script>
+</body>
+</html>

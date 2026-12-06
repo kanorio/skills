@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Odd Current</title>
+<meta name="description" content="Odd Current is an independent creative company with six offices, making advertising, brands and films people repeat to their friends.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ededed'/%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Zm2.6 4.3a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Z'/%3E%3C/svg%3E">
+<meta property="og:title" content="Odd Current">
+<meta property="og:description" content="An independent creative company in Lisbon, Toronto, Cape Town, Seoul, Taipei and Melbourne.">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-wdth-wght.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Tokens. Dark is the default; "ink" pages and "paper" pages swap per view ---------- */
+:root {
+  --font-display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --black: oklch(0% 0 0);
+  --white: oklch(100% 0 0);
+  --tile-bg: oklch(94.6% 0 0 / 0.95);
+  --tile-hover: oklch(88% 0 0);
+  --tile-active: oklch(83% 0 0);
+  --tile-fg: oklch(15.5% 0 0);
+  --tile: clamp(90px, 6.2vw, 100px);
+  --pad: clamp(16px, 2.22vw, 44px);
+  --gap: clamp(10px, 1.11vw, 20px);
+  --sp-s: clamp(16px, 1.7vw, 28px);
+  --sp-m: clamp(32px, 4vw, 64px);
+  --sp-l: clamp(64px, 8.4vw, 150px);
+  --sp-xl: clamp(96px, 15vw, 260px);
+  --fs-micro: clamp(10px, 0.72vw, 12px);
+  --fs-nav: clamp(13px, 1.03vw, 16px);
+  --fs-small: clamp(14px, 0.4rem + 0.8vw, 19px);
+  --fs-body: clamp(16px, 0.55rem + 0.85vw, 22px);
+  --fs-lead: clamp(19px, 1.97vw, 32px);
+  --fs-title: clamp(26px, 3.75vw, 70px);
+  --fs-clock: clamp(26px, 4.6vw, 88px);
+  --fs-cond: clamp(34px, 5.2vw, 100px);
+  --fs-display: clamp(38px, 7.24vw, 136px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --fast: 160ms;
+  --base: 320ms;
+  --slow: 900ms;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink-bg: oklch(15.5% 0 0); --ink-fg: var(--white); --ink-mute: oklch(66% 0 0); --ink-line: oklch(31% 0 0); --ink-surface: oklch(21.5% 0 0);
+  --paper-bg: var(--white); --paper-fg: oklch(15.5% 0 0); --paper-mute: oklch(50% 0 0); --paper-line: oklch(87% 0 0); --paper-surface: oklch(95% 0 0);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --ink-bg: oklch(99.2% 0 0); --ink-fg: oklch(15.5% 0 0); --ink-mute: oklch(48% 0 0); --ink-line: oklch(86% 0 0); --ink-surface: oklch(94.5% 0 0);
+  --paper-bg: oklch(94.6% 0.003 95); --paper-fg: oklch(15.5% 0 0); --paper-mute: oklch(46% 0 0); --paper-line: oklch(82% 0 0); --paper-surface: oklch(99.2% 0 0);
+}
+[data-tone="ink"], body { --bg: var(--ink-bg); --fg: var(--ink-fg); --mute: var(--ink-mute); --line: var(--ink-line); --surface: var(--ink-surface); }
+[data-tone="paper"], body[data-tone="paper"] { --bg: var(--paper-bg); --fg: var(--paper-fg); --mute: var(--paper-mute); --line: var(--paper-line); --surface: var(--paper-surface); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+main [id], main [tabindex] { scroll-margin-top: calc(var(--tile) + 16px); }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.2; letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.tile:focus-visible, .navgrid a:focus-visible { outline: 2px solid var(--tile-fg); outline-offset: -4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Headings and main take focus from script after a view change; they are not controls, so no ring. Links and buttons keep theirs. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--tile-bg); color: var(--tile-fg); padding: 12px 16px; }
+.skip:focus { top: 8px; }
+.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+[data-tone] { background: var(--bg); color: var(--fg); }
+.mute { color: var(--mute); }
+
+/* ---------- Type ---------- */
+.display, .wide { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.005em; line-height: 0.86; }
+.display { font-size: var(--fs-display); }
+.title { font-size: var(--fs-title); }
+.cond { font-family: var(--font-display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 0.95; font-size: var(--fs-cond); }
+.center { text-align: center; }
+.lead { font-size: var(--fs-lead); line-height: 1.12; }
+.small { font-size: var(--fs-small); line-height: 1.3; }
+.micro { font-size: var(--fs-micro); letter-spacing: 0.06em; line-height: 1.2; }
+.fit { display: block; white-space: nowrap; }
+.dot-link { display: inline-flex; align-items: center; gap: 0.55em; font-size: var(--fs-small); min-height: 44px; }
+.dot-link::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex: none; }
+.dot-link:hover, .dot-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.plus-link::before { content: "+"; width: auto; height: auto; background: none; border-radius: 0; }
+
+/* ---------- Tile header: the logo tile, the six-link grid and the menu tile ---------- */
+.site-head { position: sticky; top: 0; z-index: 60; height: 0; }
+.tiles { position: absolute; top: 2px; left: 2px; display: flex; gap: 2px; align-items: flex-start; }
+.tile { width: var(--tile); height: var(--tile); background: var(--tile-bg); color: var(--tile-fg); display: grid; place-items: center; flex: none; transition: background var(--fast) linear; }
+.tile:hover { background: var(--tile-hover); }
+.tile-mark svg { width: 50%; height: auto; }
+.tile-menu .icon, .tile-theme .icon { width: 22px; height: 22px; }
+.tile-theme { position: absolute; top: 2px; right: 2px; width: calc(var(--tile) / 2); height: calc(var(--tile) / 2); }
+.tile-word { width: auto; padding: 0 clamp(16px, 2vw, 30px); font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: clamp(18px, 1.75vw, 30px); line-height: 0.86; text-transform: uppercase; text-align: left; place-items: center start; }
+.navgrid { display: grid; grid-template-columns: repeat(3, var(--tile)); grid-auto-rows: calc((var(--tile) - 2px) / 2); gap: 2px; }
+.navgrid a { background: var(--tile-bg); color: var(--tile-fg); font-size: var(--fs-nav); font-weight: 500; letter-spacing: -0.01em; padding: 0.45em 0.6em; transition: background var(--fast) linear; }
+.navgrid a:hover { background: var(--tile-hover); }
+.navgrid a[aria-current="page"] { background: var(--tile-active); }
+.tile-menu .i-close { display: none; }
+.js .site-head:not(.is-full):not(.is-open) .navgrid { display: none; }
+.site-head.is-open .tile-menu .i-menu { display: none; }
+.site-head.is-open .tile-menu .i-close { display: block; }
+.js .site-head.is-open .navgrid { animation: unfold var(--base) var(--ease) both; }
+.site-head.is-full .tile-menu, html:not(.js) .tile-menu { display: none; }
+.site-head:not(.is-full) .tile-word, html:not(.js) .tile-word { display: none; }
+.js .site-head.is-full .navgrid, .js .site-head.is-full .tile-word { animation: unfold var(--base) var(--ease) both; }
+.js body[data-page="home"] .site-head { margin-top: calc(var(--hero-h) / 2 - var(--tile) / 2); }
+.js body[data-page="home"] main { margin-top: calc(var(--tile) / 2 - var(--hero-h) / 2); }
+.veil { position: fixed; inset: 0; z-index: 55; background: oklch(94.6% 0 0 / 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: fade var(--base) var(--ease) both; }
+@keyframes unfold { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Views ---------- */
+:root { --hero-h: 100svh; }
+.js [data-view]:not(.is-active) { display: none; }
+.js [data-view].is-active > * { animation: fade var(--base) var(--ease) both; }
+.view { padding: calc(var(--tile) + clamp(36px, 6vw, 110px)) var(--pad) var(--sp-l); min-height: 70vh; }
+.view-home { padding: 0 0 var(--sp-l); }
+.page-title { margin-bottom: var(--sp-l); }
+.wrap { padding-inline: var(--pad); }
+.sec { margin-top: var(--sp-l); }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); margin-bottom: var(--sp-s); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: var(--sp-m) 0; }
+
+/* ---------- Home: reel, statement, work, clocks ---------- */
+.reel { position: relative; height: var(--hero-h); overflow: hidden; background: var(--black); }
+.reel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--slow) var(--ease); }
+.reel-slide.is-on { opacity: 1; }
+.reel-slide img { width: 100%; height: 100%; object-fit: cover; animation: push 16s ease-in-out infinite alternate; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.07); } }
+.reel-cap { position: absolute; left: var(--pad); bottom: var(--sp-s); color: var(--white); font-size: var(--fs-small); line-height: 1.25; text-shadow: 0 1px 12px oklch(0% 0 0 / 0.35); }
+.reel-cap span { display: block; opacity: 0.8; }
+.dots { position: absolute; right: max(0px, calc(var(--pad) - 19px)); bottom: calc(var(--sp-s) - 16px); display: flex; }
+.dots button { width: 44px; height: 44px; display: grid; place-items: center; }
+.dots button::before { content: ""; width: 6px; height: 6px; background: var(--white); opacity: 0.45; }
+.dots button[aria-current="true"]::before { opacity: 1; }
+.statement { padding: var(--sp-xl) var(--pad); max-width: 22ch; margin: 0 auto; box-sizing: content-box; }
+.view-home .statement { font-size: clamp(34px, 10.2vw, 200px); line-height: 0.8; max-width: none; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-m) var(--gap); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-m) var(--gap); }
+.card { display: block; }
+.card-media { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.card:hover .card-media img, .card:focus-visible .card-media img { transform: scale(1.035); }
+.card h3 { font-size: var(--fs-body); font-weight: 400; margin-top: 0.6em; }
+.card p { color: var(--mute); }
+.tall .card-media { aspect-ratio: 4 / 5; }
+.card-media.doodle { display: grid; place-items: center; background: var(--surface); color: var(--fg); }
+.card-media.doodle svg { width: 94%; height: auto; transition: transform var(--slow) var(--ease); }
+.card:hover .card-media.doodle svg { transform: scale(1.035) rotate(-2deg); }
+.clocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-m) var(--gap); }
+.clock h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 900; font-size: var(--fs-clock); line-height: 0.86; text-transform: uppercase; margin-bottom: 0.3em; }
+.clock h3 span { display: block; }
+.clock p { font-size: var(--fs-small); line-height: 1.25; overflow-wrap: anywhere; }
+.clock .dot-link { margin-top: 0.3em; }
+
+/* ---------- Work: giant title, filters, grid ---------- */
+.giant { font-size: 23vw; margin-bottom: var(--sp-s); }
+.filters { display: flex; gap: clamp(16px, 2vw, 32px); position: relative; z-index: 5; margin-bottom: var(--sp-s); }
+.filter-btn { display: inline-flex; align-items: center; gap: 0.35em; font-size: var(--fs-small); min-height: 44px; }
+.filter-btn .icon { width: 0.8em; height: 0.8em; transition: transform var(--fast) var(--ease); }
+.filter-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.filter-btn b { font-weight: 500; }
+.panel { position: absolute; top: 100%; z-index: 20; min-width: 220px; background: var(--tile-bg); color: var(--tile-fg); padding: 6px 0; animation: rise var(--base) var(--ease) both; }
+.panel button { display: block; width: 100%; text-align: left; font-size: var(--fs-small); padding: 0 18px; min-height: 40px; }
+.panel button:hover, .panel button[aria-pressed="true"] { background: var(--tile-hover); }
+.panel button[aria-pressed="true"]::after { content: " \2022"; }
+.clear { font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.empty { padding: var(--sp-l) 0; text-align: center; }
+.more-row { display: flex; justify-content: center; margin-top: var(--sp-m); }
+
+/* ---------- Case study ---------- */
+.view-case { padding: 0 0 var(--sp-l); }
+.case-hero { aspect-ratio: 16 / 9; max-height: 92svh; width: 100%; overflow: hidden; }
+.case-hero img { width: 100%; height: 100%; object-fit: cover; }
+.case-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-m) var(--gap); padding: var(--sp-l) var(--pad) 0; }
+.case-intro .client { font-size: var(--fs-body); margin-bottom: 0.5em; }
+.case-intro .title { margin-bottom: var(--sp-m); grid-column: 1 / -1; }
+.case-text { max-width: 34em; }
+.case-text h2 { font-size: var(--fs-small); font-weight: 500; margin: 1.6em 0 0.4em; }
+.case-text h2:first-child { margin-top: 0; }
+.case-text p { font-size: var(--fs-small); line-height: 1.3; }
+.meta { align-self: start; }
+.meta div { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75em 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
+.meta div:first-child { padding-top: 0; }
+.meta dd { text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); text-align: center; padding: var(--sp-l) var(--pad); }
+.stats strong { display: block; font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: var(--fs-title); line-height: 0.9; text-transform: uppercase; }
+.stats span { display: block; margin-top: 0.8em; }
+.media-full { margin: 0 var(--pad); aspect-ratio: 3 / 2; display: grid; place-items: center; background: var(--surface); overflow: hidden; }
+.media-full img { width: 58%; height: auto; box-shadow: 0 30px 60px -30px oklch(0% 0 0 / 0.55); }
+.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: var(--gap) var(--pad) 0; }
+.media-pair div { aspect-ratio: 1; overflow: hidden; }
+.media-pair img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.7); }
+.media-pair div:first-child img { transform-origin: 20% 70%; }
+.media-pair div:last-child img { transform-origin: 80% 40%; }
+.next { position: relative; display: block; margin: var(--sp-l) var(--pad) 0; aspect-ratio: 21 / 8; overflow: hidden; color: var(--white); }
+.next img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.next:hover img { transform: scale(1.03); }
+.next-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 0.4em; background: oklch(0% 0 0 / 0.28); }
+.next-label .small { font-family: var(--font-body); }
+
+/* ---------- About ---------- */
+.about-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); align-content: space-between; min-height: clamp(560px, 74vw, 1150px); padding-bottom: var(--sp-m); }
+.about-hero h1 span:nth-child(1) { grid-row: 1; } .about-hero h1 span:nth-child(2) { grid-row: 2; } .about-hero h1 span:nth-child(3) { grid-row: 3; } .about-hero h1 span:nth-child(4) { grid-row: 4; } .about-hero h1 span:nth-child(5) { grid-row: 5; }
+.about-hero h1 { display: contents; }
+.about-hero h1 span { position: relative; z-index: 1; }
+.about-hero .l { grid-column: 1; }
+.about-hero .r { grid-column: 2; text-align: right; }
+.about-hero .c { grid-column: 1 / -1; text-align: center; }
+.about-art { position: absolute; left: 50%; top: 50%; width: min(64vw, 900px); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
+.manifesto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--sp-l); }
+.manifesto > div { grid-column: 2; }
+.manifesto .cond { font-size: clamp(30px, 3.4vw, 64px); margin-bottom: var(--sp-s); }
+.manifesto p + p { margin-top: 1em; }
+.hits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-m) var(--gap); align-items: start; }
+.hits figure { grid-column: var(--c); }
+.hits img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hits figcaption { margin-top: 0.5em; color: var(--mute); }
+
+/* ---------- Offices list and an office ---------- */
+.city-list { display: grid; justify-items: center; gap: 0.08em; }
+.city-list a { font-family: var(--font-display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(60px, 10.4vw, 210px); line-height: 0.9; transition: opacity var(--fast) linear; }
+.city-list:hover a { opacity: 0.45; }
+.city-list a:hover, .city-list a:focus-visible { opacity: 1; }
+.city-list .gap { height: 0.5em; }
+.view-office { padding: 0 0 var(--sp-l); }
+.office-strip { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; filter: grayscale(1); }
+.office-head { padding: var(--sp-l) var(--pad) var(--sp-l); }
+.office-head .lead { margin-top: 0.6em; }
+.svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.svc img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.svc h3 { font-size: var(--fs-small); font-weight: 400; margin-top: 0.7em; }
+.svc p { font-size: var(--fs-small); color: var(--mute); }
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.room { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 1; border: 1px solid var(--line); overflow: hidden; color: var(--white); }
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.room:hover img { transform: scale(1.05); }
+.room span { position: relative; font-size: clamp(22px, 2.6vw, 48px); text-align: center; text-shadow: 0 2px 18px oklch(0% 0 0 / 0.5); }
+.program { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+.program p { max-width: 30em; margin-top: var(--sp-s); }
+.program svg { width: clamp(150px, 14vw, 220px); height: auto; justify-self: center; }
+.people-wrap { position: relative; }
+.people { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
+.people::-webkit-scrollbar { display: none; }
+.person { scroll-snap-align: start; display: grid; grid-template-columns: 42% 1fr; background: var(--surface); min-height: 0; }
+.person img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
+.person div { position: relative; padding: clamp(14px, 1.4vw, 24px); display: flex; flex-direction: column; justify-content: center; gap: 0.6em; }
+.person h3 { font-size: clamp(24px, 2.2vw, 40px); }
+.person .bio { font-size: var(--fs-small); color: var(--mute); }
+.person button { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; display: grid; place-items: center; }
+.person button .icon { transition: transform var(--fast) var(--ease); }
+.person button[aria-expanded="true"] .icon { transform: rotate(45deg); }
+.arrows { display: flex; justify-content: flex-end; gap: 4px; margin-top: 8px; }
+.arrows button { width: 44px; height: 44px; display: grid; place-items: center; }
+.logos { overflow: hidden; padding: var(--sp-m) 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.logos-track { display: flex; gap: clamp(40px, 6vw, 110px); width: max-content; animation: drift 38s linear infinite; }
+.logos svg { width: clamp(110px, 11vw, 180px); height: auto; color: var(--fg); }
+@keyframes drift { to { transform: translateX(calc(-50% - clamp(20px, 3vw, 55px))); } }
+.acc { border-top: 1px solid var(--line); max-width: 900px; margin-inline: auto; }
+.acc details { border-bottom: 1px solid var(--line); }
+.acc summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; cursor: pointer; list-style: none; font-family: var(--font-display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(20px, 1.8vw, 32px); }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .icon { transition: transform var(--fast) var(--ease); }
+.acc details[open] summary .icon { transform: rotate(45deg); }
+.acc details p { font-size: var(--fs-small); line-height: 1.3; padding: 0 0 1.2em; max-width: 40em; }
+.foot-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); font-size: var(--fs-small); line-height: 1.3; }
+.foot-info h3 { font-size: inherit; font-weight: 500; margin-bottom: 0.4em; }
+
+/* ---------- Careers ---------- */
+.lines { font-size: var(--fs-lead); font-weight: 500; line-height: 1.2; margin: var(--sp-m) auto 0; max-width: 30em; text-wrap: balance; }
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-l) var(--gap); margin-top: var(--sp-l); }
+.perks svg { width: clamp(180px, 19vw, 300px); height: clamp(180px, 19vw, 300px); margin: 0 0 var(--sp-s) -22px; color: var(--fg); }
+.perks h3 { font-size: var(--fs-body); font-weight: 500; }
+.perks p { font-size: var(--fs-body); color: var(--mute); line-height: 1.25; margin-top: 0.25em; max-width: 24em; }
+.openings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-m) var(--gap); }
+.openings h3 { font-size: var(--fs-lead); font-weight: 400; line-height: 1.05; }
+.openings p { margin-top: 0.5em; color: var(--mute); }
+
+/* ---------- News and article ---------- */
+.post-col { max-width: 640px; margin: 0 auto; font-size: var(--fs-small); line-height: 1.35; }
+.post-col p + p, .post-col p + ul, .post-col ul + p { margin-top: 1em; }
+.post-col ul { list-style: disc; padding-left: 1.2em; }
+.post-col li + li { margin-top: 0.4em; }
+.post-col h2 { font-size: inherit; font-weight: 600; margin-top: 1.6em; }
+.post-date { margin: var(--sp-s) 0 var(--sp-l); }
+
+/* ---------- Forms ---------- */
+.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--sp-m) var(--gap); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+.field { position: relative; display: grid; gap: 6px; padding-bottom: 26px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: var(--fs-small); color: var(--mute); }
+.field input, .field select, .field textarea { width: 100%; min-height: 52px; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; font-size: var(--fs-body); }
+.field textarea { min-height: 128px; resize: vertical; }
+.field select { appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 4px center / 12px 8px; }
+.field select option { background: var(--bg); color: var(--fg); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--fg); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.field [aria-invalid="true"] { border-bottom-color: oklch(66% 0.2 28); }
+.err { position: absolute; left: 0; bottom: 4px; font-size: 13px; color: oklch(70% 0.19 28); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: var(--tile-bg); color: var(--tile-fg); font-weight: 500; font-size: var(--fs-small); transition: background var(--fast) linear; }
+.btn:hover { background: var(--tile-hover); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.form .btn { justify-self: start; margin-top: 8px; }
+.success { outline: none; }
+.success .cond { margin-bottom: var(--sp-s); }
+
+/* ---------- Legal, 404 ---------- */
+.legal { max-width: 720px; margin: 0 auto; font-size: var(--fs-small); line-height: 1.4; }
+.legal h2 { font-size: var(--fs-body); font-weight: 500; margin: 1.8em 0 0.5em; }
+
+/* ---------- Footer: black, small row, then the full-width wordmark ---------- */
+.site-foot { background: var(--black); color: var(--white); padding-top: var(--sp-xl); overflow: hidden; }
+.foot-row { display: flex; align-items: flex-end; gap: clamp(14px, 1.6vw, 26px); flex-wrap: wrap; padding: 0 var(--pad) var(--sp-s); font-size: var(--fs-small); }
+.foot-row a, .foot-row p { min-height: 44px; display: inline-flex; align-items: center; }
+.foot-row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-mark { width: var(--tile); height: var(--tile) !important; background: var(--white); color: var(--black); display: grid !important; place-items: center; }
+.foot-mark svg { width: 52%; }
+.foot-row .push { margin-left: auto; }
+.foot-word { font-size: 18vw; line-height: 0.8; margin: var(--sp-m) 0 -0.42em; padding: 0 1px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .openings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people { grid-auto-columns: calc((100% - var(--gap)) / 2); }
+}
+@media (max-width: 520px) {
+  .site-head.is-full .tile-theme, .site-head.is-open .tile-theme { top: calc(var(--tile) + 4px); }
+  .site-head.is-open .tile-menu { position: absolute; left: 0; top: calc(var(--tile) + 2px); }
+}
+.svc-arrows { display: none; }
+@media (max-width: 760px) {
+  :root { --hero-h: 74svh; }
+  .svc { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .svc::-webkit-scrollbar { display: none; }
+  .svc > div { scroll-snap-align: start; }
+  .svc-arrows { display: flex; }
+  .perks svg { width: 156px; height: 156px; margin-left: -14px; }
+  .tile-word { display: none !important; }
+  .grid2, .grid3, .rooms, .stats, .case-intro, .program, .brief, .foot-info { grid-template-columns: minmax(0, 1fr); }
+  .clocks, .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .manifesto { grid-template-columns: minmax(0, 1fr); }
+  .manifesto > div { grid-column: 1; }
+  .hits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hits figure { grid-column: auto; }
+  .about-hero { grid-template-columns: minmax(0, 1fr); }
+  .about-hero .l, .about-hero .r, .about-hero .c { grid-column: 1; }
+  .about-art { width: 92vw; }
+  .people { grid-auto-columns: 86%; }
+  .person { grid-template-columns: 40% 1fr; }
+  .media-pair { grid-template-columns: 1fr 1fr; }
+  .stats { gap: var(--sp-m); }
+  .statement { max-width: none; }
+  .meta { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .logos-track { flex-wrap: wrap; width: auto; justify-content: center; }
+  .logos-track [aria-hidden="true"] { display: none; }
+}
+</style>
+</head>
+<body data-page="home" data-tone="ink">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="chalk" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+<symbol id="mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M16 1a15 15 0 1 1 0 30 15 15 0 0 1 0-30Zm3.2 5.4a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H5m6-6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6l6 6-6 6"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
+  <!-- Hand-drawn line doodles: one stroke weight, round caps, slightly loose -->
+  <symbol id="d-plane" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"><g stroke-width="4.4"><path d="M28 104 171 47 112 160 96 121Z"/><path d="M96 121 171 47M28 104l68 17-6 33 22-33"/><path d="M18 156c18-10 30-2 34 10 5 14 22 12 30 2" stroke-dasharray="2 9"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><path d="M28 104 171 47 112 160 96 121Z"/><path d="M96 121 171 47M28 104l68 17-6 33 22-33"/><path d="M18 156c18-10 30-2 34 10 5 14 22 12 30 2" stroke-dasharray="2 9"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><path d="M28 104 171 47 112 160 96 121Z"/><path d="M96 121 171 47M28 104l68 17-6 33 22-33"/><path d="M18 156c18-10 30-2 34 10 5 14 22 12 30 2" stroke-dasharray="2 9"/></g></g></symbol>
+  <symbol id="d-ladder" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" filter="url(#chalk)"><g stroke-width="4.4"><path d="M66 186 91 16M134 186 151 17"/><path d="M85 52h61M80 86h61M75 121h59M70 155h59"/><path d="M118 8c6 2 9 7 8 12M160 34c4-3 10-3 13 1"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><path d="M66 186 91 16M134 186 151 17"/><path d="M85 52h61M80 86h61M75 121h59M70 155h59"/><path d="M118 8c6 2 9 7 8 12M160 34c4-3 10-3 13 1"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><path d="M66 186 91 16M134 186 151 17"/><path d="M85 52h61M80 86h61M75 121h59M70 155h59"/><path d="M118 8c6 2 9 7 8 12M160 34c4-3 10-3 13 1"/></g></g></symbol>
+  <symbol id="d-sprout" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"><g stroke-width="4.4"><path d="M64 140h72l-9 50H73Z"/><path d="M58 140h84"/><path d="M100 140c-1-30 1-52 0-78"/><path d="M100 98c-14-16-34-18-45-6 12 13 30 15 45 6ZM100 78c12-20 34-26 48-14-10 16-31 22-48 14Z"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><path d="M64 140h72l-9 50H73Z"/><path d="M58 140h84"/><path d="M100 140c-1-30 1-52 0-78"/><path d="M100 98c-14-16-34-18-45-6 12 13 30 15 45 6ZM100 78c12-20 34-26 48-14-10 16-31 22-48 14Z"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><path d="M64 140h72l-9 50H73Z"/><path d="M58 140h84"/><path d="M100 140c-1-30 1-52 0-78"/><path d="M100 98c-14-16-34-18-45-6 12 13 30 15 45 6ZM100 78c12-20 34-26 48-14-10 16-31 22-48 14Z"/></g></g></symbol>
+  <symbol id="d-cup" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"><g stroke-width="4.4"><path d="M48 92h104l-10 62c-3 16-20 24-42 24s-39-8-42-24Z"/><path d="M152 106c22-4 32 10 24 24-6 10-18 12-30 10"/><path d="M80 72c-12-14 8-22-2-38M108 72c-12-14 8-22-2-38"/><path d="M34 182c40 12 92 12 132 0"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><path d="M48 92h104l-10 62c-3 16-20 24-42 24s-39-8-42-24Z"/><path d="M152 106c22-4 32 10 24 24-6 10-18 12-30 10"/><path d="M80 72c-12-14 8-22-2-38M108 72c-12-14 8-22-2-38"/><path d="M34 182c40 12 92 12 132 0"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><path d="M48 92h104l-10 62c-3 16-20 24-42 24s-39-8-42-24Z"/><path d="M152 106c22-4 32 10 24 24-6 10-18 12-30 10"/><path d="M80 72c-12-14 8-22-2-38M108 72c-12-14 8-22-2-38"/><path d="M34 182c40 12 92 12 132 0"/></g></g></symbol>
+  <symbol id="d-compass" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"><g stroke-width="4.4"><path d="M100 28c40 0 72 31 72 72s-32 72-72 72-72-33-72-72 30-72 72-72Z"/><path d="M100 46l16 54-16 54-16-54Z"/><path d="M100 18v-6M182 100h6M100 182v6M18 100h-6"/><circle cx="100" cy="100" r="4"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><path d="M100 28c40 0 72 31 72 72s-32 72-72 72-72-33-72-72 30-72 72-72Z"/><path d="M100 46l16 54-16 54-16-54Z"/><path d="M100 18v-6M182 100h6M100 182v6M18 100h-6"/><circle cx="100" cy="100" r="4"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><path d="M100 28c40 0 72 31 72 72s-32 72-72 72-72-33-72-72 30-72 72-72Z"/><path d="M100 46l16 54-16 54-16-54Z"/><path d="M100 18v-6M182 100h6M100 182v6M18 100h-6"/><circle cx="100" cy="100" r="4"/></g></g></symbol>
+  <symbol id="d-bike" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"><g stroke-width="4.4"><circle cx="52" cy="132" r="34"/><circle cx="148" cy="132" r="34"/><path d="M52 132 86 76h46l16 56M86 76l20 56H52M106 132l26-56"/><path d="M80 66h22M128 76l-4-18 14-2"/></g><g stroke-width="2.6" stroke-dasharray="16 4 7 3" transform="translate(2.4 -1.6) rotate(1.1 100 100)"><circle cx="52" cy="132" r="34"/><circle cx="148" cy="132" r="34"/><path d="M52 132 86 76h46l16 56M86 76l20 56H52M106 132l26-56"/><path d="M80 66h22M128 76l-4-18 14-2"/></g><g stroke-width="1.9" stroke-dasharray="6 5 14 3" opacity="0.8" transform="translate(-2 1.8) rotate(-0.9 100 100)"><circle cx="52" cy="132" r="34"/><circle cx="148" cy="132" r="34"/><path d="M52 132 86 76h46l16 56M86 76l20 56H52M106 132l26-56"/><path d="M80 66h22M128 76l-4-18 14-2"/></g></g></symbol>
+  <!-- Sample client marks: invented, drawn with the page fonts -->
+  <symbol id="c-ostmere" viewBox="0 0 240 80"><text x="120" y="50" text-anchor="middle" fill="currentColor" style="font:800 44px Archivo;font-stretch:62%">OSTMERE</text><path d="M40 62h160" stroke="currentColor" stroke-width="3"/><path d="M40 68h160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/></symbol>
+  <symbol id="c-furrowfold" viewBox="0 0 240 80"><circle cx="34" cy="40" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="40" r="7" fill="currentColor"/><text x="64" y="49" fill="currentColor" style="font:600 25px 'Hanken Grotesk'">furrowfold</text></symbol>
+  <symbol id="c-steepwell" viewBox="0 0 240 80"><text x="120" y="36" text-anchor="middle" fill="currentColor" style="font:900 22px Archivo;font-stretch:125%;letter-spacing:2px">STEEPWELL</text><text x="120" y="62" text-anchor="middle" fill="currentColor" style="font:500 15px 'Hanken Grotesk';letter-spacing:5px">TEA HOUSE</text></symbol>
+  <symbol id="c-ferrimont" viewBox="0 0 240 80"><path d="M24 60c0-24 14-40 34-44-4 20-16 34-34 44Z" fill="currentColor"/><text x="68" y="51" fill="currentColor" style="font:italic 700 29px 'Hanken Grotesk'">Ferrimont</text></symbol>
+  <symbol id="c-pellard" viewBox="0 0 240 80"><text x="112" y="52" text-anchor="middle" fill="currentColor" style="font:900 31px Archivo;font-stretch:125%">PELLARD</text><circle cx="218" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="c-saltmarrow" viewBox="0 0 240 80"><text x="120" y="44" text-anchor="middle" fill="currentColor" style="font:500 22px 'Hanken Grotesk';letter-spacing:4px">SALTMARROW</text><path d="M30 58c12-8 24 8 36 0s24 8 36 0 24 8 36 0 24 8 36 0 24 8 36 0" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="tiles">
+    <a class="tile tile-mark" href="#/" aria-label="Odd Current, home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg></a>
+    <nav class="navgrid" id="site-nav" aria-label="Main">
+      <a href="#/work">Work</a>
+      <a href="#/about">About</a>
+      <a href="#/offices">Offices</a>
+      <a href="#/news">News</a>
+      <a href="#/careers">Careers</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <button class="tile tile-menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <a class="tile tile-word" href="#/" aria-hidden="true" tabindex="-1">Odd<br>Current</a>
+  </div>
+  <button id="theme-toggle" class="tile tile-theme" type="button" aria-label="Switch to light colours"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
+</header>
+<div class="veil" hidden></div>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<section class="view-home is-active" data-view="home" data-tone="ink" aria-label="Home">
+  <div class="reel" aria-roledescription="carousel" aria-label="Recent campaigns">
+    <a class="reel-slide is-on" href="#/work/the-slow-train"><img src="images/case-ostmere.webp" data-img="ostmere" alt="An empty station platform at night, wet concrete under a row of lamps and a red signal in the distance" width="1600" height="1200"><span class="reel-cap">Ostmere Rail<span>The Slow Train</span></span></a>
+    <a class="reel-slide" href="#/work/steep-talk" tabindex="-1"><img src="images/case-steepwell.webp" data-img="steepwell" alt="A black cast-iron teapot and two small cups on a walnut table in a low side light" width="1600" height="1200"><span class="reel-cap">Steepwell Tea House<span>Steep Talk</span></span></a>
+    <a class="reel-slide" href="#/work/pocket-weather" tabindex="-1"><img src="images/case-ferrimont.webp" data-img="ferrimont" alt="City lights blurred through a rain-covered window at dusk, a red umbrella crossing the street" width="1600" height="1200"><span class="reel-cap">Ferrimont Bank<span>Pocket Weather</span></span></a>
+    <div class="dots" role="group" aria-label="Choose a campaign" hidden></div>
+  </div>
+  <h1 class="display center statement">Brands people bring up at dinner</h1>
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Work</h2><a class="dot-link" href="#/work">All work</a></div>
+    <div class="grid2">
+      <a class="card" href="#/work/squeeze-the-day"><span class="card-media"><img src="images/case-rindwell.webp" data-img="rindwell" alt="Two lemon halves and a whole lemon on cobalt tiles in hard sunlight" width="1600" height="1200"></span><h3>Rindwell Citrus</h3><p>Squeeze the Day</p></a>
+      <a class="card" href="#/work/pour-decisions"><span class="card-media"><img src="images/case-furrowfold.webp" data-img="furrowfold" alt="An oat drink carton with an oat-coloured band on a pale sweep in low sun, a sage cup and scattered oats beside it" width="1600" height="1200"></span><h3>Furrowfold Oat Co.</h3><p>Pour Decisions</p></a>
+      <a class="card" href="#/work/odd-socks-club"><span class="card-media"><img src="images/case-lathermoor.webp" data-img="lathermoor" alt="A row of washing machines in a laundrette at night under pink and teal neon, a yellow sock on top" width="1600" height="1200"></span><h3>Lathermoor Laundry</h3><p>Odd Socks Club</p></a>
+      <a class="card" href="#/work/see-it-coming"><span class="card-media"><img src="images/case-glimmerton.webp" data-img="glimmerton" alt="Round tortoiseshell glasses on pale travertine, their shadow stretched across the stone" width="1600" height="1200"></span><h3>Glimmerton Optics</h3><p>See It Coming</p></a>
+    </div>
+  </div>
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="display">Offices</h2></div>
+    <div class="clocks" data-clocks></div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="view" data-view="work" data-tone="paper" aria-labelledby="work-title">
+  <h1 class="display giant" id="work-title"><span class="fit" data-fit>Work</span></h1>
+  <div class="filters" role="group" aria-label="Filter the work">
+    <button class="filter-btn" type="button" data-facet="service" aria-expanded="false" aria-controls="facet-panel">Service <b data-facet-value="service"></b><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button class="filter-btn" type="button" data-facet="industry" aria-expanded="false" aria-controls="facet-panel">Industry <b data-facet-value="industry"></b><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button class="clear" type="button" data-clear hidden>Clear</button>
+    <div class="panel" id="facet-panel" role="group" hidden></div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-count></p>
+  <div class="grid2" data-work-grid>
+    <a class="card" href="#/work/the-slow-train" data-service="advertising film" data-industry="travel"><span class="card-media"><img data-img="ostmere" alt="An empty station platform at night, wet concrete under a row of lamps and a red signal in the distance" width="1600" height="1200"></span><h3>Ostmere Rail</h3><p>The Slow Train</p></a>
+    <a class="card" href="#/work/pour-decisions" data-service="branding design social" data-industry="food"><span class="card-media"><img data-img="furrowfold" alt="An oat drink carton with an oat-coloured band on a pale sweep in low sun, a sage cup and scattered oats beside it" width="1600" height="1200"></span><h3>Furrowfold Oat Co.</h3><p>Pour Decisions</p></a>
+    <a class="card" href="#/work/steep-talk" data-service="advertising audio" data-industry="food"><span class="card-media"><img data-img="steepwell" alt="A black cast-iron teapot and two small cups on a walnut table in a low side light" width="1600" height="1200"></span><h3>Steepwell Tea House</h3><p>Steep Talk</p></a>
+    <a class="card" href="#/work/pocket-weather" data-service="digital design" data-industry="finance"><span class="card-media"><img data-img="ferrimont" alt="City lights blurred through a rain-covered window at dusk, a red umbrella crossing the street" width="1600" height="1200"></span><h3>Ferrimont Bank</h3><p>Pocket Weather</p></a>
+    <a class="card" href="#/work/odd-socks-club" data-service="experiential social" data-industry="retail"><span class="card-media"><img data-img="lathermoor" alt="A row of washing machines in a laundrette at night under pink and teal neon, a yellow sock on top" width="1600" height="1200"></span><h3>Lathermoor Laundry</h3><p>Odd Socks Club</p></a>
+    <a class="card" href="#/work/see-it-coming" data-service="film advertising" data-industry="health"><span class="card-media"><img data-img="glimmerton" alt="Round tortoiseshell glasses on pale travertine, their shadow stretched across the stone" width="1600" height="1200"></span><h3>Glimmerton Optics</h3><p>See It Coming</p></a>
+    <a class="card" href="#/work/squeeze-the-day" data-service="branding design" data-industry="food"><span class="card-media"><img data-img="rindwell" alt="Two lemon halves and a whole lemon on cobalt tiles in hard sunlight" width="1600" height="1200"></span><h3>Rindwell Citrus</h3><p>Squeeze the Day</p></a>
+    <a class="card" href="#/work/ring-twice" data-service="audio experiential" data-industry="sport"><span class="card-media"><img src="images/case-pellard.webp" data-img="pellard" alt="A chrome bicycle bell on a black handlebar against a mint wall dappled with leaf shadow" width="1600" height="1200"></span><h3>Pellard Cycles</h3><p>Ring Twice</p></a>
+    <a class="card" href="#/work/night-at-the-archive" data-service="experiential digital" data-industry="culture"><span class="card-media"><img src="images/case-saltmarrow.webp" data-img="saltmarrow" alt="A brass armillary sphere on a white plinth in a dark teal gallery" width="1600" height="1200"></span><h3>Saltmarrow Museum</h3><p>Night at the Archive</p></a>
+    <a class="card" href="#/work/bloom-frequency" data-service="audio branding" data-industry="culture"><span class="card-media"><img src="images/case-dimble.webp" data-img="dimble" alt="A misty meadow at dawn, one tree on the ridge and wildflowers in the grass" width="1600" height="1200"></span><h3>Dimble Radio</h3><p>Bloom Frequency</p></a>
+  </div>
+  <div class="empty" data-empty hidden><p class="lead">Nothing matches both filters yet.</p><button class="dot-link" type="button" data-clear>Clear the filters</button></div>
+  <div class="more-row"><button class="dot-link plus-link" type="button" data-more hidden>View more</button></div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<article class="view-case" data-view="case" data-tone="paper" aria-labelledby="case-title">
+  <div class="case-hero"><img data-c="hero" data-img="ostmere" alt="An empty station platform at night, wet concrete under a row of lamps and a red signal in the distance" width="1600" height="1200"></div>
+  <div class="case-intro">
+    <div class="title-block" style="grid-column:1/-1">
+      <p class="client" data-c="client">Ostmere Rail</p>
+      <h1 class="wide title" id="case-title" data-c="title">The Slow Train</h1>
+    </div>
+    <div class="case-text">
+      <h2>The brief</h2><p data-c="brief">Ostmere Rail had the cheapest fares on the coast, and almost nobody under forty knew the line existed.</p>
+      <h2>The turn</h2><p data-c="turn">Stop selling speed and sell the window seat instead: a nine-hour film shot from one seat, broadcast overnight on regional television with no voiceover at all.</p>
+      <h2>The result</h2><p data-c="result">Weekend bookings rose in a single season, and the station clock in the film became a screensaver people asked for by name.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Services</dt><dd data-c="services">Advertising, Film</dd></div>
+      <div><dt>Office</dt><dd data-c="office">Lisbon</dd></div>
+      <div><dt>Industry</dt><dd data-c="industry">Travel</dd></div>
+      <div><dt>Year</dt><dd data-c="year">2026</dd></div>
+    </dl>
+  </div>
+  <div class="stats" data-c="stats">
+    <p><strong>41%</strong><span class="micro mute">More weekend bookings</span></p>
+    <p><strong>9 hrs</strong><span class="micro mute">Running time, no cuts</span></p>
+    <p><strong>1.2M</strong><span class="micro mute">Seats sold by spring</span></p>
+  </div>
+  <div class="media-full"><img data-c="poster" data-img="ostmere" alt="The campaign key visual as a printed poster" width="1600" height="1200"></div>
+  <div class="media-pair">
+    <div><img data-c="crop1" data-img="ostmere" alt="Close crop of the campaign artwork, left side" width="1600" height="1200"></div>
+    <div><img data-c="crop2" data-img="ostmere" alt="Close crop of the campaign artwork, right side" width="1600" height="1200"></div>
+  </div>
+  <a class="next" data-c="next" href="#/work/pour-decisions"><img data-c="next-img" data-img="furrowfold" alt="" width="1600" height="1200"><span class="next-label"><span class="cond">Next project</span><span class="small" data-c="next-name">Furrowfold Oat Co. · Pour Decisions</span></span></a>
+</article>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" data-view="about" data-tone="ink">
+  <div class="about-hero">
+    <img class="about-art" src="images/about-boat.svg" alt="" width="1000" height="1100">
+    <h1 class="display"><span class="l">Small</span><span class="r">currents</span><span class="l">move</span><span class="r">big</span><span class="c">boats.</span></h1>
+  </div>
+  <div class="manifesto">
+    <div>
+      <p class="cond">Started in Lisbon. Owned by the people who work here. Judged on what customers repeat.</p>
+      <p>Two founders and one borrowed desk in Lisbon, 2006.<br>The first client sold enamel paint from a single shop.<br>The first campaign was a poster nobody could stop quoting.</p>
+      <p>Twenty years and six cities later, the desk is still borrowed.<br>We still think an idea should survive being retold badly.</p>
+    </div>
+  </div>
+  <h2 class="display center statement">Good ideas travel. We pack them well.</h2>
+  <h2 class="display center" style="margin-bottom:var(--sp-l)">Twenty odd years</h2>
+  <div class="hits">
+    <figure style="--c:3"><img data-img="saltmarrow" alt="A brass armillary on a plinth" width="1600" height="1200"><figcaption class="micro">2006</figcaption></figure>
+    <figure style="--c:5"><img data-img="steepwell" alt="A cast-iron teapot in side light" width="1600" height="1200"><figcaption class="micro">2008</figcaption></figure>
+    <figure style="--c:6"><img data-img="ferrimont" alt="City lights through a wet window" width="1600" height="1200"><figcaption class="micro">2009</figcaption></figure>
+    <figure style="--c:1"><img data-img="lathermoor" alt="Washing machines under neon" width="1600" height="1200"><figcaption class="micro">2011</figcaption></figure>
+    <figure style="--c:4"><img data-img="dimble" alt="A misty meadow at dawn" width="1600" height="1200"><figcaption class="micro">2013</figcaption></figure>
+    <figure style="--c:2"><img data-img="pellard" alt="A chrome bell on a handlebar" width="1600" height="1200"><figcaption class="micro">2015</figcaption></figure>
+    <figure style="--c:5"><img data-img="glimmerton" alt="Tortoiseshell glasses on stone" width="1600" height="1200"><figcaption class="micro">2017</figcaption></figure>
+    <figure style="--c:3"><img data-img="furrowfold" alt="An oat carton in low sun" width="1600" height="1200"><figcaption class="micro">2020</figcaption></figure>
+    <figure style="--c:6"><img data-img="rindwell" alt="Lemons on cobalt tiles" width="1600" height="1200"><figcaption class="micro">2023</figcaption></figure>
+    <figure style="--c:1"><img data-img="ostmere" alt="A night platform under lamps" width="1600" height="1200"><figcaption class="micro">2026</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ OFFICES ============ -->
+<section class="view" data-view="offices" data-tone="ink">
+  <h1 class="display center page-title">Six rooms</h1>
+  <nav class="city-list" aria-label="Offices">
+    <a href="#/offices/lisbon">Lisbon</a>
+    <a href="#/offices/toronto">Toronto</a>
+    <a href="#/offices/cape-town">Cape Town</a>
+    <a href="#/offices/seoul">Seoul</a>
+    <a href="#/offices/taipei">Taipei</a>
+    <a href="#/offices/melbourne">Melbourne</a>
+    <span class="gap" aria-hidden="true"></span>
+    <a href="#/work?service=film">Make Room</a>
+    <a href="#/work?service=audio">Sound Room</a>
+    <a href="#/work?service=experiential">Play Room</a>
+  </nav>
+</section>
+
+<!-- ============ ONE OFFICE ============ -->
+<section class="view-office" data-view="office" data-tone="ink" aria-labelledby="office-title">
+  <img class="office-strip" data-o="strip" src="images/office-1.svg" data-img="office-1" alt="Street map around the Lisbon office" width="1440" height="480">
+  <div class="office-head center">
+    <h1 class="display" id="office-title" data-o="city">Lisbon</h1>
+    <p class="lead" data-o="address">Armazém 4, Doca Nova<br>1350-352 Lisboa</p>
+  </div>
+  <div class="wrap">
+    <div class="svc" data-o="svc" tabindex="0" aria-label="What this office makes">
+      <div><img data-img="ostmere" alt="Campaign artwork for Ostmere Rail" width="1600" height="1200"><h3>Advertising</h3><p>Campaigns built to be retold, from a single poster to a season of film.</p></div>
+      <div><img data-img="rindwell" alt="Campaign artwork for Rindwell Citrus" width="1600" height="1200"><h3>Brand building</h3><p>Names, identities and the rules that keep them recognisable for a decade.</p></div>
+      <div><img data-img="saltmarrow" alt="Campaign artwork for Saltmarrow Museum" width="1600" height="1200"><h3>Making</h3><p>Our own crews for film, sound, print and the odd inflatable.</p></div>
+    </div>
+    <div class="arrows svc-arrows" data-track="svc"><button type="button" data-slide="-1" aria-label="Previous service"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" data-slide="1" aria-label="Next service"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  </div>
+  <div class="wrap sec">
+    <h2 class="cond" style="margin-bottom:var(--sp-s)">Our rooms</h2>
+    <div class="rooms">
+      <a class="room" href="#/work?service=film"><img src="images/unit-make.svg" data-img="unit-make" alt="" width="600" height="300"><span class="wide">Make<br>Room</span></a>
+      <a class="room" href="#/work?service=audio"><img src="images/unit-sound.svg" data-img="unit-sound" alt="" width="600" height="300"><span class="wide">Sound<br>Room</span></a>
+      <a class="room" href="#/work?service=experiential"><img src="images/unit-play.svg" data-img="unit-play" alt="" width="600" height="300"><span class="wide">Play<br>Room</span></a>
+    </div>
+  </div>
+  <div class="wrap sec program">
+    <div>
+      <h2 class="cond">The Shallows</h2>
+      <p>A paid twelve-week residency for people with no portfolio and no contacts. Each cohort of eight works on one real brief, with a desk, a mentor and a weekly crit. The 2027 intake opens in every office.</p>
+      <a class="dot-link" href="#/news/shallows-2027">How to apply</a>
+    </div>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-ladder"/></svg>
+  </div>
+  <div class="wrap sec people-wrap">
+    <h2 class="sr-only">Leadership</h2>
+    <div class="people" data-o="people" tabindex="0" aria-label="Leadership, scroll sideways">
+      <article class="person"><img src="images/person-1.svg" data-img="person-1" alt="Portrait of Mara Quellen" width="600" height="600"><div><h3 class="cond">Mara Quellen</h3><p class="small">Role:<br><span class="mute">Managing Director</span></p><p class="bio" id="bio-1" hidden>Ran a ferry company's marketing for nine years before joining in 2014.</p><button type="button" aria-expanded="false" aria-controls="bio-1" aria-label="More about Mara Quellen"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article>
+      <article class="person"><img src="images/person-2.svg" data-img="person-2" alt="Portrait of Tobi Asante-Reyes" width="600" height="600"><div><h3 class="cond">Tobi Asante-Reyes</h3><p class="small">Role:<br><span class="mute">Chief Creative Officer</span></p><p class="bio" id="bio-2" hidden>Started as a junior copywriter here in 2009 and wrote the sequel to the first paint poster.</p><button type="button" aria-expanded="false" aria-controls="bio-2" aria-label="More about Tobi Asante-Reyes"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article>
+      <article class="person"><img src="images/person-3.svg" data-img="person-3" alt="Portrait of Ines Valcourt" width="600" height="600"><div><h3 class="cond">Ines Valcourt</h3><p class="small">Role:<br><span class="mute">Head of Strategy</span></p><p class="bio" id="bio-3" hidden>Trained as an anthropologist; still interviews every client's customers herself.</p><button type="button" aria-expanded="false" aria-controls="bio-3" aria-label="More about Ines Valcourt"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article>
+      <article class="person"><img src="images/person-4.svg" data-img="person-4" alt="Portrait of Dae-ho Lim" width="600" height="600"><div><h3 class="cond">Dae-ho Lim</h3><p class="small">Role:<br><span class="mute">Head of Production</span></p><p class="bio" id="bio-4" hidden>Has produced shoots on four continents and one very small boat.</p><button type="button" aria-expanded="false" aria-controls="bio-4" aria-label="More about Dae-ho Lim"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article>
+    </div>
+    <div class="arrows"><button type="button" data-slide="-1" aria-label="Previous person"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" data-slide="1" aria-label="Next person"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  </div>
+  <div class="logos" aria-label="Some of our clients" role="img">
+    <div class="logos-track">
+      <svg viewBox="0 0 240 80"><use href="#c-ostmere"/></svg><svg viewBox="0 0 240 80"><use href="#c-furrowfold"/></svg><svg viewBox="0 0 240 80"><use href="#c-steepwell"/></svg><svg viewBox="0 0 240 80"><use href="#c-ferrimont"/></svg><svg viewBox="0 0 240 80"><use href="#c-pellard"/></svg><svg viewBox="0 0 240 80"><use href="#c-saltmarrow"/></svg>
+      <svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-ostmere"/></svg><svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-furrowfold"/></svg><svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-steepwell"/></svg><svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-ferrimont"/></svg><svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-pellard"/></svg><svg viewBox="0 0 240 80" aria-hidden="true"><use href="#c-saltmarrow"/></svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="acc">
+      <details><summary>Impact report 2026<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Flights per head fell by a third this year; shoots now start from what is already on location. The full figures, office by office, are in the <a href="#/news/impact-report" style="text-decoration:underline">2026 report</a>.</p></details>
+      <details><summary>Accessibility<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Step-free entrance on the quay side, a lift to every floor and a quiet room on the second floor. Ask reception for anything else you need.</p></details>
+    </div>
+  </div>
+  <div class="wrap sec foot-info" data-o="info">
+    <div><h3>Address</h3><p>Armazém 4, Doca Nova<br>1350-352 Lisboa</p></div>
+    <div><h3>Say hello</h3><p>hello.lisbon@oddcurrent.example<br>+351 555 0142</p></div>
+    <div><h3>Careers</h3><p><a href="#/careers" style="text-decoration:underline">Openings in Lisbon</a></p></div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="view" data-view="news" data-tone="ink">
+  <h1 class="display center page-title">Dispatches</h1>
+  <div class="grid3 tall">
+    <a class="card" href="#/news/hello-taipei"><span class="card-media"><img src="images/office-5.svg" data-img="office-5" alt="Street map around the new Taipei office" width="1440" height="480"></span><h3>Hello, Taipei</h3><p>Our sixth office opens on Dihua Lane</p></a>
+    <a class="card" href="#/news/shallows-2027"><span class="card-media doodle"><svg viewBox="0 0 200 200" role="img" aria-label="Chalk drawing of a ladder"><use href="#d-ladder"/></svg></span><h3>The Shallows 2027</h3><p>Applications close 31 January</p></a>
+    <a class="card" href="#/news/slow-train-gold"><span class="card-media"><img data-img="ostmere" alt="A night platform under lamps" width="1600" height="1200"></span><h3>The Slow Train, twice</h3><p>Two golds for a nine-hour film</p></a>
+    <a class="card" href="#/news/four-day-august"><span class="card-media"><img data-img="steepwell" alt="A cast-iron teapot in side light" width="1600" height="1200"></span><h3>Four-day Augusts</h3><p>What changed after three summers</p></a>
+    <a class="card" href="#/news/heavier-ring"><span class="card-media"><img data-img="unit-make" alt="Orange, yellow and white strokes on black" width="600" height="300"></span><h3>A heavier ring</h3><p>Notes on a redrawn mark</p></a>
+    <a class="card" href="#/news/impact-report"><span class="card-media"><img data-img="pellard" alt="A chrome bell on a mint wall" width="1600" height="1200"></span><h3>Impact report 2026</h3><p>Fewer flights, more trains</p></a>
+  </div>
+</section>
+
+<!-- ============ ARTICLE ============ -->
+<article class="view" data-view="post" data-tone="paper" aria-labelledby="post-title">
+  <h1 class="display center" id="post-title" data-p="title">Hello, Taipei</h1>
+  <p class="center post-date" data-p="date"><time datetime="2026-11-12">2026-11-12</time></p>
+  <div class="post-col" data-p="body">
+    <p>Our sixth office opened this month in a former tea warehouse on Dihua Lane, with fourteen people and a long table on the ground floor that doubles as a screening room.</p>
+    <p>The team is led by Wen-Chi Ou, who joined from our Seoul office in 2022. They will work across the region, starting with three clients:</p>
+    <ul><li>a night-market food brand moving into supermarkets,</li><li>a cycling app launching in four cities,</li><li>and a public library that wants teenagers back.</li></ul>
+    <p><strong>Open studio: Friday 12 December, from 4 pm.</strong> Drop in, see the building and meet the team.</p>
+  </div>
+  <p class="center" style="margin-top:var(--sp-l)"><a class="dot-link plus-link" href="#/news">More dispatches</a></p>
+</article>
+
+<!-- ============ CAREERS ============ -->
+<section class="view" data-view="careers" data-tone="ink">
+  <h1 class="display center">Come make<br>ripples</h1>
+  <p class="center lines">Most weeks here begin with a brief on Monday and end with something rough but real on Friday. The people who enjoy that pace tend to stay.</p>
+  <p class="center small" style="margin-top:var(--sp-s)">Open roles are listed by office below.</p>
+  <h2 class="wide center" style="font-size:var(--fs-cond);margin-top:var(--sp-l)">The deal</h2>
+  <div class="perks">
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-plane"/></svg><h3>Time off</h3><p>Five weeks a year, plus your birthday and the quiet week at the end of December.</p></div>
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-ladder"/></svg><h3>The Shallows</h3><p>Our paid residency for people with talent and no contacts. Twelve weeks, a real brief and a mentor.</p></div>
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-sprout"/></svg><h3>Grow here</h3><p>Most of our creative directors started as juniors. Every role is offered inside first.</p></div>
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-cup"/></svg><h3>Rest</h3><p>Four-day weeks through August, a quiet room in each office and a counsellor on call.</p></div>
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-compass"/></svg><h3>Everyone in</h3><p>Mixed hiring panels, open briefs across departments and pay bands published inside.</p></div>
+    <div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#d-bike"/></svg><h3>Lighter</h3><p>Trains before planes, a bike repair budget and shoots planned around what is already there.</p></div>
+  </div>
+  <hr class="rule" style="margin-top:var(--sp-l)">
+  <div class="openings">
+    <div><h3>Lisbon openings</h3><p class="micro">Three roles on the jobs board</p><a class="dot-link" href="#/offices/lisbon">View</a></div>
+    <div><h3>Toronto openings</h3><p class="micro">Two roles on the jobs board</p><a class="dot-link" href="#/offices/toronto">View</a></div>
+    <div><h3>Cape Town openings</h3><p class="micro">One role on the jobs board</p><a class="dot-link" href="#/offices/cape-town">View</a></div>
+    <div><h3>Seoul openings</h3><p class="micro">Two roles on the jobs board</p><a class="dot-link" href="#/offices/seoul">View</a></div>
+    <div><h3>Taipei openings</h3><p class="micro">Four roles on the jobs board</p><a class="dot-link" href="#/offices/taipei">View</a></div>
+    <div><h3>Melbourne openings</h3><p class="micro">One role on the jobs board</p><a class="dot-link" href="#/offices/melbourne">View</a></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" data-view="contact" data-tone="ink">
+  <h1 class="display center page-title">Say hello</h1>
+  <div class="clocks" data-clocks data-detail></div>
+  <hr class="rule" style="margin-top:var(--sp-l)">
+  <div class="brief" id="start">
+    <div><h2 class="cond">Start something</h2><p class="small mute" style="margin-top:var(--sp-s);max-width:24em">Tell us what you are making. A producer reads every brief and answers within two working days.</p></div>
+    <div>
+      <form class="form" data-form="contact" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" data-value-missing="Please tell us your name."><span class="err" id="e-name" aria-live="polite"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" data-value-missing="We need an email to reply to." data-type-mismatch="That email does not look complete."><span class="err" id="e-email" aria-live="polite"></span></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-topic">About</label><select id="f-topic" name="topic" required aria-describedby="e-topic" data-value-missing="Pick the closest one."><option value="">Choose one</option><option>A new project</option><option>Press</option><option>Careers</option><option>Something else</option></select><span class="err" id="e-topic" aria-live="polite"></span></div>
+        <div class="field full"><label for="f-msg">What are you making?</label><textarea id="f-msg" name="message" required minlength="20" aria-describedby="e-msg" data-value-missing="A sentence or two, please." data-too-short="A little more, please: twenty characters or so."></textarea><span class="err" id="e-msg" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Send the brief</button>
+      </form>
+      <div class="success" data-success="contact" tabindex="-1" hidden>
+        <p class="cond">Thanks, <span data-echo="name">you</span>.</p>
+        <p class="small">Your brief is with a producer. Expect a reply at <span data-echo="email">your email</span> within two working days.</p>
+        <button class="dot-link" type="button" data-again>Send another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEGAL ============ -->
+<section class="view" data-view="legal" data-tone="paper">
+  <h1 class="display center page-title">Legal</h1>
+  <div class="legal">
+    <p>Odd Current Ltd. is the company behind this site. Registered office: Armazém 4, Doca Nova, 1350-352 Lisboa.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>When you send a brief we keep your name, email and message for as long as the conversation lasts, then for one year. Nothing is sold or shared outside the company.</p>
+    <h2>Cookies</h2>
+    <p>This site stores one setting in your browser: whether you chose light or dark colours.</p>
+    <h2>Credits</h2>
+    <p>All campaign pictures on this site are sample artwork.</p>
+  </div>
+</section>
+
+<!-- ============ 404 ============ -->
+<section class="view" data-view="404" data-tone="ink">
+  <h1 class="display center">404</h1>
+  <p class="center lead" style="margin-top:var(--sp-m)">That page has drifted off.</p>
+  <p class="center" style="margin-top:var(--sp-s)"><a class="dot-link" href="#/">Back to the homepage</a></p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <a class="foot-mark" href="#/" aria-label="Odd Current, home"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg></a>
+    <p>&copy; 2026 Odd Current</p>
+    <a href="#/legal">Legal</a>
+    <a href="#privacy">Privacy</a>
+    <a class="push" href="#/careers">Careers</a>
+    <a href="#/contact">Contact</a>
+  </div>
+  <p class="wide foot-word" aria-hidden="true"><span class="fit" data-fit>Odd<br>Current</span></p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* one() returns the first match (or null); all() returns an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* Until the first view has rendered, any error drops the js class so every view shows in order */
+  let started = false;
+  const bail = () => { if (!started) root.classList.remove("js"); };
+  window.addEventListener("error", bail);
+  try {
+
+  /* ---------- Sample data ---------- */
+  const SITE = "Odd Current";
+  // Each picture has src once in the markup, with a data-img key; repeats and the data-driven views reuse it by key,
+  // so a single-file build embeds every picture once. Office strips that only the office pages show live here.
+  const SRC = { "office-2": "images/office-2.svg", "office-3": "images/office-3.svg", "office-4": "images/office-4.svg", "office-6": "images/office-6.svg" };
+  all("img[data-img][src]").forEach((img) => { SRC[img.dataset.img] ??= img.getAttribute("src"); });
+  all("img[data-img]:not([src])").forEach((img) => { img.src = SRC[img.dataset.img]; });
+  const IMAGES = {
+    ostmere: "An empty station platform at night, wet concrete under a row of lamps and a red signal in the distance",
+    furrowfold: "An oat drink carton with an oat-coloured band on a pale sweep in low sun, a sage cup and scattered oats beside it",
+    steepwell: "A black cast-iron teapot and two small cups on a walnut table in a low side light",
+    ferrimont: "City lights blurred through a rain-covered window at dusk, a red umbrella crossing the street",
+    lathermoor: "A row of washing machines in a laundrette at night under pink and teal neon, a yellow sock on top",
+    glimmerton: "Round tortoiseshell glasses on pale travertine, their shadow stretched across the stone",
+    rindwell: "Two lemon halves and a whole lemon on cobalt tiles in hard sunlight",
+    pellard: "A chrome bicycle bell on a black handlebar against a mint wall dappled with leaf shadow",
+    saltmarrow: "A brass armillary sphere on a white plinth in a dark teal gallery",
+    dimble: "A misty meadow at dawn, one tree on the ridge and wildflowers in the grass",
+  };
+  const SERVICES = { advertising: "Advertising", audio: "Audio", branding: "Branding", design: "Design", digital: "Digital", experiential: "Experiential", film: "Film", social: "Social" };
+  const INDUSTRIES = { culture: "Culture", finance: "Finance", food: "Food & drink", health: "Health", retail: "Retail", sport: "Sport", travel: "Travel" };
+  const CASES = [
+    { slug: "the-slow-train", client: "Ostmere Rail", title: "The Slow Train", img: "ostmere", office: "Lisbon", year: 2026, industry: "travel", services: ["advertising", "film"],
+      brief: "Ostmere Rail had the cheapest fares on the coast, and almost nobody under forty knew the line existed.",
+      turn: "Stop selling speed and sell the window seat instead: a nine-hour film shot from one seat, broadcast overnight on regional television with no voiceover at all.",
+      result: "Weekend bookings rose in a single season, and the station clock in the film became a screensaver people asked for by name.",
+      stats: [["41%", "More weekend bookings"], ["9 hrs", "Running time, no cuts"], ["1.2M", "Seats sold by spring"]] },
+    { slug: "pour-decisions", client: "Furrowfold Oat Co.", title: "Pour Decisions", img: "furrowfold", office: "Toronto", year: 2026, industry: "food", services: ["branding", "design", "social"],
+      brief: "A good oat drink in a carton that disappeared on a shelf of forty others.",
+      turn: "Make the carton the quietest thing on the shelf: plain cream, one oat-coloured band and a cap you can open with one hand, shot like a still life instead of sold like a deal.",
+      result: "Listed in 220 stores within a year, and the first oat drink in the province that people photograph before they open it.",
+      stats: [["3x", "Shelf standout in testing"], ["220", "Stores in year one"], ["No. 1", "In the province by spring"]] },
+    { slug: "steep-talk", client: "Steepwell Tea House", title: "Steep Talk", img: "steepwell", office: "Taipei", year: 2025, industry: "food", services: ["advertising", "audio"],
+      brief: "A tea house with a loyal older crowd and a long wait for anyone new to try it.",
+      turn: "Four minutes is how long a pot needs. We made four-minute radio stories, one per blend, timed to the steep.",
+      result: "The stories became a podcast with a waiting list, and younger drinkers now ask for blends by episode number.",
+      stats: [["4 min", "Per story, per pot"], ["38", "Episodes so far"], ["+27%", "Drinkers under thirty"]] },
+    { slug: "pocket-weather", client: "Ferrimont Bank", title: "Pocket Weather", img: "ferrimont", office: "Melbourne", year: 2025, industry: "finance", services: ["digital", "design"],
+      brief: "Customers checked their balance every day and still felt surprised at the end of each month.",
+      turn: "Show money like a forecast. A home screen that says sunny, cloudy or bring an umbrella for the next two weeks of spending.",
+      result: "Overdraft fees fell across the pilot group, and the forecast became the most used screen in the app.",
+      stats: [["-18%", "Overdraft fees in the pilot"], ["14 days", "Forecast window"], ["4.8", "Store rating after launch"]] },
+    { slug: "odd-socks-club", client: "Lathermoor Laundry", title: "Odd Socks Club", img: "lathermoor", office: "Cape Town", year: 2025, industry: "retail", services: ["experiential", "social"],
+      brief: "A laundrette chain that everyone used and nobody talked about.",
+      turn: "Every lost sock gets a second life. Bring one odd sock, leave with a stranger's odd sock and a free wash.",
+      result: "Forty thousand socks swapped in one winter, a waiting list of other cities, and a pair that ended up at a wedding.",
+      stats: [["40K", "Socks swapped"], ["12", "Branches in the club"], ["1", "Wedding, so far"]] },
+    { slug: "see-it-coming", client: "Glimmerton Optics", title: "See It Coming", img: "glimmerton", office: "Seoul", year: 2024, industry: "health", services: ["film", "advertising"],
+      brief: "People booked eye tests only after something went wrong.",
+      turn: "Short films seen through slowly blurring lenses, each ending a second before the moment the viewer would have missed.",
+      result: "Eye test bookings rose through the campaign, and the last frame of each film became the booking page.",
+      stats: [["+33%", "Eye tests booked"], ["6", "Films in the series"], ["2.4M", "Full views"]] },
+    { slug: "squeeze-the-day", client: "Rindwell Citrus", title: "Squeeze the Day", img: "rindwell", office: "Lisbon", year: 2024, industry: "food", services: ["branding", "design"],
+      brief: "A citrus grower with great fruit and packaging nobody could tell apart from the supermarket's own.",
+      turn: "Give the fruit one colour to stand on. A brand built on cobalt tiles and hard midday sun, every lemon shot as close as a portrait.",
+      result: "A new identity across forty products, and a crate design other growers now rent.",
+      stats: [["40", "Products redrawn"], ["+19%", "Sales in a year"], ["6", "Countries stocked"]] },
+    { slug: "ring-twice", client: "Pellard Cycles", title: "Ring Twice", img: "pellard", office: "Toronto", year: 2024, industry: "sport", services: ["audio", "experiential"],
+      brief: "Cyclists and drivers in the city had stopped hearing each other.",
+      turn: "Give the bell back its voice. A two-ring code (one for hello, two for watch out) taught at crossings by street musicians.",
+      result: "The city painted the code on forty junctions, and the bell sold out twice.",
+      stats: [["40", "Junctions painted"], ["2x", "Bells sold out"], ["0", "Words in the campaign"]] },
+    { slug: "night-at-the-archive", client: "Saltmarrow Museum", title: "Night at the Archive", img: "saltmarrow", office: "Cape Town", year: 2023, industry: "culture", services: ["experiential", "digital"],
+      brief: "A maritime museum with nine thousand boxes in storage and fewer visitors every year.",
+      turn: "Open the boxes at night. Monthly lock-ins where visitors choose which box is opened next, live on the museum's channel.",
+      result: "Every night sold out, and three objects found in the boxes went on permanent show.",
+      stats: [["9,000", "Boxes in the archive"], ["24", "Nights, all sold out"], ["3", "Objects now on show"]] },
+    { slug: "bloom-frequency", client: "Dimble Radio", title: "Bloom Frequency", img: "dimble", office: "Seoul", year: 2023, industry: "culture", services: ["audio", "branding"],
+      brief: "A community radio station that people loved and could not find on the dial.",
+      turn: "Make the station a place. A sound identity recorded in the fields outside town at dawn, before the first car passes.",
+      result: "Listeners doubled in a year, and the dawn recordings became the station's ident.",
+      stats: [["2x", "Listeners in a year"], ["96.4", "Easy to remember"], ["180", "Window boxes given away"]] },
+  ];
+  const OFFICES = [
+    { slug: "lisbon", code: "LIS", city: "Lisbon", tz: "Europe/Lisbon", utc: "UTC+0", strip: "office-1", address: ["Armazém 4, Doca Nova", "1350-352 Lisboa"], email: "hello.lisbon@oddcurrent.example", phone: "+351 555 0142", people: [0, 1, 2, 3], work: ["ostmere", "rindwell", "saltmarrow"] },
+    { slug: "toronto", code: "TOR", city: "Toronto", tz: "America/Toronto", utc: "UTC-5", strip: "office-2", address: ["212 Parliament Lane", "Toronto ON M5A 2Z1"], email: "hello.toronto@oddcurrent.example", phone: "+1 416 555 0186", people: [1, 3, 0], work: ["furrowfold", "pellard", "lathermoor"] },
+    { slug: "cape-town", code: "CPT", city: "Cape Town", tz: "Africa/Johannesburg", utc: "UTC+2", strip: "office-3", address: ["18 Rope Works", "Cape Town 8001"], email: "hello.capetown@oddcurrent.example", phone: "+27 21 555 0119", people: [2, 0, 1], work: ["lathermoor", "saltmarrow", "steepwell"] },
+    { slug: "seoul", code: "SEL", city: "Seoul", tz: "Asia/Seoul", utc: "UTC+9", strip: "office-4", address: ["7F, 33 Seongsu Lane", "Seoul 04781"], email: "hello.seoul@oddcurrent.example", phone: "+82 2 555 0175", people: [3, 2, 1], work: ["glimmerton", "dimble", "ferrimont"] },
+    { slug: "taipei", code: "TPE", city: "Taipei", tz: "Asia/Taipei", utc: "UTC+8", strip: "office-5", address: ["5F, 88 Dihua Lane", "Taipei 103"], email: "hello.taipei@oddcurrent.example", phone: "+886 2 555 0163", people: [0, 3, 2], work: ["steepwell", "pellard", "dimble"] },
+    { slug: "melbourne", code: "MEL", city: "Melbourne", tz: "Australia/Melbourne", utc: "UTC+11", strip: "office-6", address: ["Level 2, 9 Tannery Walk", "Collingwood VIC 3066"], email: "hello.melbourne@oddcurrent.example", phone: "+61 3 555 0137", people: [1, 0, 3], work: ["ferrimont", "furrowfold", "glimmerton"] },
+  ];
+  const PEOPLE = [
+    ["Mara Quellen", "Managing Director", "Ran a ferry company's marketing for nine years before joining in 2014."],
+    ["Tobi Asante-Reyes", "Chief Creative Officer", "Started as a junior copywriter here in 2009 and wrote the sequel to the first paint poster."],
+    ["Ines Valcourt", "Head of Strategy", "Trained as an anthropologist; still interviews every client's customers herself."],
+    ["Dae-ho Lim", "Head of Production", "Has produced shoots on four continents and one very small boat."],
+  ];
+  const SVC_TEXT = [["Advertising", "Campaigns built to be retold, from a single poster to a season of film."], ["Brand building", "Names, identities and the rules that keep them recognisable for a decade."], ["Making", "Our own crews for film, sound, print and the odd inflatable."]];
+  const POSTS = {
+    "hello-taipei": { title: "Hello, Taipei", date: "2026-11-12", body: null },
+    "shallows-2027": { title: "The Shallows 2027", date: "2026-11-03", body: [
+      ["p", "The Shallows is our paid residency for people who have the ideas but not the contacts. Eight people per office, twelve weeks, one real brief and a mentor who has done the job."],
+      ["h2", "How to apply"],
+      ["ul", ["Send one thing you made, in any form.", "Tell us about one ad you would change, and how.", "Tell us where you would rather be on a Tuesday afternoon."]],
+      ["p", "Applications close on 31 January. Interviews happen in February, in person or by video, and the residency starts in April."]] },
+    "slow-train-gold": { title: "The Slow Train, twice", date: "2026-10-20", body: [
+      ["p", "The Slow Train, our nine-hour film for Ostmere Rail, took two golds this autumn: one for film craft and one for media."],
+      ["p", "The jury called it the only entry they watched in bed. Ostmere Rail is airing it again on the first Sunday of every month."]] },
+    "four-day-august": { title: "Four-day Augusts", date: "2026-09-08", body: [
+      ["p", "For three summers now every office has worked four days a week through August, on full pay."],
+      ["p", "Work shipped on time each year, sick days fell, and the Friday ideas wall in Lisbon is now a permanent fixture. We are keeping it."]] },
+    "heavier-ring": { title: "A heavier ring", date: "2026-06-30", body: [
+      ["p", "The mark began in 2006 as a pencil circle drawn round the strongest line of our first proposal. This year the ring got thicker on one side and its centre slid up and to the right, so it still reads at the size of a phone icon."],
+      ["p", "The new wordmark is set wide and black, the way our page titles have always been."]] },
+    "impact-report": { title: "Impact report 2026", date: "2026-05-14", body: [
+      ["p", "Flights per head are down by a third on last year. Seven in ten shoots now start from a location the crew can reach by train."],
+      ["ul", ["Every office runs on renewable power.", "Production waste is weighed and published per shoot.", "Pay bands are published inside the company."]],
+      ["p", "The figures, office by office, are available to clients on request."]] },
+  };
+  const TITLES = { home: "", work: "Work", case: "Work", about: "About", offices: "Offices", office: "Offices", news: "Dispatches", post: "Dispatches", careers: "Careers", contact: "Contact", legal: "Legal", 404: "Not found" };
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const body = document.body;
+  const head = one("#site-head");
+
+  /* ---------- Storage that survives a sandboxed frame ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: dark first; light only after the toggle ---------- */
+  const themeBtn = one("#theme-toggle");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
+  }
+  applyTheme(store.get("oddcurrent-theme") === "light" ? "light" : "dark");
+  themeBtn.addEventListener("click", () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; applyTheme(next); store.set("oddcurrent-theme", next); });
+
+  /* ---------- Fit: a word stretched edge to edge (Work title, footer wordmark) ---------- */
+  function fit(el) {
+    const box = el.parentElement;
+    el.style.fontSize = "100px";
+    el.style.display = "inline-block";
+    const ratio = (box.clientWidth - 2) / el.scrollWidth;
+    el.style.display = "";
+    box.style.fontSize = `${Math.max(12, 100 * ratio)}px`;
+    el.style.fontSize = "";
+  }
+  const fitAll = () => all("[data-fit]").filter((el) => el.offsetParent).forEach(fit);
+
+  /* ---------- Office clocks ---------- */
+  function renderClocks() {
+    all("[data-clocks]").forEach((grid) => {
+      const detail = grid.hasAttribute("data-detail");
+      grid.innerHTML = OFFICES.map((o) => `<div class="clock"><h3><span>${o.code}</span><span data-tz="${o.tz}">${o.utc}</span></h3>
+        <p>${o.address.map(esc).join("<br>")}${detail ? `<br><br>${esc(o.email)}<br>${esc(o.phone)}` : ""}</p>
+        <a class="dot-link" href="#/offices/${o.slug}">Office details</a></div>`).join("");
+    });
+    tick();
+  }
+  function tick() {
+    const now = new Date();
+    all("[data-tz]").forEach((el) => {
+      try { el.textContent = new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(now).toUpperCase(); } catch { /* keep the UTC offset */ }
+    });
+  }
+  setInterval(tick, 20000);
+
+  /* ---------- Hero reel: one campaign at a time, dots bottom right ---------- */
+  const slides = all(".reel-slide");
+  const dots = one(".dots");
+  let slideAt = 0;
+  let reelTimer = 0;
+  dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="Show ${esc(one(".reel-cap", s).firstChild.textContent)}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("");
+  dots.hidden = false;
+  function showSlide(i) {
+    slideAt = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle("is-on", k === slideAt); s.tabIndex = k === slideAt ? 0 : -1; });
+    all("button", dots).forEach((d, k) => d.setAttribute("aria-current", String(k === slideAt)));
+  }
+  function startReel() { clearInterval(reelTimer); if (!still.matches) reelTimer = setInterval(() => showSlide(slideAt + 1), 6000); }
+  all("button", dots).forEach((d, k) => d.addEventListener("click", () => { showSlide(k); startReel(); }));
+  one(".reel").addEventListener("focusin", () => clearInterval(reelTimer));
+  one(".reel").addEventListener("focusout", startReel);
+
+  /* ---------- Menu tile: opens the six-link grid and blurs the page ---------- */
+  const menuBtn = one(".tile-menu");
+  const veil = one(".veil");
+  function setMenu(open, focus = true) {
+    head.classList.toggle("is-open", open);
+    veil.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    if (open && focus) one("#site-nav a").focus({ preventScroll: true });
+  }
+  menuBtn.addEventListener("click", () => setMenu(!head.classList.contains("is-open")));
+
+  /* ---------- Home: the full tile grid stays only while the reel is on screen, then folds to logo + menu ---------- */
+  const reelBox = one(".reel");
+  function syncHead() {
+    const full = body.dataset.page === "home" && reelBox.getBoundingClientRect().bottom > one(".tile-mark").offsetHeight + 8;
+    if (full === head.classList.contains("is-full")) return;
+    if (full) setMenu(false, false);
+    head.classList.toggle("is-full", full);
+  }
+  let headFrame = 0;
+  window.addEventListener("scroll", () => { if (!headFrame) headFrame = requestAnimationFrame(() => { headFrame = 0; syncHead(); }); }, { passive: true });
+  window.addEventListener("resize", syncHead);
+  veil.addEventListener("click", () => setMenu(false));
+
+  /* ---------- Work filters ---------- */
+  const workCards = all("[data-work-grid] .card");
+  const panel = one("#facet-panel");
+  const filter = { service: "", industry: "", more: false };
+  const PAGE = 8;
+  function applyFilter() {
+    const any = filter.service || filter.industry;
+    let shown = 0;
+    workCards.forEach((card) => {
+      const ok = (!filter.service || card.dataset.service.split(" ").includes(filter.service)) && (!filter.industry || card.dataset.industry === filter.industry);
+      const visible = ok && (any || filter.more || shown < PAGE);
+      if (ok) shown += 1;
+      card.hidden = !visible;
+    });
+    one("[data-more]").hidden = Boolean(any) || filter.more || workCards.length <= PAGE;
+    one("[data-empty]").hidden = shown > 0;
+    all("[data-clear]")[0].hidden = !any;
+    one('[data-facet-value="service"]').textContent = filter.service ? `: ${SERVICES[filter.service]}` : "";
+    one('[data-facet-value="industry"]').textContent = filter.industry ? `: ${INDUSTRIES[filter.industry]}` : "";
+    one("[data-count]").textContent = `${shown} ${shown === 1 ? "project" : "projects"}`;
+  }
+  function syncHash() {
+    const q = new URLSearchParams();
+    if (filter.service) q.set("service", filter.service);
+    if (filter.industry) q.set("industry", filter.industry);
+    const hash = `#/work${q.toString() ? `?${q}` : ""}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+  }
+  function closePanel() { panel.hidden = true; all(".filter-btn").forEach((b) => b.setAttribute("aria-expanded", "false")); }
+  all(".filter-btn").forEach((btn) => btn.addEventListener("click", () => {
+    const facet = btn.dataset.facet;
+    const open = btn.getAttribute("aria-expanded") === "true";
+    closePanel();
+    if (open) return;
+    const list = facet === "service" ? SERVICES : INDUSTRIES;
+    panel.innerHTML = Object.entries(list).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${filter[facet] === k}">${esc(v)}</button>`).join("");
+    panel.style.left = `${btn.offsetLeft}px`;
+    panel.dataset.facet = facet;
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    one("button", panel).focus();
+  }));
+  panel.addEventListener("click", (event) => {
+    const b = event.target.closest("button[data-k]");
+    if (!b) return;
+    const facet = panel.dataset.facet;
+    filter[facet] = filter[facet] === b.dataset.k ? "" : b.dataset.k;
+    closePanel();
+    applyFilter();
+    syncHash();
+    one(`.filter-btn[data-facet="${facet}"]`).focus();
+  });
+  all("[data-clear]").forEach((b) => b.addEventListener("click", () => { filter.service = ""; filter.industry = ""; applyFilter(); syncHash(); one(".filter-btn").focus(); }));
+  one("[data-more]").addEventListener("click", () => { filter.more = true; applyFilter(); workCards[PAGE]?.querySelector("img") && workCards[PAGE].focus(); });
+  document.addEventListener("click", (event) => { if (!panel.hidden && !event.target.closest(".filters")) closePanel(); });
+
+  /* ---------- Case study ---------- */
+  const caseView = one('[data-view="case"]');
+  const setC = (key, fn) => { const el = one(`[data-c="${key}"]`, caseView); if (el) fn(el); };
+  function setImg(el, key, alt) { el.src = SRC[key]; if (alt !== undefined) el.alt = alt; }
+  function renderCase(slug) {
+    const i = CASES.findIndex((c) => c.slug === slug);
+    if (i < 0) return false;
+    const c = CASES[i];
+    const n = CASES[(i + 1) % CASES.length];
+    setC("hero", (el) => setImg(el, c.img, IMAGES[c.img]));
+    for (const k of ["client", "title", "brief", "turn", "result", "office", "year"]) setC(k, (el) => { el.textContent = c[k]; });
+    setC("services", (el) => { el.textContent = c.services.map((s) => SERVICES[s]).join(", "); });
+    setC("industry", (el) => { el.textContent = INDUSTRIES[c.industry]; });
+    setC("stats", (el) => { el.innerHTML = c.stats.map(([v, l]) => `<p><strong>${esc(v)}</strong><span class="micro mute">${esc(l)}</span></p>`).join(""); });
+    for (const k of ["poster", "crop1", "crop2"]) setC(k, (el) => setImg(el, c.img));
+    setC("next", (el) => { el.href = `#/work/${n.slug}`; });
+    setC("next-img", (el) => setImg(el, n.img));
+    setC("next-name", (el) => { el.textContent = `${n.client} · ${n.title}`; });
+    return c.title;
+  }
+
+  /* ---------- One office ---------- */
+  const officeView = one('[data-view="office"]');
+  const setO = (key, html) => { one(`[data-o="${key}"]`, officeView).innerHTML = html; };
+  function renderOffice(slug) {
+    const o = OFFICES.find((x) => x.slug === slug);
+    if (!o) return false;
+    const strip = one('[data-o="strip"]', officeView);
+    strip.src = SRC[o.strip];
+    strip.alt = `Street map around the ${o.city} office`;
+    one('[data-o="city"]', officeView).textContent = o.city;
+    setO("address", o.address.map(esc).join("<br>"));
+    setO("svc", SVC_TEXT.map(([h, p], k) => `<div><img src="${SRC[o.work[k]]}" alt="${esc(IMAGES[o.work[k]])}" width="1600" height="1200"><h3>${h}</h3><p>${p}</p></div>`).join(""));
+    setO("people", o.people.map((k) => { const [name, role, bio] = PEOPLE[k]; return `<article class="person"><img src="${SRC[`person-${k + 1}`]}" alt="Portrait of ${esc(name)}" width="600" height="600"><div><h3 class="cond">${esc(name)}</h3><p class="small">Role:<br><span class="mute">${esc(role)}</span></p><p class="bio" id="bio-${o.slug}-${k}" hidden>${esc(bio)}</p><button type="button" aria-expanded="false" aria-controls="bio-${o.slug}-${k}" aria-label="More about ${esc(name)}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article>`; }).join(""));
+    setO("info", `<div><h3>Address</h3><p>${o.address.map(esc).join("<br>")}</p></div><div><h3>Say hello</h3><p>${esc(o.email)}<br>${esc(o.phone)}</p></div><div><h3>Careers</h3><p><a href="#/careers" style="text-decoration:underline">Openings in ${esc(o.city)}</a></p></div>`);
+    one('[data-o="people"]', officeView).scrollLeft = 0;
+    one('[data-o="svc"]', officeView).scrollLeft = 0;
+    return o.city;
+  }
+  officeView.addEventListener("click", (event) => {
+    const plus = event.target.closest(".person button");
+    if (plus) {
+      const bio = document.getElementById(plus.getAttribute("aria-controls"));
+      const open = plus.getAttribute("aria-expanded") !== "true";
+      plus.setAttribute("aria-expanded", String(open));
+      bio.hidden = !open;
+      return;
+    }
+    const arrow = event.target.closest("[data-slide]");
+    if (arrow) {
+      const track = one(`[data-o="${arrow.closest(".arrows").dataset.track || "people"}"]`, officeView);
+      const card = track.firstElementChild;
+      track.scrollBy({ left: Number(arrow.dataset.slide) * (card ? card.offsetWidth + 12 : 300), behavior: still.matches ? "auto" : "smooth" });
+    }
+  });
+
+  /* ---------- Article ---------- */
+  const postView = one('[data-view="post"]');
+  const firstPost = one('[data-p="body"]', postView).innerHTML;
+  function renderPost(slug) {
+    const p = POSTS[slug];
+    if (!p) return false;
+    one('[data-p="title"]', postView).textContent = p.title;
+    one('[data-p="date"]', postView).innerHTML = `<time datetime="${p.date}">${p.date}</time>`;
+    one('[data-p="body"]', postView).innerHTML = p.body ? p.body.map(([tag, v]) => (tag === "ul" ? `<ul>${v.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : `<${tag}>${esc(v)}</${tag}>`)).join("") : firstPost;
+    return p.title;
+  }
+
+  /* ---------- Router ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const CHILD = { work: "case", offices: "office", news: "post" };
+  let current = one("[data-view].is-active");
+  function parse(hash) {
+    if (!hash || hash === "#" || hash === "#/") return { view: "home", slug: "", params: new URLSearchParams() };
+    if (!hash.startsWith("#/")) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return { view: "404", slug: "", params: new URLSearchParams() };
+      const host = target.closest("[data-view]");
+      return host ? { view: host.dataset.view, slug: "", params: new URLSearchParams(), target } : null;
+    }
+    const [path, search = ""] = hash.slice(2).split("?");
+    const [view = "", slug = ""] = path.split("/").map(decodeURIComponent);
+    return { view: slug && CHILD[view] ? CHILD[view] : view || "home", slug, params: new URLSearchParams(search) };
+  }
+  function show(route, { scroll = true, focus = true } = {}) {
+    let name = views.has(route.view) ? route.view : "404";
+    let title = TITLES[name];
+    if (name === "case") title = renderCase(route.slug) || (name = "404", TITLES[404]);
+    if (name === "office") title = renderOffice(route.slug) || (name = "404", TITLES[404]);
+    if (name === "post") title = renderPost(route.slug) || (name = "404", TITLES[404]);
+    setMenu(false, false);
+    closePanel();
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    body.dataset.page = name;
+    body.dataset.tone = current.dataset.tone;
+    head.classList.toggle("is-home", name === "home");
+    const section = { case: "work", office: "offices", post: "news" }[name] || name;
+    all("#site-nav a").forEach((a) => { if (a.getAttribute("href") === `#/${section}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.title = name === "home" ? `${SITE}` : `${title} | ${SITE}`;
+    if (name === "work") {
+      filter.service = SERVICES[route.params.get("service")] ? route.params.get("service") : "";
+      filter.industry = INDUSTRIES[route.params.get("industry")] ? route.params.get("industry") : "";
+      applyFilter();
+    }
+    if (name === "home") startReel(); else clearInterval(reelTimer);
+    fitAll();
+    if (route.target) { route.target.scrollIntoView(); syncHead(); return; }
+    if (scroll) window.scrollTo(0, 0);
+    syncHead();
+    if (focus) { const h1 = one("h1", current); h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+  }
+  function go(hash) {
+    if (hash === location.hash) { const r = parse(hash); if (r) show(r); return; }
+    history.pushState(null, "", hash);
+    const r = parse(hash);
+    if (r) show(r);
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
+    const href = link.getAttribute("href");
+    if (href === "#main") return;
+    event.preventDefault();
+    go(href);
+  });
+  window.addEventListener("hashchange", () => { const r = parse(location.hash); if (r) show(r); });
+  window.addEventListener("popstate", () => { const r = parse(location.hash); if (r) show(r, { scroll: false }); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!panel.hidden) { const facet = panel.dataset.facet; closePanel(); one(`.filter-btn[data-facet="${facet}"]`).focus(); }
+    else if (head.classList.contains("is-open")) { setMenu(false); menuBtn.focus({ preventScroll: true }); }
+  });
+  window.addEventListener("resize", fitAll);
+  if (document.fonts) document.fonts.ready.then(fitAll);
+
+  /* ---------- Forms: checked on blur and on the button's click (sandboxed frames never fire submit) ---------- */
+  const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please check this address.", tooShort: "A little more, please." };
+  function checkField(field) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    if (!error) return true;
+    const value = field.value.trim();
+    const tooShort = field.minLength > 0 && value.length > 0 && value.length < field.minLength;
+    const problem = tooShort ? "tooShort" : Object.keys(messages).find((key) => field.validity[key]);
+    error.textContent = problem ? field.dataset[problem] || messages[problem] : "";
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("[aria-describedby]", form);
+    fields.forEach((field) => {
+      field.addEventListener(field.tagName === "SELECT" ? "change" : "blur", () => checkField(field));
+      field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+    });
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const button = one("[type=submit]", form);
+    const label = button.textContent;
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const valid = fields.map(checkField).every(Boolean);
+      if (!valid) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => { el.textContent = form.elements[el.dataset.echo]?.value.trim() || "you"; });
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        button.disabled = false;
+        button.textContent = label;
+      }, 600);
+    });
+    one("[data-again]", success).addEventListener("click", () => {
+      form.reset();
+      fields.forEach((field) => { field.removeAttribute("aria-invalid"); document.getElementById(field.getAttribute("aria-describedby")).textContent = ""; });
+      success.hidden = true;
+      form.hidden = false;
+      one("input, select, textarea", form).focus();
+    });
+  });
+
+  /* ---------- Start ---------- */
+  renderClocks();
+  applyFilter();
+  show(parse(location.hash) || parse("#/"), { scroll: false, focus: false });
+  started = true;
+  window.removeEventListener("error", bail);
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows in order */
+    root.classList.remove("js");
+    throw error;
+  }
+})();
+</script>
+</body>
+</html>

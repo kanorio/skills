@@ -6,31 +6,33 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] The page is rice paper with ink text; ink night is deep blue-black with paper-coloured words, never pure black.
 - [ ] Every section and page title is a split title (two to four words between fine rules) with one gloss line underneath; no wrapped line starts with a rule.
-- [ ] The home hero has the landscape, the copy in the sky and one vertical inscription with its seal; the inscription does not touch the copy.
-- [ ] Ink-wash bands separate the major sections and fade into the paper; the lotus appears once.
+- [ ] The home hero is full bleed and carries only media (the brand's film or photographs, or the ink slides as stand-ins) with the pause button, the dots and the round scroll-down button; the words, buttons and any inscription sit in the welcome section under it.
+- [ ] Inner views open with a centred split title and one tracked line; the story's tab bar sits right under it; an article opens with the category title, a dark rule, the date row and a second rule.
+- [ ] Ink sits at the edges: one crag, plum branch, birds or lotus per section, never behind a word, and the full-width band appears once on home at most.
+- [ ] The red tag is flush with the left edge, about 104 by 245px; the footer is white and low (two boxes, one rule, back to top, one small legal line).
 - [ ] Gold appears only on buttons, text links, prices, dates and chosen chips; cinnabar only on the seal, pins, house numbers and "hot" tags.
 - [ ] Titles are regular weight, never bold or uppercase; buttons and links are uppercase tracked serif.
 - [ ] Copy is quiet and exact: numbers instead of adjectives, no exclamation marks, no "authentic" or "best".
 
 ## Pictures
 
-- [ ] Every content picture sits centred in a round fan; photographs fill it (`.fan.photo`), drawings float inside.
+- [ ] Dishes float on the paper with a soft shadow (`.fan`); people sit in a circle (`.fan.photo`); rooms and storefronts are plain rectangles (`.shot`).
 - [ ] All pictures share one manner: all photographs in the same light, or all drawings.
-- [ ] The washes and the lotus are the template's own (or redrawn the same way), never stock art.
+- [ ] The ink paintings (mountains, crags, plum, birds, lotus, clouds) are the template's own (or redrawn the same way), never stock art.
 - [ ] Every `<img>` has `alt`, `width` and `height`; decorative washes have `alt=""` inside `aria-hidden` wrappers.
 - [ ] Placeholder pictures are listed in your reply.
 
 ## Motion
 
 - [ ] The loader plays once per visit and leaves within about 2.5 seconds; it never appears without JavaScript or with reduced motion.
-- [ ] The landscape clears from a blur, the inscription writes down its columns, sections fade up once; nothing loops.
+- [ ] The hero cross-fades or plays until paused and never moves with reduced motion; the inscription writes down its columns when reached; sections fade up once; nothing else loops.
 - [ ] With reduced motion everything appears complete and still.
 - [ ] Content is visible with JavaScript turned off, including every dish panel and every course.
 
 ## Completeness and interactions
 
 - [ ] Every nav, card, pin, footer and text link reaches a view, a section or a real page; the 404 view catches the rest.
-- [ ] Header links stay on one line at 1440, 1024 and 768 px; when they do not fit, the menu button appears.
+- [ ] The red tag hangs top left and never covers text at 1440, 1024, 768 and 390 px; the gold tag and the menu button sit top right; every page is reachable from the menu sheet.
 - [ ] The menu sheet opens, traps focus, and closes with Escape, the close button and a link.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
 - [ ] Dish tabs work with clicks and arrow keys.
@@ -44,12 +46,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 
 - [ ] Checked at 1440, 1024, 768, 390 and 360 px.
 - [ ] No horizontal scrolling at any width (check `document.documentElement.scrollWidth <= innerWidth` in a normal, non-emulated 390px window too); the lotus is clipped by its section.
-- [ ] On phones the inscription comes first and stays two columns, the landscape follows the copy, the lotus sits below the text, the dish tabs scroll sideways, menus and houses stack.
+- [ ] On phones the white header bar sits above a 5:4 hero, the inscription comes first in the welcome section and stays two columns, the side ink is hidden, the reel shows about three dishes, the dish tabs scroll sideways, the diamond steps stack down one line, menus and houses stack.
 - [ ] Touch targets are at least 44px, text links and time slots included.
 
 ## Accessibility
 
-- [ ] Landmarks: header, nav, main, footer; one `h1` per view (the inscription on home).
+- [ ] Landmarks: header, nav, main, footer; one `h1` per view (the inscription on home, the article title on a post).
 - [ ] Text contrast meets WCAG 2.2 AA in both themes, including glosses, tags, gold links and placeholder text.
 - [ ] Focus rings are visible on paper, cards and ink night.
 - [ ] Chips use `aria-pressed`; tabs use `role="tablist"`, `aria-selected` and `aria-controls`; the map image has alt text and every pin a hidden name.

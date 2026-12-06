@@ -19,7 +19,8 @@ Motion in this style says one thing: the numbers are current. Two small things m
 | Chart (`.plot svg`) | revealed left to right with `clip-path` over 1s; the last-point dot fades in after | each time the chart is drawn: route change, range pill |
 | Last-point dot (`.dot.last::after`) | a ring grows and fades every 2.4s | always |
 | Live dot (`.live::before`) | a green halo pulses every 2s | always |
-| Hero quote card (`.hero-card`) | fades in and rises 16px, 0.15s after the page | first load |
+| Hero quote card (`.hero-card`) | fades in and rises 16px, 0.2s after the page | first load |
+| Pick row and period boxes | the chart redraws left to right; the chosen pill or box fills grey | click |
 | Header (`.top`) | background and text colour cross-fade between ink and white | scrolling past the hero |
 | Tile (`.tile`) | lifts 2px, outline darkens | hover |
 | Chart picture (`.idea-img img`) | scales to 1.03 over 700ms | hover on the card |

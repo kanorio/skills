@@ -30,17 +30,17 @@ Track dots take one hue each (`style="--h:210"`) and turn it into a two-stop gra
 
 One family, **Sora**, variable weight from 100 to 800 (the template uses 400 to 800).
 
-- **Display** (`.display`): 800, capitals, line-height 1.04, -0.02em tracking, `clamp(2.5rem, 5.6vw, 5rem)`. Each line is its own `<span>`: a figure line in `--figure`, then one or two word lines in `--text`, or two word lines with the second in `--figure`. Use it for the hero, the "counted in the open" statement, the about headline and the 404, nowhere else.
-- **Headings:** h1 `clamp(2rem, 4vw, 3.5rem)` at 700, h2 `clamp(1.625rem, 2.9vw, 2.625rem)` at 700, h3 19px at 600, panel heads 16px at 600. Sentence case.
-- **Figures:** every number that is read across rows uses `font-variant-numeric: tabular-nums` (`.num`, tables, `.stats`). Stat figures are 700 in `--figure`; the plays figure on a detail page is 800.
-- **Body:** 16px at 400, line-height 1.6; leads 17 to 20px; small 13px for captions, counts and table heads.
+- **Display** (`.display`): 700, capitals, line-height 1.08, -0.02em tracking, `clamp(2.25rem, 4.6vw, 4rem)`, so never above 64px. Each line is its own `<span>`: a figure line in `--figure`, then one or two word lines in `--text`, or two word lines with the second in `--figure`. Use it for the home hero, the home "counted in the open" statement and the 404, nowhere else: inner pages never open in display capitals.
+- **Headings:** page titles on list, form and detail pages (`.h1`, the charts tabs) are `clamp(1.5rem, 2.4vw, 2rem)` at 600, so 32px on a desktop; the title of an inner page with an illustrated header (`.hero-h1`, about) is `clamp(2rem, 3.4vw, 3rem)` at 600 in sentence case; h2 `clamp(1.5rem, 2.6vw, 2.5rem)` at 600, section heads on detail and plans pages 20 to 24px at 600 (`.h2s`), h3 18px at 500, panel heads 16px at 600. Only the display lines go heavier (700).
+- **Figures:** every number that is read across rows uses `font-variant-numeric: tabular-nums` (`.num`, tables, `.stats`). Home stat figures are 600 in `--figure`; the about stats are white, 20px at 600, beside a line icon; the plays figure on a detail page is white, 28 to 36px at 600, never yellow.
+- **Body:** 14px at 400, line-height 1.6; leads 16 to 18px; small 12px for captions, counts, stat labels and table heads.
 
 ## Layout, spacing and radius
 
 - **Container:** 1200px with a 16 to 48px gutter (`.wrap`). The header spans the full window with 24px side padding, like an app bar.
 - **Hero:** two columns, the copy on the left and a 510px column of panels on the right, 32 to 80px apart; one column under 1080px, centred under 640px.
 - **Rhythm:** sections are 64 to 120px apart (`--sec`); panels stack with 16px between them and 24px inside; table rows are 14px tall padding with no zebra stripes, only a hover fill.
-- **Radius:** 8px controls and buttons (6px for the small header buttons and chips), 20px panels and cards, 14px pictures and covers, full circles for dots and the success mark.
+- **Radius:** 4px small buttons (32px tall), 6px controls, chips, pill tabs and the 40px button (`.btn-md`), 8px large buttons (48px), 10px filled fields in the action card, 12px dropdown menus, 14px panels and cards, 10px pictures and covers, full circles for dots and swatches.
 - **Grids:** four mini cards in a row on the charts page (two under 1080px, one under 640px); three pictures or three cards in a row; tables scroll inside their own box, never the page.
 
 ## Surfaces and depth
@@ -61,23 +61,25 @@ Keep the first four on every home page; the template shows all of them.
 5. **Market-style tables.** Big text tabs with a muted second and third tab, four outlined mini cards (top, new, climbers, drops), text tabs with a short yellow bar under the current one, flat chips with a filled "All", then a table with right-aligned tabular figures, coloured change, a 7-day sparkline and a star.
 6. **App mockups.** A CSS phone with a search field, one big figure and a yellow chip, two small cards (a sparkline, a gauge) and a list with coloured change chips; "Phone" and "Desktop" tabs with a yellow underline swap it for a browser window; a code card and three platform icons beside it.
 7. **The numbered questions.** Each question opens with its number in a small outlined square and ends with a plus that turns into a cross.
-8. **Typographic covers.** News covers are black panels with a small yellow wordmark at the top, two words in white capitals over one in yellow, and a yellow disc, record grooves or stripes bleeding off the right edge.
+8. **Inner-page header.** A row of sub-tabs under the header with a short yellow bar under the current one, a sentence-case title at 48px and 600, a grey lead and one yellow button; on the right an original line drawing in `--figure` with one solid yellow dot; under it a row of stats, each a line icon (one small yellow dot in it), a white figure and a grey label.
+9. **Typographic covers.** News covers are black panels with a small yellow wordmark at the top, two words in white capitals over one in yellow, and a yellow disc, record grooves or stripes bleeding off the right edge.
 
 ## Components
 
-- **Header (`.site-header`, `.hdr`, `.logo`, `.nav`, `.hdr-end`):** sticky, the wordmark in yellow capitals beside the mark, five nav links at most, then search, theme, a quiet "Log in" and a yellow "Sign up". Under 1080px the links move into the menu (`#menu`, in the flow under the bar); under 560px the two buttons do too.
+- **Header (`.site-header`, `.hdr`, `.logo`, `.nav`, `.nl`, `.dd`, `.dd-menu`, `.hdr-end`):** sticky, the wordmark in yellow capitals beside the mark, five links at most in 14px; links with more under them get a small down caret and a menu that opens on hover or focus (the link itself still goes to its page); one link may carry a yellow "New" tag. Then search, a quiet "Log in", a yellow "Sign up", a language link (`.hdr-lang`, to the footer preferences) and the theme toggle. Under 1080px the links move into the menu (`#menu`, in the flow under the bar); under 560px search, "Log in" and language go too, and a small yellow "Sign up" stays beside the theme toggle and the menu button.
 - **Panel (`.panel`, `.panel-head`, `.rows`, `.news`):** the container for every data block. `.rows` is dot, name, figure and change in a grid; `.news` is a list of headline links.
 - **Laurel badge (`.laurels`):** two mirrored `#laurel` symbols around a bold figure and a small label. Only for facts the owner gives.
 - **Statement (`.duo`, `.display`, `.big-fig`, `.stats`):** two columns, headline and lead on the left, a dated line, one big figure and two stats on the right.
 - **Scenes (`.scenes`, `.scene`, `.cap`):** three 16:9 pictures with a dark gradient caption and a yellow round arrow.
 - **Device (`.device`, `.phone`, `.ph-*`, `.desk`, `.u-tabs`):** see signature 6. Panes are `[data-pane]` inside the element named by `data-tabs`.
 - **Charts (`.big-tabs`, `.minis`, `.toolbar`, `.cat-tabs`, `.chips`, `.tbl`, `.spark`, `.star`):** table rows carry the data in `data-*` attributes; the script builds the sparklines, stars, mini cards and the desktop mockup from them.
-- **Detail (`.crumbs`, `.t-head`, `.t-figs`, `.t-grid`, `.chart`, `.bars`):** a big dot, the title, a quiet follow button; a row of labelled figures; an area chart with 7D, 30D and 90D chips; a panel of horizontal yellow bars.
+- **Detail (`.crumbs`, `.t-head`, `.t-figs`, `.pills`, `.t-grid`, `.chart`, `.act`, `.bars`):** a big dot, the title, a quiet follow button; a row of labelled figures with the main one in white; grey pill tabs (`.pills`: plain words, the current one filled with `--surface-2`) that jump to the sections; an area chart with 7D, 30D and 90D chips beside an action card (`.act`: underline tabs, filled fields with small grey labels, a line of small print and one full-width yellow button; the alert form validates and shows a success state); then a grid of six stats (`.statgrid`), a panel of horizontal yellow bars, a thin red and green split bar with its two percentages (`.splitbar`), a period panel with 4W / 12W / 1Y chips over a row of figures (`.periods`, `.statrow`), and numbered questions (`.qa`).
 - **News (`.feat`, `.cover`, `.cards`, `.card`, `.tag`):** a featured story with a cover and a large headline, topic chips and a three-column grid.
-- **Plans (`.billing`, `.plans`, `.plan.is-pick`, `.ticks`, `.compare`):** a monthly or yearly switch, three cards with the picked one outlined in yellow and a "Most picked" tag, then a comparison table.
+- **Plans (`.pcards`, `.pcard`, `.tiers`, `.subtabs.big`, `.minitabs`, `.tier-tbl`):** the title on the left, then small outlined cards in a row (a round icon, the name, a grey line, a small label and the price), never tall SaaS price cards, a picked card or a monthly and yearly switch. Under them the tier table: a section title with a quiet and a yellow small button on the right, big underline tabs (plans, station tiers, data feed), small text tabs (currencies; every price carries `data-usd`, `data-eur` and `data-gbp`), then a dense left-aligned table whose head row is a shaded strip of small grey labels, the way fee and level pages show tiers.
 - **Forms (`.field`, `.input`, `.error`, `.check`, `.pick`, `.ok`):** labels above 48px fields with 8px corners that turn yellow on focus; errors float in reserved space under the field, so nothing moves; genre choices are outlined chips that fill with a yellow tint; the success state replaces the form with a yellow check in a circle.
+- **About (`.pg-tabs`, `.in-hero`, `.hero-h1`, `.in-art`, `.in-stats`, `.steps`, `.timeline`, `.team`):** see signature 8; the sub-tabs jump to the method, the story and the team.
 - **Band (`.band`):** one centred sentence and one yellow button, one step lighter than the page.
-- **Footer (`.site-footer`, `.f-grid`, `.f-pref`, `.fine`):** the wordmark with language and theme preferences, four link columns and one paragraph of fine print about how the figures are made.
+- **Footer (`.site-footer`, `.f-grid`, `.f-side`, `.f-social`, `.f-pref`, `.fine`, `.fab`):** a dense site map with no wordmark: on the left a "Community" grid of round icon links and "Preferences" (language, currency, a theme button); on the right five link columns with bold white heads and grey links; then one paragraph of fine print about how the figures are made. A yellow round help button (`.fab`) sits in the bottom right corner of every view.
 
 ## Do and don't
 
@@ -86,6 +88,7 @@ Keep the first four on every home page; the template shows all of them.
 - Do use green and red only for rises and falls. Don't use them for buttons, success or errors beyond the error text.
 - Do right-align every figure with tabular numbers, and keep tables flat with hairlines. Don't add zebra stripes, card shadows in dark or rounded table rows.
 - Do keep panels charcoal on near-black and the page dark by default. Don't add glows, glass or neon.
+- Do open inner pages with sub-tabs and a sentence-case title. Don't reuse the home display capitals there, and don't make detail figures yellow or heavier than 600.
 - Don't present anything as a financial product: no prices to buy at, no returns, no "trade now". The style shows data, it does not sell it as an investment.
 
 ## Voice

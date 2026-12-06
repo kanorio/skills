@@ -41,14 +41,26 @@
   --shadow-overlay: 0 28px 64px -24px oklch(25% 0.03 60 / 0.38);
   --font: "Kumbh Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-display: clamp(3rem, 1.1rem + 6.6vw, 7.5rem);
-  --fs-h1: clamp(2.5rem, 1.3rem + 4.2vw, 5rem);
+  --fs-h1: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem);
   --fs-h2: clamp(2rem, 1.25rem + 2.6vw, 4rem);
-  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 2rem);
-  --fs-body: 1.125rem;
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+  --fs-h4: 1.5rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
   --r-control: 999px;
-  --r-card: 36px;
+  --r-card: 32px;
+  --r-media: 32px;
+  --r-band: 40px;
   --r-panel: clamp(32px, 4.5vw, 64px);
+  /* Dark photo heads, gradient bands and promo cards: the same in both themes */
+  --ink: oklch(15% 0.008 50);
+  --on-photo: oklch(99% 0.003 60);
+  --shade: linear-gradient(90deg, oklch(12% 0.01 50 / 0.84), oklch(12% 0.01 50 / 0.5) 32%, oklch(12% 0.01 50 / 0) 58%), linear-gradient(0deg, oklch(12% 0.01 50 / 0.3), transparent 36%);
+  --shade-narrow: linear-gradient(180deg, oklch(15% 0.008 50 / 0) 0, oklch(15% 0.008 50 / 0.12) 200px, oklch(15% 0.008 50 / 0.88) 340px, oklch(15% 0.008 50) 420px);
+  --grad-ember: linear-gradient(105deg, oklch(20% 0.04 35) 10%, oklch(36% 0.1 40) 55%, oklch(62% 0.18 45));
+  --grad-charcoal: linear-gradient(105deg, oklch(13% 0.003 60) 20%, oklch(32% 0.005 60));
+  --grad-promo: linear-gradient(150deg, oklch(72% 0.17 52), oklch(52% 0.15 40) 55%, oklch(30% 0.07 35));
   --gutter: clamp(16px, 4.5vw, 64px);
   --frame: 1240px;
   --sec: clamp(72px, 9vw, 136px);
@@ -82,7 +94,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 450 var(--fs-body)/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 img, svg { display: block; max-width: 100%; }
 img { block-size: auto; }
@@ -99,38 +111,46 @@ html:not(.js) .js-only { display: none !important; }
 
 /* ---------- Type ---------- */
 .display, .h1, .h2, .h3, .h4 { font-weight: 500; text-wrap: balance; }
-.display { font-size: var(--fs-display); line-height: 1; letter-spacing: -0.025em; }
-.h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.022em; }
+.display { font-size: var(--fs-display); line-height: 1; letter-spacing: -0.02em; }
+.h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.02em; }
 .h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.02em; }
-.h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.015em; }
-.h4 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
+.h4 { font-size: var(--fs-h4); line-height: 1.2; letter-spacing: -0.02em; }
 .h4 a, .h3 a { text-decoration: none; }
-.lead { font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.5; color: var(--text-muted); max-width: 34em; text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); line-height: 1.3; max-width: 32em; text-wrap: pretty; }
 p { text-wrap: pretty; }
 /* The orange-dot eyebrow (signature): a dot and small tracked capitals */
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.2; }
-.eyebrow::before { content: ""; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+.eyebrow::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 .uline { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; }
 .meta { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.9375rem; }
 .meta .icon { width: 18px; height: 18px; }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 50px; padding: 0 28px; border-radius: var(--r-control); border: 1px solid transparent; font-weight: 500; font-size: 1rem; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 44px; padding: 0 22px; border-radius: var(--r-control); border: 1.5px solid transparent; font-weight: 500; font-size: 1rem; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease); }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--primary); color: var(--primary-text); }
 .btn-primary:hover { background: color-mix(in oklch, var(--primary) 84%, var(--accent)); }
 .btn-ghost { border-color: var(--text); background: transparent; color: var(--text); }
 .btn-ghost:hover { background: var(--text); color: var(--bg); }
 .btn-light { background: var(--footer-text); color: var(--footer); }
-.btn-sm { min-block-size: 44px; padding: 0 20px; font-size: 0.9375rem; }
-.btn .icon { width: 18px; height: 18px; }
+.btn-white { background: var(--on-photo); color: var(--ink); }
+.btn-white:hover { background: color-mix(in oklch, var(--on-photo) 84%, var(--accent)); }
+.on-dark .btn-ghost { border-color: var(--on-photo); color: var(--on-photo); }
+.on-dark .btn-ghost:hover { background: var(--on-photo); color: var(--ink); }
+.btn-sm { min-block-size: 44px; padding: 0 18px; font-size: 0.9375rem; }
+.btn .icon { width: 16px; height: 16px; }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 .actions-row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Text link with a north-east arrow: "Learn more" under cards */
+.more { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; font-weight: 500; text-decoration: none; }
+.more .icon { width: 16px; height: 16px; transition: transform var(--base) var(--ease); }
+.more:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.more:hover .icon { transform: translate(2px, -2px); }
 /* Round arrow button (signature): rides on the edge of a cropped photo */
-.go { display: inline-grid; place-items: center; inline-size: clamp(56px, 5.4vw, 80px); block-size: clamp(56px, 5.4vw, 80px); border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); text-decoration: none; transition: transform var(--base) var(--ease); }
-.go.accent { background: var(--accent); color: var(--accent-text); box-shadow: none; }
+.go { display: inline-grid; place-items: center; inline-size: clamp(56px, 5.4vw, 80px); block-size: clamp(56px, 5.4vw, 80px); border-radius: 50%; background: var(--on-photo); color: var(--ink); box-shadow: var(--shadow-card); text-decoration: none; transition: transform var(--base) var(--ease), background var(--base) var(--ease), color var(--base) var(--ease); }
 .go .icon { width: 28px; height: 28px; transition: transform var(--base) var(--ease); }
-.go:hover { transform: scale(1.06); }
+.go:hover, .go:focus-visible { transform: scale(1.06); background: var(--accent); color: var(--accent-text); }
 .go:hover .icon { transform: translateX(4px); }
 .icon-btn { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1px solid var(--text); background: transparent; color: var(--text); cursor: pointer; flex: none; transition: background-color var(--fast), color var(--fast); }
 .icon-btn:hover { background: var(--text); color: var(--bg); }
@@ -138,8 +158,8 @@ p { text-wrap: pretty; }
 .flip { transform: scaleX(-1); }
 
 /* ---------- Header: a floating white pill ---------- */
-.site-header { position: sticky; top: 0; z-index: 40; padding: 12px clamp(8px, 2vw, 24px) 0; }
-.bar { display: flex; align-items: center; gap: 16px; max-width: 1360px; min-block-size: 72px; margin-inline: auto; padding: 0 12px 0 clamp(18px, 2.4vw, 32px); border-radius: 999px; background: color-mix(in oklch, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow-card); }
+.site-header { position: sticky; top: 0; z-index: 40; padding: 16px clamp(8px, 2vw, 24px) 0; margin-bottom: -88px; }
+.bar { display: flex; align-items: center; gap: 16px; max-width: 1360px; min-block-size: 72px; margin-inline: auto; padding: 0 12px 0 clamp(18px, 2.4vw, 32px); border-radius: 999px; background: color-mix(in oklch, var(--surface) 80%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 6px 24px -12px oklch(20% 0.02 60 / 0.35); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3125rem; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
 .brand .mark { inline-size: 38px; block-size: 38px; }
 .nav { display: flex; flex: 1; justify-content: center; gap: clamp(20px, 2.6vw, 44px); }
@@ -155,7 +175,7 @@ p { text-wrap: pretty; }
 .menu .btn { margin-top: 20px; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 @media (max-width: 1080px) { .nav { display: none; } .menu-btn { display: inline-grid; } }
-@media (max-width: 560px) { .hide-sm { display: none; } .bar { min-block-size: 64px; } }
+@media (max-width: 560px) { .bar { min-block-size: 64px; } .site-header { margin-bottom: -80px; } }
 
 /* ---------- Views ---------- */
 .js [data-view]:not(.is-active) { display: none; }
@@ -168,26 +188,49 @@ main { display: block; min-block-size: 70vh; }
 /* ---------- The stage (signature): a near-white panel with extreme radii ---------- */
 .stage { position: relative; margin: 16px clamp(8px, 2vw, 24px) 0; border-radius: var(--r-panel); background: var(--surface); overflow: clip; }
 .stage.flat { padding-block: clamp(48px, 6vw, 96px); }
-.hero { padding-block: clamp(56px, 7vw, 112px) clamp(56px, 6vw, 96px); }
-.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(32px, 4vw, 64px); align-items: center; }
-.hero-copy { display: grid; gap: 28px; justify-items: start; }
-.hero-media { position: relative; justify-self: end; inline-size: min(100%, 540px); }
-.hero-media .go { position: absolute; right: 6%; bottom: 6%; }
-.tag { position: absolute; left: -6%; top: 10%; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.9375rem; font-weight: 500; }
-.tag::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent); }
+/* The panel that rises over the bottom of a photo or gradient head (signature) */
+.stage.lift { z-index: 2; margin-top: calc(-1 * clamp(56px, 7vw, 104px)); }
+main > [data-view] > .stage:first-child { margin-top: 104px; }
+main > [data-view] > .sec:first-child { padding-top: calc(var(--sec) + 72px); }
+/* ---------- Heads: the home photo stage, inner photo heads, gradient bands ---------- */
+.hero-copy { display: grid; gap: 24px; justify-items: start; }
+.hero-copy .h1 { max-inline-size: 11.5em; }
+.hero-copy .lead { max-inline-size: 34em; }
+.on-dark { color: var(--on-photo); }
+.on-dark .lead { color: oklch(99% 0.003 60 / 0.88); }
+.hero-photo, .photo-head, .grad-head { position: relative; display: grid; align-items: end; overflow: clip; isolation: isolate; background: var(--ink); }
+.hero-photo { margin: 16px clamp(8px, 2vw, 24px) 0; min-block-size: clamp(600px, 56vw, 820px); border-radius: var(--r-panel); }
+.photo-head { min-block-size: clamp(560px, 48vw, 720px); }
+.grad-head { min-block-size: clamp(380px, 32vw, 480px); background: var(--grad-ember); }
+.grad-head.charcoal { background: var(--grad-charcoal); }
+.hero-photo > img, .photo-head > img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.hero-photo::before, .photo-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade); }
+.hero-photo > .wrap { padding-block: 136px clamp(48px, 6vw, 96px); }
+.photo-head > .wrap, .grad-head > .wrap { padding-block: 136px calc(clamp(56px, 7vw, 104px) + clamp(40px, 5vw, 72px)); }
+@media (max-width: 760px) {
+  .hero-photo, .photo-head { min-block-size: 0; }
+  .hero-photo > img, .photo-head > img { block-size: 420px; object-position: 74% 50%; }
+  .hero-photo > img { object-position: 84% 50%; }
+  .hero-photo::before, .photo-head::before { background: var(--shade-narrow); }
+  .hero-photo > .wrap, .photo-head > .wrap { padding-top: 300px; }
+}
+/* A frosted disc behind the people in the home photo (signature) */
+.disc { position: absolute; z-index: -1; inline-size: min(40vw, 560px); aspect-ratio: 1; right: 2%; top: 13%; border-radius: 50%; background: oklch(100% 0 0 / 0.1); box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.22); }
+.grad-head .ring { border-color: oklch(80% 0.12 65 / 0.4); }
+.grad-head .ring.r1 { inline-size: 560px; right: 6%; top: -34%; }
+.grad-head .ring.r2 { inline-size: 400px; right: 28%; top: 42%; }
 .orbit-line { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
 .orbit-line path { fill: none; stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.photo-head .orbit-line path { stroke: oklch(100% 0 0 / 0.5); }
+.hero-photo .orbit-line, .photo-head .orbit-line { z-index: -1; }
 .js .orbit-line path { stroke-dasharray: 1; animation: draw 2.4s var(--ease) 0.2s both; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (max-width: 860px) { .orbit-line { display: none; } }
+@media (max-width: 860px) { .orbit-line, .disc, .grad-head .ring.r2 { display: none; } }
 .page-head { padding-block: clamp(48px, 6vw, 96px); }
-.page-head .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
-.page-head .hero-media { inline-size: min(100%, 420px); }
-@media (max-width: 860px) {
-  .hero-grid, .page-head .hero-grid { grid-template-columns: 1fr; }
-  .hero-media { justify-self: center; inline-size: min(86%, 440px); }
-  .page-head .hero-media { inline-size: min(70%, 320px); }
-}
+/* Two-column intro: a headline on the left, the lead on the right */
+.intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 6vw, 120px); align-items: start; }
+.intro-grid > div { display: grid; gap: 16px; }
+@media (max-width: 860px) { .intro-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Photo portholes (signature): circle, stadium and arch crops with an orbit ring ---------- */
 .port { position: relative; margin: 0; }
@@ -264,11 +307,6 @@ main { display: block; min-block-size: 70vh; }
 .date b { font-size: 1.875rem; font-weight: 500; }
 .date span { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
 .event-body { display: grid; gap: 8px; align-content: start; }
-.post { display: grid; gap: 14px; align-content: start; }
-.post .port { inline-size: min(100%, 320px); }
-.post .h4 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-.post .port > img { transition: transform var(--slow) var(--ease); }
-.post:hover .port > img { transform: scale(1.03); }
 .person { display: grid; justify-items: start; gap: 6px; }
 .avatar { position: relative; display: grid; place-items: center; inline-size: 132px; block-size: 132px; margin-bottom: 12px; border-radius: 50%; background: var(--a, var(--accent-soft)); font-size: 2.25rem; font-weight: 500; color: var(--text); }
 .avatar::after { content: ""; position: absolute; inset: -4px -12px -4px 6px; border: 1px solid var(--accent); border-radius: 50%; transition: transform var(--slow) var(--ease); }
@@ -287,7 +325,8 @@ main { display: block; min-block-size: 70vh; }
 .search input { inline-size: 100%; min-block-size: 50px; padding: 0 20px 0 50px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); }
 
 /* ---------- Closing band ---------- */
-.band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: clamp(32px, 4vw, 56px) clamp(28px, 5vw, 72px); border-radius: 999px; background: var(--footer); color: var(--footer-text); box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.07); }
+.band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: clamp(32px, 4vw, 56px) clamp(28px, 5vw, 72px); border-radius: var(--r-band); background: var(--footer); color: var(--footer-text); box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.07); }
+.band .h3 { font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem); }
 .band .brand-row { display: flex; align-items: center; gap: 20px; }
 .band .mark { inline-size: 56px; block-size: 56px; color: var(--footer-text); flex: none; }
 @media (max-width: 720px) { .band { border-radius: var(--r-card); } }
@@ -350,20 +389,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; color: var(--text-muted); }
 
 /* ---------- Details: FAQ and roles ---------- */
-.qa { display: grid; gap: 12px; }
-.qa details { border: 1px solid var(--border-strong); border-radius: 32px; background: var(--surface); transition: border-color var(--fast); }
-.qa details[open] { border-color: var(--accent); }
-.qa summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 28px; font-size: 1.25rem; font-weight: 500; cursor: pointer; list-style: none; }
+.qa { display: grid; border-top: 1px solid var(--border); }
+.qa details { border-bottom: 1px solid var(--border); }
+.qa summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(22px, 2.4vw, 34px) 0; font-size: clamp(1.375rem, 1.05rem + 1.1vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; cursor: pointer; list-style: none; }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary .icon { transition: transform var(--base) var(--ease); }
+.qa summary .icon { width: 30px; height: 30px; stroke-width: 1.4; transition: transform var(--base) var(--ease); }
+.qa summary:hover { color: color-mix(in oklch, var(--text) 75%, var(--accent)); }
 .qa details[open] summary .icon { transform: rotate(45deg); }
-.qa .answer { display: grid; gap: 14px; justify-items: start; padding: 0 28px 26px; color: var(--text-muted); max-inline-size: 48em; }
+.qa .answer { display: grid; gap: 14px; justify-items: start; padding: 0 0 clamp(24px, 2.4vw, 36px); color: var(--text-muted); max-inline-size: 48em; }
+.faq-grid { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: clamp(32px, 5vw, 96px); align-items: start; }
+.faq-grid > div:first-child { display: grid; gap: 20px; justify-items: start; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Article ---------- */
-.article-head { display: grid; gap: 24px; max-inline-size: 980px; }
-.article-hero { margin-top: clamp(40px, 5vw, 64px); }
-.port.article-hero > img { aspect-ratio: 2 / 1; }
-.prose { max-inline-size: 700px; margin-inline: auto; font-size: 1.1875rem; line-height: 1.7; }
+.article-top { padding-block: calc(var(--sec) + 64px) clamp(40px, 5vw, 64px); }
+.article-grid { display: grid; grid-template-columns: 200px 1fr; gap: clamp(24px, 5vw, 72px); }
+.article-grid > .eyebrow { align-self: start; margin-top: 10px; }
+.article-main { display: grid; gap: 24px; max-inline-size: 860px; }
+.article-main .h1 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 4rem); }
+.stand { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; padding-top: 24px; border-top: 1px solid var(--border); }
+@media (max-width: 760px) { .article-grid { grid-template-columns: 1fr; } }
+.prose { max-inline-size: 700px; margin-inline: auto; font-size: 1.0625rem; line-height: 1.65; }
 .prose > * + * { margin-top: 1.2em; }
 .prose h2 { margin-top: 1.8em; font-size: 2rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
 .prose ol { padding-left: 1.3em; }
@@ -388,19 +434,95 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 /* ---------- Footer ---------- */
 .site-footer { margin-top: var(--sec); padding-block: clamp(56px, 6vw, 88px) 32px; background: var(--footer); color: var(--footer-text); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 40px; font-size: 0.875rem; }
+.crumbs a { text-decoration: none; } .crumbs a:hover { text-decoration: underline; }
+.crumbs > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumbs .icon { width: 14px; height: 14px; color: var(--footer-muted); }
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 48px; }
-.foot-lead { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; max-inline-size: 16em; }
+.foot-lead { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 500; letter-spacing: -0.015em; max-inline-size: 16em; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-block: 40px; border-top: 1px solid oklch(100% 0 0 / 0.16); }
 .foot-h { margin-bottom: 16px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--footer-muted); }
 .foot-cols ul { display: grid; gap: 10px; padding: 0; list-style: none; }
 .foot-cols a { text-decoration: none; }
 .foot-cols a:hover { text-decoration: underline; }
 .foot-cols address { font-style: normal; color: var(--footer-muted); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid oklch(100% 0 0 / 0.16); color: var(--footer-muted); font-size: 0.875rem; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid oklch(100% 0 0 / 0.16); color: var(--footer-muted); font-size: 0.875rem; }
 .foot-bottom nav { display: flex; gap: 20px; }
 .foot-bottom a { text-decoration: none; }
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.locale { position: relative; display: inline-flex; align-items: center; }
+.locale select { appearance: none; min-block-size: 44px; min-inline-size: 220px; padding: 0 56px 0 20px; border: 1px solid oklch(100% 0 0 / 0.55); border-radius: 999px; background: transparent; color: var(--footer-text); font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.locale select:hover { border-color: var(--footer-text); }
+.locale option { color: oklch(17% 0.004 90); background: oklch(99% 0.003 60); }
+.locale .icon { position: absolute; right: 8px; inline-size: 30px; block-size: 30px; padding: 6px; border: 1px solid oklch(100% 0 0 / 0.55); border-radius: 50%; color: var(--footer-text); transform: rotate(90deg); pointer-events: none; }
+.locale-note { flex-basis: 100%; color: var(--footer-text); }
 @media (max-width: 860px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .foot-cols { grid-template-columns: 1fr; } }
+
+/* ---------- Overlay cards: rounded photos with the title in white on top (signature) ---------- */
+.ocards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 2vw, 24px); }
+.ocard { position: relative; display: grid; align-content: space-between; gap: 32px; min-block-size: clamp(340px, 30vw, 440px); padding: clamp(24px, 2.4vw, 32px); border-radius: var(--r-media); overflow: clip; isolation: isolate; color: var(--on-photo); background: var(--ink); }
+.ocard > img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.ocard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(12% 0.01 50 / 0.78), oklch(12% 0.01 50 / 0.2) 55%, oklch(12% 0.01 50 / 0.5)); }
+.kicker { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.ocard h3 { margin-top: 12px; font-size: clamp(1.375rem, 1.1rem + 0.8vw, 2rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.ocard h3 a { text-decoration: none; }
+.ocard h3 a::after { content: ""; position: absolute; inset: 0; }
+.ocard .btn { justify-self: start; }
+.ocard h3 + p { margin-top: 10px; max-inline-size: 26em; opacity: 0.86; }
+.ocard:hover > img { transform: scale(1.04); }
+.ocard:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ocard a:focus-visible { outline: none; }
+/* ---------- Stat tiles: big light numbers on white ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.stat { display: grid; gap: 14px; justify-items: center; align-content: start; padding: clamp(32px, 3.4vw, 52px) 24px; border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); text-align: center; }
+.stat b { font-size: clamp(3rem, 2rem + 2.6vw, 4.5rem); font-weight: 350; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat span { max-inline-size: 15em; font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
+/* ---------- Icon cards and photo cards ---------- */
+.icards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.icard { display: grid; gap: 10px; align-content: start; padding: 28px 28px 14px; border-radius: 24px; background: var(--surface); }
+.on-surface .icard { background: var(--surface-2); }
+.icard > .icon { width: 34px; height: 34px; margin-bottom: 18px; stroke-width: 1.3; color: var(--accent); }
+.icard h3 { font-size: 1.25rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.icard p { color: var(--text-muted); font-size: 0.9375rem; }
+.icard .more { margin-top: 4px; }
+.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+.pcard { display: grid; gap: 10px; align-content: start; }
+.pcard img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-media); margin-bottom: 12px; background: var(--bg-alt); }
+.pcard p { color: var(--text-muted); }
+/* ---------- Product lane: the offer on a warm gradient stadium ---------- */
+.lane.product { grid-template-columns: 0.9fr 1.1fr; padding: clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px) clamp(16px, 5vw, 96px); }
+.blob { display: grid; place-items: center; aspect-ratio: 5 / 3; border-radius: 999px; background: radial-gradient(circle at 42% 38%, oklch(84% 0.13 70), oklch(68% 0.19 45) 55%, oklch(52% 0.16 38)); }
+.blob svg { inline-size: 58%; block-size: auto; filter: drop-shadow(0 18px 24px oklch(25% 0.08 40 / 0.35)); }
+@media (max-width: 860px) { .lane.product { grid-template-columns: 1fr; } .lane.product .blob { order: -1; } }
+.badge-row { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; margin-block: clamp(48px, 6vw, 88px); }
+.badge { display: grid; place-items: center; inline-size: clamp(88px, 9vw, 120px); aspect-ratio: 1; border: 1px solid var(--accent); border-radius: 50%; }
+.badge .mark { inline-size: 46%; block-size: auto; }
+/* ---------- Promo cards on the warm gradient ---------- */
+.promos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: clamp(16px, 2vw, 24px); }
+.promo { display: grid; align-content: space-between; gap: 40px; min-block-size: clamp(320px, 28vw, 400px); padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-media); background: var(--grad-promo); color: var(--on-photo); }
+.promo h3 { margin-top: 12px; font-size: clamp(1.375rem, 1.1rem + 0.8vw, 2rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; max-inline-size: 18em; }
+.promo .btn { justify-self: start; }
+.notes { display: grid; gap: 8px; max-inline-size: 72em; padding-left: 1.2em; color: var(--text-muted); font-size: 0.8125rem; line-height: 1.5; }
+/* ---------- Tabs with an orange underline ---------- */
+.tabs { display: flex; gap: clamp(20px, 3vw, 44px); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tab { position: relative; flex: none; min-block-size: 52px; padding: 0 2px; border: 0; background: none; color: var(--text-muted); font-weight: 500; cursor: pointer; }
+.tab:hover { color: var(--text); }
+.tab[aria-pressed="true"] { color: var(--text); }
+.tab[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; block-size: 2px; background: var(--accent); }
+/* ---------- Bottom section pill: a dark shortcut bar on long service pages ---------- */
+.subnav { position: fixed; left: 50%; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 16px; max-inline-size: calc(100% - 24px); padding: 6px 6px 6px 22px; border-radius: 999px; background: var(--footer); color: var(--footer-text); box-shadow: var(--shadow-overlay); white-space: nowrap; transform: translateX(-50%); animation: lift var(--slow) var(--ease) both; }
+.subnav span { overflow: hidden; text-overflow: ellipsis; color: var(--accent); font-size: 0.875rem; font-weight: 500; }
+.subnav .btn { background: var(--footer-text); color: var(--footer); }
+@keyframes lift { from { opacity: 0; transform: translate(-50%, 16px); } }
+.form-box { min-inline-size: 0; }
+.form-wrap.info-first { grid-template-columns: 0.75fr 1.25fr; }
+@media (max-width: 920px) { .form-wrap.info-first { grid-template-columns: 1fr; } }
+.toolbar .tabs { flex: 1 1 auto; min-inline-size: 0; }
+.on-surface .switch { background: var(--surface-2); box-shadow: none; }
+.sec-head-row > .switch { display: inline-flex; }
+.article-grid .prose { margin-inline: 0; padding-bottom: clamp(24px, 3vw, 48px); }
+.hero-photo > .wrap, .photo-head > .wrap, .grad-head > .wrap { position: relative; z-index: 1; }
 
 /* ---------- Motion: keyframe reveals that start only after the script adds .js ---------- */
 .js .reveal:not(.is-in) { opacity: 0; }
@@ -427,6 +549,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10h-9l-4 4v-4H5z"/><path d="M9 10h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.6c2.4-.3 4.3 1 5 3.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
 </svg>
 
@@ -441,8 +570,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <a href="#/give">Give</a>
     </nav>
     <div class="head-actions">
+      <a class="icon-btn" href="#/faq" aria-label="Search questions"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <a class="btn btn-primary btn-sm hide-sm" href="#/book">Book a session</a>
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -463,27 +592,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 <!-- ======================= HOME ======================= -->
 <div data-view="home">
-  <section class="stage hero" aria-labelledby="home-title">
-    <svg class="orbit-line" viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-40 70C380 -10 760 30 980 200S1300 640 1460 660"/></svg>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Free money coaching in Port Avery</p>
-        <h1 class="display" id="home-title">Money talk, without the worry</h1>
-        <p class="lead">One-to-one coaching, small-business advice and evening workshops from a neighborhood nonprofit. Free, private and never a sales pitch.</p>
-        <div class="actions-row">
-          <a class="btn btn-primary" href="#/book">Book a free session</a>
-          <a class="btn btn-ghost" href="#/services">How we help</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <figure class="port"><img src="images/coach-laptop.svg" width="800" height="800" alt="A smiling person in a mustard sweater looks over a budget on a tablet"></figure>
-        <p class="tag">Next drop-in clinic: Tuesday, 6 pm</p>
-        <a class="go accent" href="#/services" aria-label="See our services"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
+  <section class="hero-photo on-dark" aria-labelledby="home-title">
+    <img src="images/dusk-walk.webp" width="1600" height="800" alt="Two friends on a bench above the bay at sunset, seen from behind" data-img="dusk-walk">
+    <span class="disc" aria-hidden="true"></span>
+    <svg class="orbit-line" viewBox="0 0 1400 760" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M760 -40C1060 40 1300 220 1330 430S1160 760 1460 800"/></svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Free money coaching in Port Avery</p>
+      <h1 class="h1" id="home-title">Money talk, without the worry</h1>
+      <p class="lead">One-to-one coaching, small-business advice and evening workshops from a neighborhood nonprofit. Free, private and never a sales pitch.</p>
+      <div class="actions-row"><a class="btn btn-white" href="#/book">Book a free session <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-ghost" href="#/services">How we help</a></div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="now-title">
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap intro-grid reveal">
+      <h2 class="h2" id="intro-title">Calm answers for the money questions that keep you up</h2>
+      <p class="lead">Since 2014 our coaches have sat with more than nine thousand neighbors. Bring one question or a shoebox of letters, and leave with the next step written down.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="now-title" style="padding-top:0">
     <div class="wrap sec-head-row">
       <div>
         <p class="eyebrow">Right now</p>
@@ -496,11 +624,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     </div>
     <div class="carousel" data-carousel>
       <div class="rail" tabindex="0" aria-label="Highlights">
-        <article class="slide"><img src="images/market-stall.svg" width="1200" height="720" alt="A fruit stall with a striped awning and a vendor behind the counter"><div class="slide-labels"><span class="pill">Story</span><a class="pill-title" href="#/story">From market stall to storefront</a></div></article>
-        <article class="slide"><img src="images/workshop-room.svg" width="1200" height="720" alt="A small group watches a host point to a chart on a flip board"><div class="slide-labels"><span class="pill">Workshop</span><a class="pill-title" href="#/workshops">Budgets that bend, not break</a></div></article>
-        <article class="slide"><img src="images/street-homes.svg" width="1200" height="720" alt="A row of colorful houses on a hill at sunset"><div class="slide-labels"><span class="pill">Guide</span><a class="pill-title" href="#/stories">Reading a lease before you sign</a></div></article>
-        <article class="slide"><img src="images/pair-table.svg" width="1200" height="720" alt="Two people talk across a table covered in papers"><div class="slide-labels"><span class="pill">Guide</span><a class="pill-title" href="#/faq">What to bring to your first session</a></div></article>
-        <article class="slide"><img src="images/hands-notebook.svg" width="800" height="800" alt="Hands writing in a notebook next to a calculator and a coffee"><div class="slide-labels"><span class="pill">News</span><a class="pill-title" href="#/workshops">Saturday tax clinics are back</a></div></article>
+        <article class="slide"><img src="images/bakery-counter.webp" width="1000" height="750" alt="Fresh loaves in a basket on a bakery counter" data-img="bakery-counter"><div class="slide-labels"><span class="pill">Story</span><a class="pill-title" href="#/story">From market stall to storefront</a></div></article>
+        <article class="slide"><img src="images/chairs-room.webp" width="1000" height="750" alt="Folding chairs set out in front of a blank flip chart" data-img="chairs-room"><div class="slide-labels"><span class="pill">Workshop</span><a class="pill-title" href="#/workshops">Budgets that bend, not break</a></div></article>
+        <article class="slide"><img src="images/keys-door.webp" width="1000" height="750" alt="House keys left in the lock of a teal front door" data-img="keys-door"><div class="slide-labels"><span class="pill">Guide</span><a class="pill-title" href="#/stories">Reading a lease before you sign</a></div></article>
+        <article class="slide"><img src="images/two-mugs.webp" width="1250" height="750" alt="Two mugs and a stack of forms on a table" data-img="two-mugs"><div class="slide-labels"><span class="pill">Guide</span><a class="pill-title" href="#/faq">What to bring to your first session</a></div></article>
+        <article class="slide"><img src="images/calc-receipts.webp" width="1000" height="750" alt="A calculator, receipts and a mug on a kitchen table" data-img="calc-receipts"><div class="slide-labels"><span class="pill">News</span><a class="pill-title" href="#/workshops">Saturday tax clinics are back</a></div></article>
       </div>
       <div class="dots js-only" role="group" aria-label="Choose a highlight"></div>
     </div>
@@ -516,25 +644,25 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <div class="field">
         <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
         <article class="tile reveal">
-          <figure class="port tall"><img src="images/night-phone.svg" width="600" height="800" alt="A young person checks a phone at night"><a class="go accent" href="#/services" aria-label="One-to-one coaching"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
+          <figure class="port tall"><img src="images/notes-coffee.webp" width="1000" height="750" alt="An open notebook, a pen and a cup of coffee on a table" data-img="notes-coffee"><a class="go" href="#/services" aria-label="One-to-one coaching"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
           <p class="eyebrow">Service</p>
           <h3 class="h3"><a href="#/services">One-to-one coaching</a></h3>
           <p class="muted">Debt, budgets, credit reports and the calls you dread. Sixty minutes, yours alone.</p>
         </article>
         <article class="tile reveal">
-          <figure class="port"><img src="images/market-stall.svg" width="1200" height="720" alt="A market vendor behind a counter of fruit"><a class="go" href="#/services" aria-label="Small-business hour"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
+          <figure class="port"><img src="images/bakery-counter.webp" width="1000" height="750" alt="Loaves cooling in a basket on a bakery counter" data-img="bakery-counter"><a class="go" href="#/services" aria-label="Small-business hour"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
           <p class="eyebrow">Service</p>
           <h3 class="h3"><a href="#/services"><span class="uline">Small-business hour</span></a></h3>
           <p class="muted">Pricing, bookkeeping and your first loan application, with an advisor who has run a shop.</p>
         </article>
         <article class="tile reveal">
-          <figure class="port left"><img src="images/hands-notebook.svg" width="800" height="800" alt="A notebook with a hand-drawn chart beside a calculator"><a class="go" href="#/services" aria-label="Tax season help"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
+          <figure class="port left"><img src="images/calc-receipts.webp" width="1000" height="750" alt="A calculator and receipts beside a pen on a table" data-img="calc-receipts"><a class="go" href="#/services" aria-label="Tax season help"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
           <p class="eyebrow">Service</p>
           <h3 class="h3"><a href="#/services">Tax season help</a></h3>
           <p class="muted">Free return preparation for households and sole traders, from January to April.</p>
         </article>
         <article class="tile reveal">
-          <figure class="port tall"><img src="images/street-homes.svg" width="1200" height="720" alt="Painted houses along a hillside street"><a class="go accent" href="#/services" aria-label="Housing and rent advice"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
+          <figure class="port tall"><img src="images/keys-door.webp" width="1000" height="750" alt="Keys hanging from the lock of a front door in morning sun" data-img="keys-door"><a class="go" href="#/services" aria-label="Housing and rent advice"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></figure>
           <p class="eyebrow">Service</p>
           <h3 class="h3"><a href="#/services"><span class="uline">Housing and rent advice</span></a></h3>
           <p class="muted">Leases, deposits, arrears and first homes, explained in plain words.</p>
@@ -552,7 +680,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       </div>
       <div class="lanes">
         <article class="lane reveal">
-          <figure class="port"><img src="images/pair-table.svg" width="1200" height="720" alt="A coach and a visitor talk over papers at a table"></figure>
+          <figure class="port"><img src="images/two-mugs.webp" width="1250" height="750" alt="Two mugs facing each other across a table with forms between them" data-img="two-mugs"></figure>
           <div class="lane-body">
             <h3 class="h3">Drop-in clinic</h3>
             <p class="muted">Tuesdays and Thursdays from 6 pm. No appointment, no paperwork, a coach on every table.</p>
@@ -560,7 +688,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
           </div>
         </article>
         <article class="lane rev reveal">
-          <figure class="port"><img src="images/workshop-room.svg" width="1200" height="720" alt="People seated in rows watch a short talk"></figure>
+          <figure class="port"><img src="images/chairs-room.webp" width="1000" height="750" alt="Chairs in a row facing a flip chart in a warm room" data-img="chairs-room"></figure>
           <div class="lane-body">
             <h3 class="h3">Evening workshops</h3>
             <p class="muted">Ninety minutes on one topic, with a workbook to take home and childcare on request.</p>
@@ -568,7 +696,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
           </div>
         </article>
         <article class="lane reveal">
-          <figure class="port"><img src="images/street-homes.svg" width="1200" height="720" alt="Houses on a hill glowing in evening light"></figure>
+          <figure class="port"><img src="images/seedlings.webp" width="1000" height="750" alt="Trays of seedlings on a sunny potting bench" data-img="seedlings"></figure>
           <div class="lane-body">
             <h3 class="h3">Savings circles</h3>
             <p class="muted">Eight neighbors, one goal each, a monthly check-in. Most circles reach their first target in six months.</p>
@@ -582,7 +710,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   <section class="sec" aria-labelledby="quote-title">
     <h2 class="sr-only" id="quote-title">In their words</h2>
     <div class="wrap quote reveal">
-      <figure class="port left"><img src="images/elder-mug.svg" width="800" height="800" alt="A smiling older person in a teal cardigan holds an orange mug"></figure>
+      <figure class="port left"><img src="images/letters-box.webp" width="1000" height="750" alt="A shoebox full of letters on a table, a few envelopes spread beside it" data-img="letters-box"></figure>
       <blockquote>
         <p class="eyebrow">In their words</p>
         <p class="q">I came in with a shoebox of letters. I left with one page that said what to pay first, and I slept that night.</p>
@@ -608,62 +736,64 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   <div class="wrap">
     <aside class="band reveal" aria-label="Book a session">
       <div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Ready to talk it through?</p></div>
-      <a class="btn btn-light" href="#/book">Book a free session <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-light btn-sm" href="#/book">Book a free session <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
     </aside>
   </div>
 </div>
 
 <!-- ======================= SERVICES ======================= -->
 <div data-view="services">
-  <section class="stage page-head" aria-labelledby="svc-title">
-    <svg class="orbit-line" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M860 700C940 380 1100 100 1460 60"/></svg>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Services</p>
-        <h1 class="h1" id="svc-title">Four ways we can help, all of them free</h1>
-        <p class="lead">Every service is confidential and run by trained coaches. You never need to bring anything you do not have.</p>
-      </div>
-      <div class="hero-media"><figure class="port"><img src="images/hands-notebook.svg" width="800" height="800" alt="A notebook, a pen and a calculator on a wooden desk"></figure></div>
+  <section class="photo-head on-dark" aria-labelledby="svc-title">
+    <img src="images/city-evening.webp" width="1600" height="800" alt="A bicycle leans against a glowing cafe window on a street at dusk" data-img="city-evening">
+    <svg class="orbit-line" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M700 -40C780 260 1000 520 1460 600"/></svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Services</p>
+      <h1 class="h1" id="svc-title">Four ways we can help, all of them free</h1>
+      <p class="lead">Every service is confidential and run by trained coaches. You never need to bring anything you do not have.</p>
+      <a class="btn btn-white" href="#/book">Book a free session <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap lanes">
-      <article class="lane reveal" id="coaching">
-        <figure class="port"><img src="images/coach-laptop.svg" width="800" height="800" alt="A person reviews a budget on a tablet"></figure>
-        <div class="lane-body">
-          <p class="eyebrow">Free, 60 minutes</p>
-          <h2 class="h3">One-to-one coaching</h2>
-          <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A plan for debts, in the order that protects you</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your credit report, read together</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Help with the calls and letters you dread</li></ul>
-          <a class="btn btn-ghost btn-sm" href="#/book?topic=coaching">Book coaching</a>
-        </div>
-      </article>
-      <article class="lane rev reveal" id="business">
-        <figure class="port"><img src="images/market-stall.svg" width="1200" height="720" alt="A vendor at a market stall"></figure>
-        <div class="lane-body">
-          <p class="eyebrow">Free, 60 minutes</p>
-          <h2 class="h3">Small-business hour</h2>
-          <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Prices that cover your time</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simple bookkeeping you will keep up</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A first loan or grant application, reviewed</li></ul>
-          <a class="btn btn-ghost btn-sm" href="#/book?topic=business">Book an advisor</a>
-        </div>
-      </article>
-      <article class="lane reveal" id="taxes">
-        <figure class="port"><img src="images/pair-table.svg" width="1200" height="720" alt="Two people go through forms together"></figure>
-        <div class="lane-body">
-          <p class="eyebrow">January to April</p>
-          <h2 class="h3">Tax season help</h2>
-          <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Returns prepared and checked twice</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Credits you may be missing</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saturday clinics with no appointment</li></ul>
-          <a class="btn btn-ghost btn-sm" href="#/book?topic=taxes">Book tax help</a>
-        </div>
-      </article>
-      <article class="lane rev reveal" id="housing">
-        <figure class="port"><img src="images/street-homes.svg" width="1200" height="720" alt="A street of painted houses"></figure>
-        <div class="lane-body">
-          <p class="eyebrow">Free, 45 minutes</p>
-          <h2 class="h3">Housing and rent advice</h2>
-          <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A lease read line by line before you sign</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Deposits, repairs and arrears</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saving for a first home</li></ul>
-          <a class="btn btn-ghost btn-sm" href="#/book?topic=housing">Book housing advice</a>
-        </div>
-      </article>
+  <section class="stage flat lift" aria-labelledby="svc-list-title">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2 class="h2" id="svc-list-title">Pick the help that fits your week</h2><p class="lead">Start with one hour. If you need more, your coach books the next one before you leave.</p></div>
+      <div class="lanes">
+        <article class="lane reveal" id="coaching">
+          <figure class="port"><img src="images/notes-coffee.webp" width="1000" height="750" alt="An open notebook and a cup of coffee on a wooden table" data-img="notes-coffee"></figure>
+          <div class="lane-body">
+            <p class="eyebrow">Free, 60 minutes</p>
+            <h2 class="h3">One-to-one coaching</h2>
+            <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A plan for debts, in the order that protects you</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your credit report, read together</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Help with the calls and letters you dread</li></ul>
+            <div class="actions-row"><a class="btn btn-ghost btn-sm" href="#/service">Learn more</a><a class="more" href="#/book?topic=coaching">Book coaching <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+          </div>
+        </article>
+        <article class="lane rev reveal" id="business">
+          <figure class="port"><img src="images/bakery-counter.webp" width="1000" height="750" alt="Bread on a bakery counter in warm light" data-img="bakery-counter"></figure>
+          <div class="lane-body">
+            <p class="eyebrow">Free, 60 minutes</p>
+            <h2 class="h3">Small-business hour</h2>
+            <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Prices that cover your time</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simple bookkeeping you will keep up</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A first loan or grant application, reviewed</li></ul>
+            <a class="btn btn-ghost btn-sm" href="#/book?topic=business">Book an advisor</a>
+          </div>
+        </article>
+        <article class="lane reveal" id="taxes">
+          <figure class="port"><img src="images/calc-receipts.webp" width="1000" height="750" alt="A calculator, receipts and a pen ready for tax season" data-img="calc-receipts"></figure>
+          <div class="lane-body">
+            <p class="eyebrow">January to April</p>
+            <h2 class="h3">Tax season help</h2>
+            <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Returns prepared and checked twice</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Credits you may be missing</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saturday clinics with no appointment</li></ul>
+            <a class="btn btn-ghost btn-sm" href="#/book?topic=taxes">Book tax help</a>
+          </div>
+        </article>
+        <article class="lane rev reveal" id="housing">
+          <figure class="port"><img src="images/keys-door.webp" width="1000" height="750" alt="Keys in the lock of a front door" data-img="keys-door"></figure>
+          <div class="lane-body">
+            <p class="eyebrow">Free, 45 minutes</p>
+            <h2 class="h3">Housing and rent advice</h2>
+            <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A lease read line by line before you sign</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Deposits, repairs and arrears</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saving for a first home</li></ul>
+            <a class="btn btn-ghost btn-sm" href="#/book?topic=housing">Book housing advice</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
   <section class="sec" aria-labelledby="how-title" style="padding-top:0">
@@ -676,30 +806,107 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       </div>
     </div>
   </section>
-  <div class="wrap"><aside class="band reveal" aria-label="Book a session"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Not sure which one you need?</p></div><a class="btn btn-light" href="#/book">Start with a free session</a></aside></div>
+  <section class="sec" aria-labelledby="svc-read-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head-row"><h2 class="h2" id="svc-read-title">Read before you visit</h2><a class="more" href="#/stories">All stories and guides <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <div class="ocards">
+        <article class="ocard reveal"><img src="images/calc-receipts.webp" width="1000" height="750" alt="" data-img="calc-receipts"><div><p class="kicker">Guide</p><h3><a href="#/story">A budget that survives a bad month</a></h3></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></span></article>
+        <article class="ocard reveal"><img src="images/window-desk.webp" width="1600" height="800" alt="" data-img="window-desk"><div><p class="kicker">Guide</p><h3><a href="#/faq">What to bring to your first session</a></h3></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></span></article>
+        <article class="ocard reveal"><img src="images/bakery-counter.webp" width="1000" height="750" alt="" data-img="bakery-counter"><div><p class="kicker">Story</p><h3><a href="#/story">From market stall to storefront in eighteen months</a></h3></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></span></article>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><aside class="band reveal" aria-label="Book a session"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Not sure which one you need?</p></div><a class="btn btn-light btn-sm" href="#/book">Start with a free session <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></aside></div>
+  <nav class="subnav js-only" aria-label="Services shortcut"><span>Free money coaching</span><a class="btn btn-sm" href="#/book">Book a session</a></nav>
+</div>
+
+<!-- ======================= SERVICE (detail) ======================= -->
+<div data-view="service">
+  <section class="photo-head on-dark" aria-labelledby="sv-title">
+    <img src="images/lamp-table.webp" width="1600" height="800" alt="Two mugs, letters and a calculator on a table under a warm lamp" data-img="lamp-table">
+    <svg class="orbit-line" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M520 760C640 420 900 120 1460 40"/></svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">One-to-one coaching</p>
+      <h1 class="h1" id="sv-title">An hour that untangles the month</h1>
+      <p class="lead">Sixty private minutes with a trained coach for debts, budgets, credit reports and the calls you have been putting off.</p>
+      <a class="btn btn-white" href="#/book?topic=coaching">Book coaching <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+  </section>
+  <section class="stage flat lift" aria-labelledby="sv-plan-title">
+    <div class="wrap">
+      <article class="lane product reveal">
+        <div class="lane-body">
+          <h2 class="h3" id="sv-plan-title">Leave with one page</h2>
+          <p class="muted">Your coach writes down what to pay first, who to call and when to come back. It fits on the fridge door.</p>
+          <a class="more" href="#/faq">What to bring <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="blob"><svg viewBox="0 0 240 300" role="img" aria-label="A one-page plan with two ticked steps and one to go"><g transform="rotate(-8 120 150)"><rect x="30" y="20" width="180" height="250" rx="10" fill="#fffaf3"/><circle cx="120" cy="22" r="11" fill="#2a1d17"/><rect x="54" y="56" width="96" height="12" rx="6" fill="#2a1d17"/><rect x="54" y="76" width="60" height="8" rx="4" fill="#b9aea3"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="66" cy="122" r="12" stroke="#e0662f"/><path d="M60 122l4 4 8-8" stroke="#e0662f"/><circle cx="66" cy="172" r="12" stroke="#e0662f"/><path d="M60 172l4 4 8-8" stroke="#e0662f"/><circle cx="66" cy="222" r="12" stroke="#b9aea3"/></g><g fill="#d9cfc4"><rect x="90" y="114" width="96" height="8" rx="4"/><rect x="90" y="128" width="64" height="7" rx="3.5"/><rect x="90" y="164" width="88" height="8" rx="4"/><rect x="90" y="178" width="70" height="7" rx="3.5"/><rect x="90" y="214" width="92" height="8" rx="4"/><rect x="90" y="228" width="52" height="7" rx="3.5"/></g></g></svg></div>
+      </article>
+      <div class="badge-row reveal"><span class="badge"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg></span><p class="h3">Free, private and in four languages, with a coach who has sat on your side of the table</p></div>
+      <div class="pcards">
+        <article class="pcard reveal"><img src="images/two-mugs.webp" width="1250" height="750" alt="Two mugs and a set of forms on a table" data-img="two-mugs"><h3 class="h4">Debts in the right order</h3><p>Which bills protect your home and income, and which can wait without harm.</p><a class="more" href="#/story">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="pcard reveal"><img src="images/notes-coffee.webp" width="1000" height="750" alt="An open notebook beside a cup of coffee" data-img="notes-coffee"><h3 class="h4">A budget for the bad month</h3><p>Built from what you really spend, with room for the month that goes wrong.</p><a class="more" href="#/stories">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="pcard reveal"><img src="images/phone-lamp.webp" width="1000" height="750" alt="A phone and a cup of tea on a table at night" data-img="phone-lamp"><h3 class="h4">The calls you have been dreading</h3><p>We plan what to say, and sit beside you while you make the call if you want.</p><a class="more" href="#/faq">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="sv-inc-title">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="eyebrow">In every session</p><h2 class="h2" id="sv-inc-title">What you can count on</h2></div>
+      <div class="icards">
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Private by default</h3><p>Notes stay with your coach and are deleted when you ask.</p><a class="more" href="#/privacy">Privacy policy <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><h3>A written plan</h3><p>One page with your next three steps and the dates that matter.</p><a class="more" href="#/story">See an example <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><h3>Your language</h3><p>English, Spanish, Tagalog or Vietnamese, in person or by phone.</p><a class="more" href="#/faq">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><h3>Evenings and Saturdays</h3><p>Late sessions on Tuesdays and Thursdays, and Saturday mornings in tax season.</p><a class="more" href="#/book">Find a time <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><h3>Bring someone</h3><p>A partner, a parent or a friend is welcome at the table.</p><a class="more" href="#/faq">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="icard reveal"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><h3>A follow-up date</h3><p>Most visitors come back once, about a month later, to check in.</p><a class="more" href="#/book?topic=coaching">Book coaching <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="sv-num-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2 class="h2" id="sv-num-title">Last year at the tables</h2></div>
+      <div class="stats"><div class="stat reveal"><b>1,940</b><span>coaching sessions in 2025</span></div><div class="stat reveal"><b>9 in 10</b><span>visitors had a written plan after one hour</span></div><div class="stat reveal"><b>4</b><span>languages at every clinic</span></div></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="sv-more-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2 class="h2" id="sv-more-title">More ways in</h2></div>
+      <div class="promos">
+        <article class="promo reveal"><div><p class="kicker">Small-business hour</p><h3>Pricing, bookkeeping and a first loan, with an advisor who has run a shop</h3></div><a class="btn btn-white btn-sm" href="#/services">Learn more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+        <article class="promo reveal"><div><p class="kicker">Savings circles</p><h3>Eight neighbors, one goal each, and a check-in every month</h3></div><a class="btn btn-white btn-sm" href="#/faq">How circles work <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></article>
+      </div>
+      <ol class="notes" style="margin-top:56px">
+        <li>Sessions are free for anyone who lives or works in Port Avery. No income check and no referral needed.</li>
+        <li>Coaches give general guidance based on what you tell them. Decisions remain yours, and we are not a bank, lender or law firm.</li>
+        <li>Figures come from the Fairhollow count of visits, January to December 2025.</li>
+      </ol>
+    </div>
+  </section>
+  <div class="wrap"><aside class="band reveal" aria-label="Book coaching"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Ready to book your hour?</p></div><a class="btn btn-light btn-sm" href="#/book?topic=coaching">Book coaching <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></aside></div>
+  <nav class="subnav js-only" aria-label="Coaching shortcut"><span>One-to-one coaching</span><a class="btn btn-sm" href="#/book?topic=coaching">Book coaching</a></nav>
 </div>
 
 <!-- ======================= WORKSHOPS ======================= -->
 <div data-view="workshops">
-  <section class="stage page-head" aria-labelledby="ws-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Workshops</p>
-        <h1 class="h1" id="ws-title">Learn it once, use it for years</h1>
-        <p class="lead">Free ninety-minute evenings on one topic each, in the library, at Mill Row Hall or online. Childcare on request.</p>
-      </div>
-      <div class="hero-media"><figure class="port left"><img src="images/workshop-room.svg" width="1200" height="720" alt="A workshop host points at a flip chart"></figure></div>
+  <section class="photo-head on-dark" aria-labelledby="ws-title">
+    <img src="images/hall-lights.webp" width="1600" height="800" alt="An evening workshop room with string lights, rows of chairs and a flip chart" data-img="hall-lights">
+    <svg class="orbit-line" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-40 520C300 600 700 420 900 200S1200 -20 1460 20"/></svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Workshops</p>
+      <h1 class="h1" id="ws-title">Learn it once, use it for years</h1>
+      <p class="lead">Free ninety-minute evenings on one topic each, in the library, at Mill Row Hall or online. Childcare on request.</p>
     </div>
   </section>
-  <section class="sec">
+  <section class="stage flat lift on-surface" aria-label="Upcoming workshops">
     <div class="wrap">
       <div class="toolbar js-only">
-        <div class="chips" role="group" aria-label="Filter by topic">
-          <button class="chip" type="button" data-topic="all" aria-pressed="true">All topics</button>
-          <button class="chip" type="button" data-topic="budgeting" aria-pressed="false">Budgeting</button>
-          <button class="chip" type="button" data-topic="business" aria-pressed="false">Business</button>
-          <button class="chip" type="button" data-topic="housing" aria-pressed="false">Housing</button>
-          <button class="chip" type="button" data-topic="taxes" aria-pressed="false">Taxes</button>
+        <div class="tabs" role="group" aria-label="Filter by topic">
+          <button class="tab" type="button" data-topic="all" aria-pressed="true">All topics</button>
+          <button class="tab" type="button" data-topic="budgeting" aria-pressed="false">Budgeting</button>
+          <button class="tab" type="button" data-topic="business" aria-pressed="false">Business</button>
+          <button class="tab" type="button" data-topic="housing" aria-pressed="false">Housing</button>
+          <button class="tab" type="button" data-topic="taxes" aria-pressed="false">Taxes</button>
         </div>
         <label class="chip"><input type="checkbox" id="online-only">Online only</label>
       </div>
@@ -708,23 +915,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <p class="empty" id="ws-empty" hidden>No workshops match. Try another topic, or <a href="#/book">book a one-to-one session</a> instead.</p>
     </div>
   </section>
+  <div class="wrap" style="margin-top:var(--sec)"><aside class="band reveal" aria-label="Book a session"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Rather talk it through one to one?</p></div><a class="btn btn-light btn-sm" href="#/book">Book a free session <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></aside></div>
 </div>
 
 <!-- ======================= STORIES ======================= -->
 <div data-view="stories">
-  <section class="stage page-head" aria-labelledby="st-title">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Stories and guides</p>
-        <h1 class="h1" id="st-title">Notes from the table</h1>
-        <p class="lead">Neighbors who changed one thing about money, and short guides from our coaches.</p>
-      </div>
+  <section class="grad-head on-dark" aria-labelledby="st-title">
+    <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Stories and guides</p>
+      <h1 class="h1" id="st-title">Notes from the table</h1>
     </div>
   </section>
-  <section class="sec">
+  <section class="stage flat lift" aria-labelledby="st-big">
     <div class="wrap">
+      <div class="sec-head reveal"><h2 class="display" id="st-big">One change at a time</h2><p class="lead">Short guides from our coaches, and stories from neighbors who sat down with one.</p></div>
       <article class="lane reveal" style="margin-bottom:clamp(48px,6vw,88px)">
-        <figure class="port"><img src="images/market-stall.svg" width="1200" height="720" alt="A fruit stall under a striped awning"></figure>
+        <figure class="port"><img src="images/bakery-counter.webp" width="1000" height="750" alt="Loaves in a basket on the counter of a small bakery" data-img="bakery-counter"></figure>
         <div class="lane-body">
           <p class="eyebrow">Featured story</p>
           <h2 class="h3"><a href="#/story" style="text-decoration:none">From market stall to storefront in eighteen months</a></h2>
@@ -741,7 +948,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         </div>
         <label class="search"><span class="sr-only">Search stories and guides</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="post-q" placeholder="Search stories and guides"></label>
       </div>
-      <div class="grid" id="post-list"></div>
+      <div class="ocards" id="post-list"></div>
       <p class="empty" id="post-empty" hidden>Nothing matches that search yet.</p>
     </div>
   </section>
@@ -750,18 +957,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 <!-- ======================= STORY (article) ======================= -->
 <div data-view="story">
   <article>
-    <section class="stage page-head" aria-labelledby="art-title">
-      <div class="wrap">
-        <div class="article-head">
-          <p class="eyebrow">Story</p>
+    <header class="wrap article-top">
+      <div class="article-grid">
+        <p class="eyebrow">Story</p>
+        <div class="article-main">
+          <p class="meta">March 4, 2026 <span aria-hidden="true">|</span> Port Avery</p>
           <h1 class="h1" id="art-title">From market stall to storefront in eighteen months</h1>
+          <p class="stand">Six small-business hours, one price list and a lease two streets from the market.</p>
           <p class="meta">By Kenji Arata, small-business advisor <span aria-hidden="true">/</span> 7 min read</p>
         </div>
-        <figure class="port wide article-hero"><img src="images/market-stall.svg" width="1200" height="720" alt="Marisol's fruit stall at the Saturday market"></figure>
       </div>
-    </section>
-    <div class="sec">
-      <div class="prose wrap">
+    </header>
+    <div class="wrap article-grid">
+      <div aria-hidden="true"></div>
+      <div class="prose">
         <p>Marisol Fuentes sold fruit at the Saturday market for six years before she ever wrote down a price. "I priced by looking at the stall next to mine," she says. "If theirs said three, mine said two-fifty."</p>
         <p>She came to a small-business hour because a supplier had raised her costs twice in one season, and the stall had stopped paying for itself.</p>
         <h2>The first hour: what does a mango really cost?</h2>
@@ -774,9 +983,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
           <li>Raising prices on the fruit people asked for by name, and nowhere else.</li>
           <li>Putting a fixed amount aside every Saturday night, before anything else.</li>
         </ol>
-        <figure class="figure"><div class="port"><img src="images/elder-mug.svg" width="800" height="800" alt="A regular customer smiles at the stall"></div><figcaption>Regular customers stayed after the new prices. Several told her it was about time.</figcaption></figure>
+        <figure class="figure"><div class="port"><img src="images/market-dawn.webp" width="1600" height="800" alt="Crates of fruit on a market table in morning light" data-img="market-dawn"></div><figcaption>Regular customers stayed after the new prices. Several told her it was about time.</figcaption></figure>
         <div class="callout"><p class="eyebrow">Try this at home</p><p>Pick the thing you sell most. Add up everything it costs you for one month, including your hours, and divide by how many you sold. That is your floor.</p></div>
         <p>Eighteen months after her first visit, Marisol signed a lease on a small storefront two streets from the market. The stall still runs on Saturdays.</p>
+        <div class="callout"><p class="eyebrow">Talk to Kenji</p><p>Small-business hours run on Tuesday and Thursday evenings. Write to business@fairhollow.example or <a href="#/book?topic=business">book an hour</a>.</p></div>
         <div class="share">
           <button class="btn btn-ghost btn-sm" type="button" id="copy-link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
           <span class="muted" id="copy-status" aria-live="polite"></span>
@@ -789,18 +999,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 <!-- ======================= ABOUT ======================= -->
 <div data-view="about">
-  <section class="stage page-head" aria-labelledby="ab-title">
-    <svg class="orbit-line" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1460 560C1200 640 900 520 860 300S1000 -20 1240 -40"/></svg>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">About us</p>
-        <h1 class="h1" id="ab-title">Advice that is free, patient and local</h1>
-        <p class="lead">Fairhollow Money Commons started in 2014 as two volunteers and a folding table in the Ostrander Library. Today it is a nonprofit with six staff and sixty trained volunteers.</p>
-      </div>
-      <div class="hero-media"><figure class="port"><img src="images/garden-volunteers.svg" width="600" height="800" alt="Two volunteers work in a community garden"></figure></div>
+  <section class="photo-head on-dark" aria-labelledby="ab-title">
+    <img src="images/market-dawn.webp" width="1600" height="800" alt="Crates of fruit on a market table in the morning sun, awnings behind" data-img="market-dawn">
+    <svg class="orbit-line" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1460 560C1200 640 900 520 860 300S1000 -20 1240 -40"/></svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">About us</p>
+      <h1 class="h1" id="ab-title">Advice that is free, patient and local</h1>
+      <a class="btn btn-white" href="#/volunteer">Volunteer with us <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </section>
-  <section class="sec" aria-labelledby="believe-title">
+  <section class="stage flat lift" aria-labelledby="ab-story-title">
+    <div class="wrap intro-grid reveal">
+      <div><p class="eyebrow">Our story</p><h2 class="h2" id="ab-story-title">It started with a folding table</h2></div>
+      <div><p class="lead">In 2014 two retired bookkeepers set up a table in the Ostrander Library under a paper sign that read: money questions, free. Forty people came in the first month.</p><p class="muted">Today Fairhollow Money Commons is a nonprofit with six staff and sixty trained volunteers, funded by the people who live here.</p></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="ab-num-title">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2 class="h2" id="ab-num-title">Twelve years at the table</h2></div>
+      <div class="stats"><div class="stat reveal"><b>9,400</b><span>neighbors helped since 2014</span></div><div class="stat reveal"><b>60</b><span>trained volunteer coaches</span></div><div class="stat reveal"><b>4</b><span>languages at every clinic</span></div></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="believe-title" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">What we believe</p><h2 class="h2" id="believe-title">Three promises to every visitor</h2></div>
       <div class="steps">
@@ -816,26 +1036,36 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <div class="grid" id="team-list"></div>
     </div>
   </section>
-  <div class="wrap"><aside class="band reveal" aria-label="Volunteer"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Give one evening a month</p></div><a class="btn btn-light" href="#/volunteer">Volunteer with us</a></aside></div>
+  <section class="sec" aria-labelledby="ab-news-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head-row"><h2 class="h2" id="ab-news-title">News from the Commons</h2><a class="more" href="#/stories">All stories and news <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <div class="ocards">
+        <article class="ocard reveal"><img src="images/chairs-room.webp" width="1000" height="750" alt="" data-img="chairs-room"><div><p class="kicker">News</p><h3><a href="#/stories">Saturday tax clinics return in January</a></h3></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></span></article>
+        <article class="ocard reveal"><img src="images/seedlings.webp" width="1000" height="750" alt="" data-img="seedlings"><div><p class="kicker">Story</p><h3><a href="#/stories">Why I coach on Wednesday nights</a></h3></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></span></article>
+      </div>
+    </div>
+  </section>
+  <div class="wrap"><aside class="band reveal" aria-label="Volunteer"><div class="brand-row"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><p class="h3">Give one evening a month</p></div><a class="btn btn-light btn-sm" href="#/volunteer">Volunteer with us <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></aside></div>
 </div>
 
 <!-- ======================= GIVE (pricing) ======================= -->
 <div data-view="give">
-  <section class="stage page-head" aria-labelledby="give-title">
-    <div class="wrap">
-      <div class="hero-copy" style="justify-items:center;text-align:center">
-        <p class="eyebrow">Give</p>
-        <h1 class="h1" id="give-title">Keep advice free for the next neighbor</h1>
-        <p class="lead">Fairhollow is funded by people who live here. Every gift goes to coaching, workshops and the clinics.</p>
-        <div class="switch" role="group" aria-label="How often">
-          <button type="button" data-freq="monthly" aria-pressed="true">Monthly</button>
-          <button type="button" data-freq="once" aria-pressed="false">One time</button>
-        </div>
-      </div>
+  <section class="grad-head on-dark" aria-labelledby="give-title">
+    <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Give</p>
+      <h1 class="h1" id="give-title">Keep advice free for the next neighbor</h1>
+      <p class="lead">Fairhollow is funded by people who live here. Every gift goes to coaching, workshops and the clinics.</p>
     </div>
   </section>
-  <section class="sec">
+  <section class="stage flat lift on-surface" aria-labelledby="tiers-title">
     <div class="wrap">
+      <div class="sec-head-row"><h2 class="h2" id="tiers-title">Choose a gift</h2>
+      <div class="switch" role="group" aria-label="How often">
+        <button type="button" data-freq="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-freq="once" aria-pressed="false">One time</button>
+      </div>
+      </div>
       <div class="tiers">
         <article class="card tier reveal" data-monthly="12" data-once="40"><p class="eyebrow">Neighbor</p><p class="price"><span data-price>$12</span><small data-per>a month</small></p><p class="muted">Prints workbooks for one evening workshop.</p><button class="btn btn-ghost" type="button" data-choose>Choose this</button></article>
         <article class="card tier featured reveal" data-monthly="30" data-once="100"><span class="pill flag" style="background:var(--accent);color:var(--accent-text)">Most chosen</span><p class="eyebrow">Table</p><p class="price"><span data-price>$30</span><small data-per>a month</small></p><p class="muted">Pays for one coaching session, start to finish.</p><button class="btn btn-primary" type="button" data-choose>Choose this</button></article>
@@ -843,7 +1073,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       </div>
     </div>
   </section>
-  <section class="sec" style="padding-top:0" aria-labelledby="where-title">
+  <section class="sec" aria-labelledby="where-title">
     <div class="wrap reveal">
       <div class="sec-head"><p class="eyebrow">Where it goes</p><h2 class="h2" id="where-title">Every dollar, last year</h2></div>
       <div class="split" role="img" aria-label="62 percent coaching, 21 percent workshops, 11 percent tax clinics, 6 percent running costs"><span style="--w:62%;--c:var(--accent)"></span><span style="--w:21%;--c:var(--text)"></span><span style="--w:11%;--c:var(--border-strong)"></span><span style="--w:6%;--c:var(--border)"></span></div>
@@ -878,16 +1108,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 <!-- ======================= BOOK (contact) ======================= -->
 <div data-view="book">
-  <section class="stage page-head" aria-labelledby="bk-title">
+  <section class="photo-head on-dark" aria-labelledby="bk-title">
+    <img src="images/window-desk.webp" width="1600" height="800" alt="A mug, an open notebook and a plant on a desk by a bright window" data-img="window-desk">
     <div class="wrap hero-copy">
       <p class="eyebrow">Book a session</p>
       <h1 class="h1" id="bk-title">Tell us a little, we will do the rest</h1>
       <p class="lead">A coach replies within two working days to agree a time. Everything you write here stays private.</p>
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap form-wrap">
-      <div class="card">
+  <section class="stage flat lift" aria-labelledby="bk-help-title">
+    <div class="wrap form-wrap info-first">
+      <div class="info">
+        <h2 class="h3" id="bk-help-title">A person reads every request</h2>
+        <p class="eyebrow">Visit us</p>
+        <dl>
+          <div><dt>Address</dt><dd>14 Linden Street, Port Avery</dd></div>
+          <div><dt>Phone</dt><dd>(555) 014-2290</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:hello@fairhollow.example">hello@fairhollow.example</a></dd></div>
+        </dl>
+        <div class="hours"><span>Mon to Thu</span><span>10 am to 8 pm</span><span>Friday</span><span>10 am to 4 pm</span><span>Saturday</span><span>Tax clinics, Jan to Apr</span></div>
+      </div>
+      <div class="form-box">
         <form class="form" data-form="book" novalidate>
           <div class="row">
             <div class="field-group"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required aria-describedby="b-name-err"><p class="err" id="b-name-err"></p></div>
@@ -906,35 +1147,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         </form>
         <div class="success" data-success="book" hidden><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h2 class="h3">Request sent</h2><p class="muted">Thank you. A coach will write to <b data-echo="email"></b> within two working days to arrange your <b data-echo="format"></b> session.</p><a class="btn btn-ghost btn-sm" href="#/workshops">Browse workshops meanwhile</a></div>
       </div>
-      <div class="info">
-        <figure class="port" style="inline-size:min(100%,280px)"><img src="images/pair-table.svg" width="1200" height="720" alt="A coach and a visitor at a table by a window"></figure>
-        <p class="eyebrow">Visit us</p>
-        <dl>
-          <div><dt>Address</dt><dd>14 Linden Street, Port Avery</dd></div>
-          <div><dt>Phone</dt><dd>(555) 014-2290</dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:hello@fairhollow.example">hello@fairhollow.example</a></dd></div>
-        </dl>
-        <div class="hours"><span>Mon to Thu</span><span>10 am to 8 pm</span><span>Friday</span><span>10 am to 4 pm</span><span>Saturday</span><span>Tax clinics, Jan to Apr</span></div>
-      </div>
     </div>
   </section>
 </div>
 
 <!-- ======================= VOLUNTEER (careers) ======================= -->
 <div data-view="volunteer">
-  <section class="stage page-head" aria-labelledby="vol-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Volunteer</p>
-        <h1 class="h1" id="vol-title">Give an evening a month</h1>
-        <p class="lead">Most of our coaches are volunteers. We train you, pair you with a mentor, and never ask for more time than you offered.</p>
-      </div>
-      <div class="hero-media"><figure class="port left"><img src="images/garden-volunteers.svg" width="600" height="800" alt="Volunteers planting in a garden"></figure></div>
+  <section class="photo-head on-dark" aria-labelledby="vol-title">
+    <img src="images/dusk-walk.webp" width="1600" height="800" alt="Two friends on a bench above the bay at sunset, seen from behind" data-img="dusk-walk" style="object-position:85% 50%">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Volunteer</p>
+      <h1 class="h1" id="vol-title">Give an evening a month</h1>
+      <p class="lead">Most of our coaches are volunteers. We train you, pair you with a mentor, and never ask for more time than you offered.</p>
+      <a class="btn btn-white" href="#apply">Apply to volunteer <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </section>
-  <section class="sec" aria-labelledby="roles-title">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Open roles</p><h2 class="h2" id="roles-title">Find your seat at the table</h2></div>
+  <section class="stage flat lift" aria-labelledby="roles-title">
+    <div class="wrap faq-grid">
+      <div><p class="eyebrow">Open roles</p><h2 class="h2" id="roles-title">Find your seat at the table</h2></div>
       <div class="qa">
         <details><summary>Volunteer money coach<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Two evenings a month. Twelve hours of training over three Saturdays, then sessions alongside a mentor until you feel ready.</p><button class="btn btn-ghost btn-sm" type="button" data-role="coach">Apply for this role</button></div></details>
         <details><summary>Workshop host<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>One evening a month. You present a ready-made workshop to twelve to twenty people; we supply the slides and workbooks.</p><button class="btn btn-ghost btn-sm" type="button" data-role="host">Apply for this role</button></div></details>
@@ -943,7 +1173,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       </div>
     </div>
   </section>
-  <section class="sec" id="apply" style="padding-top:0" aria-labelledby="apply-title">
+  <section class="sec" id="apply" aria-labelledby="apply-title">
     <div class="wrap form-wrap">
       <div class="card">
         <form class="form" data-form="volunteer" novalidate>
@@ -965,22 +1195,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 <!-- ======================= FAQ ======================= -->
 <div data-view="faq">
-  <section class="stage page-head" aria-labelledby="faq-title">
+  <section class="grad-head on-dark charcoal" aria-labelledby="faq-title">
+    <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
     <div class="wrap hero-copy">
       <p class="eyebrow">Questions</p>
       <h1 class="h1" id="faq-title">Questions, answered plainly</h1>
-      <label class="search js-only"><span class="sr-only">Search questions</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="faq-q" placeholder="Search questions"></label>
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap qa" id="faq-list">
-      <details open><summary>Is it really free?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Yes. Every service is free, and we never sell or recommend products for a fee.</p></div></details>
-      <details><summary>What should I bring to my first session?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Whatever you have: recent letters, a pay slip, bank statements. If you have nothing on paper, come anyway.</p></div></details>
-      <details><summary>How do savings circles work?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Eight people each pick a goal and meet once a month with a coach. Nobody pools money; you save in your own account and keep each other on track.</p></div></details>
-      <details><summary>Can I come with a family member?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Of course. Bring anyone who helps you feel comfortable.</p></div></details>
-      <details><summary>Which languages do you offer?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>English, Spanish, Tagalog and Vietnamese in person, and many more by phone interpreter.</p></div></details>
-      <details><summary>Will you share my information?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>No. We keep notes only to help you, and delete them when you ask. Read the <a href="#/privacy">privacy policy</a>.</p></div></details>
-      <p class="empty" id="faq-empty" hidden>No question matches. <a href="#/book">Ask us directly</a>.</p>
+  <section class="stage flat lift" aria-labelledby="faq-sub">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 class="h3" id="faq-sub">Frequently asked</h2>
+        <label class="search js-only"><span class="sr-only">Search questions</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="faq-q" placeholder="Search questions"></label>
+        <p class="muted">Still stuck? <a href="#/book">Ask a coach directly</a>.</p>
+      </div>
+      <div class="qa" id="faq-list">
+        <details open><summary>Is it really free?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Yes. Every service is free, and we never sell or recommend products for a fee.</p></div></details>
+        <details><summary>What should I bring to my first session?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Whatever you have: recent letters, a pay slip, bank statements. If you have nothing on paper, come anyway.</p></div></details>
+        <details><summary>How do savings circles work?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Eight people each pick a goal and meet once a month with a coach. Nobody pools money; you save in your own account and keep each other on track.</p></div></details>
+        <details><summary>Can I come with a family member?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>Of course. Bring anyone who helps you feel comfortable.</p></div></details>
+        <details><summary>Which languages do you offer?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>English, Spanish, Tagalog and Vietnamese in person, and many more by phone interpreter.</p></div></details>
+        <details><summary>Will you share my information?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="answer"><p>No. We keep notes only to help you, and delete them when you ask. Read the <a href="#/privacy">privacy policy</a>.</p></div></details>
+        <p class="empty" id="faq-empty" hidden>No question matches. <a href="#/book">Ask us directly</a>.</p>
+      </div>
     </div>
   </section>
 </div>
@@ -1003,32 +1240,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-top"><p class="foot-lead">We are here when you need us.</p><a class="btn btn-light" href="#/book">Book a free session</a></div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span id="crumbs"></span></nav>
+    <div class="foot-top"><p class="foot-lead">Bring the letter you have been avoiding. We will read it with you.</p></div>
     <div class="foot-cols">
       <div><h2 class="foot-h">Get help</h2><ul><li><a href="#/services">Services</a></li><li><a href="#/workshops">Workshops</a></li><li><a href="#/book">Book a session</a></li><li><a href="#/faq">Questions</a></li></ul></div>
       <div><h2 class="foot-h">Take part</h2><ul><li><a href="#/volunteer">Volunteer</a></li><li><a href="#/give">Give</a></li><li><a href="#/stories">Stories and guides</a></li></ul></div>
       <div><h2 class="foot-h">About</h2><ul><li><a href="#/about">Who we are</a></li><li><a href="#team">Team</a></li><li><a href="#/privacy">Privacy</a></li><li><a href="#/terms">Terms</a></li></ul></div>
       <div><h2 class="foot-h">Visit</h2><address>14 Linden Street<br>Port Avery<br>Mon to Thu, 10 am to 8 pm</address><p style="margin-top:10px"><a href="mailto:hello@fairhollow.example">hello@fairhollow.example</a></p></div>
     </div>
-    <div class="foot-bottom"><p>© 2026 Fairhollow Money Commons, a nonprofit organization.</p><nav aria-label="Legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav></div>
+    <div class="foot-bottom"><p>© 2026 Fairhollow Money Commons, a nonprofit organization.</p><div class="foot-end"><nav aria-label="Legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav><label class="locale"><span class="sr-only">Language</span><select id="locale"><option value="en" lang="en" selected>Port Avery (English)</option><option value="es" lang="es">Port Avery (Español)</option><option value="vi" lang="vi">Port Avery (Tiếng Việt)</option></select><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></label></div><p class="locale-note" id="locale-note" aria-live="polite" hidden></p></div>
   </div>
 </footer>
 
 <script>
   // Every image path is written out in full: scripts/inline.mjs can only embed paths it can read,
   // not ones assembled at runtime. Add new images here.
-  const IMAGES = {
-    "coach-laptop": "images/coach-laptop.svg",
-    "elder-mug": "images/elder-mug.svg",
-    "garden-volunteers": "images/garden-volunteers.svg",
-    "hands-notebook": "images/hands-notebook.svg",
-    "market-stall": "images/market-stall.svg",
-    "night-phone": "images/night-phone.svg",
-    "pair-table": "images/pair-table.svg",
-    "street-homes": "images/street-homes.svg",
-    "workshop-room": "images/workshop-room.svg",
-  };
-  const SIZES = { "garden-volunteers": [600, 800], "night-phone": [600, 800], "coach-laptop": [800, 800], "elder-mug": [800, 800], "hands-notebook": [800, 800] };
   const WORKSHOPS = [
     { day: "03", mon: "Dec", when: "Wed, 6:00 to 7:30 pm", title: "Budgets that bend, not break", topic: "budgeting", where: "Ostrander Library" },
     { day: "09", mon: "Dec", when: "Tue, 6:30 to 8:00 pm", title: "Pricing your work with confidence", topic: "business", where: "Mill Row Hall" },
@@ -1040,15 +1266,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     { day: "24", mon: "Jan", when: "Sat, 10:00 am to 1:00 pm", title: "Sole traders: your first tax return", topic: "taxes", where: "Online" },
   ];
   const POSTS = [
-    { kind: "Story", title: "From market stall to storefront in eighteen months", text: "Six small-business hours, one price list and a lease.", read: "7 min read", img: "market-stall" },
-    { kind: "Guide", title: "A budget that survives a bad month", text: "Plan for the month that goes wrong, not the average one.", read: "5 min read", img: "hands-notebook" },
-    { kind: "Story", title: "Paying off a payday loan, one Tuesday at a time", text: "How a drop-in visit turned into a plan that worked.", read: "6 min read", img: "coach-laptop" },
-    { kind: "Guide", title: "What to bring to your first session", text: "A short list, and why it is fine to bring nothing.", read: "3 min read", img: "pair-table" },
-    { kind: "News", title: "Saturday tax clinics return in January", text: "No appointment needed, from ten until one.", read: "2 min read", img: "workshop-room" },
-    { kind: "Guide", title: "Reading a lease before you sign it", text: "The five clauses our housing coaches always check.", read: "6 min read", img: "street-homes" },
-    { kind: "Story", title: "Why I coach on Wednesday nights", text: "A retired nurse on what she learned at the table.", read: "4 min read", img: "garden-volunteers" },
-    { kind: "Guide", title: "Spotting a scam text before it costs you", text: "Three signs to look for, and what to do next.", read: "4 min read", img: "night-phone" },
-    { kind: "News", title: "Savings circles are open to new members", text: "Two new circles start in February.", read: "2 min read", img: "elder-mug" },
+    { kind: "Story", title: "From market stall to storefront in eighteen months", text: "Six small-business hours, one price list and a lease.", read: "7 min read", img: "bakery-counter" },
+    { kind: "Guide", title: "A budget that survives a bad month", text: "Plan for the month that goes wrong, not the average one.", read: "5 min read", img: "calc-receipts" },
+    { kind: "Story", title: "Paying off a payday loan, one Tuesday at a time", text: "How a drop-in visit turned into a plan that worked.", read: "6 min read", img: "city-evening" },
+    { kind: "Guide", title: "What to bring to your first session", text: "A short list, and why it is fine to bring nothing.", read: "3 min read", img: "two-mugs" },
+    { kind: "News", title: "Saturday tax clinics return in January", text: "No appointment needed, from ten until one.", read: "2 min read", img: "hall-lights" },
+    { kind: "Guide", title: "Reading a lease before you sign it", text: "The five clauses our housing coaches always check.", read: "6 min read", img: "keys-door" },
+    { kind: "Story", title: "Why I coach on Wednesday nights", text: "A retired nurse on what she learned at the table.", read: "4 min read", img: "market-dawn" },
+    { kind: "Guide", title: "Spotting a scam text before it costs you", text: "Three signs to look for, and what to do next.", read: "4 min read", img: "window-desk" },
+    { kind: "News", title: "Savings circles are open to new members", text: "Two new circles start in February.", read: "2 min read", img: "seedlings" },
   ];
   const TEAM = [
     { name: "Amara Okonjo", role: "Director", tint: "oklch(86% 0.07 60)" },
@@ -1062,9 +1288,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  try {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const one = (s, el = document) => el.querySelector(s);
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
+  // Pictures live once in the markup with a data-img key; lists drawn from data reuse them by key (one embedded copy fewer per picture in a single-file build).
+  const IMAGES = {};
+  all("img[data-img]").forEach((img) => { IMAGES[img.dataset.img] ??= { src: img.getAttribute("src"), w: img.getAttribute("width"), h: img.getAttribute("height") }; });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const icon = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
@@ -1076,13 +1306,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   };
 
   /* ---------- Theme: follows the system until the visitor picks one ---------- */
-  const themeButton = $("#theme-toggle");
+  const locale = one("#locale"), localeNote = one("#locale-note");
+  if (locale && localeNote) locale.addEventListener("change", () => {
+    localeNote.hidden = locale.value === "en";
+    localeNote.textContent = locale.value === "en" ? "" : "Translated pages are on the way. Ask for a coach who speaks your language when you book.";
+  });
+  const themeButton = one("#theme-toggle");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
   function applyTheme(theme) {
     root.dataset.theme = theme;
     themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
-    $("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
   }
   const saved = store.get("fairhollow-theme");
   applyTheme(saved === "light" || saved === "dark" ? saved : currentTheme());
@@ -1093,18 +1328,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   });
 
   /* ---------- Lists drawn from data (content above stays in the markup) ---------- */
-  const img = (key, alt, cls) => {
-    const [w, h] = SIZES[key] || [1200, 720];
-    return `<figure class="port ${cls}"><img src="${IMAGES[key]}" width="${w}" height="${h}" alt="${esc(alt)}"></figure>`;
-  };
   const topicName = { budgeting: "Budgeting", business: "Business", housing: "Housing", taxes: "Taxes" };
-  $("#ws-list").innerHTML = WORKSHOPS.map((w) => `<article class="card event" data-topic="${w.topic}" data-online="${w.where === "Online"}"><div class="date"><b>${w.day}</b><span>${w.mon}</span></div><div class="event-body"><p class="eyebrow">${topicName[w.topic]}</p><h3 class="h4">${esc(w.title)}</h3><p class="meta">${icon("i-clock")}${w.when}</p><p class="meta">${icon("i-pin")}${esc(w.where)}</p></div><a class="btn btn-ghost btn-sm" href="#/book?topic=workshop">Save a seat</a></article>`).join("");
-  $("#post-list").innerHTML = POSTS.map((p, i) => `<article class="post" data-kind="${p.kind}"><a href="#/story" tabindex="-1" aria-hidden="true">${img(p.img, "", i % 3 === 1 ? "left" : "arch")}</a><p class="eyebrow">${p.kind}</p><h3 class="h4"><a href="#/story">${esc(p.title)}</a></h3><p class="muted">${esc(p.text)}</p><p class="meta">${p.read}</p></article>`).join("");
-  $("#team-list").innerHTML = TEAM.map((t) => `<div class="person"><span class="avatar" style="--a:${t.tint}" aria-hidden="true">${t.name.split(" ").map((n) => n[0]).join("")}</span><h3 class="h4">${esc(t.name)}</h3><p class="muted">${esc(t.role)}</p></div>`).join("");
+  one("#ws-list").innerHTML = WORKSHOPS.map((w) => `<article class="card event" data-topic="${w.topic}" data-online="${w.where === "Online"}"><div class="date"><b>${w.day}</b><span>${w.mon}</span></div><div class="event-body"><p class="eyebrow">${topicName[w.topic]}</p><h3 class="h4">${esc(w.title)}</h3><p class="meta">${icon("i-clock")}${w.when}</p><p class="meta">${icon("i-pin")}${esc(w.where)}</p></div><a class="btn btn-ghost btn-sm" href="#/book?topic=workshop">Save a seat</a></article>`).join("");
+  one("#post-list").innerHTML = POSTS.map((p) => {
+    const pic = IMAGES[p.img];
+    return `<article class="ocard" data-kind="${p.kind}"><img src="${pic.src}" width="${pic.w}" height="${pic.h}" alt=""><div><p class="kicker">${p.kind} <span aria-hidden="true">/</span> ${p.read}</p><h3><a href="#/story">${esc(p.title)}</a></h3><p>${esc(p.text)}</p></div><span class="btn btn-white btn-sm" aria-hidden="true">Read more ${icon("i-out")}</span></article>`;
+  }).join("");
+  one("#team-list").innerHTML = TEAM.map((t) => `<div class="person"><span class="avatar" style="--a:${t.tint}" aria-hidden="true">${t.name.split(" ").map((n) => n[0]).join("")}</span><h3 class="h4">${esc(t.name)}</h3><p class="muted">${esc(t.role)}</p></div>`).join("");
 
   /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
-  const views = new Map($$("[data-view]").map((el) => [el.dataset.view, el]));
-  const titles = { home: "Fairhollow: free money coaching in Port Avery", services: "Services · Fairhollow", workshops: "Workshops · Fairhollow", stories: "Stories and guides · Fairhollow", story: "From market stall to storefront · Fairhollow", about: "About us · Fairhollow", give: "Give · Fairhollow", book: "Book a session · Fairhollow", volunteer: "Volunteer · Fairhollow", faq: "Questions · Fairhollow", privacy: "Privacy policy · Fairhollow", terms: "Terms of use · Fairhollow", "404": "Page not found · Fairhollow" };
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = { home: "Fairhollow: free money coaching in Port Avery", services: "Services · Fairhollow", workshops: "Workshops · Fairhollow", stories: "Stories and guides · Fairhollow", service: "One-to-one coaching · Fairhollow", story: "From market stall to storefront · Fairhollow", about: "About us · Fairhollow", give: "Give · Fairhollow", book: "Book a session · Fairhollow", volunteer: "Volunteer · Fairhollow", faq: "Questions · Fairhollow", privacy: "Privacy policy · Fairhollow", terms: "Terms of use · Fairhollow", "404": "Page not found · Fairhollow" };
+  const parents = { service: "services", story: "stories" };
+  const crumbName = (n) => titles[n].split(" · ")[0];
   let current = null;
   const onShow = []; /* things that measure layout (the carousel) re-run when their view appears */
   function parse(hash) {
@@ -1118,11 +1354,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     current = views.get(name);
     current.classList.add("is-active");
     document.title = titles[name] || titles.home;
-    $$(".nav a, .menu a:not(.btn)").forEach((a) => {
-      if (parse(a.getAttribute("href")).view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    const section = parents[name] || name;
+    all(".nav a, .menu a:not(.btn)").forEach((a) => {
+      if (parse(a.getAttribute("href")).view === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    const trail = name === "home" ? [] : [...(parents[name] ? [parents[name]] : []), name];
+    one("#crumbs").innerHTML = trail.map((n, i) => icon("i-chev") + (i < trail.length - 1 ? `<a href="#/${n}">${esc(crumbName(n))}</a>` : `<span aria-current="page">${esc(crumbName(n))}</span>`)).join("");
     const topic = route.params.get("topic");
-    if (name === "book" && topic && $(`#b-topic option[value="${CSS.escape(topic)}"]`)) $("#b-topic").value = topic;
+    if (name === "book" && topic && one(`#b-topic option[value="${CSS.escape(topic)}"]`)) one("#b-topic").value = topic;
     if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
     onShow.forEach((fn) => fn());
     observeReveals(current);
@@ -1149,14 +1388,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   window.addEventListener("popstate", () => show(parse(location.hash)));
 
   /* ---------- Menu: opens below the pill, inside the header (no overlay) ---------- */
-  const menuButton = $("#menu-btn");
-  const menu = $("#menu");
+  const menuButton = one("#menu-btn");
+  const menu = one("#menu");
   function setMenu(open) {
     if (menu.hidden === !open) return;
     menu.hidden = !open;
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    $("use", menuButton).setAttribute("href", open ? "#i-x" : "#i-menu");
+    one("use", menuButton).setAttribute("href", open ? "#i-x" : "#i-menu");
   }
   menuButton.addEventListener("click", () => setMenu(menu.hidden));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !menu.hidden) { setMenu(false); menuButton.focus(); } });
@@ -1167,18 +1406,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observeReveals(scope) {
-    $$(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    all(".reveal:not(.is-in)", scope).forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
   }
-  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
+  setTimeout(() => all(".reveal").forEach((el) => el.classList.add("is-in")), 2500);
 
   /* ---------- Carousel: scroll-snap rail, round arrows, a dot that stretches into a pill ---------- */
-  $$("[data-carousel]").forEach((box) => {
-    const rail = $(".rail", box);
+  all("[data-carousel]").forEach((box) => {
+    const rail = one(".rail", box);
     const slides = [...rail.children];
     const section = box.closest("section");
-    const prev = $("[data-prev]", section);
-    const next = $("[data-next]", section);
-    const dots = $(".dots", box);
+    const prev = one("[data-prev]", section);
+    const next = one("[data-next]", section);
+    const dots = one(".dots", box);
     dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Show highlight ${i + 1} of ${slides.length}"></button>`).join("");
     const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : rail.clientWidth);
     const indexNow = () => Math.round(rail.scrollLeft / step());
@@ -1202,83 +1441,83 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   /* ---------- Workshops: topic chips and an online toggle ---------- */
   let wsTopic = "all";
   function filterWorkshops() {
-    const online = $("#online-only").checked;
+    const online = one("#online-only").checked;
     let shown = 0;
-    $$("#ws-list [data-topic]").forEach((card) => {
+    all("#ws-list [data-topic]").forEach((card) => {
       const on = (wsTopic === "all" || card.dataset.topic === wsTopic) && (!online || card.dataset.online === "true");
       card.hidden = !on;
       if (on) shown++;
     });
-    $$("[data-topic]:is(button)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === wsTopic)));
-    $("#ws-count").textContent = `Showing ${shown} ${shown === 1 ? "workshop" : "workshops"}`;
-    $("#ws-empty").hidden = shown > 0;
+    all("[data-topic]:is(button)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === wsTopic)));
+    one("#ws-count").textContent = `Showing ${shown} ${shown === 1 ? "workshop" : "workshops"}`;
+    one("#ws-empty").hidden = shown > 0;
   }
-  $$("button[data-topic]").forEach((b) => b.addEventListener("click", () => { wsTopic = b.dataset.topic; filterWorkshops(); }));
-  $("#online-only").addEventListener("change", filterWorkshops);
+  all("button[data-topic]").forEach((b) => b.addEventListener("click", () => { wsTopic = b.dataset.topic; filterWorkshops(); }));
+  one("#online-only").addEventListener("change", filterWorkshops);
   filterWorkshops();
 
   /* ---------- Stories: kind chips and search ---------- */
   let postKind = "all";
   function filterPosts() {
-    const q = $("#post-q").value.trim().toLowerCase();
+    const q = one("#post-q").value.trim().toLowerCase();
     let shown = 0;
-    $$("#post-list [data-kind]").forEach((card) => {
+    all("#post-list [data-kind]").forEach((card) => {
       const on = (postKind === "all" || card.dataset.kind === postKind) && (!q || card.textContent.toLowerCase().includes(q));
       card.hidden = !on;
       if (on) shown++;
     });
-    $$("button[data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === postKind)));
-    $("#post-empty").hidden = shown > 0;
+    all("button[data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === postKind)));
+    one("#post-empty").hidden = shown > 0;
   }
-  $$("button[data-kind]").forEach((b) => b.addEventListener("click", () => { postKind = b.dataset.kind; filterPosts(); }));
-  $("#post-q").addEventListener("input", filterPosts);
+  all("button[data-kind]").forEach((b) => b.addEventListener("click", () => { postKind = b.dataset.kind; filterPosts(); }));
+  one("#post-q").addEventListener("input", filterPosts);
 
   /* ---------- FAQ search ---------- */
-  $("#faq-q").addEventListener("input", (event) => {
+  one("#faq-q").addEventListener("input", (event) => {
     const q = event.target.value.trim().toLowerCase();
     let shown = 0;
-    $$("#faq-list details").forEach((d) => { const on = !q || d.textContent.toLowerCase().includes(q); d.hidden = !on; if (on) shown++; });
-    $("#faq-empty").hidden = shown > 0;
+    all("#faq-list details").forEach((d) => { const on = !q || d.textContent.toLowerCase().includes(q); d.hidden = !on; if (on) shown++; });
+    one("#faq-empty").hidden = shown > 0;
   });
 
   /* ---------- Give: frequency switch and tiers that fill the form ---------- */
   let freq = "monthly";
   function setFreq(next) {
     freq = next;
-    $$("[data-freq]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.freq === freq)));
-    $$(".tier").forEach((tier) => {
-      $("[data-price]", tier).textContent = `$${tier.dataset[freq]}`;
-      $("[data-per]", tier).textContent = freq === "monthly" ? "a month" : "once";
+    all("[data-freq]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.freq === freq)));
+    all(".tier").forEach((tier) => {
+      one("[data-price]", tier).textContent = `$${tier.dataset[freq]}`;
+      one("[data-per]", tier).textContent = freq === "monthly" ? "a month" : "once";
     });
-    $("#g-freq").textContent = freq === "monthly" ? "Every month" : "Just once";
-    $("#g-amount").value = $(".tier.featured").dataset[freq];
+    one("#g-freq").textContent = freq === "monthly" ? "Every month" : "Just once";
+    one("#g-amount").value = one(".tier.featured").dataset[freq];
   }
-  $$("[data-freq]").forEach((b) => b.addEventListener("click", () => setFreq(b.dataset.freq)));
-  $$("[data-choose]").forEach((b) => b.addEventListener("click", () => {
+  all("[data-freq]").forEach((b) => b.addEventListener("click", () => setFreq(b.dataset.freq)));
+  all("[data-choose]").forEach((b) => b.addEventListener("click", () => {
     const tier = b.closest(".tier");
-    $$(".tier").forEach((t) => t.classList.toggle("featured", t === tier));
-    $("#g-amount").value = tier.dataset[freq];
-    $("#pledge").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
-    $("#g-name").focus({ preventScroll: true });
+    all(".tier").forEach((t) => t.classList.toggle("featured", t === tier));
+    one("#g-amount").value = tier.dataset[freq];
+    one("#pledge").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+    one("#g-name").focus({ preventScroll: true });
   }));
 
   /* ---------- Volunteer: a role button fills the form ---------- */
-  $$("[data-role]").forEach((b) => b.addEventListener("click", () => {
-    $("#v-role").value = b.dataset.role;
-    $("#apply").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
-    $("#v-name").focus({ preventScroll: true });
+  all("[data-role]").forEach((b) => b.addEventListener("click", () => {
+    one("#v-role").value = b.dataset.role;
+    one("#apply").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+    one("#v-name").focus({ preventScroll: true });
   }));
 
   /* ---------- Copy link ---------- */
-  $("#copy-link").addEventListener("click", async () => {
-    const status = $("#copy-status");
+  one("#copy-link").addEventListener("click", async () => {
+    const status = one("#copy-status");
     try { await navigator.clipboard.writeText(location.href); status.textContent = "Link copied"; }
     catch { status.textContent = "Copying is not allowed here"; }
     setTimeout(() => { status.textContent = ""; }, 2000);
   });
 
   /* ---------- Character counters ---------- */
-  $$("[data-counter]").forEach((out) => {
+  all("[data-counter]").forEach((out) => {
     const field = document.getElementById(out.dataset.counter);
     const update = () => { out.textContent = `${field.value.length} / ${field.maxLength}`; };
     field.addEventListener("input", update);
@@ -1297,8 +1536,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     field.setAttribute("aria-invalid", String(Boolean(problem)));
     return !problem;
   }
-  $$("form[data-form]").forEach((form) => {
-    const fields = $$("input[aria-describedby], select, textarea", form);
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input[aria-describedby], select, textarea", form);
     fields.forEach((field) => {
       field.addEventListener("blur", () => { if (field.value && field.type !== "checkbox") checkField(field); });
       field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
@@ -1306,7 +1545,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
     });
     form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
     /* Sandboxed frames block native submission before "submit" fires, so the button's click runs it too (Enter clicks it). */
-    const button = $("[type=submit]", form);
+    const button = one("[type=submit]", form);
     const send = () => {
       if (button.disabled) return;
       if (!fields.map(checkField).every(Boolean)) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
@@ -1316,7 +1555,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       setTimeout(() => {
         form.hidden = true;
         const done = form.parentElement.querySelector(`[data-success="${form.dataset.form}"]`);
-        $$("[data-echo]", done).forEach((el) => { el.textContent = String(data.get(el.dataset.echo) || "").toLowerCase(); });
+        all("[data-echo]", done).forEach((el) => { el.textContent = String(data.get(el.dataset.echo) || "").toLowerCase(); });
         done.hidden = false;
       }, 600);
     };
@@ -1328,6 +1567,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   const start = parse(location.hash);
   show(start, { scroll: false });
   if (start.anchor) document.querySelector(start.anchor)?.scrollIntoView();
+  } catch (error) {
+    /* A script error must never blank the page: drop the js class so every view shows */
+    root.classList.remove("js");
+    console.error(error);
+  }
 })();
 </script>
 </body>

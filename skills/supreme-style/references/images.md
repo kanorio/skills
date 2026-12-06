@@ -21,7 +21,7 @@ One person, one outfit, full length, straight on, against one plain wall colour 
 
 Places and moments around the brand: the shop front, a ramp at dusk, a street at night, a launch. Real photographs, colour, taken by the brand or a friend of it, framed simply. A story may also reuse a look or a product shot.
 
-- The samples `assets/images/scene-*.svg` are flat drawings (5:4) of a shop front, a half-pipe and a street corner.
+- The samples `assets/images/scene-*.svg` are flat drawings (5:4) of a shop front, a half-pipe and a street corner; the stores page reuses them as darkened square crops.
 
 ## Slots and ratios
 
@@ -30,7 +30,7 @@ Places and moments around the brand: the shop front, a ramp at dusk, a street at
 | Product tile, spec sheet, cart line, wall square (`.tile img`, `.pd .pic img`) | 1:1 | 1200 x 1200, WebP or AVIF, white or transparent | centred, even margins of about 5% |
 | Look (`.lb .main img`, `.thumbs img`, `.hero img` on home) | 4:5 | 1200 x 1500 | full length, feet in frame, head below the top edge |
 | Story picture (`.story .pic img`) | 5:4 or 4:5 | 1500 x 1200 or 1200 x 1500 | the template takes either; keep one ratio per site if you can |
-| Store picture (`.store img`) | 5:4 | 1500 x 1200 | the front of the shop from across the street |
+| Store picture (`.stores img`) | 5:4, shown as a darkened square crop | 1500 x 1200 | the shop or stockist, inside or from across the street, subject in the middle |
 | Open Graph (`illustrations/og.svg`) | 1200 x 630 | | the mark and a rule on white |
 
 Every `<img>` has `alt`, `width` and `height`. Product `alt` describes the product ("A black quilted work jacket with a square collar"), not the brand. Wall squares and cart thumbnails use empty `alt` because their link carries the name. Do not use `loading="lazy"` in a single-file delivery (everything is embedded); in a deployed site it is fine below the first screen.

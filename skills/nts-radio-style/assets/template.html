@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Halfwave Radio: two channels from Leith and Rotterdam</title>
+<meta name="description" content="Halfwave is a listener-funded community radio station with two live channels, a resident archive and non-stop rotations.">
+<meta property="og:title" content="Halfwave Radio">
+<meta property="og:description" content="Two live channels from Leith and Rotterdam, paid for by the people listening.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-wdth-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+/* ---------- Tokens: dark first (black canvas); light is the same system inverted ---------- */
+:root {
+  --bg: oklch(0% 0 0);
+  --surface: oklch(14% 0 0);
+  --text: oklch(100% 0 0);
+  --muted: oklch(72% 0 0);
+  --line: oklch(36% 0 0);
+  --rule: oklch(100% 0 0);
+  --accent: oklch(100% 0 0);
+  --accent-text: oklch(0% 0 0);
+  --inv-bg: oklch(100% 0 0);
+  --inv-text: oklch(0% 0 0);
+  --inv-line: oklch(24% 0 0);
+  --inv-muted: oklch(40% 0 0);
+  --field: oklch(19% 0 0);
+  --live: oklch(63% 0.23 27);
+  --error: oklch(72% 0.17 27);
+  --shade: oklch(0% 0 0 / 0.62);
+  --cond: "Archivo", "Arial Narrow", sans-serif;
+  --sans: "Archivo", Arial, sans-serif;
+  --narrow: 72%;
+  --gut: 16px;
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 420ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: oklch(100% 0 0);
+  --surface: oklch(96% 0 0);
+  --text: oklch(0% 0 0);
+  --muted: oklch(43% 0 0);
+  --line: oklch(80% 0 0);
+  --rule: oklch(0% 0 0);
+  --accent: oklch(0% 0 0);
+  --accent-text: oklch(100% 0 0);
+  --inv-bg: oklch(0% 0 0);
+  --inv-text: oklch(100% 0 0);
+  --inv-line: oklch(84% 0 0);
+  --inv-muted: oklch(70% 0 0);
+  --field: oklch(95% 0 0);
+  --error: oklch(52% 0.2 27);
+  --shade: oklch(100% 0 0 / 0.7);
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.25 var(--cond); font-stretch: var(--narrow); overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; font-stretch: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; text-transform: uppercase; font-stretch: var(--narrow); }
+h1 { font-size: 28px; line-height: 32px; }
+h2 { font-size: 24px; line-height: 28px; }
+h3 { font-size: 16px; line-height: 18px; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
+.ic.fill { fill: currentColor; stroke: none; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--accent); color: var(--accent-text); padding: 8px 12px; font-weight: 700; text-transform: uppercase; }
+.skip:focus { top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Reading text: normal width sans at 13px, the only place type is not condensed */
+.desc, .prose p, .rl-d { font-family: var(--sans); font-stretch: 100%; font-size: 13px; line-height: 18px; letter-spacing: 0.1px; }
+.small { font-size: 12px; line-height: 15px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.pad { padding: 24px var(--gut) 56px; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 18px; background: var(--accent); color: var(--accent-text); border: 1px solid var(--accent); font-weight: 700; font-size: 15px; text-transform: uppercase; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.btn:hover { background: transparent; color: var(--text); border-color: var(--text); }
+.btn.line { background: transparent; color: var(--text); border-color: var(--text); }
+.btn.line:hover { background: var(--accent); color: var(--accent-text); }
+.btn.wide { width: 100%; }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.txt { font-weight: 700; text-transform: uppercase; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 14px; border: 1px solid var(--text); border-radius: 999px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.pill[aria-pressed="true"] .ic { fill: currentColor; }
+.playbox { display: grid; place-items: center; width: 48px; height: 48px; background: var(--accent); color: var(--accent-text); }
+.playbox .ic { width: 22px; height: 22px; }
+.playbox.big { width: 72px; height: 72px; }
+.playbox.big .ic { width: 32px; height: 32px; }
+.ib { display: inline-grid; place-items: center; width: 36px; height: 36px; }
+.tag { display: inline-block; border: 1px solid var(--line); padding: 4px 5px 3px; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; transition: border-color var(--fast) var(--ease); }
+a.tag:hover { border-color: var(--text); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 30px; padding: 0 12px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.chip:hover { border-color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* ---------- Header: one slim bar, then the two-channel live bar ---------- */
+.hd { position: relative; z-index: 20; background: var(--bg); }
+.bar1 { display: flex; align-items: center; gap: 22px; height: 50px; padding: 0 12px 0 var(--gut); }
+.mark { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 21px; letter-spacing: 0.5px; font-stretch: 68%; }
+.mark svg { width: 26px; height: 18px; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 14px; text-transform: uppercase; white-space: nowrap; }
+.nav a { padding: 6px 0; }
+.nav a:hover, .nav a[aria-current="page"] { font-weight: 700; }
+.nav .cta { padding: 0 10px; height: 28px; display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-text); border: 1px solid var(--accent); font-weight: 700; }
+.nav .cta:hover, .nav .cta[aria-current="page"] { background: transparent; color: var(--text); }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.hsearch { display: flex; align-items: center; gap: 6px; width: 190px; border-bottom: 1px solid var(--text); margin-right: 10px; }
+.hsearch input { width: 100%; height: 28px; border: 0; background: none; font-size: 14px; outline: none; }
+.hsearch:focus-within { border-bottom-width: 2px; }
+.only-m { display: none; }
+.acct { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px; font-size: 14px; text-transform: uppercase; white-space: nowrap; }
+.acct:hover { font-weight: 700; }
+.acct .ic { width: 15px; height: 15px; }
+.live { display: flex; align-items: stretch; height: 34px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14px; }
+.onair { display: flex; align-items: center; gap: 6px; padding: 0 10px 0 var(--gut); font-weight: 700; text-transform: uppercase; font-size: 12px; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); animation: blink 2.4s steps(2, jump-none) infinite; }
+.ch { flex: 1; min-width: 0; display: flex; align-items: center; border-left: 1px solid var(--rule); }
+.chplay { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 100%; padding-right: 10px; text-align: left; }
+.num { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 3px; background: var(--accent); color: var(--accent-text); font-weight: 800; font-size: 19px; flex: none; }
+.chname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; text-transform: uppercase; }
+.chcity { padding: 0 12px; font-size: 12px; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
+.chplay .ic { width: 14px; height: 14px; }
+.sq { display: grid; place-items: center; width: 34px; border-left: 1px solid var(--rule); flex: none; }
+.sq[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sq:hover, .sq[aria-pressed="true"] { background: var(--surface); }
+.sq svg { transition: transform var(--base) var(--ease); }
+.tab { display: none; }
+.upnext { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); background: var(--bg); }
+.upnext > div { padding: 12px var(--gut) 14px; }
+.upnext > div + div { border-left: 1px solid var(--line); }
+.upnext li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.upnext li b { text-transform: uppercase; }
+.more { position: absolute; right: 0; top: 50px; width: 260px; background: var(--bg); border: 1px solid var(--line); border-top: 0; padding: 10px 0; z-index: 30; animation: drop var(--base) var(--ease) both; }
+.more a { display: block; padding: 8px 18px; font-size: 13px; text-transform: uppercase; }
+.more a:hover { background: var(--surface); }
+.more hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+.more .m-only { display: none; }
+
+/* ---------- Mini player: fixed to the bottom left once something plays ---------- */
+.mini { position: fixed; left: 12px; bottom: 12px; z-index: 40; display: flex; align-items: center; gap: 10px; width: min(560px, calc(100% - 24px)); background: var(--bg); border: 1px solid var(--rule); padding: 6px 0 6px 6px; animation: rise var(--base) var(--ease) both; }
+.mini img { width: 44px; height: 44px; object-fit: cover; }
+.mini b { display: block; text-transform: uppercase; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini span { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.mini > div { flex: 1; min-width: 0; }
+.mini .ib { border-left: 1px solid var(--line); height: 44px; }
+
+/* ---------- Sections ---------- */
+.sec { border-top: 1px solid var(--line); padding: 18px var(--gut) 30px; }
+.sec-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+.sec-h h2 { font-size: 18px; line-height: 20px; }
+.all { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+.all:hover { text-decoration: underline; }
+.all .ic { width: 10px; height: 10px; }
+.sub { margin-bottom: 16px; color: var(--muted); }
+
+/* ---------- Hero: picture, black caption box, rotations rail ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-height: 690px; overflow: hidden; background: var(--surface); }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--slow) var(--ease), visibility var(--slow); }
+.slide.on { opacity: 1; visibility: visible; }
+.slide > img { width: 100%; height: 100%; object-fit: cover; }
+.cap { position: absolute; left: 24px; bottom: 76px; width: min(330px, calc(100% - 48px)); }
+.cap .playbox { margin-bottom: 8px; }
+.capbox { background: var(--bg); padding: 10px 10px 12px; }
+.capbox h2 { font-size: 22px; line-height: 24px; }
+.capbox .gen { margin: 6px 0 8px; }
+.hero-ctrl { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 14px; color: oklch(100% 0 0); }
+.prog { position: relative; flex: 0 1 470px; height: 2px; background: oklch(100% 0 0 / 0.3); }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: oklch(100% 0 0); transform-origin: left; transform: scaleX(0.2); }
+.playing-auto .prog i { animation: fill 6.5s linear both; }
+.count { font-size: 12px; margin-right: auto; white-space: nowrap; flex: none; }
+.hero-ctrl .ib { width: 30px; height: 30px; background: oklch(0% 0 0 / 0.55); }
+.rail { padding: 10px 10px 0; border-left: 1px solid var(--line); overflow: hidden; max-height: min(690px, calc((100vw - 220px) * 0.5625)); display: flex; flex-direction: column; }
+.rail h2 { font-size: 22px; line-height: 24px; }
+.rail > p { margin: 6px 0 10px; font-size: 12px; line-height: 15px; color: var(--muted); }
+.rail ul { display: grid; gap: 8px; }
+.rt-tile { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.rt-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
+.rt-tile:hover img { transform: scale(1.04); }
+.rt-tile .ic { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; color: oklch(100% 0 0); }
+.rt-tile b { position: absolute; left: 8px; bottom: 7px; font-size: 12px; text-transform: uppercase; color: oklch(100% 0 0); text-shadow: 0 1px 2px oklch(0% 0 0 / 0.6); }
+
+/* ---------- Cards: hairline frame, inset picture, date and city, title, boxed tags ---------- */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); padding: 8px 8px 10px; transition: border-color var(--fast) var(--ease); }
+.card:hover { border-color: var(--text); }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.meta { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 6px; font-size: 11px; text-transform: uppercase; }
+.ct { display: block; font-weight: 700; font-size: 15px; line-height: 17px; text-transform: uppercase; }
+.card .tags { margin-top: auto; padding-top: 16px; }
+.cards.row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 48px) / 4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 10px; }
+.cards.row > * { scroll-snap-align: start; }
+.rowctl { display: none; gap: 6px; margin-left: auto; align-self: center; }
+.js .rowctl { display: flex; }
+.rowctl .ib { border: 1px solid var(--line); }
+.rowctl .ib:hover:not(:disabled) { border-color: var(--text); }
+.rowctl .ib:disabled { opacity: 0.35; cursor: default; }
+.empty { padding: 28px 0; color: var(--muted); }
+
+/* ---------- Home: next up and members banner ---------- */
+.next2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.next2 h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.next2 .num { margin: 0; width: 22px; height: 22px; font-size: 16px; }
+.banner { position: relative; display: grid; place-items: center; min-height: 340px; text-align: center; overflow: hidden; border-top: 1px solid var(--line); }
+.banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: oklch(0% 0 0 / 0.55); }
+.banner > div { position: relative; z-index: 2; padding: 40px var(--gut); color: oklch(100% 0 0); }
+.banner h2 { font-size: 42px; line-height: 42px; margin-bottom: 18px; }
+.banner .btn { background: oklch(100% 0 0); color: oklch(0% 0 0); border-color: oklch(100% 0 0); }
+.prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.prod img { width: 100%; aspect-ratio: 1; object-fit: cover; background: oklch(93% 0 0); }
+.prod b { display: block; margin-top: 10px; text-transform: uppercase; font-size: 15px; }
+.prod span { font-size: 13px; color: var(--muted); }
+.prod:hover b { text-decoration: underline; }
+
+/* ---------- Schedule ---------- */
+.sched { max-width: 980px; margin: 0 auto; position: relative; }
+.tabs { display: flex; align-items: center; gap: 4px; margin: 18px 0 22px; border-bottom: 1px solid var(--line); }
+.tabs [role="tab"] { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; font-size: 14px; text-transform: uppercase; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs [aria-selected="true"] { border-bottom-color: var(--text); font-weight: 700; }
+.tabs .num { width: 18px; height: 18px; font-size: 13px; margin: 0; }
+.tabs .ib { margin-left: auto; }
+.tabs .ib[aria-pressed="true"] .ic { fill: currentColor; }
+.day h2 { font-size: 18px; line-height: 20px; padding: 28px 0 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.day h2 b { font-weight: 800; }
+.day ul { padding-top: 8px; }
+.day .slot { border-top: 0; min-height: 64px; max-width: 700px; }
+.slot { display: grid; grid-template-columns: 120px minmax(0, 1fr) 44px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); }
+.slot .time { font-size: 13px; color: var(--muted); }
+.slot a { font-weight: 700; text-transform: uppercase; font-size: 15px; line-height: 17px; padding: 8px 0; }
+.slot a:hover { text-decoration: underline; }
+.slot.now { box-shadow: inset 3px 0 0 var(--live); padding-left: 10px; }
+.slot.now .time::after { content: " / on air"; color: var(--live); text-transform: uppercase; font-weight: 700; }
+.bm { justify-self: end; }
+.bm[aria-pressed="true"] .ic { fill: currentColor; }
+.tonow { position: sticky; bottom: 18px; display: flex; width: max-content; margin: 18px 0 0 auto; background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* ---------- Residents directory ---------- */
+.res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; margin-top: 18px; }
+.res img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.res b { display: block; margin-top: 8px; font-size: 18px; line-height: 22px; letter-spacing: 1px; text-transform: uppercase; }
+.res .row { display: flex; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.res a:hover b { text-decoration: underline; }
+
+/* ---------- Show and episode heads: full-bleed picture with a solid box ---------- */
+.big-hero { position: relative; height: clamp(420px, calc(100vh - 86px), 800px); overflow: hidden; background: var(--surface); }
+.big-hero > img { width: 100%; height: 100%; object-fit: cover; }
+.box-l { position: absolute; left: var(--gut); bottom: var(--gut); width: min(470px, calc(100% - 32px)); background: var(--bg); padding: 18px 18px 16px; }
+.box-l h1 { margin: 8px 0 8px; }
+.box-l .pill { margin-top: 14px; }
+.latest { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.latest img { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; }
+.latest b { display: block; text-transform: uppercase; }
+.inv { background: var(--inv-bg); color: var(--inv-text); --text: var(--inv-text); --line: var(--inv-line); --muted: var(--inv-muted); --accent: var(--inv-text); --accent-text: var(--inv-bg); }
+.ep-hero .playbox { position: absolute; left: var(--gut); top: var(--gut); }
+.ep-top { display: flex; align-items: center; gap: 8px; font-size: 15px; text-transform: uppercase; }
+.ep-top .ib { margin-left: auto; }
+.ep-top .ib + .ib { margin-left: 0; }
+.ep-top .ib[aria-pressed="true"] .ic { fill: currentColor; }
+.host { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.host img { width: 40px; height: 40px; object-fit: cover; }
+.host a { flex: 1; font-size: 13px; }
+.host b { display: block; font-size: 15px; text-transform: uppercase; }
+.host .pill { margin: 0; }
+.ep-body { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 40px; padding: 28px var(--gut) 10px; }
+.tl li { display: grid; grid-template-columns: 50px minmax(0, 1fr) 34px; gap: 0 12px; padding: 10px 0; }
+.tl time { font-size: 11px; color: var(--muted); padding-top: 3px; }
+.tl b { grid-column: 2; font-size: 16px; text-transform: uppercase; }
+.tl-menu { grid-column: 3; grid-row: 1 / span 2; align-self: center; position: relative; }
+.tl-menu summary { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); cursor: pointer; list-style: none; }
+.tl-menu summary::-webkit-details-marker { display: none; }
+.tl-menu summary:hover, .tl-menu[open] summary { border-color: var(--text); }
+.tl-menu div { position: absolute; right: 0; top: 38px; z-index: 6; width: 230px; padding: 6px 0; background: var(--bg); border: 1px solid var(--rule); animation: drop var(--base) var(--ease) both; }
+.tl-menu a { display: block; padding: 9px 14px; font-size: 13px; text-transform: uppercase; }
+.tl-menu a:hover { background: var(--surface); }
+.tl span { grid-column: 2; font-family: var(--sans); font-stretch: 100%; font-size: 13px; }
+.tl li.unlock { display: grid; grid-template-columns: 1fr 200px; gap: 12px 20px; align-items: center; margin: 12px 0; padding: 18px 16px; border: 1px solid var(--line); background: var(--surface); }
+.tl .unlock h3 { font-size: 17px; }
+.unlock .btn { width: 100%; }
+.unlock .txt { text-align: center; text-decoration: none; }
+.unlock-side { display: grid; gap: 10px; }
+.aside-note { align-self: start; border-left: 1px solid var(--line); padding-left: 24px; max-width: 360px; }
+.aside-note h2 { font-size: 18px; margin-bottom: 10px; }
+
+/* ---------- Explore and search ---------- */
+.ex-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 16px 0 12px; }
+.sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; text-transform: uppercase; font-weight: 700; }
+.sel select, .field select { appearance: none; border: 1px solid var(--line); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M2 4l4 4 4-4%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%271.6%27/%3E%3C/svg%3E") no-repeat right 8px center / 10px; padding: 0 28px 0 10px; height: 32px; font-size: 13px; text-transform: uppercase; }
+.sw { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; text-transform: uppercase; cursor: pointer; }
+.sw input { appearance: none; width: 30px; height: 16px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; margin: 0; transition: background var(--fast) var(--ease); }
+.sw input::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text); transition: transform var(--fast) var(--ease); }
+.sw input:checked { background: var(--live); }
+.sw input:checked::after { transform: translateX(14px); }
+.spacer { margin-left: auto; }
+.qbox { display: flex; align-items: center; gap: 10px; background: var(--field); padding: 0 12px; height: 44px; }
+.qbox input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font-size: 15px; outline: none; }
+.qbox:focus-within { outline: 2px solid var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 16px; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; color: oklch(100% 0 0); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(0.72); transition: filter var(--base) var(--ease); }
+.tile:hover img { filter: saturate(1.2) brightness(0.9); }
+.tile b { position: relative; font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
+.results { max-width: 760px; margin: 26px auto 0; }
+.results h2 { text-transform: none; font-size: 24px; }
+.results .chips { margin: 14px 0 6px; }
+.rl a { display: grid; grid-template-columns: 170px minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rl img { width: 170px; aspect-ratio: 16 / 9; object-fit: cover; }
+.rl b { display: block; font-size: 16px; line-height: 18px; text-transform: uppercase; }
+.rl .small { margin: 3px 0 5px; }
+.rl-d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); }
+.rl a:hover b { text-decoration: underline; }
+
+/* ---------- Rotations ---------- */
+.rot-head { text-align: center; margin: 10px 0 22px; }
+.rot-head p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.rot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-width: 928px; margin: 0 auto; }
+.rot a { position: relative; display: flex; align-items: center; gap: 14px; height: 118px; overflow: hidden; padding: 0 18px; color: oklch(100% 0 0); }
+.rot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); transition: filter var(--base) var(--ease); }
+.rot a:hover img { filter: brightness(0.8); }
+.rot .ic { position: relative; width: 30px; height: 30px; }
+.rot span { position: relative; }
+.rot b { display: block; font-size: 16px; text-transform: uppercase; }
+.rot small { display: block; font-size: 12px; line-height: 15px; max-width: 280px; opacity: 0.85; }
+.rtv { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: calc(100vh - 86px); }
+.rtv-media { position: relative; overflow: hidden; background: var(--surface); }
+.rtv-media img { width: 100%; height: 100%; object-fit: cover; }
+.rtv-media .playbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.rtv-side { padding: 22px 22px 30px; }
+.rtv-side h1 { font-size: 24px; line-height: 28px; margin-top: 4px; }
+.rtv-side h2 { font-size: 16px; line-height: 21px; text-transform: none; margin: 14px 0 10px; }
+.rtv-side details { margin: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rtv-side .more-rt a { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; text-transform: uppercase; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 700; text-transform: uppercase; font-size: 14px; }
+summary::-webkit-details-marker { display: none; }
+summary .ic { transition: transform var(--base) var(--ease); }
+details[open] > summary .ic { transform: rotate(180deg); }
+details > p, details > div { padding-bottom: 14px; }
+
+/* ---------- Members ---------- */
+.mb-hero { position: relative; display: grid; place-items: start center; min-height: 680px; overflow: hidden; text-align: center; }
+.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; padding: 4px; }
+.wall img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(0.6) brightness(0.5); }
+.mb-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 55%, var(--bg)), radial-gradient(ellipse 48% 34% at 50% 28%, var(--bg), var(--shade)); }
+.mb-c { position: relative; z-index: 2; padding: 64px var(--gut) 40px; }
+.mb-c h1 { font-size: 62px; line-height: 62px; }
+.mb-c .mb-sub { font-size: 24px; line-height: 28px; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+.mb-c .from { margin: 22px 0 14px; font-size: 16px; font-weight: 700; text-transform: uppercase; }
+.mb-c .from b { font-size: 30px; }
+.split { padding: 44px var(--gut) 40px; border-top: 1px solid var(--line); }
+.split h2 { text-align: center; margin-bottom: 10px; }
+.split > .desc { max-width: 620px; margin: 0 auto 24px; text-align: center; }
+.fund { display: flex; gap: 6px; max-width: 1140px; height: 250px; margin: 0 auto; }
+.fund li { position: relative; flex: var(--p) 1 0; min-width: 0; overflow: hidden; color: oklch(100% 0 0); }
+.fund img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fund li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(oklch(0% 0 0 / 0.55), oklch(0% 0 0 / 0.08) 45%, oklch(0% 0 0 / 0.6)); }
+.fund b { position: absolute; z-index: 1; left: 12px; right: 10px; top: 10px; font-size: 16px; line-height: 17px; text-transform: uppercase; }
+.fund strong { position: absolute; z-index: 1; left: 12px; bottom: 6px; font-size: 46px; line-height: 50px; font-weight: 800; font-stretch: var(--narrow); }
+.legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1140px; margin: 16px auto 0; }
+.legend b { display: block; text-transform: uppercase; font-size: 14px; }
+.legend p { color: var(--muted); }
+.join { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 480px); justify-content: center; gap: 0; margin-top: -270px; padding: 0 var(--gut) 48px; }
+.perks { border: 1px solid var(--line); padding: 22px 22px 24px; background: var(--bg); }
+.perks h2 { font-size: 20px; text-align: center; }
+.perks > p { text-align: center; margin: 6px 0 16px; font-weight: 700; }
+.perks li { display: flex; gap: 10px; padding: 7px 0; font-family: var(--sans); font-stretch: 100%; font-size: 13px; line-height: 17px; }
+.perks li .ic { width: 14px; height: 14px; margin-top: 1px; }
+.signup { border: 1px solid var(--line); border-left: 0; padding: 22px 22px 24px; background: var(--bg); }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border: 0; padding: 0; margin: 0 0 16px; }
+.plans legend { margin-bottom: 8px; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+.plan { position: relative; display: block; border: 1px solid var(--line); padding: 12px; cursor: pointer; }
+.plan input { position: absolute; opacity: 0; }
+.plan b { display: block; text-transform: uppercase; }
+.plan span { font-size: 13px; color: var(--muted); }
+.plan:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.plan:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.faq { max-width: 760px; margin: 0 auto; padding: 10px var(--gut) 60px; }
+.faq h2 { text-align: center; margin-bottom: 10px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { font-weight: 400; text-transform: none; font-size: 16px; }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 4px; }
+.field { display: grid; gap: 5px; }
+.field label, .lbl { font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+.field input, .field textarea { width: 100%; border: 0; border-bottom: 1px solid var(--text); background: transparent; padding: 7px 0; font-family: var(--sans); font-stretch: 100%; font-size: 15px; border-radius: 0; }
+.field textarea { min-height: 96px; resize: vertical; border: 1px solid var(--line); padding: 8px; }
+.field select { width: 100%; height: 38px; }
+.field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--text); box-shadow: 0 1px 0 var(--text); }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.err { min-height: 18px; font-size: 12px; line-height: 16px; color: var(--error); font-family: var(--sans); font-stretch: 100%; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-family: var(--sans); font-stretch: 100%; font-size: 13px; line-height: 17px; cursor: pointer; }
+.field .check { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 13px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--text); flex: none; }
+.done { padding: 4px 0; }
+.done h3 { font-size: 20px; line-height: 22px; margin-bottom: 8px; }
+.done p { margin-bottom: 14px; }
+.done:focus { outline: none; }
+
+/* ---------- Shop ---------- */
+.pd { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 36px; align-items: start; }
+.pd-img img { width: 100%; aspect-ratio: 1; object-fit: cover; background: oklch(93% 0 0); }
+.pd-info h1 { margin: 12px 0 6px; }
+.pd-price { font-size: 20px; font-weight: 700; }
+.pd-mem { margin: 10px 0 18px; padding: 8px 10px; border: 1px solid var(--line); font-size: 13px; text-transform: uppercase; }
+.pd-info details { border-top: 1px solid var(--line); }
+.pd-info details:last-of-type { border-bottom: 1px solid var(--line); }
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; text-transform: uppercase; }
+.added { margin-top: 10px; font-size: 14px; text-transform: uppercase; font-weight: 700; }
+
+/* ---------- About ---------- */
+.ab { position: relative; margin: 0 var(--gut) 16px; height: 720px; overflow: hidden; }
+.ab:first-child { margin-top: 16px; }
+.ab > img { width: 100%; height: 100%; object-fit: cover; }
+.ab .abox { position: absolute; top: 0; left: 0; width: min(560px, 100%); background: var(--bg); padding: 14px 18px 20px; }
+.ab.r .abox { left: auto; right: 0; top: auto; bottom: 0; }
+.abox h1, .abox h2 { font-size: 42px; line-height: 42px; }
+.abox p { margin-top: 12px; font-size: 18px; line-height: 21px; }
+.abox .btn { margin-top: 16px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; border-top: 1px solid var(--line); }
+.contact h2 { margin-bottom: 14px; }
+.lines div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.lines b { display: block; text-transform: uppercase; }
+.lines a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Legal and 404 ---------- */
+.prose { max-width: 680px; }
+.prose h2 { font-size: 18px; margin: 26px 0 8px; }
+.prose p + p { margin-top: 10px; }
+.nf { min-height: 60vh; display: grid; place-content: center; text-align: center; gap: 16px; }
+.nf h1 { font-size: 62px; line-height: 62px; }
+
+/* ---------- Footer ---------- */
+.ft { border-top: 1px solid var(--line); padding: 40px var(--gut) 34px; text-align: center; }
+.ft-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 760px; margin: 0 auto 40px; text-align: left; }
+.ft h2 { font-size: 16px; line-height: 21px; margin-bottom: 10px; }
+.ft-links a { display: block; padding: 4px 0; font-size: 17px; }
+.ft-links a:hover { text-decoration: underline; }
+.ft .desc { margin-bottom: 8px; }
+.ft-cols .btn { margin-top: 4px; }
+.ft-mark { display: inline-grid; place-items: center; }
+.ft-mark svg { width: 44px; height: 30px; }
+.ft-social { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.ft-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); transition: border-color var(--fast) var(--ease); }
+.ft-social a:hover { border-color: var(--text); }
+.ft-social .ic { width: 18px; height: 18px; }
+.ft-line { margin-top: 14px; font-weight: 700; font-size: 17px; text-transform: uppercase; }
+.ft-legal { display: flex; justify-content: center; gap: 18px; margin-top: 20px; font-family: var(--sans); font-stretch: 100%; font-size: 12px; color: var(--muted); }
+
+/* ---------- Views and motion ---------- */
+.js [data-view]:not(.is-active) { display: none; }
+.js [data-view].is-active { animation: show var(--base) var(--ease) both; }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .hsearch { width: 130px; }
+  .nav { gap: 16px; }
+  .cards, .prods, .res { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards.row { grid-template-columns: none; grid-auto-columns: calc((100% - 32px) / 3); }
+}
+@media (max-width: 960px) {
+  .nav a:not(.cta) { display: none; }
+  .more .m-only { display: block; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+  .rail { max-height: none; border-left: 0; border-top: 1px solid var(--line); padding: 14px var(--gut) 16px; }
+  .rail ul { grid-auto-flow: column; grid-auto-columns: 200px; overflow-x: auto; position: relative; }
+  .ep-body, .pd, .contact, .rtv { grid-template-columns: 1fr; }
+  .aside-note { border-left: 0; padding-left: 0; }
+  .join { grid-template-columns: minmax(0, 560px); }
+  .signup { border-left: 1px solid var(--line); border-top: 0; }
+  .rtv-media { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 700px) {
+  :root { --gut: 12px; }
+  .bar1 { gap: 10px; padding-right: 4px; }
+  .nav, .hsearch, .onair, .chcity, .live .sq { display: none; }
+  .acct { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .acct span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .js .rowctl { display: none; }
+  .only-m { display: inline-grid; }
+  .live { flex-direction: column; height: auto; border-top: 1px solid var(--rule); }
+  .ch { border-left: 0; height: 36px; }
+  .ch + .ch { border-top: 1px solid var(--rule); }
+  .chplay { padding-left: 9px; }
+  .num { width: 24px; height: 24px; font-size: 18px; }
+  .chname { font-size: 16px; }
+  .tab { display: flex; position: absolute; right: 0; top: 100%; z-index: 5; background: var(--bg); padding-left: 16px; clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%); border-bottom: 1px solid var(--rule); }
+  .tab::before { content: ""; position: absolute; left: 0; top: 0; width: 41px; height: 2px; background: var(--rule); transform-origin: 0 0; transform: rotate(67deg); }
+  .tab .ib { width: 46px; height: 38px; border-left: 1px solid var(--rule); }
+  .upnext { grid-template-columns: 1fr; }
+  .upnext > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .more { top: 50px; width: 100%; border-left: 0; border-right: 0; padding: 6px 0 14px; }
+  .more a { font-size: 22px; font-weight: 700; padding: 9px var(--gut); }
+  .more a.sub-l { font-size: 14px; font-weight: 400; padding: 6px var(--gut); }
+  .stage { aspect-ratio: 1; max-height: none; }
+  .cap { left: var(--gut); right: var(--gut); width: auto; bottom: 46px; }
+  .capbox { padding: 8px 10px 10px; }
+  .capbox h2 { font-size: 18px; line-height: 20px; }
+  .capbox .desc { display: none; }
+  .hero-ctrl { left: var(--gut); right: var(--gut); bottom: 14px; }
+  .hero-ctrl .ib { display: none; }
+  .cards.row, .prods.row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; position: relative; padding-bottom: 4px; }
+  .cards.row > *, .prods.row > * { scroll-snap-align: start; }
+  .cards { grid-template-columns: 1fr; }
+  .prods { grid-template-columns: 1fr 1fr; }
+  .res { grid-template-columns: 1fr 1fr; gap: 20px 10px; }
+  .res b { font-size: 15px; line-height: 18px; letter-spacing: 0.6px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .next2, .legend, .ft-cols { grid-template-columns: 1fr; }
+  .banner h2, .abox h1, .abox h2 { font-size: 30px; line-height: 31px; }
+  .mb-c h1, .nf h1 { font-size: 46px; line-height: 46px; }
+  .big-hero { height: auto; overflow: visible; }
+  .big-hero > img { height: auto; aspect-ratio: 4 / 3; }
+  .box-l { position: relative; left: 0; bottom: 0; width: 100%; padding: 14px var(--gut) 16px; }
+  .show-head .box-l, .ep-hero .box-l { border-bottom: 1px solid var(--line); }
+  .slot { grid-template-columns: 92px minmax(0, 1fr) 40px; }
+  .rl a { grid-template-columns: 110px minmax(0, 1fr) 16px; gap: 12px; }
+  .rl img { width: 110px; }
+  .rot { grid-template-columns: 1fr; }
+  .rot a { height: 96px; }
+  .tl li.unlock { grid-template-columns: 1fr; }
+  .ab { height: auto; margin: 0 0 12px; }
+  .ab > img { aspect-ratio: 4 / 3; height: auto; }
+  .ab .abox, .ab.r .abox { position: relative; width: 100%; }
+  .mb-hero { min-height: 600px; }
+  .mb-c { padding-top: 44px; }
+  .join { margin-top: -170px; }
+  .fund { flex-direction: column; height: auto; gap: 8px; }
+  .fund li { flex: none; height: calc(var(--p) * 4px + 56px); }
+  .fund strong { font-size: 38px; line-height: 42px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wave" viewBox="0 0 26 18"><path d="M3 13a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="1" y="14.5" width="24" height="3" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 16 16"><path d="M2 4h9M2 8h9M2 12h6M13 3v8.5"/><circle cx="11.6" cy="11.8" r="1.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3a5.6 5.6 0 1 0 6.6 6.6z"/></symbol>
+  <symbol id="i-vdots" viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="8" cy="13" r="1.3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11.5 5.6a3.4 3.4 0 0 1 0 4.8M13.3 3.8a6 6 0 0 1 0 8.4"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 6l4 4M15 6l-4 4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 16 16"><path d="M1.8 5h3l1.4-2h3.6l1.4 2h3v8.5H1.8z"/><circle cx="8" cy="9" r="2.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 16 16"><path d="M1.5 4.5h9v7h-9zM10.5 7l4-2.3v6.6l-4-2.3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 16 16"><path d="M2 3h12v8H7.2L4 13.6V11H2z"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 16 16"><path d="M3 2.8A10.2 10.2 0 0 1 13.2 13M3 6.8A6.2 6.2 0 0 1 9.2 13"/><circle cx="3.9" cy="12.1" r="1.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M1.8 3.8h12.4v8.4H1.8zM1.8 4l6.2 5 6.2-5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="13" cy="8" r="1.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 5.8A3 3 0 0 1 8 4.6a3 3 0 0 1 6 1.2C14 10 8 13.5 8 13.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hd">
+  <div class="bar1">
+    <a class="mark" href="#/" aria-label="Halfwave Radio, home"><svg aria-hidden="true"><use href="#i-wave"/></svg>HALFWAVE</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/schedule">Schedule</a>
+      <a href="#/explore">Explore</a>
+      <a href="#/residents">Residents</a>
+      <a href="#/rotations">Rotations</a>
+      <a href="#/shop">Shop</a>
+      <a class="cta" href="#/members">Members</a>
+    </nav>
+    <div class="tools">
+      <label class="hsearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search shows, hosts and genres</span><input type="search" data-hsearch autocomplete="off"></label>
+      <a class="acct" href="#/members"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Log in</span></a>
+      <a class="ib only-m" href="#/explore" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <button class="ib" id="theme-toggle" type="button" aria-label="Switch to light colours"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="ib" type="button" data-more aria-expanded="false" aria-controls="more" aria-label="More pages"><svg class="ic fill" aria-hidden="true" data-more-icon><use href="#i-dots"/></svg></button>
+    </div>
+  </div>
+  <div class="live" aria-label="On air now">
+    <p class="onair">On air <span class="dot" aria-hidden="true"></span></p>
+    <div class="ch"><button class="chplay" type="button" data-play="ch1" aria-pressed="false"><span class="num">1</span><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><span class="chname" data-now="1">Ground Floor Gospel w/ Dele and Josie Mensah</span></button><span class="chcity" data-city="1">Rotterdam</span></div>
+    <div class="ch"><button class="chplay" type="button" data-play="ch2" aria-pressed="false"><span class="num">2</span><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><span class="chname" data-now="2">Out of Season w/ Pilar Esquivel</span></button><span class="chcity" data-city="2">Bogotá</span></div>
+    <button class="sq" type="button" data-upnext aria-expanded="false" aria-controls="upnext" aria-label="Show what is on next"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <a class="sq" href="#/schedule" aria-label="Full schedule"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></a>
+    <a class="sq" href="#/episodes/tidewater-hour-04-dec-2026" data-latest-tl aria-label="Latest tracklist"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></a>
+    <button class="sq" type="button" data-volume aria-pressed="false" aria-label="Mute"><svg class="ic" aria-hidden="true"><use href="#i-vol"/></svg></button>
+  </div>
+  <div class="tab"><a class="ib" href="#/schedule" aria-label="Full schedule"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></a><button class="ib" type="button" data-upnext aria-expanded="false" aria-controls="upnext" aria-label="Show what is on next"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+  <div class="upnext" id="upnext" hidden><div><h3 class="small">Next on channel 1</h3><ul data-next="1"></ul></div><div><h3 class="small">Next on channel 2</h3><ul data-next="2"></ul></div></div>
+  <nav class="more" id="more" aria-label="More pages" hidden>
+    <a class="m-only" href="#/schedule">Schedule</a>
+    <a class="m-only" href="#/explore">Explore</a>
+    <a class="m-only" href="#/residents">Residents</a>
+    <a class="m-only" href="#/rotations">Rotations</a>
+    <a class="m-only" href="#/shop">Shop</a>
+    <hr class="m-only">
+    <a class="sub-l" href="#/about">About the station</a>
+    <a class="sub-l" href="#/about?to=pitch">Pitch a show</a>
+    <a class="sub-l" href="#/members">Members</a>
+    <a class="sub-l" href="#newsletter">Newsletter</a>
+    <a class="sub-l" href="#/legal">Privacy and terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ========== Home ========== -->
+<div data-view="home" class="is-active">
+  <section class="hero" aria-labelledby="h-home">
+    <h1 id="h-home" class="sr-only">Halfwave Radio: two live channels from Leith and Rotterdam</h1>
+    <div class="stage" data-stage>
+      <ul data-slides>
+        <li class="slide on">
+          <img src="images/art-tide.svg" alt="Stacked ochre and cream waves on deep teal" width="640" height="360">
+          <div class="cap">
+            <button class="playbox" type="button" data-play="ep:tidewater-hour-04-dec-2026" aria-label="Play Tidewater Hour: Tape Swap Special"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg></button>
+            <div class="capbox">
+              <h2><a href="#/episodes/tidewater-hour-04-dec-2026">Tidewater Hour: Tape Swap Special</a></h2>
+              <p class="small gen">Dub / Cumbia / Ambient</p>
+              <p class="desc">A shoebox of cassettes from a Saturday flea market, played in the order they changed hands.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="hero-ctrl"><span class="prog" aria-hidden="true"><i data-prog></i></span><span class="count" data-count>1 / 5</span><button class="ib" type="button" data-prev aria-label="Previous highlight"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="ib" type="button" data-next aria-label="Next highlight"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    </div>
+    <aside class="rail" aria-labelledby="h-rail">
+      <h2 id="h-rail">Rotations</h2>
+      <p>Non-stop themed streams, cut from eight years of the archive.</p>
+      <ul>
+        <li><a class="rt-tile" href="#/rotations/night-bus"><img src="images/art-orbit.svg" alt="" width="640" height="360"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><b>Night Bus</b></a></li>
+        <li><a class="rt-tile" href="#/rotations/sun-room"><img src="images/art-dune.svg" alt="" width="640" height="360"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><b>Sun Room</b></a></li>
+        <li><a class="rt-tile" href="#/rotations/static-garden"><img src="images/art-static.svg" alt="" width="640" height="360"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><b>Static Garden</b></a></li>
+        <li><a class="rt-tile" href="#/rotations/half-speed"><img src="images/art-copper.svg" alt="" width="640" height="360"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><b>Half Speed</b></a></li>
+        <li><a class="rt-tile" href="#/rotations/hot-concrete"><img src="images/art-signal.svg" alt="" width="640" height="360"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg><b>Hot Concrete</b></a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-next">
+    <div class="sec-h"><h2 id="h-next">Coming up</h2><a class="all" href="#/schedule">Full schedule <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <p class="desc sub">The next three slots on each channel. Times are Leith time.</p>
+    <div class="next2"><div><h3><span class="num">1</span>Leith studio</h3><ul data-home-next="1"></ul></div><div><h3><span class="num">2</span>Rotterdam studio</h3><ul data-home-next="2"></ul></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-picks">
+    <div class="sec-h"><h2 id="h-picks">Picks</h2><a class="all" href="#/explore">View all <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a><div class="rowctl" data-rowctl="picks"><button class="ib" type="button" aria-label="Previous picks"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="ib" type="button" aria-label="More picks"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+    <p class="desc sub">Shows from the last fortnight that the programming team keeps returning to.</p>
+    <ul class="cards row" data-cards="picks">
+      <li class="card"><a href="#/episodes/tidewater-hour-04-dec-2026"><img src="images/art-tide.svg" alt="" width="640" height="360"><span class="meta"><span>04 Dec 2026</span><span>Rotterdam</span></span><span class="ct">Tidewater Hour: Tape Swap Special</span></a><span class="tags"><a class="tag" href="#/explore?genre=dub">Dub</a><a class="tag" href="#/explore?genre=cumbia">Cumbia</a><a class="tag" href="#/explore?genre=ambient">Ambient</a></span></li>
+      <li class="card"><a href="#/episodes/morning-kiln-03-dec-2026"><img src="images/art-signal.svg" alt="" width="640" height="360"><span class="meta"><span>03 Dec 2026</span><span>Leith</span></span><span class="ct">Morning Kiln w/ Aoife Brennan</span></a><span class="tags"><a class="tag" href="#/explore?genre=soul">Soul</a><a class="tag" href="#/explore?genre=folk">Folk</a><a class="tag" href="#/explore?genre=jazz">Jazz</a></span></li>
+      <li class="card"><a href="#/episodes/basement-atlas-02-dec-2026"><img src="images/art-atlas.svg" alt="" width="640" height="360"><span class="meta"><span>02 Dec 2026</span><span>Leith</span></span><span class="ct">Basement Atlas: Garage at 132</span></a><span class="tags"><a class="tag" href="#/explore?genre=jungle">Jungle</a><a class="tag" href="#/explore?genre=garage">Garage</a><a class="tag" href="#/explore?genre=breakbeat">Breakbeat</a></span></li>
+      <li class="card"><a href="#/episodes/morning-kiln-02-dec-2026"><img src="images/art-signal.svg" alt="" width="640" height="360"><span class="meta"><span>02 Dec 2026</span><span>Leith</span></span><span class="ct">Morning Kiln: Rainy Wednesday</span></a><span class="tags"><a class="tag" href="#/explore?genre=soul">Soul</a><a class="tag" href="#/explore?genre=jazz">Jazz</a><a class="tag" href="#/explore?genre=bossa">Bossa</a></span></li>
+      <li class="card"><a href="#/episodes/copper-wire-club-29-nov-2026"><img src="images/art-copper.svg" alt="" width="640" height="360"><span class="meta"><span>29 Nov 2026</span><span>Lagos</span></span><span class="ct">Copper Wire Club: Wedding Band Tapes</span></a><span class="tags"><a class="tag" href="#/explore?genre=highlife">Highlife</a><a class="tag" href="#/explore?genre=electro">Electro</a><a class="tag" href="#/explore?genre=funk">Funk</a></span></li>
+      <li class="card"><a href="#/episodes/paper-lanterns-28-nov-2026"><img src="images/art-lantern.svg" alt="" width="640" height="360"><span class="meta"><span>28 Nov 2026</span><span>Taipei</span></span><span class="ct">Paper Lanterns w/ Mei-Lin Hsu</span></a><span class="tags"><a class="tag" href="#/explore?genre=city-pop">City pop</a><a class="tag" href="#/explore?genre=ambient">Ambient</a><a class="tag" href="#/explore?genre=synth">Synth</a></span></li>
+      <li class="card"><a href="#/episodes/slow-signal-27-nov-2026"><img src="images/art-static.svg" alt="" width="640" height="360"><span class="meta"><span>27 Nov 2026</span><span>Porto</span></span><span class="ct">Slow Signal: Harbour Drone</span></a><span class="tags"><a class="tag" href="#/explore?genre=drone">Drone</a><a class="tag" href="#/explore?genre=ambient">Ambient</a></span></li>
+      <li class="card"><a href="#/episodes/ground-floor-gospel-26-nov-2026"><img src="images/art-ferry.svg" alt="" width="640" height="360"><span class="meta"><span>26 Nov 2026</span><span>Rotterdam</span></span><span class="ct">Ground Floor Gospel: Organ Funk Requests</span></a><span class="tags"><a class="tag" href="#/explore?genre=gospel">Gospel</a><a class="tag" href="#/explore?genre=soul">Soul</a><a class="tag" href="#/explore?genre=funk">Funk</a></span></li>
+    </ul>
+  </section>
+
+  <section class="banner" aria-labelledby="h-band">
+    <img src="images/art-lantern.svg" alt="" width="640" height="360">
+    <div><h2 id="h-band">Paid for by the people<br>who listen</h2><a class="btn" href="#/members">Become a member</a></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-res">
+    <div class="sec-h"><h2 id="h-res">Residents</h2><a class="all" href="#/residents">All residents <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <p class="desc sub">Forty-one regular hosts across two studios and six guest cities.</p>
+    <ul class="res" data-home-res></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-shop">
+    <div class="sec-h"><h2 id="h-shop">Shop</h2><a class="all" href="#/shop">View all <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <p class="desc sub">Every sale pays a resident's fee for one show.</p>
+    <ul class="prods row" data-home-shop></ul>
+  </section>
+</div>
+
+<!-- ========== Schedule ========== -->
+<section data-view="schedule" class="pad" aria-labelledby="h-sched">
+  <div class="sched">
+    <h1 id="h-sched">Schedule</h1>
+    <div class="tabs" role="tablist" aria-label="Channel">
+      <button role="tab" type="button" aria-selected="true" data-ch="1">Channel <span class="num">1</span></button>
+      <button role="tab" type="button" aria-selected="false" data-ch="2">Channel <span class="num">2</span></button>
+      <button class="ib" type="button" data-mine aria-pressed="false" aria-label="Show saved slots only"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg></button>
+    </div>
+    <div data-days role="tabpanel" aria-labelledby="h-sched"><p class="desc">The schedule for both channels appears here, grouped by day.</p></div>
+    <p class="empty" data-mine-empty hidden>No saved slots yet. Use the marker on any row to keep it here.</p>
+    <button class="pill tonow" type="button" data-tonow>Back to now</button>
+  </div>
+</section>
+
+<!-- ========== Explore and search ========== -->
+<section data-view="explore" class="pad" aria-labelledby="h-explore">
+  <h1 id="h-explore">Explore</h1>
+  <div class="ex-ctrl">
+    <label class="sel">Mood <select data-mood><option value="">All</option><option value="morning">Morning</option><option value="focus">Focus</option><option value="late">Late night</option><option value="dance">Dance</option></select></label>
+    <label class="sel">Genre <select data-genre><option value="">All</option></select></label>
+    <span class="spacer"></span>
+    <label class="sw"><input type="checkbox" data-long> Two hours or longer</label>
+  </div>
+  <label class="qbox"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search shows, hosts and genres</span><input type="search" data-q placeholder="Search a show, a host or a genre" autocomplete="off"></label>
+  <ul class="tiles" data-tiles></ul>
+  <div class="results" data-results hidden>
+    <h2 data-rtitle>Results</h2>
+    <div class="chips" role="group" aria-label="Show">
+      <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-kind="episodes" aria-pressed="false">Episodes</button>
+      <button class="chip" type="button" data-kind="shows" aria-pressed="false">Shows</button>
+      <button class="chip" type="button" data-clear aria-pressed="false">Clear</button>
+    </div>
+    <ul class="rl" data-rlist></ul>
+    <p class="empty" data-rempty hidden>Nothing on this frequency yet. Try a wider genre or a shorter word.</p>
+  </div>
+</section>
+
+<!-- ========== Residents ========== -->
+<section data-view="residents" class="pad" aria-labelledby="h-residents">
+  <h1 id="h-residents">Residents</h1>
+  <p class="desc sub">Hosts with a regular slot. Most started as listeners who sent in a pitch.</p>
+  <div class="chips" role="group" aria-label="City" data-cities>
+    <button class="chip" type="button" data-city="" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-city="Leith" aria-pressed="false">Leith</button>
+    <button class="chip" type="button" data-city="Rotterdam" aria-pressed="false">Rotterdam</button>
+    <button class="chip" type="button" data-city="guest" aria-pressed="false">Guest cities</button>
+  </div>
+  <ul class="res" data-res></ul>
+</section>
+
+<!-- ========== One show ========== -->
+<section data-view="show" aria-labelledby="sh-name">
+  <div class="big-hero show-head">
+    <img data-sh-img src="images/art-tide.svg" alt="Stacked ochre and cream waves on deep teal" width="640" height="360">
+    <div class="box-l">
+      <p class="small" data-sh-meta>Rotterdam / Monthly</p>
+      <h1 id="sh-name" data-sh-name>Tidewater Hour</h1>
+      <p class="desc" data-sh-blurb>Harbour-side dub, slow cumbia and long instrumentals from a crate of second-hand tapes, hosted by Ines Achterberg.</p>
+      <button class="pill" type="button" data-follow="tidewater-hour" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Follow</span></button>
+      <a class="latest" data-sh-latest href="#/episodes/tidewater-hour-04-dec-2026"><img src="images/art-tide.svg" alt="" width="640" height="360"><span><span class="small">Latest episode</span><b>Tape Swap Special</b></span></a>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="sec-h"><h2>Episodes</h2><span class="small" data-sh-count></span></div>
+    <ul class="cards" data-sh-eps></ul>
+  </div>
+</section>
+
+<!-- ========== One episode ========== -->
+<section data-view="episode" aria-labelledby="ep-title">
+  <div class="big-hero ep-hero">
+    <img data-ep-img src="images/art-tide.svg" alt="Stacked ochre and cream waves on deep teal" width="640" height="360">
+    <button class="playbox big" type="button" data-play="ep:tidewater-hour-04-dec-2026" data-ep-play aria-label="Play this episode"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <div class="box-l inv">
+      <p class="ep-top"><span data-ep-date>04 Dec 2026</span> / <span data-ep-city>Rotterdam</span><button class="ib" type="button" data-save aria-pressed="false" aria-label="Save this episode"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg></button></p>
+      <h1 id="ep-title" data-ep-title>Tidewater Hour: Tape Swap Special</h1>
+      <p class="tags" data-ep-tags><a class="tag" href="#/explore?genre=dub">Dub</a><a class="tag" href="#/explore?genre=cumbia">Cumbia</a><a class="tag" href="#/explore?genre=ambient">Ambient</a></p>
+      <p class="desc" data-ep-desc style="margin-top:12px">Ines brings a shoebox of cassettes swapped at a Saturday flea market and plays them in the order they changed hands. Two hours, one take, no edits.</p>
+      <div class="host"><img data-ep-thumb src="images/art-tide.svg" alt="" width="640" height="360"><a data-ep-show href="#/shows/tidewater-hour"><b data-ep-showname>Tidewater Hour</b>Every episode</a><button class="pill" type="button" data-follow="tidewater-hour" data-ep-follow aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Follow</span></button></div>
+    </div>
+  </div>
+  <div class="ep-body">
+    <div>
+      <h2>Tracklist</h2>
+      <ol class="tl" data-ep-tl>
+        <li><time>0:00:40</time><b>Orla Venn</b><span>Glass Harbour</span><details class="tl-menu"><summary aria-label="Options for Glass Harbour by Orla Venn"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Orla%20Venn">Episodes with this artist</a><a href="#/explore?q=Glass%20Harbour">Episodes with this record</a></div></details></li>
+        <li><time>0:04:12</time><b>The Marram Quartet</b><span>Sand Lines</span><details class="tl-menu"><summary aria-label="Options for Sand Lines by The Marram Quartet"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=The%20Marram%20Quartet">Episodes with this artist</a><a href="#/explore?q=Sand%20Lines">Episodes with this record</a></div></details></li>
+        <li><time>0:09:55</time><b>Hollin and the Tern</b><span>Pier Lights</span><details class="tl-menu"><summary aria-label="Options for Pier Lights by Hollin and the Tern"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Hollin%20and%20the%20Tern">Episodes with this artist</a><a href="#/explore?q=Pier%20Lights">Episodes with this record</a></div></details></li>
+        <li class="unlock"><div><h3>Timestamps for every track</h3><p class="desc">Members see the minute each record starts across the whole archive.</p></div><div class="unlock-side"><a class="btn" href="#/members">Join</a><a class="txt" href="#/members">I'm already a member</a></div></li>
+        <li><time></time><b>Juniper Static</b><span>Slow Return</span><details class="tl-menu"><summary aria-label="Options for Slow Return by Juniper Static"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Juniper%20Static">Episodes with this artist</a><a href="#/explore?q=Slow%20Return">Episodes with this record</a></div></details></li>
+        <li><time></time><b>Margo Feld Trio</b><span>Kettle Song</span><details class="tl-menu"><summary aria-label="Options for Kettle Song by Margo Feld Trio"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Margo%20Feld%20Trio">Episodes with this artist</a><a href="#/explore?q=Kettle%20Song">Episodes with this record</a></div></details></li>
+        <li><time></time><b>Dunmore Electric</b><span>Signal Fires</span><details class="tl-menu"><summary aria-label="Options for Signal Fires by Dunmore Electric"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Dunmore%20Electric">Episodes with this artist</a><a href="#/explore?q=Signal%20Fires">Episodes with this record</a></div></details></li>
+        <li><time></time><b>Ayo Brightwater</b><span>Morning Market</span><details class="tl-menu"><summary aria-label="Options for Morning Market by Ayo Brightwater"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=Ayo%20Brightwater">Episodes with this artist</a><a href="#/explore?q=Morning%20Market">Episodes with this record</a></div></details></li>
+        <li><time></time><b>The Quiet Ferns</b><span>Window Seat</span><details class="tl-menu"><summary aria-label="Options for Window Seat by The Quiet Ferns"><svg class="ic fill" aria-hidden="true"><use href="#i-vdots"/></svg></summary><div><a href="#/explore?q=The%20Quiet%20Ferns">Episodes with this artist</a><a href="#/explore?q=Window%20Seat">Episodes with this record</a></div></details></li>
+      </ol>
+    </div>
+    <div class="aside-note">
+      <h2>About this show</h2>
+      <p class="desc" data-ep-about>Harbour-side dub, slow cumbia and long instrumentals from a crate of second-hand tapes, hosted by Ines Achterberg. Monthly from Rotterdam.</p>
+    </div>
+  </div>
+  <section class="sec" aria-labelledby="h-also">
+    <div class="sec-h"><h2 id="h-also">More like this</h2></div>
+    <ul class="cards row" data-related></ul>
+  </section>
+</section>
+
+<!-- ========== Rotations ========== -->
+<section data-view="rotations" class="pad" aria-labelledby="h-rotations">
+  <div class="rot-head"><h1 id="h-rotations">Rotations</h1><p>Eight themed streams that never stop, each cut by a resident from the archive.</p></div>
+  <ul class="rot" data-rot></ul>
+</section>
+
+<section data-view="rotation" aria-labelledby="rt-name">
+  <div class="rtv">
+    <div class="rtv-media"><img data-rt-img src="images/art-orbit.svg" alt="Three offset rings of blue, red and yellow on black" width="640" height="360"><button class="playbox big" type="button" data-play="rt:night-bus" data-rt-play aria-label="Play this rotation"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+    <div class="rtv-side inv">
+      <p class="small">Rotation</p>
+      <h1 id="rt-name" data-rt-name>Night Bus</h1>
+      <h2 data-rt-tag>Late electro and slow techno for the last route home.</h2>
+      <p class="desc" data-rt-desc>Saskia Moll built this one from the back half of every Night Ferry since 2019. It leans on drum machines, long fades and very few vocals.</p>
+      <details><summary>Credits <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc" data-rt-credits>Selected by Saskia Moll. Artwork by the Halfwave design desk.</p></details>
+      <h3 class="small">More rotations</h3>
+      <ul class="more-rt" data-rt-more></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Members ========== -->
+<section data-view="members" aria-labelledby="h-members">
+  <div class="mb-hero">
+    <ul class="wall" aria-hidden="true" data-wall></ul>
+    <div class="mb-c">
+      <h1 id="h-members">Members</h1>
+      <p class="mb-sub">Two channels, kept on air by listeners</p>
+      <p class="from">From <b>£4</b> / month</p>
+      <a class="btn" href="#join">Become a member</a>
+    </div>
+  </div>
+  <div class="join" id="join">
+    <div class="perks">
+      <h2>What you get</h2>
+      <p>Cancel whenever you like</p>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Timestamps on every tracklist in the archive</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A ninth rotation that only members can hear</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>15% off the shop, plus first pick of short runs</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A vote when a new resident slot opens</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A letter from the studio on the first Sunday of the month</li>
+      </ul>
+    </div>
+    <div class="signup">
+      <form class="form" data-form="join" novalidate>
+        <fieldset class="plans"><legend>Choose a plan</legend>
+          <label class="plan"><input type="radio" name="plan" value="Monthly, £4 a month" checked><b>Monthly</b><span>£4 a month</span></label>
+          <label class="plan"><input type="radio" name="plan" value="Yearly, £40 a year"><b>Yearly</b><span>£40 a year, two months free</span></label>
+        </fieldset>
+        <div class="field"><label for="j-name">Name</label><input id="j-name" name="name" autocomplete="name" required aria-describedby="j-name-e" data-value-missing="Tell us what to call you."><p class="err" id="j-name-e" aria-live="polite"></p></div>
+        <div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" required aria-describedby="j-email-e" data-value-missing="We need an email for your receipt." data-type-mismatch="That email is missing an @ or a domain."><p class="err" id="j-email-e" aria-live="polite"></p></div>
+        <div class="field"><label class="check"><input type="checkbox" name="terms" required aria-describedby="j-terms-e" data-value-missing="Please accept the member terms to continue."><span>I accept the <a class="txt" href="#/legal" style="font-size:13px">member terms</a> and know I can cancel at any time.</span></label><p class="err" id="j-terms-e" aria-live="polite"></p></div>
+        <button class="btn wide" type="submit">Join</button>
+      </form>
+      <div class="done" data-success="join" tabindex="-1" hidden>
+        <h3>Welcome in, <span data-echo="name"></span></h3>
+        <p class="desc">Your plan: <span data-echo="plan"></span>. A receipt and your member login are on the way. This sample page takes no payment.</p>
+        <button class="btn line" type="button" data-again>Start again</button>
+      </div>
+    </div>
+  </div>
+  <section class="split" aria-labelledby="h-split">
+    <h2 id="h-split">Where £4 goes</h2>
+    <p class="desc">After card fees, every membership is split the same way. These are the shares from our last published accounts.</p>
+    <ul class="fund">
+      <li style="--p:45"><img src="images/art-copper.svg" alt="" width="640" height="360"><b>Residents</b><strong>45%</strong></li>
+      <li style="--p:25"><img src="images/art-kiln.svg" alt="" width="640" height="360"><b>Studios</b><strong>25%</strong></li>
+      <li style="--p:18"><img src="images/art-orbit.svg" alt="" width="640" height="360"><b>Archive</b><strong>18%</strong></li>
+      <li style="--p:12"><img src="images/art-fern.svg" alt="" width="640" height="360"><b>Workshops</b><strong>12%</strong></li>
+    </ul>
+    <div class="legend">
+      <div><b>Residents</b><p class="desc">A fee for every host, every show, paid within the month.</p></div>
+      <div><b>Studios</b><p class="desc">Rent and power for the Leith shopfront and the Rotterdam barge.</p></div>
+      <div><b>Archive</b><p class="desc">Streaming, storage and the tracklist team.</p></div>
+      <div><b>Workshops</b><p class="desc">Free radio training for anyone under twenty-five.</p></div>
+    </div>
+  </section>
+  <section class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <details><summary>Is the radio free without a membership? <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc">Yes. Both channels, the archive and seven rotations stay free for everyone. Membership pays for them.</p></details>
+    <details><summary>Can I give a membership as a present? <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc">Yes. Choose yearly, then put the other person's email in the form. We send them a card on the day you pick.</p></details>
+    <details><summary>Can I switch between monthly and yearly? <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc">Any time from your account. The change starts on your next renewal date.</p></details>
+    <details><summary>Do residents see who their members are? <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc">No. Residents see a monthly count of members who follow their show, never names or emails.</p></details>
+  </section>
+</section>
+
+<!-- ========== Shop ========== -->
+<section data-view="shop" class="pad" aria-labelledby="h-shop-v">
+  <h1 id="h-shop-v">Shop</h1>
+  <p class="desc sub">Short runs, printed and packed by volunteers in the Leith studio.</p>
+  <div class="chips" role="group" aria-label="Category" data-cats>
+    <button class="chip" type="button" data-cat="" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-cat="Clothing" aria-pressed="false">Clothing</button>
+    <button class="chip" type="button" data-cat="Objects" aria-pressed="false">Objects</button>
+    <button class="chip" type="button" data-cat="Print" aria-pressed="false">Print</button>
+  </div>
+  <ul class="prods" data-prods style="margin-top:18px"></ul>
+</section>
+
+<section data-view="product" class="pad" aria-labelledby="pd-name">
+  <div class="pd">
+    <div class="pd-img"><img data-pd-img src="images/p-tee.svg" alt="Black T-shirt with a white half-circle on the chest" width="600" height="600"></div>
+    <div class="pd-info">
+      <a class="back" href="#/shop"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Shop</a>
+      <h1 id="pd-name" data-pd-name>Channel tee</h1>
+      <p class="pd-price" data-pd-price>£28</p>
+      <p class="pd-mem" data-pd-mem>Members pay £23.80</p>
+      <form class="form" data-form="bag" novalidate>
+        <div class="field" data-size-field><label for="pd-size">Size</label><select id="pd-size" name="size" required aria-describedby="pd-size-e" data-value-missing="Pick a size first."><option value="">Choose a size</option></select><p class="err" id="pd-size-e" aria-live="polite"></p></div>
+        <button class="btn wide" type="submit">Add to bag</button>
+        <p class="added" data-added role="status" hidden></p>
+      </form>
+      <details open><summary>Details <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc" data-pd-desc>Black heavyweight cotton with the half-circle on the chest and both studio cities on the back.</p></details>
+      <details><summary>Delivery <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><p class="desc">Posted from Leith on Tuesdays and Fridays. Free within the UK over £40; everywhere else is charged at cost.</p></details>
+    </div>
+  </div>
+  <section class="sec" aria-labelledby="h-pd-more" style="margin-top:40px;padding-left:0;padding-right:0">
+    <div class="sec-h"><h2 id="h-pd-more">More from the shop</h2></div>
+    <ul class="prods row" data-pd-more></ul>
+  </section>
+</section>
+
+<!-- ========== About ========== -->
+<section data-view="about" aria-labelledby="h-about">
+  <div class="ab"><img src="images/art-atlas.svg" alt="Green contour lines on a cream ground, like a map of a small hill" width="640" height="360">
+    <div class="abox"><h1 id="h-about">A shopfront studio, a barge and one shared archive</h1><p>Halfwave started in 2017 in a closed-down ferry ticket office in Leith. A second studio followed in 2021 on a moored barge in Rotterdam, and the two have shared a stream ever since.</p><a class="btn" href="#/schedule">See the schedule</a></div></div>
+  <div class="ab r"><img src="images/art-ferry.svg" alt="A red sun setting over striped dark water" width="640" height="360">
+    <div class="abox"><h2>Hosts first, then formats</h2><p>Every resident chooses their own records and their own words. We pay a fee for every show, help with the gear, and never ask anyone to play to a chart.</p></div></div>
+  <div class="ab"><img src="images/art-tiles.svg" alt="Coloured rectangles in a loose grid on off-white" width="640" height="360">
+    <div class="abox"><h2>3,900 shows and counting</h2><p>The archive keeps every broadcast since the first week, with tracklists written by volunteers. Six guest cities send in shows each month, from Lagos to Taipei.</p></div></div>
+  <div class="contact pad">
+    <div id="pitch">
+      <h2>Pitch a show</h2>
+      <form class="form" data-form="pitch" novalidate>
+        <div class="field"><label for="p-name">Your name</label><input id="p-name" name="name" autocomplete="name" required aria-describedby="p-name-e" data-value-missing="Add your name."><p class="err" id="p-name-e" aria-live="polite"></p></div>
+        <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required aria-describedby="p-email-e" data-value-missing="Add an email so we can reply." data-type-mismatch="That email is missing an @ or a domain."><p class="err" id="p-email-e" aria-live="polite"></p></div>
+        <div class="field"><label for="p-studio">Studio</label><select id="p-studio" name="studio" required aria-describedby="p-studio-e" data-value-missing="Pick the studio nearest to you."><option value="">Choose one</option><option>Leith</option><option>Rotterdam</option><option>Remote, from another city</option></select><p class="err" id="p-studio-e" aria-live="polite"></p></div>
+        <div class="field"><label for="p-idea">The idea</label><textarea id="p-idea" name="idea" required minlength="40" aria-describedby="p-idea-e" data-value-missing="Tell us about the show." data-too-short="A little more, please: at least 40 characters."></textarea><p class="err" id="p-idea-e" aria-live="polite"></p></div>
+        <button class="btn" type="submit">Send the pitch</button>
+      </form>
+      <div class="done" data-success="pitch" tabindex="-1" hidden>
+        <h3>Thanks, <span data-echo="name"></span></h3>
+        <p class="desc">The <span data-echo="studio"></span> programming group reads pitches on the first Monday of the month and replies to every one.</p>
+        <button class="btn line" type="button" data-again>Send another</button>
+      </div>
+    </div>
+    <div class="lines">
+      <h2>Get in touch</h2>
+      <div><b>Programming</b><p class="desc">Questions about a slot or a resident: <a href="#pitch">use the pitch form</a>.</p></div>
+      <div><b>Press</b><p class="desc">press@halfwave.example</p></div>
+      <div><b>Partnerships</b><p class="desc">Venues, labels and festivals: partners@halfwave.example</p></div>
+      <div><b>Listening help</b><p class="desc">Stream not playing? help@halfwave.example, answered within two working days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Legal ========== -->
+<section data-view="legal" class="pad prose" aria-labelledby="h-legal">
+  <h1 id="h-legal">Privacy and terms</h1>
+  <h2>What we collect</h2>
+  <p>Your email if you join the newsletter or become a member, and your name if you pitch a show. Listening is anonymous: the stream counts listeners but does not log who they are.</p>
+  <p>We never sell or swap lists, and we delete pitch details after twelve months.</p>
+  <h2>Member terms</h2>
+  <p>Memberships renew until you cancel. Cancel from your account and your benefits run to the end of the period you paid for. Prices include VAT where it applies.</p>
+  <h2>Shows and recordings</h2>
+  <p>Residents keep the rights to their own words and mixes. The station keeps a licence to broadcast and archive each show. This sample page is a demonstration and processes nothing.</p>
+</section>
+
+<!-- ========== 404 ========== -->
+<section data-view="404" class="pad nf" aria-labelledby="h-404">
+  <h1 id="h-404">Dead air</h1>
+  <p class="desc">There is nothing on this frequency. The page may have moved, or the link is missing a letter.</p>
+  <p><a class="btn" href="#/">Back to the live channels</a></p>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-cols">
+    <div class="ft-links">
+      <h2>Halfwave</h2>
+      <a href="#/about">About the station</a>
+      <a href="#/about?to=pitch">Pitch a show</a>
+      <a href="#/members">Members</a>
+      <a href="#/shop">Shop</a>
+      <a href="#/legal">Privacy and terms</a>
+    </div>
+    <div id="newsletter">
+      <h2>The weekly sheet</h2>
+      <p class="desc">One email on Thursdays: who is new, who is back, and the rotation of the week.</p>
+      <form class="form" data-form="newsletter" novalidate>
+        <div class="field"><label for="n-email" class="sr-only">Email</label><input id="n-email" name="email" type="email" autocomplete="email" placeholder="EMAIL" required aria-describedby="n-email-e" data-value-missing="Add your email to subscribe." data-type-mismatch="That email is missing an @ or a domain."><p class="err" id="n-email-e" aria-live="polite"></p></div>
+        <div class="field"><label class="check"><input type="checkbox" name="ok" required aria-describedby="n-ok-e" data-value-missing="Tick the box so we can email you."><span>Send me the weekly sheet. I can unsubscribe from any issue.</span></label><p class="err" id="n-ok-e" aria-live="polite"></p></div>
+        <div><button class="btn" type="submit">Subscribe</button></div>
+      </form>
+      <div class="done" data-success="newsletter" tabindex="-1" hidden>
+        <h3>You're on the list</h3>
+        <p class="desc">The next sheet goes to <span data-echo="email"></span> on Thursday morning.</p>
+        <button class="btn line" type="button" data-again>Use another email</button>
+      </div>
+    </div>
+  </div>
+  <a class="ft-mark" href="#/" aria-label="Halfwave Radio, home"><svg aria-hidden="true"><use href="#i-wave"/></svg></a>
+  <p class="ft-line">Listener-funded since 2017</p>
+  <ul class="ft-social" aria-label="Elsewhere">
+    <li><a href="https://social.example/halfwave/photos" aria-label="Halfwave studio photos"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg></a></li>
+    <li><a href="https://social.example/halfwave/video" aria-label="Halfwave session videos"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></a></li>
+    <li><a href="https://social.example/halfwave/chat" aria-label="Halfwave listener chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a></li>
+    <li><a href="https://halfwave.example/feed" aria-label="Halfwave archive feed for podcast apps"><svg class="ic" aria-hidden="true"><use href="#i-feed"/></svg></a></li>
+    <li><a href="#newsletter" aria-label="The weekly sheet by email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+  </ul>
+  <p class="ft-legal"><a href="#/legal">Privacy</a><a href="#/legal">Terms</a><span>Sample site: Halfwave Radio is fictional</span></p>
+</footer>
+
+<div class="mini" data-mini hidden>
+  <img data-mini-img src="images/art-tide.svg" alt="" width="640" height="360">
+  <div><b data-mini-title>Channel 1</b><span data-mini-sub>Playing</span></div>
+  <button class="ib" type="button" data-mini-toggle aria-label="Pause"><svg class="ic fill" aria-hidden="true"><use href="#i-pause"/></svg></button>
+  <button class="ib" type="button" data-mini-close aria-label="Stop and close the player"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  /* If anything below throws before a view is shown, drop the js class so every view stays visible */
+  let started = false;
+  const bail = () => { if (!started) root.classList.remove("js"); };
+  addEventListener("error", bail);
+  try {
+  /* one(): the first match or null; all(): an array of every match */
+  const one = (sel, el = document) => el.querySelector(sel);
+  const all = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const icon = (id, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const store = (() => {
+    const memory = new Map();
+    return {
+      get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+    };
+  })();
+  const readSet = (key) => new Set((store.get(key) || "").split("|").filter(Boolean));
+  const writeSet = (key, set) => store.set(key, [...set].join("|"));
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const fmt = (iso) => { const [y, m, d] = iso.split("-"); return `${d} ${MONTHS[m - 1]} ${y}`; };
+
+  /* ---------- Pictures: full quoted paths, one entry per artwork ---------- */
+  const IMAGES = {
+    tide: "images/art-tide.svg", kiln: "images/art-kiln.svg", lantern: "images/art-lantern.svg", signal: "images/art-signal.svg",
+    atlas: "images/art-atlas.svg", ferry: "images/art-ferry.svg", copper: "images/art-copper.svg", static: "images/art-static.svg",
+    fern: "images/art-fern.svg", orbit: "images/art-orbit.svg", dune: "images/art-dune.svg", tiles: "images/art-tiles.svg",
+    "p-tote": "images/p-tote.svg", "p-tee": "images/p-tee.svg", "p-hoodie": "images/p-hoodie.svg", "p-mug": "images/p-mug.svg", "p-zine": "images/p-zine.svg", "p-stickers": "images/p-stickers.svg",
+  };
+  const ALT = {
+    tide: "Stacked ochre and cream waves on deep teal", kiln: "Concentric rings of brown, cream and orange rising from the bottom edge",
+    lantern: "Amber dots growing larger towards a bright spot on navy", signal: "Diagonal lime, black and pink bars on magenta",
+    atlas: "Green contour lines on a cream ground, like a map of a small hill", ferry: "A red sun setting over striped dark water",
+    copper: "A dark checkered floor running to the horizon under a pale copper sky", static: "Grey scanlines crossed by one bright band",
+    fern: "Scattered green and pink leaf shapes on dark green", orbit: "Three offset rings of blue, red and yellow on black",
+    dune: "Rolling bands of orange and brown under a pale sun", tiles: "Coloured rectangles in a loose grid on off-white",
+  };
+
+  /* ---------- Shows: [slug, name, host, city, how often, artwork, one-line description] ---------- */
+  const SHOWS = [
+    ["tidewater-hour", "Tidewater Hour", "Ines Achterberg", "Rotterdam", "Monthly", "tide", "Harbour-side dub, slow cumbia and long instrumentals from a crate of second-hand tapes"],
+    ["the-lathe-room", "The Lathe Room", "Callum Reid", "Leith", "Fortnightly", "kiln", "Test pressings, private-press folk and whatever came back from the cutting room that week"],
+    ["copper-wire-club", "Copper Wire Club", "Funmi Adeyemi", "Lagos", "Monthly", "copper", "Highlife guitars, early electro and wedding-band cassettes, sent from a rooftop studio"],
+    ["paper-lanterns", "Paper Lanterns", "Mei-Lin Hsu", "Taipei", "Monthly", "lantern", "Night-market pop, city ambient and soft synthesiser records for the walk home"],
+    ["basement-atlas", "Basement Atlas", "Ruairi Doig", "Leith", "Weekly", "atlas", "Jungle, garage and breakbeat, mapped one basement at a time"],
+    ["slow-signal", "Slow Signal", "Marta Quintela", "Porto", "Monthly", "static", "Drone, tape loops and hiss for the last hour before sleep"],
+    ["ground-floor-gospel", "Ground Floor Gospel", "Dele and Josie Mensah", "Rotterdam", "Fortnightly", "ferry", "Choirs, organ funk and church-hall soul, with requests read out live"],
+    ["night-ferry", "Night Ferry", "Saskia Moll", "Rotterdam", "Weekly", "orbit", "Late techno and electro for the crossing, mixed live on the studio barge"],
+    ["morning-kiln", "Morning Kiln", "Aoife Brennan", "Leith", "Weekdays", "signal", "The weekday breakfast show: new records, old favourites and a weather report read badly"],
+    ["allotment-hour", "Allotment Hour", "The Leith Growers", "Leith", "Monthly", "fern", "A gardening society plays what it listens to while weeding, and answers questions about leeks"],
+    ["hollow-body", "Hollow Body", "Teodor Vass", "Budapest", "Monthly", "dune", "Post-punk, motorik and cheap synthesisers from a flat above a tram depot"],
+    ["out-of-season", "Out of Season", "Pilar Esquivel", "Bogotá", "Monthly", "tiles", "Coastal cumbia, salsa dura and seaside dub for when the tourists have gone"],
+  ].map(([s, name, host, city, freq, art, blurb]) => ({ s, name, host, city, freq, art, blurb }));
+  const SHOW = Object.fromEntries(SHOWS.map((show) => [show.s, show]));
+
+  /* ---------- Episodes: [slug, show, date, title, genres, mood, minutes, description] ---------- */
+  const EPISODES = [
+    ["tidewater-hour-04-dec-2026", "tidewater-hour", "2026-12-04", "Tidewater Hour: Tape Swap Special", "Dub, Cumbia, Ambient", "late", 120, "Ines brings a shoebox of cassettes swapped at a Saturday flea market and plays them in the order they changed hands. Two hours, one take, no edits."],
+    ["morning-kiln-03-dec-2026", "morning-kiln", "2026-12-03", "Morning Kiln w/ Aoife Brennan", "Soul, Folk, Jazz", "morning", 180, "Thursday breakfast with a fresh pressing from a Leith label, three listener dedications and a studio heater that gave up at eight."],
+    ["basement-atlas-02-dec-2026", "basement-atlas", "2026-12-02", "Basement Atlas: Garage at 132", "Jungle, Garage, Breakbeat", "dance", 120, "Ruairi holds the tempo at 132 for two hours and lifts the needle exactly once, for a phone call from his mum."],
+    ["copper-wire-club-29-nov-2026", "copper-wire-club", "2026-11-29", "Copper Wire Club: Wedding Band Tapes", "Highlife, Electro, Funk", "dance", 120, "Funmi digs through reception recordings made between 1979 and 1986, horns and all, with the speeches cut out."],
+    ["paper-lanterns-28-nov-2026", "paper-lanterns", "2026-11-28", "Paper Lanterns w/ Mei-Lin Hsu", "City pop, Ambient, Synth", "late", 60, "An hour of soft synthesiser records recorded on a balcony above a night market. The scooters are part of the mix."],
+    ["slow-signal-27-nov-2026", "slow-signal", "2026-11-27", "Slow Signal: Harbour Drone", "Drone, Ambient", "focus", 120, "Marta records the foghorns of the river mouth and plays slow organ pieces over them until the tide turns."],
+    ["ground-floor-gospel-26-nov-2026", "ground-floor-gospel", "2026-11-26", "Ground Floor Gospel: Organ Funk Requests", "Gospel, Soul, Funk", "morning", 120, "Dele and Josie answer a fortnight of requests, from a wedding first dance to a choir that rehearses in a car park."],
+    ["night-ferry-25-nov-2026", "night-ferry", "2026-11-25", "Night Ferry w/ Saskia Moll", "Techno, Electro", "dance", 180, "Three hours mixed live on the barge, starting at walking pace and ending somewhere near the North Sea."],
+    ["the-lathe-room-24-nov-2026", "the-lathe-room", "2026-11-24", "The Lathe Room: Test Pressings", "Folk, Library, Jazz", "focus", 120, "Callum plays ten test pressings that never became records, and phones two of the people who made them."],
+    ["allotment-hour-22-nov-2026", "allotment-hour", "2026-11-22", "Allotment Hour: Bulb Planting Records", "Folk, Library", "morning", 60, "The Growers plant tulip bulbs in the studio window box and play the records that keep them company in the shed."],
+    ["hollow-body-21-nov-2026", "hollow-body", "2026-11-21", "Hollow Body w/ Teodor Vass", "Post-punk, Synth", "focus", 120, "Cassette-only post-punk and drum machine demos, recorded within earshot of the 4 and 6 tram lines."],
+    ["out-of-season-20-nov-2026", "out-of-season", "2026-11-20", "Out of Season: Coastal Cumbia", "Cumbia, Salsa, Dub", "dance", 120, "Pilar plays the town band recordings she bought from a beach bar that was closing for the winter."],
+    ["basement-atlas-25-nov-2026", "basement-atlas", "2026-11-25", "Basement Atlas: Jungle Cuts", "Jungle, Breakbeat", "dance", 120, "Dubplates, rewinds and one long breakdown, all from the shelves of a shop that closed in 2009."],
+    ["morning-kiln-02-dec-2026", "morning-kiln", "2026-12-02", "Morning Kiln: Rainy Wednesday", "Soul, Jazz, Bossa", "morning", 180, "Wet streets, warm records, and a listener in Portobello who wants to know where her umbrella went."],
+    ["tidewater-hour-06-nov-2026", "tidewater-hour", "2026-11-06", "Tidewater Hour: Low Water", "Dub, Ambient", "late", 120, "Recorded at the lowest tide of the year with the barge windows open. Gulls on most tracks."],
+    ["night-ferry-11-nov-2026", "night-ferry", "2026-11-11", "Night Ferry: Foghorn Edits", "Electro, Techno, Ambient", "late", 180, "Saskia's own edits, each built on a horn recorded from the deck between Hook and Harwich."],
+  ].map(([s, show, d, t, g, mood, min, x], i) => ({ s, show, d, t, g: g.split(", "), mood, min, x, i, art: SHOW[show].art, city: SHOW[show].city }));
+  /* Older episodes: generated back from each show's oldest one at the show's pace, so every show page has a full grid */
+  const STEP = { Weekly: 7, Weekdays: 7, Fortnightly: 14, Monthly: 28 };
+  SHOWS.forEach((show) => {
+    const first = EPISODES.filter((e) => e.show === show.s).sort((a, b) => (a.d < b.d ? -1 : 1))[0];
+    for (let k = 1; k <= 5; k++) {
+      const day = new Date(`${first.d}T12:00:00Z`);
+      day.setUTCDate(day.getUTCDate() - k * STEP[show.freq]);
+      const d = day.toISOString().slice(0, 10);
+      EPISODES.push({ ...first, s: `${show.s}-${fmt(d).toLowerCase().replace(/ /g, "-")}`, d, t: `${show.name} w/ ${show.host}`, x: `From the ${show.name} archive. ${show.blurb}.`, i: EPISODES.length });
+    }
+  });
+  const EPISODE = Object.fromEntries(EPISODES.map((e) => [e.s, e]));
+  const tracksOf = (e) => Array.from({ length: 8 }, (_, n) => CRATE[(e.i * 3 + n) % CRATE.length]);
+
+  /* ---------- Tracklists: every episode draws eight records from this crate, the first three timed ---------- */
+  const CRATE = [
+    ["Orla Venn", "Glass Harbour"], ["The Marram Quartet", "Sand Lines"], ["Hollin and the Tern", "Pier Lights"], ["Juniper Static", "Slow Return"],
+    ["Margo Feld Trio", "Kettle Song"], ["Dunmore Electric", "Signal Fires"], ["Ayo Brightwater", "Morning Market"], ["The Quiet Ferns", "Window Seat"],
+    ["Rook Halvorsen", "Tidal Clock"], ["Sable Orchard", "Second Rain"], ["Plover Ensemble", "Six Tunings"], ["Moth Choir", "Lamp Season"],
+    ["Okoro Brass Union", "Ferry Fare"], ["Calder Vey", "Breakwater Hymn"], ["Tamsin Rowe", "Brick and Fern"], ["Nadia Corvin", "Twelve Minute Sun"],
+    ["Lowmoor Tapes", "Kiln Light"], ["Wexley Bloom", "Copper Morning"], ["The Underpass Players", "Sodium Hour"], ["Ilse Vonk", "Canal Static"],
+    ["Gareth Moyo", "Rooftop in May"], ["Fenna and Bram", "Slow Bicycle"], ["Kestrel Union", "Night Crossing"], ["Delphine Arrow", "Harbour Clock"],
+  ];
+  const TIMES = ["0:00:40", "0:04:12", "0:09:55"];
+
+  /* ---------- Rotations: [slug, name, artwork, tagline, description, selected by] ---------- */
+  const ROTATIONS = [
+    ["night-bus", "Night Bus", "orbit", "Late electro and slow techno for the last route home.", "Built from the back half of every Night Ferry since 2019. Drum machines, long fades and very few vocals.", "Saskia Moll"],
+    ["sun-room", "Sun Room", "dune", "Bossa, soft soul and warm jazz for a bright kitchen.", "The records Morning Kiln reaches for when the sun actually comes out, which is not often.", "Aoife Brennan"],
+    ["static-garden", "Static Garden", "static", "Drone, hiss and tape loops for deep work.", "Long pieces that change slowly enough to read, write or sleep through. Nothing shorter than nine minutes.", "Marta Quintela"],
+    ["half-speed", "Half Speed", "copper", "Dub, slowed edits and heavy bass at walking pace.", "Everything here sits under 90 beats per minute. Speakers recommended, neighbours warned.", "Ines Achterberg"],
+    ["hot-concrete", "Hot Concrete", "signal", "Jungle, garage and breakbeat from the basement archive.", "Pulled from seven years of Basement Atlas and sequenced like a night that does not end.", "Ruairi Doig"],
+    ["lantern-hours", "Lantern Hours", "lantern", "City pop and synth records after dark.", "Neon, ballads and drum machines collected from guest shows in Taipei and Budapest.", "Mei-Lin Hsu"],
+    ["tin-roof-rain", "Tin Roof Rain", "fern", "Folk, library music and gentle percussion for rainy afternoons.", "Shed records, picked by the Growers and the Lathe Room for weather that will not stop.", "The Leith Growers"],
+    ["kiln-glow", "Kiln Glow", "kiln", "Gospel, highlife and organ funk on a slow boil.", "Joyful records from three resident shows, arranged so the energy climbs every half hour.", "Dele and Josie Mensah"],
+  ].map(([s, name, art, tag, x, by]) => ({ s, name, art, tag, x, by }));
+  const ROTATION = Object.fromEntries(ROTATIONS.map((r) => [r.s, r]));
+
+  /* ---------- Schedule: each channel's daily slots; "r:" marks a rotation. Shows in the middle move along a day at a time ---------- */
+  const SLOTS = {
+    1: [["07:00", "10:00", "morning-kiln"], ["10:00", "12:00", "allotment-hour"], ["12:00", "14:00", "the-lathe-room"], ["14:00", "16:00", "copper-wire-club"], ["16:00", "18:00", "ground-floor-gospel"], ["18:00", "20:00", "basement-atlas"], ["20:00", "22:00", "hollow-body"], ["22:00", "00:00", "night-ferry"], ["00:00", "07:00", "r:night-bus"]],
+    2: [["08:00", "10:00", "r:sun-room"], ["10:00", "12:00", "slow-signal"], ["12:00", "13:00", "paper-lanterns"], ["13:00", "15:00", "tidewater-hour"], ["15:00", "17:00", "out-of-season"], ["17:00", "19:00", "r:half-speed"], ["19:00", "21:00", "r:lantern-hours"], ["21:00", "23:00", "r:hot-concrete"], ["23:00", "08:00", "r:static-garden"]],
+  };
+  const DAYS = ["Friday 4 Dec", "Saturday 5 Dec", "Sunday 6 Dec"];
+  /* The sample is frozen at Saturday, 15:00: replace with the real clock when there is a real schedule feed */
+  const NOW = { day: 1, slot: { 1: 3, 2: 3 } };
+  function daySlots(ch, day) {
+    const list = SLOTS[ch];
+    const middle = list.slice(1, -1).map((slot) => slot[2]);
+    const shift = (day % middle.length);
+    const moved = middle.slice(shift).concat(middle.slice(0, shift));
+    return list.map((slot, i) => [slot[0], slot[1], i === 0 || i === list.length - 1 ? slot[2] : moved[i - 1]]);
+  }
+  const slotLabel = (key) => key.startsWith("r:") ? `Rotation: ${ROTATION[key.slice(2)].name}` : `${SHOW[key].name} w/ ${SHOW[key].host}`;
+  const slotPath = (key) => key.startsWith("r:") ? `rotations/${key.slice(2)}` : `shows/${key}`;
+  const slotCity = (key) => key.startsWith("r:") ? "Archive" : SHOW[key].city;
+  const slotArt = (key) => key.startsWith("r:") ? ROTATION[key.slice(2)].art : SHOW[key].art;
+
+  /* ---------- Shop: [slug, name, category, price in pounds, picture, sizes, description, alt] ---------- */
+  const PRODUCTS = [
+    ["channel-tee", "Channel tee", "Clothing", 28, "p-tee", "S M L XL", "Black heavyweight cotton with the half-circle on the chest and both studio cities on the back.", "Black T-shirt with a white half-circle on the chest"],
+    ["halfwave-tote", "Halfwave tote", "Objects", 18, "p-tote", "", "Heavy natural canvas with the half-circle printed in rust. Long handles; holds about thirty records.", "Natural canvas tote bag with a rust half-circle"],
+    ["studio-hoodie", "Studio hoodie", "Clothing", 55, "p-hoodie", "S M L XL", "Sage brushed-back cotton with a kangaroo pocket. One run for the winter schedule.", "Sage green hooded sweatshirt"],
+    ["rotation-mug", "Rotation mug", "Objects", 14, "p-mug", "", "White ceramic with a blue half-circle. Holds a whole breakfast show of tea.", "White mug with a blue half-circle"],
+    ["archive-zine-4", "Archive zine no. 4", "Print", 9, "p-zine", "", "Forty pages of resident interviews, set lists and studio floor plans, risograph printed in Leith.", "Black zine cover over a lime green copy"],
+    ["sticker-pack", "Sticker pack", "Print", 5, "p-stickers", "", "Six weatherproof stickers in three colours, cut to the shapes on the studio door.", "Round and square stickers in red, blue and yellow"],
+  ].map(([s, name, cat, price, img, sizes, x, alt]) => ({ s, name, cat, price, img, sizes: sizes ? sizes.split(" ") : [], x, alt }));
+  const PRODUCT = Object.fromEntries(PRODUCTS.map((p) => [p.s, p]));
+  const pounds = (n) => `£${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+  /* ---------- Markup builders: one per component ---------- */
+  const img = (key, alt = "") => `<img src="${IMAGES[key]}" alt="${alt}" width="640" height="360">`;
+  const tag = (g) => `<a class="tag" href="#/explore?genre=${slug(g)}">${g}</a>`;
+  const card = (e) => `<li class="card"><a href="#/episodes/${e.s}">${img(e.art)}<span class="meta"><span>${fmt(e.d)}</span><span>${e.city}</span></span><span class="ct">${e.t}</span></a><span class="tags">${e.g.map(tag).join("")}</span></li>`;
+  const resTile = (s) => `<li><a href="#/shows/${s.s}">${img(s.art)}<b>${s.name}</b><span class="row small"><span>${s.freq}</span><span>${s.city}</span></span></a></li>`;
+  const prodTile = (p) => `<li><a class="prod" href="#/shop/${p.s}"><img src="${IMAGES[p.img]}" alt="${p.alt}" width="600" height="600"><b>${p.name}</b><span>${pounds(p.price)}</span></a></li>`;
+  const slotRow = (key, from, to, extra = "") => `<li${extra}><span class="time">${from} – ${to}</span><a href="#/${slotPath(key)}">${slotLabel(key)}</a></li>`;
+  const byDate = (a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : a.i - b.i);
+
+  /* ---------- Theme: dark first; light only after the toggle is used ---------- */
+  const themeButton = one("#theme-toggle");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    one("use", themeButton).setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light colours" : "Switch to dark colours");
+  }
+  applyTheme(store.get("hw-theme") === "light" ? "light" : "dark");
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    store.set("hw-theme", next);
+  });
+
+  /* ---------- Header: more menu, up next drawer, header search ---------- */
+  const moreButton = one("[data-more]");
+  const morePanel = one("#more");
+  const setMore = (open) => {
+    morePanel.hidden = !open;
+    moreButton.setAttribute("aria-expanded", String(open));
+    one("[data-more-icon] use").setAttribute("href", open ? "#i-close" : innerWidth <= 700 ? "#i-menu" : "#i-dots");
+    one("[data-more-icon]").classList.toggle("fill", !open && innerWidth > 700);
+  };
+  setMore(false);
+  addEventListener("resize", () => { if (morePanel.hidden) setMore(false); });
+  moreButton.addEventListener("click", () => setMore(morePanel.hidden));
+  morePanel.addEventListener("click", (event) => { if (event.target.closest("a")) setMore(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!morePanel.hidden) { setMore(false); moreButton.focus(); }
+    if (!upnext.hidden) setUpnext(false);
+    const openMenu = one(".tl-menu[open]");
+    if (openMenu) { openMenu.open = false; one("summary", openMenu).focus(); }
+  });
+  document.addEventListener("click", (event) => all(".tl-menu[open]").forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; }));
+  document.addEventListener("click", (event) => { if (!morePanel.hidden && !event.target.closest("#more, [data-more]")) setMore(false); });
+  const upnext = one("#upnext");
+  const setUpnext = (open) => { upnext.hidden = !open; all("[data-upnext]").forEach((b) => b.setAttribute("aria-expanded", String(open))); };
+  all("[data-upnext]").forEach((button) => button.addEventListener("click", () => setUpnext(upnext.hidden)));
+  one("[data-volume]").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const muted = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(muted));
+    one("use", button).setAttribute("href", muted ? "#i-mute" : "#i-vol");
+  });
+  one("[data-hsearch]").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    location.hash = `#/explore?q=${encodeURIComponent(event.target.value.trim())}`;
+  });
+
+  /* ---------- Live bar and coming up: read from the schedule ---------- */
+  const upcoming = (ch, count) => {
+    const today = daySlots(ch, NOW.day);
+    const rest = today.slice(NOW.slot[ch] + 1).concat(daySlots(ch, NOW.day + 1));
+    return rest.slice(0, count);
+  };
+  [1, 2].forEach((ch) => {
+    const live = daySlots(ch, NOW.day)[NOW.slot[ch]][2];
+    one(`[data-now="${ch}"]`).textContent = slotLabel(live);
+    one(`[data-city="${ch}"]`).textContent = slotCity(live);
+    one(`[data-play="ch${ch}"]`).setAttribute("aria-label", `Play channel ${ch}: ${slotLabel(live)}`);
+    one(`[data-next="${ch}"]`).innerHTML = upcoming(ch, 2).map(([from, to, key]) => `<li><span class="small">${from} – ${to}</span><a href="#/${slotPath(key)}"><b>${slotLabel(key)}</b></a></li>`).join("");
+    one(`[data-home-next="${ch}"]`).innerHTML = upcoming(ch, 3).map(([from, to, key]) => slotRow(key, from, to, ' class="slot"')).join("");
+  });
+
+  /* ---------- Player: one source at a time, shown in the mini player ---------- */
+  const mini = one("[data-mini]");
+  let playing = null;
+  function sourceInfo(id) {
+    const [kind, key] = id.split(":");
+    if (kind === "ch1" || kind === "ch2") { const ch = kind.slice(2); const live = daySlots(ch, NOW.day)[NOW.slot[ch]][2]; return { title: slotLabel(live), sub: `Live on channel ${ch}`, art: slotArt(live) }; }
+    if (kind === "ep") return { title: EPISODE[key].t, sub: `Episode / ${fmt(EPISODE[key].d)}`, art: EPISODE[key].art };
+    return { title: ROTATION[key].name, sub: "Rotation / non-stop", art: ROTATION[key].art };
+  }
+  function syncPlay() {
+    all("[data-play]").forEach((button) => {
+      const on = button.dataset.play === playing && !mini.dataset.paused;
+      button.setAttribute("aria-pressed", String(on));
+      const use = one("use", button);
+      if (use) use.setAttribute("href", on ? "#i-pause" : "#i-play");
+    });
+    one("[data-mini-toggle] use").setAttribute("href", mini.dataset.paused ? "#i-play" : "#i-pause");
+    one("[data-mini-toggle]").setAttribute("aria-label", mini.dataset.paused ? "Play" : "Pause");
+  }
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-play]");
+    if (!button) return;
+    const id = button.dataset.play;
+    if (playing === id && !mini.dataset.paused) { mini.dataset.paused = "1"; syncPlay(); return; }
+    playing = id;
+    delete mini.dataset.paused;
+    const info = sourceInfo(id);
+    one("[data-mini-title]").textContent = info.title;
+    one("[data-mini-sub]").textContent = info.sub;
+    one("[data-mini-img]").src = IMAGES[info.art];
+    mini.hidden = false;
+    syncPlay();
+  });
+  one("[data-mini-toggle]").addEventListener("click", () => { if (mini.dataset.paused) delete mini.dataset.paused; else mini.dataset.paused = "1"; syncPlay(); });
+  one("[data-mini-close]").addEventListener("click", () => { playing = null; mini.hidden = true; delete mini.dataset.paused; syncPlay(); });
+
+  /* ---------- Follow and save: kept in the browser ---------- */
+  const follows = readSet("hw-follow");
+  const saved = readSet("hw-saved");
+  function syncFollow() {
+    all("[data-follow]").forEach((button) => {
+      const on = follows.has(button.dataset.follow);
+      button.setAttribute("aria-pressed", String(on));
+      one("span", button).textContent = on ? "Following" : "Follow";
+    });
+  }
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-follow]");
+    if (!button) return;
+    const key = button.dataset.follow;
+    if (follows.has(key)) follows.delete(key); else follows.add(key);
+    writeSet("hw-follow", follows);
+    syncFollow();
+  });
+
+  /* ---------- Home: carousel, picks, residents, shop ---------- */
+  const FEATURED = ["tidewater-hour-04-dec-2026", "copper-wire-club-29-nov-2026", "basement-atlas-02-dec-2026", "paper-lanterns-28-nov-2026", "night-ferry-25-nov-2026"];
+  const slidesEl = one("[data-slides]");
+  FEATURED.slice(1).forEach((key) => {
+    const e = EPISODE[key];
+    slidesEl.insertAdjacentHTML("beforeend", `<li class="slide">${img(e.art, ALT[e.art])}<div class="cap"><button class="playbox" type="button" data-play="ep:${e.s}" aria-label="Play ${e.t}">${icon("play", "ic fill")}</button><div class="capbox"><h2><a href="#/episodes/${e.s}">${e.t}</a></h2><p class="small gen">${e.g.join(" / ")}</p><p class="desc">${e.x.split(". ")[0]}.</p></div></div></li>`);
+  });
+  const slides = all(".slide", slidesEl);
+  let slideAt = 0;
+  let timer = null;
+  const stage = one("[data-stage]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function goSlide(n) {
+    slides[slideAt].classList.remove("on");
+    slideAt = (n + slides.length) % slides.length;
+    slides[slideAt].classList.add("on");
+    slides.forEach((s, i) => s.toggleAttribute("inert", i !== slideAt));
+    one("[data-count]").textContent = `${slideAt + 1} / ${slides.length}`;
+    const bar = one("[data-prog]");
+    bar.style.transform = reduce.matches ? `scaleX(${(slideAt + 1) / slides.length})` : "";
+    stage.classList.remove("playing-auto"); void stage.offsetWidth;
+    if (!reduce.matches) stage.classList.add("playing-auto");
+  }
+  const restart = () => { clearInterval(timer); if (!reduce.matches) timer = setInterval(() => goSlide(slideAt + 1), 6500); };
+  one("[data-prev]").addEventListener("click", () => { goSlide(slideAt - 1); restart(); });
+  one("[data-next]").addEventListener("click", () => { goSlide(slideAt + 1); restart(); });
+  stage.addEventListener("mouseenter", () => { clearInterval(timer); stage.classList.remove("playing-auto"); });
+  stage.addEventListener("mouseleave", () => { goSlide(slideAt); restart(); });
+  stage.addEventListener("focusin", () => { clearInterval(timer); stage.classList.remove("playing-auto"); });
+  goSlide(0);
+  restart();
+  one('[data-cards="picks"]').innerHTML = [...EPISODES].sort(byDate).slice(0, 8).map(card).join("");
+  one("[data-latest-tl]").href = `#/episodes/${[...EPISODES].sort(byDate)[0].s}`;
+  /* Card rows scroll on their own; the arrows only page them and grey out at either end */
+  all("[data-rowctl]").forEach((ctl) => {
+    const track = one(`[data-cards="${ctl.dataset.rowctl}"]`);
+    const [prev, next] = all("button", ctl);
+    const sync = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const page = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: reduce.matches ? "auto" : "smooth" });
+    prev.addEventListener("click", () => page(-1));
+    next.addEventListener("click", () => page(1));
+    track.addEventListener("scroll", sync, { passive: true });
+    new ResizeObserver(sync).observe(track);
+  });
+  one("[data-home-res]").innerHTML = ["copper-wire-club", "paper-lanterns", "allotment-hour", "hollow-body"].map((k) => resTile(SHOW[k])).join("");
+  one("[data-home-shop]").innerHTML = PRODUCTS.slice(0, 4).map(prodTile).join("");
+
+  /* ---------- Schedule ---------- */
+  let schedCh = "1";
+  let mineOnly = false;
+  const marks = readSet("hw-marks");
+  function renderSchedule() {
+    let shown = 0;
+    one("[data-days]").innerHTML = DAYS.map((label, day) => {
+      const rows = daySlots(schedCh, day).map(([from, to, key], i) => {
+        const id = `${schedCh}-${day}-${i}`;
+        if (mineOnly && !marks.has(id)) return "";
+        shown++;
+        const now = day === NOW.day && i === NOW.slot[schedCh];
+        return `<li class="slot${now ? " now" : ""}"${now ? ' data-now-slot' : ""}><span class="time">${from} – ${to}</span><a href="#/${slotPath(key)}">${slotLabel(key)}</a><button class="ib bm" type="button" data-mark="${id}" aria-pressed="${marks.has(id)}" aria-label="Save ${slotLabel(key)}, ${label}">${icon("mark")}</button></li>`;
+      }).join("");
+      const [weekday, ...date] = label.split(" ");
+      return rows ? `<div class="day"><h2><b>${weekday}</b>, ${date.join(" ")}</h2><ul>${rows}</ul></div>` : "";
+    }).join("");
+    one("[data-mine-empty]").hidden = shown > 0;
+    one("[data-tonow]").hidden = mineOnly;
+  }
+  all('[role="tab"][data-ch]').forEach((tab) => tab.addEventListener("click", () => {
+    schedCh = tab.dataset.ch;
+    all('[role="tab"][data-ch]').forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    renderSchedule();
+  }));
+  one("[data-mine]").addEventListener("click", (event) => {
+    mineOnly = !mineOnly;
+    event.currentTarget.setAttribute("aria-pressed", String(mineOnly));
+    renderSchedule();
+  });
+  one("[data-days]").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mark]");
+    if (!button) return;
+    const id = button.dataset.mark;
+    if (marks.has(id)) marks.delete(id); else marks.add(id);
+    writeSet("hw-marks", marks);
+    button.setAttribute("aria-pressed", String(marks.has(id)));
+    if (mineOnly) renderSchedule();
+  });
+  one("[data-tonow]").addEventListener("click", () => one("[data-now-slot]")?.scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" }));
+
+  /* ---------- Explore: genre tiles, filters and a result list ---------- */
+  const GENRES = [...new Set(EPISODES.flatMap((e) => e.g))].sort();
+  const TILE_ART = ["dune", "tide", "kiln", "lantern", "orbit", "fern", "signal", "copper", "atlas", "static", "ferry", "tiles"];
+  one("[data-genre]").insertAdjacentHTML("beforeend", GENRES.map((g) => `<option value="${slug(g)}">${g}</option>`).join(""));
+  one("[data-tiles]").innerHTML = GENRES.slice(0, 12).map((g, i) => `<li><a class="tile" href="#/explore?genre=${slug(g)}">${img(TILE_ART[i % TILE_ART.length])}<b>${g}</b></a></li>`).join("");
+  const ex = { q: "", genre: "", mood: "", long: false, kind: "all" };
+  function renderExplore() {
+    one("[data-q]").value = ex.q;
+    one("[data-genre]").value = ex.genre;
+    one("[data-mood]").value = ex.mood;
+    one("[data-long]").checked = ex.long;
+    const active = ex.q || ex.genre || ex.mood || ex.long;
+    one("[data-tiles]").hidden = Boolean(active);
+    one("[data-results]").hidden = !active;
+    if (!active) return;
+    const q = ex.q.toLowerCase();
+    const eps = EPISODES.filter((e) => (!ex.genre || e.g.some((g) => slug(g) === ex.genre)) && (!ex.mood || e.mood === ex.mood) && (!ex.long || e.min >= 120)
+      && (!q || `${e.t} ${e.g.join(" ")} ${SHOW[e.show].host} ${e.x} ${tracksOf(e).flat().join(" ")}`.toLowerCase().includes(q))).sort(byDate);
+    const shows = ex.mood || ex.long ? [] : SHOWS.filter((s) => (!ex.genre || EPISODES.some((e) => e.show === s.s && e.g.some((g) => slug(g) === ex.genre)))
+      && (!q || `${s.name} ${s.host} ${s.city} ${s.blurb}`.toLowerCase().includes(q)));
+    const rows = [];
+    if (ex.kind !== "episodes") shows.forEach((s) => rows.push(`<li><a href="#/shows/${s.s}">${img(s.art)}<span><b>${s.name}</b><span class="small">Show / ${s.city} / ${s.freq}</span><span class="rl-d">${s.blurb}.</span></span>${icon("right")}</a></li>`));
+    if (ex.kind !== "shows") eps.forEach((e) => rows.push(`<li><a href="#/episodes/${e.s}">${img(e.art)}<span><b>${e.t}</b><span class="small">Episode / ${fmt(e.d)} / ${e.g.join(", ")}</span><span class="rl-d">${e.x}</span></span>${icon("right")}</a></li>`));
+    const genreName = GENRES.find((g) => slug(g) === ex.genre);
+    const label = ex.q ? `“${ex.q}”` : genreName || one(`[data-mood] option[value="${ex.mood}"]`)?.textContent || "long sets";
+    one("[data-rtitle]").textContent = `${rows.length} result${rows.length === 1 ? "" : "s"} for ${label}`;
+    one("[data-rlist]").innerHTML = rows.join("");
+    one("[data-rempty]").hidden = rows.length > 0;
+    all("[data-kind]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.kind === ex.kind)));
+  }
+  const exploreHash = () => {
+    const p = new URLSearchParams();
+    if (ex.q) p.set("q", ex.q); if (ex.genre) p.set("genre", ex.genre); if (ex.mood) p.set("mood", ex.mood); if (ex.long) p.set("long", "1");
+    return `#/explore${p.toString() ? `?${p}` : ""}`;
+  };
+  const pushExplore = () => { renderExplore(); try { history.replaceState(null, "", exploreHash()); } catch { /* the frame may refuse URL changes; state is already applied */ } };
+  one("[data-q]").addEventListener("input", (event) => { ex.q = event.target.value.trim(); pushExplore(); });
+  one("[data-genre]").addEventListener("change", (event) => { ex.genre = event.target.value; pushExplore(); });
+  one("[data-mood]").addEventListener("change", (event) => { ex.mood = event.target.value; pushExplore(); });
+  one("[data-long]").addEventListener("change", (event) => { ex.long = event.target.checked; pushExplore(); });
+  all("[data-kind]").forEach((chip) => chip.addEventListener("click", () => { ex.kind = chip.dataset.kind; renderExplore(); }));
+  one("[data-clear]").addEventListener("click", () => { Object.assign(ex, { q: "", genre: "", mood: "", long: false, kind: "all" }); pushExplore(); one("[data-q]").focus(); });
+
+  /* ---------- Residents ---------- */
+  function renderResidents(city) {
+    const list = SHOWS.filter((s) => !city || (city === "guest" ? !["Leith", "Rotterdam"].includes(s.city) : s.city === city));
+    one("[data-res]").innerHTML = list.map(resTile).join("");
+    all("[data-cities] [data-city]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.city === city)));
+  }
+  all("[data-cities] [data-city]").forEach((chip) => chip.addEventListener("click", () => renderResidents(chip.dataset.city)));
+
+  /* ---------- One show ---------- */
+  function renderShow(key) {
+    const s = SHOW[key];
+    if (!s) return false;
+    const eps = EPISODES.filter((e) => e.show === key).sort(byDate);
+    const img1 = one("[data-sh-img]");
+    img1.src = IMAGES[s.art]; img1.alt = ALT[s.art];
+    one("[data-sh-meta]").textContent = `${s.city} / ${s.freq}`;
+    one("[data-sh-name]").textContent = s.name;
+    one("[data-sh-blurb]").textContent = `${s.blurb}, hosted by ${s.host}.`;
+    one(".show-head [data-follow]").dataset.follow = key;
+    const latest = one("[data-sh-latest]");
+    latest.href = `#/episodes/${eps[0].s}`;
+    one("img", latest).src = IMAGES[eps[0].art];
+    one("b", latest).textContent = eps[0].t.split(": ")[1] || fmt(eps[0].d);
+    one("[data-sh-count]").textContent = `${eps.length} episode${eps.length === 1 ? "" : "s"}`;
+    one("[data-sh-eps]").innerHTML = eps.map(card).join("");
+    return true;
+  }
+
+  /* ---------- One episode ---------- */
+  function renderEpisode(key) {
+    const e = EPISODE[key];
+    if (!e) return false;
+    const s = SHOW[e.show];
+    const pic = one("[data-ep-img]");
+    pic.src = IMAGES[e.art]; pic.alt = ALT[e.art];
+    one("[data-ep-thumb]").src = IMAGES[e.art];
+    one("[data-ep-date]").textContent = fmt(e.d);
+    one("[data-ep-city]").textContent = e.city;
+    one("[data-ep-title]").textContent = e.t;
+    one("[data-ep-tags]").innerHTML = e.g.map(tag).join("");
+    one("[data-ep-desc]").textContent = e.x;
+    one("[data-ep-show]").href = `#/shows/${s.s}`;
+    one("[data-ep-showname]").textContent = s.name;
+    one("[data-ep-follow]").dataset.follow = s.s;
+    one("[data-ep-play]").dataset.play = `ep:${e.s}`;
+    one("[data-ep-about]").textContent = `${s.blurb}, hosted by ${s.host}. ${s.freq} from ${s.city}.`;
+    const save = one("[data-save]");
+    save.dataset.key = e.s;
+    save.setAttribute("aria-pressed", String(saved.has(e.s)));
+    const tracks = tracksOf(e);
+    const menu = (artist, title) => `<details class="tl-menu"><summary aria-label="Options for ${title} by ${artist}">${icon("vdots", "ic fill")}</summary><div><a href="#/explore?q=${encodeURIComponent(artist)}">Episodes with this artist</a><a href="#/explore?q=${encodeURIComponent(title)}">Episodes with this record</a></div></details>`;
+    const row = ([artist, title], n) => `<li><time>${TIMES[n] || ""}</time><b>${artist}</b><span>${title}</span>${menu(artist, title)}</li>`;
+    const list = one("[data-ep-tl]");
+    const unlock = one(".unlock", list);
+    list.innerHTML = tracks.map(row).join("");
+    list.children[2].after(unlock);
+    const related = EPISODES.filter((x) => x.s !== e.s && x.g.some((g) => e.g.includes(g))).slice(0, 4);
+    one("[data-related]").innerHTML = related.map(card).join("");
+    return true;
+  }
+  one("[data-save]").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const key = button.dataset.key;
+    if (saved.has(key)) saved.delete(key); else saved.add(key);
+    writeSet("hw-saved", saved);
+    button.setAttribute("aria-pressed", String(saved.has(key)));
+  });
+
+  /* ---------- Rotations ---------- */
+  one("[data-rot]").innerHTML = ROTATIONS.map((r) => `<li><a href="#/rotations/${r.s}">${img(r.art)}${icon("play", "ic fill")}<span><b>${r.name}</b><small>${r.tag}</small></span></a></li>`).join("");
+  function renderRotation(key) {
+    const r = ROTATION[key];
+    if (!r) return false;
+    const pic = one("[data-rt-img]");
+    pic.src = IMAGES[r.art]; pic.alt = ALT[r.art];
+    one("[data-rt-name]").textContent = r.name;
+    one("[data-rt-tag]").textContent = r.tag;
+    one("[data-rt-desc]").textContent = r.x;
+    one("[data-rt-credits]").textContent = `Selected by ${r.by}. Artwork by the Halfwave design desk.`;
+    one("[data-rt-play]").dataset.play = `rt:${r.s}`;
+    one("[data-rt-more]").innerHTML = ROTATIONS.filter((x) => x.s !== key).slice(0, 5).map((x) => `<li><a href="#/rotations/${x.s}">${x.name}${icon("right")}</a></li>`).join("");
+    return true;
+  }
+
+  /* ---------- Members wall ---------- */
+  const ARTS = Object.keys(ALT);
+  one("[data-wall]").innerHTML = Array.from({ length: 160 }, (_, i) => `<li>${img(ARTS[(i * 7) % ARTS.length])}</li>`).join("");
+
+  /* ---------- Shop ---------- */
+  function renderShop(cat) {
+    one("[data-prods]").innerHTML = PRODUCTS.filter((p) => !cat || p.cat === cat).map(prodTile).join("");
+    all("[data-cats] [data-cat]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.cat === cat)));
+  }
+  all("[data-cats] [data-cat]").forEach((chip) => chip.addEventListener("click", () => renderShop(chip.dataset.cat)));
+  let item = null;
+  function renderProduct(key) {
+    item = PRODUCT[key];
+    if (!item) return false;
+    const pic = one("[data-pd-img]");
+    pic.src = IMAGES[item.img]; pic.alt = item.alt;
+    one("[data-pd-name]").textContent = item.name;
+    one("[data-pd-price]").textContent = pounds(item.price);
+    one("[data-pd-mem]").textContent = `Members pay ${pounds(Math.round(item.price * 85) / 100)}`;
+    one("[data-pd-desc]").textContent = item.x;
+    const select = one("#pd-size");
+    select.innerHTML = `<option value="">Choose a size</option>${item.sizes.map((z) => `<option>${z}</option>`).join("")}`;
+    select.required = item.sizes.length > 0;
+    one("[data-size-field]").hidden = item.sizes.length === 0;
+    select.removeAttribute("aria-invalid");
+    one("#pd-size-e").textContent = "";
+    one("[data-added]").hidden = true;
+    one("[data-pd-more]").innerHTML = PRODUCTS.filter((p) => p.s !== key).slice(0, 4).map(prodTile).join("");
+    return true;
+  }
+
+  /* ---------- Router: #/view, #/view/<slug> and ?query; state first, so it works when the frame refuses URL changes ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const CHILD = { shows: "show", episodes: "episode", rotations: "rotation", shop: "product" };
+  const titles = {
+    home: "Halfwave Radio: two channels from Leith and Rotterdam", schedule: "Schedule · Halfwave", explore: "Explore · Halfwave", residents: "Residents · Halfwave",
+    rotations: "Rotations · Halfwave", members: "Members · Halfwave", shop: "Shop · Halfwave", about: "About · Halfwave", legal: "Privacy and terms · Halfwave", 404: "Dead air · Halfwave",
+  };
+  let current = views.get("home");
+  function parse(hash) {
+    if (!hash || !hash.startsWith("#/")) return { view: "home", key: "", params: new URLSearchParams() };
+    const [path, query = ""] = hash.slice(2).split("?");
+    const [view = "", key = ""] = path.split("/");
+    return { view: key ? CHILD[view] || "404" : view || "home", key, params: new URLSearchParams(query) };
+  }
+  function show(route, { scroll = true } = {}) {
+    let name = views.has(route.view) ? route.view : "404";
+    let title = titles[name];
+    if (name === "show") { if (renderShow(route.key)) title = `${SHOW[route.key].name} · Halfwave`; else name = "404"; }
+    if (name === "episode") { if (renderEpisode(route.key)) title = `${EPISODE[route.key].t} · Halfwave`; else name = "404"; }
+    if (name === "rotation") { if (renderRotation(route.key)) title = `${ROTATION[route.key].name} · Rotations · Halfwave`; else name = "404"; }
+    if (name === "product") { if (renderProduct(route.key)) title = `${PRODUCT[route.key].name} · Shop · Halfwave`; else name = "404"; }
+    if (name === "schedule") { schedCh = route.params.get("ch") === "2" ? "2" : "1"; all('[role="tab"][data-ch]').forEach((t) => t.setAttribute("aria-selected", String(t.dataset.ch === schedCh))); renderSchedule(); }
+    if (name === "explore") { Object.assign(ex, { q: route.params.get("q") || "", genre: route.params.get("genre") || "", mood: route.params.get("mood") || "", long: route.params.get("long") === "1", kind: "all" }); renderExplore(); }
+    if (name === "residents") renderResidents(route.params.get("city") || "");
+    if (name === "shop") renderShop(route.params.get("cat") || "");
+    if (name === "404") title = titles[404];
+    current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    document.title = title || titles.home;
+    const top = { show: "residents", episode: "explore", rotation: "rotations", product: "shop" }[name] || name;
+    all(".nav a, .more a").forEach((a) => { if (a.getAttribute("href") === `#/${top}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    syncFollow();
+    syncPlay();
+    setMore(false);
+    setUpnext(false);
+    if (route.params.get("to")) { one(`#${route.params.get("to")}`)?.scrollIntoView(); return; }
+    if (scroll) scrollTo(0, 0);
+  }
+  addEventListener("hashchange", () => {
+    const target = location.hash.slice(1);
+    if (target && !target.startsWith("/")) { document.getElementById(target)?.scrollIntoView(); return; }
+    show(parse(location.hash));
+  });
+  /* In-page links like #join keep the current view and scroll to the section */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/") || href.length < 2) {
+      event.preventDefault();
+      if (location.hash !== href) { try { history.pushState(null, "", href); } catch { /* frame refused: state still changes */ } }
+      show(parse(href));
+      return;
+    }
+    const target = document.getElementById(href.slice(1));
+    if (target) { event.preventDefault(); target.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); }
+  });
+  addEventListener("popstate", () => show(parse(location.hash)));
+
+  /* ---------- Forms: validate on blur and on the submit button's click (the sandbox blocks submit events) ---------- */
+  const messages = { valueMissing: "This field is required.", typeMismatch: "Check the format.", tooShort: "A little longer, please." };
+  function checkField(field) {
+    if (field.closest("[hidden]")) return true;
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    const tooShort = field.minLength > 0 && field.value.trim().length > 0 && field.value.trim().length < field.minLength;
+    const problem = tooShort ? "tooShort" : Object.keys(messages).find((key) => field.validity[key]);
+    error.textContent = problem ? field.dataset[problem] || messages[problem] : "";
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  const readable = (form, name) => {
+    const field = form.elements[name];
+    if (!field) return "";
+    if (field instanceof RadioNodeList) return field.value;
+    if (field.tagName === "SELECT") return field.selectedOptions[0]?.textContent ?? "";
+    return (field.value || "").trim();
+  };
+  all("form[data-form]").forEach((form) => {
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    const button = one("[type=submit]", form);
+    const fields = all("[aria-describedby]", form);
+    fields.forEach((field) => {
+      field.addEventListener(field.tagName === "SELECT" || field.type === "checkbox" ? "change" : "blur", () => checkField(field));
+      field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+    });
+    if (form.dataset.form === "bag") {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const select = one("#pd-size");
+        if (!checkField(select)) { select.focus(); return; }
+        const bag = Number(store.get("hw-bag") || 0) + 1;
+        store.set("hw-bag", String(bag));
+        const status = one("[data-added]", form);
+        status.textContent = `Added: ${item.name}${select.value ? `, size ${select.value}` : ""}. ${bag} item${bag === 1 ? "" : "s"} in your bag.`;
+        status.hidden = false;
+      });
+      return;
+    }
+    const label = button.textContent;
+    const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!fields.map(checkField).every(Boolean)) { fields.find((f) => f.getAttribute("aria-invalid") === "true")?.focus(); return; }
+      button.disabled = true;
+      button.textContent = "Sending";
+      setTimeout(() => {
+        all("[data-echo]", success).forEach((el) => { el.textContent = readable(form, el.dataset.echo); });
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        button.disabled = false;
+        button.textContent = label;
+      }, 500);
+    });
+    one("[data-again]", success)?.addEventListener("click", () => {
+      form.reset();
+      fields.forEach((field) => { field.removeAttribute("aria-invalid"); document.getElementById(field.getAttribute("aria-describedby")).textContent = ""; });
+      success.hidden = true;
+      form.hidden = false;
+      one("input:not([type=radio])", form).focus();
+    });
+  });
+
+  /* ---------- Start ---------- */
+  show(parse(location.hash), { scroll: false });
+  started = true;
+  } catch (error) { bail(); throw error; }
+})();
+</script>
+</body>
+</html>

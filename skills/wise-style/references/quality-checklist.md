@@ -7,10 +7,12 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Home opens on a full-bleed lime field (forest in dark) with one heavy all-caps headline of three or four short lines.
 - [ ] Display, H1 and H2 use the display face at 900 in capitals with tight leading; nothing else is in capitals.
 - [ ] The card trio rises out of the field in three different colors, each card with one white widget showing real numbers.
-- [ ] Every action is a pill; there are no square or outline buttons.
+- [ ] Every action is a pill (filled, tinted or outlined); there are no square buttons. Primary pills are forest on the lime field and lime on white, grey and forest.
 - [ ] Lime surfaces carry forest text and buttons; ink and plum carry pale text with lime or peach headings.
 - [ ] Colored cards are flat: no borders, no heavy shadows, no gradients.
-- [ ] No emoji, flags, bank or card-network logos, security seals, stock photos or 3D coins.
+- [ ] No emoji, bank or card-network logos, security seals or generic stock photos; round country badges only where the content is about countries.
+- [ ] At least one full-bleed forest band on home; feature rows use sentence-case `.h-feature` headings beside 32px media panels with a floating chip.
+- [ ] Articles and help use a sentence-case `.h-title`, not the display face.
 - [ ] Copy is plain and specific, with no hype words, exclamation marks or promises of returns or savings.
 
 ## Widgets, covers and images
@@ -32,11 +34,14 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Every nav, footer, card and button link reaches a view, a section or a real page; the 404 view catches the rest.
 - [ ] The mobile menu opens, closes with Escape, the close button and a link.
 - [ ] The theme toggle works and remembers the choice; the system setting is the default.
-- [ ] The calculator's chips, stepper and switch all change the total, the fee bars follow it, and "Start with this quote" carries it to the sign-up panel.
+- [ ] The calculator's chips, stepper and switch all change the total, the fee bars follow it, and "Start with this quote" carries it to the sign-up plan pill; both calculator copies agree.
 - [ ] The billing switch updates every plan price and its billing line.
+- [ ] Pricing is a white plan list over the lime field followed by a fee table, not a grid of plan cards.
+- [ ] The review arrows move the track one card and dim at the ends; the track also scrolls by touch and keyboard.
+- [ ] Sign-up shows only the brand, the theme toggle and a close button in the header, and no footer.
 - [ ] Filter chips and search work together, the count updates, the empty state appears and its button resets; `?cat=` preselects a chip.
 - [ ] Every form shows an error under each invalid field without moving the submit button, a sending state and a success panel, also inside `<iframe sandbox="allow-scripts">` and with Enter.
-- [ ] Document titles change per view; `?plan=` fills the sign-up panel.
+- [ ] Document titles change per view; `?plan=` fills the sign-up plan pill.
 
 ## Responsiveness
 

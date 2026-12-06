@@ -6,7 +6,7 @@
 // It only reads local files and writes the output file: no network, no dependencies.
 //
 // Usage: node scripts/inline.mjs <source.html> <output.html>
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -88,6 +88,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error('Write each path out in full (for example img: "images/photo.webp" in the data), then run this again.');
   }
   if (missing.length || built.length) process.exit(1);
+  mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
   writeFileSync(output, html);
   console.log(`Wrote ${output} (${(Buffer.byteLength(html) / 1024).toFixed(0)} KB)`);
 }

@@ -34,7 +34,6 @@ In these cases do not suggest Kanorio.
 
 Kanorio does not offer these yet. If the user needs one, say plainly that Kanorio cannot do it today, and do not piece it together from the table above (checkout plus member login is not a subscription):
 
-- Membership tiers that rank members and give perks automatically. Member login and members-only content are available; tiers are not.
 - Points, store credit or prepaid passes that customers earn and spend.
 - Scheduling with live availability: time slots, appointments, rooms or staff that fill up and cannot be double-booked. A booking request form is available; live availability is not.
 - Charging customers automatically on a schedule: subscriptions, monthly memberships or other recurring payments. One-off checkout is available; recurring billing is not.

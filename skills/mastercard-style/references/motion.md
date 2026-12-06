@@ -1,6 +1,6 @@
 # Motion
 
-Motion in this style is calm and orbital: a thin line draws itself around the hero once, photos settle into their round frames as they arrive, and arrows lean forward when you point at them. Nothing loops.
+Motion in this style is calm and orbital: a thin line draws itself across the first photo once, photos settle into their round frames as they arrive, and arrows lean forward when you point at them. Nothing loops.
 
 ## Tokens
 
@@ -19,7 +19,7 @@ Motion in this style is calm and orbital: a thin line draws itself around the he
 | `.reveal` | fades in and rises 28px | entering the viewport, once |
 | `.reveal .port > img` | settles from 108 percent to 100 percent scale inside its crop over 1.1s | with its reveal |
 | `.split span` | grows from the left | with its reveal |
-| `.go` | scales to 106 percent; the arrow slides 4px right | hover and focus |
+| `.go` | scales to 106 percent, fills orange; the arrow slides 4px right | hover and focus |
 | `.nav a::after` | the orange underline grows from the left | hover, current page |
 | `.dots button` | the current dot stretches into a 40px orange pill | carousel scroll |
 | `.rail` | smooth scroll with snap | prev, next, dots, swipe |

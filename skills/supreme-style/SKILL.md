@@ -1,12 +1,12 @@
 ---
 name: supreme-style
-description: A plain white page with one narrow centred column of small lowercase typewriter text under a typed, underlined wordmark and a live local clock, seasons shown as dense walls of unlabelled square close-ups, black slab buttons, italic "sold out" and one row of words where the current page is bold. Builds sites for clothing and skate labels, streetwear drops, select shops, artist merch, zine presses and small studios, with a home list and drop countdown, a preview wall, a lookbook, a shop with categories, product spec sheets with sizes, a cart, news with a pager and an archive, stores with opening hours, f.a.q. with a size table, contact and mailing list forms with validation, legal and a 404, in two themes. Use it when the user asks for a streetwear, skate or drop site, a typewriter or monospace shop, a raw no-frills store, or a lookbook site. Without a project it delivers one self-contained HTML file; inside the user's project it builds the same design in the project's own stack.
+description: A plain white page (a near-black front page) with one narrow centred column of tiny lowercase typewriter text under a typed, underlined wordmark and a live local clock, seasons shown as dense walls of unlabelled close-ups, black slab buttons, italic "sold out" and one row of words where the current page is bold. Builds sites for clothing and skate labels, streetwear drops, select shops, artist merch, zine presses and small studios, with a home list and drop countdown, a preview wall, a lookbook, a shop with categories, product spec sheets with sizes, a cart, news with a pager and an archive, stores with opening hours, f.a.q. with a size table, contact and mailing list forms with validation, legal and a 404, in two themes. Use it when the user asks for a streetwear, skate or drop site, a typewriter or monospace shop, a raw no-frills store, or a lookbook site. Without a project it delivers one self-contained HTML file; inside the user's project it builds the same design in the project's own stack.
 license: MIT-0
 ---
 
 # Supreme style
 
-A site in this style feels like a shop counter with a typed price list taped to it. The page is white and almost empty; a small lowercase name with a rule under it sits at the top with the local time ticking beneath, and everything else is small typewriter text in one narrow column. The colour comes from the pictures: a whole season packed into a dense wall of square close-ups, a lookbook of plain-wall portraits, products floating on white. It is raw, quick and confident, and it lets the clothes and the timing of the next drop do the talking.
+A site in this style feels like a shop counter with a typed price list taped to it. The page is white and almost empty; a small lowercase name with a rule under it sits at the top with the local time ticking beneath, and everything else is small typewriter text in one narrow column. The colour comes from the pictures: a whole season packed into a dense wall of close-ups, a lookbook of plain-wall portraits, products floating on white. It is raw, quick and confident, and it lets the clothes and the timing of the next drop do the talking.
 
 <!-- generated:inspiration:start -->
 The look of this style takes inspiration from the Supreme website. Kanorio is not affiliated with, sponsored or endorsed by Supreme; the name only describes the style. The code, copy, fonts and illustrations in this skill are original, and the sample site is a fictional brand.
@@ -14,14 +14,14 @@ The look of this style takes inspiration from the Supreme website. Kanorio is no
 
 ## Start here
 
-Start from `assets/template.html`. It is the complete engine and the visual blueprint: the white and near-black tokens, one typewriter font at three styles, the typed wordmark with the live clock and place code, the row of words with the current page in bold, the home list with a drop countdown, news stories with a wrapping pager, the archive with filter words, the preview wall built from the products with close crops, the lookbook with thumbnails, caption links and arrow keys, the shop with its category list, sold-out labels and hover names, product spec sheets with related thumbnails, sizes and "next" links, a cart with quantities and totals, stores with "open now" worked out in the brand's time zone, the f.a.q. and size table, contact and mailing list forms with validation and success states, legal and 404 views behind a small hash router, and the theme toggle.
+Start from `assets/template.html`. It is the complete engine and the visual blueprint: the white and near-black tokens, two typewriter fonts (Cutive Mono for text, Courier Prime Bold for bold), the typed wordmark on a red rule with the live clock and place code, a pale header bar and a black footer on phones, the row of words with the current page in bold, the home list with a drop countdown, news stories with a wrapping pager, the archive with filter words, the preview wall built from the products with close crops, the lookbook with thumbnails, caption links and arrow keys, the shop front of category strips, the shop with its category list, sold-out labels and hover names, product spec sheets with related thumbnails, sizes and "next" links, a cart with quantities and totals, stores as dark city squares with "open now" worked out in the brand's time zone, the f.a.q. and size table, contact and mailing list forms with validation and success states, legal and 404 views behind a small hash router, and the theme toggle.
 
 Replace the content and data, delete what you do not need, and keep the machinery. Do not re-derive the CSS or the JavaScript. Open the template in a browser while you work; a live preview is also at https://kanorio.com/skills/supreme-style.
 
 ## Files
 
 - `assets/template.html`: the source page, filled with a fictional skate and clothing label (a season of products, looks, stories, two shops) that you replace.
-- `assets/fonts/courier-prime-latin-400-normal.woff2`, `courier-prime-latin-400-italic.woff2`, `courier-prime-latin-700-normal.woff2`: Courier Prime, SIL Open Font License.
+- `assets/fonts/cutive-mono-latin-400-normal.woff2` (Cutive Mono) and `courier-prime-latin-700-normal.woff2` (Courier Prime Bold): text in Cutive Mono, bold in Courier Prime Bold, both SIL Open Font License.
 - `assets/images/`: original flat drawings standing in for product shots (`p-*.svg`, transparent, square), looks (`look-*.svg`, 4:5) and story pictures (`scene-*.svg`, 5:4).
 - `assets/illustrations/`: the favicon (a bird) and the Open Graph image.
 - `references/style-guide.md`: tokens, type, layout, the four signature elements, component anatomy, do and don't, voice.
@@ -47,7 +47,7 @@ Replace the content and data, delete what you do not need, and keep the machiner
 8. **Pictures.** Follow `references/images.md`. Use the user's own product shots and photographs.
 9. **Wire every interaction.** The theme word, the clock and countdown, category links and the empty state, tile hover names, the wall's peek line, the lookbook thumbnails, pager and arrow keys, the news pager and archive filters, sizes, "add to cart", the cart's quantities, removal and totals, "open now", and the two forms. Every link reaches a view, a section ID or a real page.
 10. **Check the pages.** Open every product and story: name, colour, picture, price, sizes, related thumbnails and "next" link must all be its own.
-11. **Make one file** (no project): `node scripts/inline.mjs index.html site.html` embeds the font and images, so the page runs from disk and inside `<iframe sandbox="allow-scripts">`.
+11. **Make one file** (no project): `node scripts/inline.mjs index.html site.html` embeds the fonts and images, so the page runs from disk and inside `<iframe sandbox="allow-scripts">`.
 12. **Validate.** `node scripts/validate.mjs site.html` must print `ok`. Use `--deployed` for a site that keeps its files beside the page and posts forms to a real endpoint.
 13. **Review in a browser** at 1440, 768 and 390 px wide, in light and dark: the header and the row stay on one line, the wall is tight, nothing scrolls sideways, and the type never grows. Fix, look again, then walk `references/quality-checklist.md`.
 
@@ -57,8 +57,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - **Real facts only.** Prices, sizes, stock, drop times, addresses, hours, materials, collaborators and dates that the brief does not give are drafted as clearly marked placeholders and listed in your reply. Never invent sell-outs, collaborations with real brands or people, press quotes, awards, follower counts or limited quantities.
 - **Other trades.** A select shop: categories become brands or departments, the wall becomes "this week". An artist or band: the wall shows covers and merch, news becomes dates and releases, the lookbook can hold photographs from a tour. A designer or photographer: the lookbook becomes work or a series, the wall an index of details. A venue: news becomes nights, stores becomes locations and hours. The components stay; only the words change.
 - **Shop and checkout.** "Add to cart" and the cart work in the browser only; "check out" explains that a payment provider is needed. A real checkout needs a backend or the user's existing seller: link to it, and say so in your reply.
-- **Brand colour.** Use it as the accent (thin rings, "new", "open now") and nowhere else. Keep the page white and the slabs black. Never put the name in a filled coloured box.
-- **Other languages.** For Chinese, Japanese or Korean, keep Courier Prime for Latin text, numbers, dates and the clock, and add an open CJK font after it in the stack (Noto Sans TC, SC, JP or KR, or a monospaced CJK family such as Sarasa Mono); set CJK body text at 15px with line-height 1.8, keep titles at their small size rather than enlarging them, remove any negative letter-spacing (including on the wordmark when it is in CJK), and keep navigation words to two to four characters so the row stays on one line. The lowercase rule applies to Latin words only.
+- **Brand colour.** Use it as the accent (the rule under the name, thin frames, "new", "open now", the small send button on forms) and nowhere else. Keep the page white and the other slabs black. Never put the name in a filled coloured box.
+- **Other languages.** For Chinese, Japanese or Korean, keep the typewriter pair for Latin text, numbers, dates and the clock, and add an open CJK font after it in the stack (Noto Sans TC, SC, JP or KR, or a monospaced CJK family such as Sarasa Mono); set CJK body text at 15px with line-height 1.8, keep titles at their small size rather than enlarging them, remove any negative letter-spacing (including on the wordmark when it is in CJK), and keep navigation words to two to four characters so the row stays on one line. The lowercase rule applies to Latin words only.
 
 ## Replace checklist
 
@@ -83,7 +83,7 @@ Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tok
 
 ## Constraints
 
-- Single-file output: no frameworks, CDNs, remote fonts, remote images or network calls. The font and pictures are embedded by `scripts/inline.mjs`.
+- Single-file output: no frameworks, CDNs, remote fonts, remote images or network calls. The fonts and pictures are embedded by `scripts/inline.mjs`.
 - Inside a sandboxed iframe: no `fetch`, storage only through the template's `store` wrapper, routing that works from state when the frame refuses URL changes, form handling on the submit button's click (a frame without `allow-forms` never fires `submit`), and no `alert`, `confirm`, `prompt`, `window.open` or top navigation. A deployed site or a framework project may post forms with `fetch`.
 - Pictures placed by JavaScript use full quoted paths in data (`"images/scene-ramp.svg"`) or take their `src` from an existing `<img>` (tiles and thumbnails); never assemble a path from a variable.
 - Content is visible without JavaScript: every view in order, the shop tiles, the first story, the lookbook thumbnails and every form. Entrances are CSS keyframes; `prefers-reduced-motion` removes them.

@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Overtone: technology, science and the culture around them</title>
+<meta name="description" content="Overtone covers gadgets, science, games, policy and culture, with reviews scored by people who actually use the stuff.">
+<meta property="og:title" content="Overtone">
+<meta property="og:description" content="Technology, science and the culture around them, every day.">
+<meta property="og:image" content="illustrations/og.svg">
+<link rel="icon" href="illustrations/mark.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "League Gothic"; src: url("fonts/league-gothic-latin-wdth.woff2") format("woff2"); font-weight: 400; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("fonts/onest-latin-wght.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-italic-wght.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: oklch(100% 0 0); --surface: oklch(96.5% 0 0); --chip: oklch(93% 0 0);
+  --text: oklch(19% 0 0); --muted: oklch(41% 0 0); --border: oklch(88% 0 0);
+  --accent: oklch(49% 0.29 281); --accent-text: oklch(100% 0 0); --link: oklch(49% 0.29 281);
+  --violet: oklch(49% 0.29 281); --mint: oklch(89% 0.16 170); --lime: oklch(91% 0.2 117); --lilac: oklch(94% 0.035 298);
+  --ink: oklch(19% 0 0); --paper: oklch(100% 0 0); --danger: oklch(52% 0.21 25);
+  --display: "League Gothic", "Arial Narrow", sans-serif; --sans: "Onest", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif; --mono: "Geist Mono", ui-monospace, monospace;
+  --wrap: 1100px; --fast: 120ms; --base: 220ms; --slow: 420ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: oklch(19% 0 0); --surface: oklch(23.5% 0 0); --chip: oklch(31% 0 0);
+  --text: oklch(98% 0 0); --muted: oklch(77% 0 0); --border: oklch(34% 0 0);
+  --accent: oklch(89% 0.16 170); --accent-text: oklch(19% 0 0); --link: oklch(89% 0.16 170);
+  --lilac: oklch(27% 0.07 292); --danger: oklch(73% 0.16 25);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.5 var(--serif); overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; background: var(--surface); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; position: relative; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 60; padding: 12px 16px; background: var(--bg); color: var(--link); border: 1px solid currentColor; font: 500 .6875rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.skip:focus { top: 12px; }
+.label { font: 500 .6875rem/1.25 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.by { color: var(--link); text-decoration: none; }
+a.by:hover { text-decoration: underline; }
+.time { color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.count { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font: 500 .6875rem/1 var(--mono); text-decoration: none; }
+.count svg { width: 13px; height: 13px; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Wordmark ---------- */
+.wordmark { font: 700 1.625rem/1 var(--sans); letter-spacing: -.055em; text-decoration: none; white-space: nowrap; }
+.wordmark i { font-style: normal; display: inline-block; transform: translateY(-.32em) rotate(45deg); width: .2em; height: .2em; margin-left: .06em; background: currentColor; }
+
+/* ---------- Masthead ---------- */
+.masthead { position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
+.watermark { position: absolute; left: -.04em; top: -.22em; font: 700 clamp(6rem, 3rem + 11vw, 14rem)/1 var(--sans); letter-spacing: -.06em; white-space: nowrap; pointer-events: none; user-select: none; opacity: 0; }
+.mast-in { position: relative; padding-top: 14px; }
+.mast-top { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.tag-sub { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; background: var(--accent); color: var(--accent-text); font: 500 .625rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.signin { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+.signin svg { width: 12px; height: 12px; fill: currentColor; }
+.mast-nav { display: flex; align-items: center; width: fit-content; margin-left: auto; min-height: 52px; border-bottom: 1px solid currentColor; }
+.mast-nav .wordmark { font-size: 1.5rem; margin-right: 2px; }
+.nav { display: flex; align-items: center; font: 400 1.0625rem/1 var(--sans); white-space: nowrap; }
+.nav li::before, .tools::before { content: "/"; margin: 0 .62em; font-weight: 300; }
+.nav a { text-decoration: none; padding: 6px 0; }
+.nav a:hover, .nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.tools { display: flex; align-items: center; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; color: inherit; }
+.icon-btn .ico { width: 22px; height: 22px; }
+.pipe { width: 1px; height: 22px; background: currentColor; opacity: .5; margin: 0 2px; }
+.theme-sun { display: none; }
+[data-theme="dark"] .theme-sun { display: block; }
+[data-theme="dark"] .theme-moon { display: none; }
+/* colored heads carry on through the masthead */
+[data-head] .masthead { background: var(--head-bg); color: var(--head-fg); }
+[data-head] .watermark { opacity: 1; color: var(--head-wm); }
+[data-head="violet"] { --head-bg: var(--violet); --head-fg: oklch(100% 0 0); --head-wm: oklch(41% 0.25 281); }
+[data-head="lime"] { --head-bg: var(--lime); --head-fg: var(--ink); --head-wm: oklch(95% 0.15 116); }
+[data-head="mint"] { --head-bg: var(--mint); --head-fg: var(--ink); --head-wm: oklch(94% 0.1 172); }
+[data-head="ink"] { --head-bg: var(--ink); --head-fg: oklch(100% 0 0); --head-wm: oklch(25% 0 0); }
+[data-head="paper"] { --head-bg: var(--bg); --head-fg: var(--text); --head-wm: oklch(93% 0.1 172); }
+[data-theme="dark"][data-head="paper"] { --head-wm: oklch(30% 0.06 172); }
+[data-head="violet"] .tag-sub, [data-head="ink"] .tag-sub { background: var(--mint); color: var(--ink); }
+[data-head="lime"] .tag-sub, [data-head="mint"] .tag-sub { background: var(--paper); color: var(--ink); }
+
+/* home: the rotated wordmark beside the page */
+.home-wm { position: absolute; z-index: 1; left: -34px; top: 132px; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 12rem/.78 var(--sans); letter-spacing: -.06em; display: none; pointer-events: none; }
+[data-page="home"] .home-wm { display: block; }
+
+/* mini bar on articles */
+.minibar { position: fixed; z-index: 40; inset: 0 0 auto; height: 52px; background: var(--bg); border-bottom: 1px solid var(--border); transform: translateY(-100%); transition: transform var(--base) var(--ease); }
+.minibar.is-on { transform: none; }
+.minibar .wrap { display: flex; align-items: center; gap: 24px; height: 100%; }
+.minibar b { flex: 1; font: 700 .9375rem/1.2 var(--sans); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bubble { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 5px; border: 1px solid currentColor; font: 500 .625rem/1 var(--mono); text-decoration: none; position: relative; }
+.bubble::after { content: ""; position: absolute; left: 6px; bottom: -6px; width: 8px; height: 8px; background: inherit; border: inherit; border-width: 0 0 1px 1px; transform: skewY(-35deg); background: var(--bg); }
+
+/* ---------- Drawer ---------- */
+.drawer { position: fixed; z-index: 50; inset: 0 0 0 auto; width: min(100%, 360px); padding: 18px 28px 40px; overflow-y: auto; background: var(--violet); color: oklch(100% 0 0); transform: translateX(100%); visibility: hidden; transition: transform var(--base) var(--ease), visibility 0s var(--base); }
+.drawer.is-open { transform: none; visibility: visible; transition: transform var(--base) var(--ease); }
+.drawer-wm { position: absolute; right: -.18em; top: 120px; writing-mode: vertical-rl; font: 700 13rem/1 var(--sans); letter-spacing: -.06em; color: oklch(43% 0.26 281); pointer-events: none; }
+.drawer > :not(.drawer-wm) { position: relative; }
+.drawer-top { display: flex; align-items: center; gap: 8px; font: 400 .875rem/1 var(--sans); }
+.drawer-top a { text-decoration: underline; }
+.drawer-close { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; background: none; border: 0; font: 400 .75rem/1 var(--mono); }
+.drawer-search { display: flex; margin-top: 10px; background: oklch(100% 0 0); color: var(--ink); }
+.drawer-search input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 0; background: none; font: 400 1rem var(--sans); }
+.drawer-search button { width: 48px; border: 0; background: none; color: var(--ink); }
+.modes { display: flex; margin: 18px 0 14px; padding: 3px; border-radius: 22px; background: oklch(35% 0.2 281); }
+.modes button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 0; border-radius: 18px; background: none; font: 500 .625rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.modes button[aria-pressed="true"] { background: oklch(56% 0.25 281); }
+.modes svg { width: 14px; height: 14px; }
+.menu-sec { border-bottom: 1px solid oklch(62% 0.18 281 / .6); }
+.menu-sec summary { display: flex; align-items: center; justify-content: space-between; min-height: 54px; font: 400 1.5rem/1 var(--sans); cursor: pointer; list-style: none; }
+.menu-sec summary::-webkit-details-marker { display: none; }
+.menu-sec summary::after { content: "+"; color: var(--mint); font: 300 2rem/1 var(--sans); transition: transform var(--fast) var(--ease); }
+.menu-sec[open] summary::after { transform: rotate(45deg); }
+.menu-sec ul { padding: 0 0 14px; }
+.menu-sec li a { display: block; padding: 7px 0; font: 400 1rem/1.2 var(--sans); text-decoration: none; }
+.menu-sec li a:hover { text-decoration: underline; }
+.scrim { position: fixed; z-index: 45; inset: 0; background: oklch(0% 0 0 / .45); opacity: 0; visibility: hidden; transition: opacity var(--base) var(--ease), visibility 0s var(--base); }
+.scrim.is-open { opacity: 1; visibility: visible; transition: opacity var(--base) var(--ease); }
+
+/* ---------- Buttons and controls ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 20px; border: 1px solid transparent; background: var(--accent); color: var(--accent-text); font: 500 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.btn:hover { background: color-mix(in oklch, var(--accent) 86%, var(--text)); }
+.btn-lg { min-height: 48px; font-size: .875rem; letter-spacing: .14em; }
+.btn-ink { background: var(--text); color: var(--bg); }
+.btn-ink:hover { background: color-mix(in oklch, var(--text) 80%, var(--bg)); }
+.btn-line { background: transparent; color: var(--link); border-color: currentColor; }
+.btn-line:hover { background: color-mix(in oklch, var(--link) 10%, transparent); }
+.btn-buy { background: var(--bg); color: var(--link); border-color: currentColor; box-shadow: 4px 4px 0 currentColor; min-width: 200px; }
+.btn-buy:hover { background: var(--bg); transform: translate(2px, 2px); box-shadow: 2px 2px 0 currentColor; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.follow { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px; background: var(--mint); color: var(--ink); font: 500 1rem/1 var(--sans); }
+.follow::before { content: "+"; font: 400 1.25rem/1 var(--sans); }
+.follow[aria-pressed="true"] { background: var(--ink); color: var(--mint); }
+[data-theme="dark"] .follow[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.follow[aria-pressed="true"]::before { content: "\2713"; font-size: .95rem; }
+.seg { display: inline-flex; padding: 0; border-radius: 24px; background: var(--chip); }
+.seg button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 24px; background: none; color: var(--muted); font: 600 .75rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.topics { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.topic { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0; border: 0; background: none; font: 500 .6875rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.topic::before { content: "+"; display: inline-grid; place-items: center; width: 13px; height: 13px; border: 1px solid currentColor; border-radius: 50%; font: 400 .6875rem/1 var(--sans); }
+.topic[aria-pressed="true"]::before { content: "\2713"; background: currentColor; color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 36px; padding: 0 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg); font: 500 .6875rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.round { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; background: none; padding: 0; }
+.round .ico { width: 15px; height: 15px; }
+
+/* ---------- Section heads (rule, title, slash, gray dek) ---------- */
+.shead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 2px solid var(--accent); margin-bottom: 18px; }
+.shead h2 { font: 700 1.5rem/1.1 var(--sans); letter-spacing: .01em; }
+.shead h2 span { font-weight: 400; color: var(--muted); }
+.shead h2 span::before { content: "/ "; color: var(--link); }
+.shead a { color: var(--link); }
+.mlabel { color: var(--link); padding-top: 10px; border-top: 1px solid var(--accent); margin-bottom: 16px; }
+
+/* ---------- Avatars ---------- */
+.avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lilac); color: var(--violet); overflow: hidden; }
+[data-theme="dark"] .avatar { background: var(--violet); color: var(--mint); }
+
+/* ---------- Story units ---------- */
+.hl { font: 700 1.0625rem/1.15 var(--sans); letter-spacing: -.005em; }
+.hl a { text-decoration: none; }
+.hl a:hover, .card:hover .hl a { text-decoration: underline; text-decoration-thickness: 2px; }
+.dek { font: 400 1rem/1.3 var(--serif); color: var(--muted); margin-top: 6px; }
+.thumb { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--surface); }
+.card-s { display: grid; grid-template-columns: 80px 1fr; gap: 16px; align-items: start; }
+.card-s .hl { font-size: 1.1875rem; }
+.row { display: grid; grid-template-columns: 1fr 100px; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.row .hl { font-size: 1.1875rem; }
+.card .pic { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--surface); }
+.card .hl { font-size: 1.25rem; margin-top: 12px; }
+.kicker { display: inline-block; margin-bottom: 8px; padding: 3px 5px; background: var(--danger); color: oklch(100% 0 0); font: 500 .625rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.quick { padding: 20px 0; border-bottom: 1px solid var(--border); }
+.who { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.who > span { display: grid; gap: 2px; }
+.qp { font: 400 1.0625rem/1.35 var(--serif); color: var(--muted); }
+.qp b { font: 700 1.0625rem/1.2 var(--sans); color: var(--text); }
+.qp-link { display: inline-block; margin-top: 10px; font: 700 .9375rem/1.2 var(--sans); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.src { display: block; margin-top: 4px; color: var(--muted); }
+
+/* most popular */
+.popular { position: relative; padding-right: 64px; }
+.popular ol { counter-reset: pop; }
+.popular li { counter-increment: pop; display: grid; grid-template-columns: 26px 1fr; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.popular li::before { content: counter(pop) "."; color: var(--link); font: 700 1rem/1.2 var(--sans); }
+.popular .hl { font-size: 1rem; }
+.vlabel { position: absolute; right: 0; top: 0; writing-mode: vertical-rl; font: 400 5.25rem/.9 var(--display); color: var(--mint); white-space: nowrap; pointer-events: none; }
+.numbered li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.numbered .n { display: grid; place-items: center; width: 36px; height: 36px; background: var(--lilac); color: var(--link); font: 500 1rem/1 var(--sans); }
+
+/* ---------- Mega titles ---------- */
+.mega { font: 400 clamp(4.5rem, 2.4rem + 8vw, 10rem)/.92 var(--display); letter-spacing: .005em; }
+/* the display face is drawn at 85% of its width axis: tall, near-vertical strokes */
+.mega, .vlabel, .lead-card h2, .feat-head h1 { font-variation-settings: "wdth" 85; }
+.head { position: relative; background: var(--head-bg, var(--violet)); color: var(--head-fg, oklch(100% 0 0)); }
+.hub-head { padding: 210px 0 6px; }
+.hub-intro { display: grid; justify-items: start; gap: 18px; padding: 20px 0 44px; }
+.hub-intro p { font: 400 1.375rem/1.4 var(--serif); max-width: 60ch; }
+.straddle { margin-bottom: -.3em; position: relative; z-index: 1; }
+[data-theme="dark"] .straddle { margin-bottom: 0; }
+[data-theme="dark"] .sub-intro { margin-top: 32px; }
+
+/* ---------- Home ---------- */
+.home-tabs { display: none; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0 48px; padding-top: 28px; }
+.home-main { min-width: 0; }
+.stream { border-left: 1px dotted var(--border); padding-left: 40px; min-width: 0; }
+.stream-bar { position: sticky; top: 8px; z-index: 5; display: flex; justify-content: center; padding: 4px 0 8px; }
+.lead { position: relative; }
+.lead .pic { aspect-ratio: 5 / 4; width: 100%; object-fit: cover; }
+.lead-card { position: relative; width: min(88%, 520px); margin: -120px 0 0 6%; padding: 18px 22px 20px; background: var(--bg); box-shadow: 0 18px 40px -22px oklch(0% 0 0 / .35); }
+.lead-card h2 { font: 400 clamp(2.75rem, 1.5rem + 3vw, 4.75rem)/.9 var(--display); letter-spacing: .005em; -webkit-text-stroke: .02em currentColor; }
+.lead-card h2 a { text-decoration: none; }
+.lead-card p { font: 400 1.375rem/1.25 var(--serif); margin-top: 12px; }
+.smalls { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 36px; }
+.smalls .card-s { padding: 18px 0; border-top: 1px solid var(--border); }
+.home-rows { display: grid; gap: 56px; padding: 64px 0 80px; }
+.group { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.group-lead .pic { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface); }
+.group-lead .hl { margin-top: 16px; font-size: clamp(1.5rem, 1.2rem + .8vw, 1.875rem); line-height: 1.1; }
+.group-lead .dek { margin-top: 8px; font-size: 1.125rem; }
+.group-list .row:first-child { padding-top: 0; }
+.hub-leads:empty { display: none; }
+.hub-leads > .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+.hub-leads > .card:only-child .pic { grid-row: span 4; }
+.desk-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.desk-col { border-top: 2px solid var(--accent); padding-top: 10px; }
+.desk-col h2 { font: 700 1.5rem/1.1 var(--sans); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.desk-col h2 a { display: grid; gap: 6px; text-decoration: none; }
+.desk-col h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.desk-col h2 .label { color: var(--muted); }
+.desk-col li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.desk-col .meta { margin-top: 6px; }
+.promo { margin: 24px 0; padding: 16px 0 20px; border-top: 2px solid var(--accent); }
+.promo h3 { font: 700 1.375rem/1.15 var(--sans); }
+.promo h3 span { font-weight: 400; color: var(--muted); }
+.promo h3 span::before { content: " / "; color: var(--link); }
+.inline-form { display: flex; gap: 0; margin-top: 14px; position: relative; }
+.inline-form input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--text); border-right: 0; background: var(--bg); font: 400 .9375rem var(--sans); }
+.inline-form .err { position: absolute; left: 0; top: 100%; margin-top: 4px; }
+.home-pop { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.empty { padding: 28px 0; font: 400 1.0625rem/1.4 var(--serif); color: var(--muted); }
+
+/* ---------- Hub ---------- */
+.hub-leads { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+.hub-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; padding-bottom: 80px; }
+.river { min-width: 0; }
+.river .card { padding: 24px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+.river .card .hl { margin-top: 0; font-size: 1.5rem; }
+.rail { position: relative; }
+.rail .popular { position: sticky; top: 72px; }
+.more { display: flex; justify-content: center; padding: 28px 0 0; }
+html:not(.js) .chips, html:not(.js) .more { display: none; }
+
+/* ---------- Article heads ---------- */
+.art-head { padding: 72px 0 40px; }
+.art-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; }
+.art-grid .pic { aspect-ratio: 1; width: 100%; object-fit: cover; }
+.cap { margin-top: 8px; font: 400 .6875rem/1.4 var(--mono); color: var(--muted); }
+.head .cap { color: inherit; opacity: .8; }
+.lined { font: 500 clamp(2.5rem, 1.3rem + 3.2vw, 4.0625rem)/1 var(--sans); letter-spacing: -.02em; background: repeating-linear-gradient(to bottom, transparent 0 calc(1em - 1px), color-mix(in oklch, currentColor 22%, transparent) calc(1em - 1px) 1em); padding-bottom: 1px; }
+.art-dek { font: 300 clamp(1.25rem, 1rem + .7vw, 1.625rem)/1.12 var(--sans); margin-top: 12px; }
+.byline { margin-top: 16px; font: 400 .8125rem/1.45 var(--sans); }
+.byline b { font-weight: 700; }
+[data-theme="dark"] .art-head .by { color: var(--head-fg); text-decoration: underline; text-underline-offset: 3px; }
+.byline .topic { min-height: 0; font: 700 .8125rem/1 var(--sans); letter-spacing: 0; text-transform: none; }
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.actions .bubble { margin-left: 12px; }
+.actions .label { text-transform: none; letter-spacing: 0; }
+.disclose { margin-top: 14px; font: italic 400 .8125rem/1.4 var(--serif); }
+.news-head { padding: 56px 0 32px; }
+.news-head h1 { font: 700 clamp(2.125rem, 1.4rem + 2vw, 2.75rem)/1.02 var(--sans); letter-spacing: -.01em; max-width: 22ch; margin-top: 12px; }
+.news-head .art-dek { max-width: 40ch; }
+.hero-pic { margin-top: 32px; }
+.hero-pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.bio { display: flex; gap: 12px; align-items: center; padding: 18px 0; font: 400 .8125rem/1.45 var(--sans); max-width: 620px; }
+.bio a { color: var(--link); text-decoration: none; }
+
+/* ---------- Article body ---------- */
+.art-body { display: grid; grid-template-columns: minmax(0, 680px) 300px; justify-content: space-between; gap: 64px; padding: 24px 0 72px; }
+.prose { font: 400 1.1875rem/1.62 var(--serif); }
+.prose > * + * { margin-top: 1.1em; }
+.prose a { text-decoration-color: var(--accent); }
+.prose h2 { font: 500 clamp(1.625rem, 1.2rem + 1vw, 2.125rem)/1.1 var(--sans); margin-top: 1.6em; }
+.drop::first-letter { float: left; font: 700 4.6em/.8 var(--sans); margin: .06em .08em 0 0; }
+.pull { position: relative; margin: 2.4em 0 1.6em; font: 700 clamp(1.5rem, 1.2rem + .8vw, 1.875rem)/1.2 var(--sans); background: repeating-linear-gradient(to bottom, transparent 0 calc(1.2em - 1px), var(--border) calc(1.2em - 1px) 1.2em); }
+.pull::before { content: ""; position: absolute; left: 0; top: -20px; width: 72px; height: 8px; background: var(--mint); }
+.fig img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.followbox { margin-top: 40px; padding: 18px 20px; background: var(--lilac); border-radius: 6px; font: 400 .8125rem/1.4 var(--sans); }
+.followbox b { display: block; margin-bottom: 10px; }
+.followbox .topics { color: var(--link); }
+.comments-btn { margin-top: 28px; width: 100%; }
+
+/* score card */
+.scorecard { margin: 2em 0; font-family: var(--sans); }
+.scorecard .shot { position: relative; }
+.scorecard .shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.score { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 64px; padding: 8px 0; background: var(--mint); color: var(--ink); text-align: center; font: 500 .6875rem/1.1 var(--sans); }
+.score b { font: 700 2.25rem/1 var(--sans); }
+.sc-name { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 2px solid var(--mint); font: 500 1.5rem/1.1 var(--sans); }
+.sc-name span { padding-left: 14px; border-left: 2px solid var(--mint); font: 400 1.125rem/1 var(--sans); }
+.goodbad { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 16px 8px; }
+.goodbad > div + div { border-left: 1px solid var(--mint); padding-left: 24px; }
+.goodbad h4 { font: 700 .75rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.goodbad li { position: relative; padding-left: 14px; font: 400 .9375rem/1.3 var(--sans); margin-top: 6px; }
+.goodbad li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--link); }
+.buy { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 12px 0; }
+
+/* mint band */
+.band { background: var(--mint); color: var(--ink); padding: 48px 0 56px; }
+.band-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+.band .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.band .hl { font-size: 1rem; margin-top: 10px; }
+.band .label { color: var(--violet); }
+.band .tops { border-left: 1px solid oklch(19% 0 0 / .35); padding-left: 32px; }
+.band .tops li { padding: 12px 0; border-bottom: 1px solid oklch(19% 0 0 / .25); }
+.band .tops .hl { margin-top: 4px; }
+
+/* ---------- Feature ---------- */
+.feat-head { padding: 64px 0 40px; }
+.feat-head .pic { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.feat-head h1 { font: 400 clamp(3.5rem, 1.6rem + 6vw, 7.375rem)/.84 var(--display); margin-top: 28px; max-width: 16ch; }
+.feat-head .art-dek { font: 400 clamp(1.25rem, 1rem + .6vw, 1.625rem)/1.25 var(--serif); max-width: 62ch; }
+.feat-head .by { color: var(--mint); }
+.feat-body { display: grid; grid-template-columns: minmax(0, 660px); justify-content: center; padding: 40px 0 80px; }
+
+/* ---------- Author / podcast ---------- */
+.person { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px; padding: 32px 0 48px; max-width: 900px; }
+.portrait { width: 120px; height: 120px; border-radius: 50%; }
+.person .follow { margin-top: 14px; }
+.person p { font: 400 1.375rem/1.4 var(--serif); margin-top: 8px; }
+.socials { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; }
+.socials a { color: var(--link); }
+.stack { display: grid; gap: 40px; max-width: 640px; }
+.stack .card .hl { font-size: 1.625rem; }
+.episode { padding: 24px 0; border-bottom: 1px solid var(--border); }
+.player { position: relative; margin-top: 14px; max-width: 520px; }
+.player img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; border: 2px solid oklch(100% 0 0); background: oklch(0% 0 0 / .55); color: oklch(100% 0 0); display: grid; place-items: center; }
+.play svg { width: 22px; height: 22px; fill: currentColor; }
+.player .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: oklch(0% 0 0 / .4); }
+.player .bar i { display: block; height: 100%; width: 0; background: var(--mint); }
+.player.is-playing .bar i { animation: progress 30s linear forwards; }
+@keyframes progress { to { width: 100%; } }
+.ep-links { margin-top: 10px; font: 700 .8125rem/1 var(--sans); }
+.ep-links a + a::before { content: "|"; margin: 0 8px; color: var(--muted); }
+
+/* ---------- Search ---------- */
+.search-head { padding: 56px 0 24px; }
+.searchbox { display: flex; align-items: center; border: 1px solid var(--accent); }
+.searchbox input { flex: 1; min-width: 0; height: 56px; padding: 0 16px; border: 0; background: none; font: 400 1.125rem var(--sans); }
+.searchbox button { width: 56px; height: 56px; border: 0; background: none; }
+.results { max-width: 760px; padding-bottom: 80px; }
+.results mark { background: none; color: inherit; font-weight: 700; }
+
+/* ---------- Subscribe ---------- */
+.sub-head { padding: 96px 0 0; }
+.sub-intro { max-width: 640px; margin: 76px auto 0; text-align: center; font: 400 1.375rem/1.2 var(--sans); }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; gap: 32px; margin: 40px 0 56px; }
+.plan { position: relative; overflow: hidden; padding: 28px 28px 30px; border: 2px solid var(--text); border-radius: 12px; text-align: center; font-family: var(--sans); }
+.plan h3 { font: 400 1.625rem/1 var(--sans); }
+.plan .price { margin-top: 10px; font: 700 1.25rem/1.2 var(--sans); }
+.plan .price s { color: var(--muted); font-weight: 400; margin-right: 6px; }
+.plan .note { margin: 8px 0 18px; font: italic 400 .9375rem/1.3 var(--serif); color: var(--muted); }
+.plan .btn { width: 100%; }
+.ribbon { position: absolute; right: -36px; top: 18px; width: 140px; padding: 6px 0; rotate: 45deg; background: var(--mint); color: var(--ink); font: 500 .625rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.plan[aria-current="true"] { box-shadow: 0 0 0 3px var(--accent); }
+.student { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 0; border-top: 1px solid var(--accent); font: 400 .8125rem/1.4 var(--sans); color: var(--link); }
+.student b { display: block; }
+.perks { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--border); }
+.perks h2 { font: 700 2.25rem/1.05 var(--sans); }
+.perks > div > p { font: 400 1rem/1.4 var(--sans); margin-top: 12px; }
+.perks li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; margin-bottom: 20px; }
+.perks li b { font: 700 1rem/1.3 var(--sans); }
+.perks li p { font: 400 .9375rem/1.35 var(--serif); }
+.check { width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: var(--ink); display: grid; place-items: center; }
+.check svg { width: 14px; height: 14px; }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 24px; max-width: 620px; }
+.field { display: grid; gap: 6px; position: relative; }
+.field > label, .field > legend { color: var(--link); }
+.field input, .field select, .field textarea { width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--text); border-radius: 0; background: transparent; font: 400 1.0625rem/1.4 var(--sans); }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-bottom: 2px solid var(--accent); }
+.field [aria-invalid="true"] { border-bottom-color: var(--danger); }
+.err { min-height: 1.1em; color: var(--danger); font: 500 .75rem/1.2 var(--sans); }
+.check-row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font: 400 .875rem/1.4 var(--sans); }
+.check-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.check-row .err { grid-column: 2; }
+.success { padding: 24px; border-left: 6px solid var(--mint); background: var(--surface); font: 400 1.0625rem/1.45 var(--serif); }
+.success h3 { font: 700 1.375rem/1.2 var(--sans); margin-bottom: 6px; }
+.success:focus { outline: none; }
+
+/* ---------- Newsletters ---------- */
+.nl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 20px 0 48px; }
+.nl { position: relative; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--border); }
+.nl .tile { display: grid; place-items: center; height: 120px; font: 700 1.625rem/1 var(--sans); letter-spacing: -.04em; color: var(--ink); }
+.nl .tile.v { background: var(--violet); color: oklch(100% 0 0); }
+.nl .tile.m { background: var(--mint); }
+.nl .tile.l { background: var(--lime); }
+.nl .tile.k { background: var(--ink); color: var(--mint); }
+.nl > div { padding: 16px 16px 56px; }
+.nl h3 { font: 700 1.125rem/1.1 var(--sans); }
+.nl p { font: 400 .9375rem/1.35 var(--serif); margin-top: 6px; color: var(--muted); }
+.nl .label { display: block; margin-top: 10px; color: var(--link); }
+.nl input { position: absolute; right: 14px; bottom: 14px; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.nl-sub { font: 700 1.5rem/1.1 var(--sans); margin-top: 12px; }
+
+/* ---------- About / legal ---------- */
+.page-head { padding: 56px 0 24px; }
+.page-head .mega { color: var(--text); }
+.measure { max-width: 680px; }
+.measure > p { font: 400 1.125rem/1.6 var(--serif); margin-top: 1em; }
+.measure h2 { font: 500 2.125rem/1.1 var(--sans); margin: 1.6em 0 .5em; }
+.desks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 12px; }
+.desks h3 { font: 700 1rem/1.2 var(--sans); margin-bottom: 6px; }
+.desks li { font: 400 .9375rem/1.5 var(--serif); }
+.desks li a { color: var(--link); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font: 700 1.0625rem/1.3 var(--sans); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--link); font-weight: 400; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { padding-bottom: 16px; font: 400 1rem/1.5 var(--serif); }
+.err404 { padding: 72px 0 120px; }
+.err404 p { font: 400 1.375rem/1.4 var(--serif); margin: 16px 0 28px; max-width: 40ch; }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--ink); color: oklch(100% 0 0); padding: 48px 0 36px; }
+.foot-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.foot .wordmark { font-size: clamp(3rem, 2rem + 3vw, 4.5rem); }
+.social { display: flex; gap: 10px; }
+.social a { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--mint); border-radius: 50%; color: var(--mint); }
+.social svg { width: 16px; height: 16px; fill: currentColor; }
+.foot-links { display: flex; flex-wrap: wrap; margin-top: 28px; font: 700 .9375rem/1 var(--sans); }
+.foot-links a, .foot-small a { text-decoration: none; padding: 4px 0; }
+.foot-links a:hover, .foot-small a:hover { text-decoration: underline; }
+.foot-links li + li::before, .foot-small li + li::before { content: "|"; margin: 0 10px; opacity: .6; font-weight: 400; }
+.foot-links, .foot-small { align-items: center; }
+.foot-small { display: flex; flex-wrap: wrap; margin-top: 14px; font: 400 .75rem/1.6 var(--sans); }
+.foot-legal { margin-top: 36px; font: 400 .6875rem/1.5 var(--sans); opacity: .7; }
+
+/* ---------- Views and motion ---------- */
+.js [data-view]:not(.is-active) { display: none; }
+.js [data-view].is-active { animation: enter var(--slow) var(--ease) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card .pic, .row .thumb, .card-s .thumb { transition: filter var(--base) var(--ease); }
+.card:hover .pic, .row:hover .thumb, .card-s:hover .thumb { filter: saturate(1.25) contrast(1.05); }
+/* dark theme: a hairline keeps dark photos from melting into the page */
+[data-theme="dark"] :is(.pic, .thumb, .hero-pic img, .fig img, .player img, .shot img) { outline: 1px solid oklch(100% 0 0 / .16); outline-offset: -1px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1399px) { [data-page="home"] .home-wm { display: none; } }
+@media (max-width: 1060px) {
+  .nav { font-size: 1rem; }
+  .nav li::before, .tools::before { margin: 0 .45em; }
+  .home-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 0 32px; }
+  .stream { padding-left: 28px; }
+}
+@media (max-width: 900px) {
+  .nav, .tools::before { display: none; }
+  .mast-nav { width: auto; margin-left: 0; border-bottom: 0; min-height: 64px; }
+  .tools { margin-left: auto; }
+  .mast-nav .wordmark { font-size: 2.75rem; }
+  .mast-top { position: absolute; right: 108px; top: 30px; }
+  .signin { display: none; }
+  .home-grid, .hub-body, .art-body, .band-grid { grid-template-columns: minmax(0, 1fr); }
+  .js .home-tabs { display: flex; position: sticky; top: 0; z-index: 6; padding: 8px 0; background: var(--bg); }
+  .home-tabs .seg { width: 100%; }
+  .home-tabs .seg button { flex: 1; padding: 0 8px; }
+  .stream-bar { display: none; }
+  .stream { border-left: 0; padding-left: 0; }
+  [data-tab="top"] .stream, [data-tab="latest"] .home-main, [data-tab="following"] .home-main { display: none; }
+  .lead-card { width: auto; margin: 0; padding: 14px 0 0; box-shadow: none; }
+  .smalls { grid-template-columns: 1fr; }
+  .home-pop, .group { grid-template-columns: 1fr; }
+  .desk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .hub-leads > .card:only-child { grid-template-columns: 1fr; }
+  .hub-leads > .card:only-child .pic { grid-row: auto; }
+  .rail { display: none; }
+  .hub-leads, .art-grid, .river .card { grid-template-columns: 1fr; }
+  .hub-intro { grid-template-columns: 1fr; gap: 16px; }
+  .hub-intro .follow { width: 100%; }
+  .hub-intro { justify-items: stretch; }
+  .hub-head { padding-top: 190px; }
+  .band .grid3 { grid-template-columns: 1fr 1fr; }
+  .band .tops { border-left: 0; padding-left: 0; }
+  .nl-grid, .desks { grid-template-columns: 1fr 1fr; }
+  .perks { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 32px, var(--wrap)); }
+  .mast-nav .wordmark { font-size: 2.25rem; }
+  .mast-top { right: 96px; top: 26px; }
+  .band .grid3, .nl-grid, .desks, .plans { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr 88px; }
+  .person { grid-template-columns: 1fr; gap: 16px; }
+  .person p { font-size: 1.125rem; }
+  .hub-intro p { font-size: 1.125rem; }
+  .goodbad { grid-template-columns: 1fr; }
+  .goodbad > div + div { border-left: 0; padding-left: 0; }
+  .foot-top { flex-direction: column; align-items: flex-start; }
+  .student { flex-direction: column; align-items: flex-start; }
+  .prose { font-size: 1.125rem; }
+  .art-head { padding-top: 32px; }
+  .lead-card p { font-size: 1.1875rem; }
+  /* the front page gives the wordmark its own row, nearly the full width */
+  [data-page="home"] .mast-nav { flex-wrap: wrap; }
+  [data-page="home"] .mast-nav .tools { order: 1; }
+  [data-page="home"] .mast-nav .wordmark { order: 2; flex: 0 0 100%; margin: 0; padding: 2px 0 14px; font-size: 19vw; line-height: .9; letter-spacing: -.06em; }
+  .drawer { width: 100%; padding: 18px 20px 40px; }
+  .desk-cols { grid-template-columns: 1fr; }
+  .sub-head .mega { font-size: 50vw; line-height: .8; }
+  :root:not([data-theme="dark"]) .sub-intro { margin-top: 112px; }
+  .feat-head .pic { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 12 12"><circle cx="6" cy="3.2" r="2.6"/><path d="M1 12c0-3 2.2-5 5-5s5 2 5 5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+  <symbol id="i-sys" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 16 16"><path d="M2 2.5h12v8.5H7l-3.5 3v-3H2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0L5 13.3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="face" viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" fill="currentColor"/><path d="M6 40c1-9 6.5-14 14-14s13 5 14 14z" fill="currentColor"/></symbol>
+  <symbol id="s-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><path d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5h-2.6A6.9 6.9 0 0 0 4 13.1zM4 4.5A15.5 15.5 0 0 1 19.5 20h-2.6A12.9 12.9 0 0 0 4 7.1z"/></symbol>
+  <symbol id="s-video" viewBox="0 0 24 24"><path d="M3 6h14v12H3zM18 10l4-2.5v9L18 14z"/></symbol>
+  <symbol id="s-photo" viewBox="0 0 24 24"><path d="M3 7h4l2-2.5h6L17 7h4v12H3zm9 2.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill-rule="evenodd"/></symbol>
+  <symbol id="s-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zm1.8 1.8v.3L12 12.8l7.2-5.2v-.3z" fill-rule="evenodd"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <span class="watermark" aria-hidden="true">overtone</span>
+  <div class="wrap mast-in">
+    <div class="mast-top">
+      <a class="tag-sub" href="#/subscribe">Subscribe</a>
+      <a class="signin label" href="#/subscribe?at=join"><svg aria-hidden="true"><use href="#i-user"/></svg>Sign in</a>
+    </div>
+    <nav class="mast-nav" aria-label="Sections">
+      <a class="wordmark" href="#/" aria-label="Overtone, front page">overtone<i></i></a>
+      <ul class="nav">
+        <li><a href="#/section?c=tech">Tech</a></li>
+        <li><a href="#/section?c=reviews">Reviews</a></li>
+        <li><a href="#/section?c=science">Science</a></li>
+        <li><a href="#/section?c=culture">Culture</a></li>
+        <li><a href="#/section?c=games">Games</a></li>
+        <li><a href="#/section?c=policy">Policy</a></li>
+      </ul>
+      <div class="tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="ico theme-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico theme-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <span class="pipe" aria-hidden="true"></span>
+        <button class="icon-btn" id="menu-open" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<span class="home-wm" aria-hidden="true">overtone</span>
+
+<div class="minibar" id="minibar" aria-hidden="true">
+  <div class="wrap"><a class="wordmark" href="#/" tabindex="-1">overtone<i></i></a><b id="mini-title">Overtone</b><span class="bubble" id="mini-count">0</span></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="menu" aria-label="Menu">
+  <span class="drawer-wm" aria-hidden="true">overtone</span>
+  <div class="drawer-top"><a href="#/subscribe?at=join">Sign in</a> / <a href="#/subscribe">Join</a>
+    <button class="drawer-close" id="menu-close" type="button">close <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="drawer-search"><label class="sr-only" for="mq">Search Overtone</label><input id="mq" type="search" placeholder="Search" autocomplete="off"><button type="button" id="mq-go" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button></div>
+  <div class="modes" role="group" aria-label="Color theme">
+    <button type="button" data-mode="light" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>Light</button>
+    <button type="button" data-mode="system" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-sys"/></svg>System</button>
+    <button type="button" data-mode="dark" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button>
+  </div>
+  <details class="menu-sec"><summary>Tech</summary><ul><li><a href="#/section?c=tech">All tech</a></li><li><a href="#/story">Transit and cities</a></li><li><a href="#/section?c=ai">AI</a></li></ul></details>
+  <details class="menu-sec"><summary>Reviews</summary><ul><li><a href="#/section?c=reviews">All reviews</a></li><li><a href="#/review">Cameras</a></li><li><a href="#/about?at=review">How we review</a></li></ul></details>
+  <details class="menu-sec"><summary>Science</summary><ul><li><a href="#/section?c=science">All science</a></li><li><a href="#/feature">Features</a></li></ul></details>
+  <details class="menu-sec"><summary>Culture</summary><ul><li><a href="#/section?c=culture">All culture</a></li><li><a href="#/section?c=games">Games</a></li></ul></details>
+  <details class="menu-sec"><summary>Policy</summary><ul><li><a href="#/section?c=policy">All policy</a></li><li><a href="#/story">Latest ruling</a></li></ul></details>
+  <details class="menu-sec"><summary>Listen</summary><ul><li><a href="#/podcast">Downlink</a></li><li><a href="#/newsletters">Newsletters</a></li></ul></details>
+  <details class="menu-sec"><summary>Overtone</summary><ul><li><a href="#/about">About</a></li><li><a href="#/author">Writers</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/subscribe">Membership</a></li></ul></details>
+</aside>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== Home ===================== -->
+<div data-view="home" class="home">
+  <h1 class="sr-only">Overtone: technology, science and the culture around them</h1>
+  <div class="wrap">
+    <div class="home-tabs"><div class="seg" role="group" aria-label="Front page feed"><button type="button" data-tab="top" aria-pressed="true">Top stories</button><button type="button" data-tab="latest" aria-pressed="false">Latest</button><button type="button" data-tab="following" aria-pressed="false">Following</button></div></div>
+    <div class="home-grid">
+      <div class="home-main">
+        <article class="lead">
+          <a href="#/feature" tabindex="-1"><img class="pic" data-img="mast" alt="A lattice radio mast on a ridge at dusk, its red warning light on" width="900" height="600"></a>
+          <div class="lead-card">
+            <h2><a href="#/feature">The last tower crew</a></h2>
+            <p>Every week, a dozen volunteers climb ninety-meter masts so three valley towns keep their radio and phone signal. The spare parts are almost gone.</p>
+            <p class="meta"><a class="label by" href="#/author?w=mika">Mika Ossian</a><span class="label time">Nov 28</span><a class="count" href="#/feature?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>214</a></p>
+          </div>
+        </article>
+        <div class="smalls">
+          <article class="card-s"><img class="thumb" data-img="tram" alt="" width="900" height="600"><div><h3 class="hl"><a href="#/story">Halden Bay hands its tram timetable to an AI model</a></h3><p class="meta"><a class="label by" href="#/author?w=june">June Okafor</a><a class="count" href="#/story?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>38</a></p></div></article>
+          <article class="card-s"><img class="thumb" data-img="camera" alt="" width="900" height="600"><div><h3 class="hl"><a href="#/review">The Fennick Pocket 3 is a camera for people who miss cameras</a></h3><p class="meta"><a class="label by" href="#/author?w=teodor">Teodor Vance</a><a class="count" href="#/review?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>61</a></p></div></article>
+          <article class="card-s"><img class="thumb" data-img="darksky" alt="" width="900" height="600"><div><h3 class="hl"><a href="#/story">A satellite startup will sell you an hour of dark sky</a></h3><p class="meta"><a class="label by" href="#/author?w=mika">Mika Ossian</a><a class="count" href="#/story?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>17</a></p></div></article>
+          <article class="card-s"><img class="thumb" data-img="consoles" alt="" width="900" height="600"><div><h3 class="hl"><a href="#/story">The console repair shop with a two-year waiting list</a></h3><p class="meta"><a class="label by" href="#/author?w=rafael">Rafael Dunmore</a><a class="count" href="#/story?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>45</a></p></div></article>
+        </div>
+      </div>
+      <aside class="stream" aria-label="Latest posts">
+        <div class="stream-bar"><div class="seg" role="group" aria-label="Stream"><button type="button" data-tab="latest" aria-pressed="true">Latest</button><button type="button" data-tab="following" aria-pressed="false">Following</button></div></div>
+        <div id="stream-latest">
+          <article class="row"><div><h3 class="hl"><a href="#/story">Lantern Labs pauses its smart glasses after a battery recall</a></h3><p class="dek">About 4,000 pairs are affected. Owners get a full refund and a prepaid box.</p><p class="meta"><a class="label by" href="#/author?w=sora">Sora Whitfield</a><span class="label time">12 minutes ago</span></p></div><img class="thumb" data-img="glasses" alt="" width="900" height="600"></article>
+          <article class="quick"><p class="who"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a class="label by" href="#/author?w=ilse">Ilse Marchetti</a><span class="label time">40 minutes ago</span></span></p><p class="qp"><b>The city library is training its own small language model.</b> It runs on one server in the basement, answers only catalog questions and opens to card holders in March.</p><a class="qp-link" href="#/story">Inside the library's catalog bot</a><span class="label src">[Halden Ledger]</span><p class="meta"><a class="count" href="#/story?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>9</a></p></article>
+          <article class="quick"><p class="who"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a class="label by" href="#/author?w=rafael">Rafael Dunmore</a><span class="label time">1 hour ago</span></span></p><p class="qp"><b>Save Point reached issue 100 this morning.</b> The reader mailbag is the best part, as always: forty letters about the one level nobody can finish.</p><a class="qp-link" href="#/newsletters">Read issue 100</a><span class="label src">[Overtone]</span><p class="meta"><a class="count" href="#/story?at=talk"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>22</a></p></article>
+          <article class="row"><div><h3 class="hl"><a href="#/story">Streaming services are quietly bringing back the weekly episode</a></h3><p class="dek">Three of the five biggest now hold back new seasons. Viewers seem to like it.</p><p class="meta"><a class="label by" href="#/author?w=callum">Callum Achebe</a><span class="label time">2 hours ago</span></p></div><img class="thumb" data-img="tv" alt="" width="900" height="600"></article>
+        </div>
+        <div id="stream-following" hidden></div>
+        <div class="promo">
+          <h3>Low Orbit<span>Space and science, every Friday.</span></h3>
+          <form class="inline-form" data-form="newsletter" novalidate>
+            <label class="sr-only" for="lo-email">Email address</label>
+            <input id="lo-email" type="email" placeholder="Your email" required autocomplete="email" aria-describedby="lo-err">
+            <button class="btn btn-ink" type="submit">Sign up</button>
+            <p class="err" id="lo-err" aria-live="polite"></p>
+          </form>
+          <p class="success" data-success="newsletter" hidden>You are on the list. The next issue lands on Friday morning.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="home-rows" id="home-rows">
+      <section class="home-pop">
+        <div><div class="shead"><h2>Most popular</h2></div>
+          <ol class="numbered" id="home-popular">
+            <li><span class="n">1</span><div><h3 class="hl"><a href="#/story">Halden Bay hands its tram timetable to an AI model</a></h3><p class="meta"><span class="label time">Dec 5</span></p></div></li>
+            <li><span class="n">2</span><div><h3 class="hl"><a href="#/review">The Fennick Pocket 3 is a camera for people who miss cameras</a></h3><p class="meta"><span class="label time">Dec 4</span></p></div></li>
+            <li><span class="n">3</span><div><h3 class="hl"><a href="#/feature">The last tower crew</a></h3><p class="meta"><span class="label time">Nov 28</span></p></div></li>
+            <li><span class="n">4</span><div><h3 class="hl"><a href="#/story">Streaming services are quietly bringing back the weekly episode</a></h3><p class="meta"><span class="label time">Dec 5</span></p></div></li>
+            <li><span class="n">5</span><div><h3 class="hl"><a href="#/story">The console repair shop with a two-year waiting list</a></h3><p class="meta"><span class="label time">Dec 3</span></p></div></li>
+          </ol></div>
+        <div><div class="shead"><h2>More from the desks</h2><a class="label" href="#/section?c=tech">All stories</a></div>
+          <div id="more-desks"></div></div>
+      </section>
+      <section class="group-wrap" aria-labelledby="keep-title">
+        <div class="shead"><h2 id="keep-title">Built to last<span>Four stories about the gear people keep</span></h2></div>
+        <div class="group" id="keep"></div>
+      </section>
+      <section class="desk-latest" aria-label="Latest from the desks">
+        <div class="desk-cols" id="desk-cols"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Section hub ===================== -->
+<div data-view="section" data-head="violet">
+  <header class="head hub-head"><div class="wrap"><h1 class="mega" id="sec-title">Tech</h1></div></header>
+  <div class="wrap">
+    <div class="hub-intro"><button class="follow" type="button" id="sec-follow" data-follow="tech" aria-pressed="false">Follow</button><p id="sec-dek">Gadgets, apps and the companies behind them, written by people who use the stuff every day and say so when it breaks.</p></div>
+    <div class="hub-leads" id="sec-leads">
+      <article class="card"><img class="pic" data-img="camera" alt="" width="900" height="600"><h2 class="hl"><a href="#/review">The Fennick Pocket 3 is a camera for people who miss cameras</a></h2><p class="dek">A fixed lens, one dial and no app to speak of. Score: 8.</p><p class="meta"><a class="label by" href="#/author?w=teodor">Teodor Vance</a><span class="label time">Dec 4</span></p></article>
+      <article class="card"><img class="pic" data-img="earbuds" alt="" width="900" height="600"><h2 class="hl"><a href="#/review">The Brume Air earbuds fix the one thing that bugged me</a></h2><p class="dek">Better fit, the same sound and a case that finally closes properly. Score: 7.</p><p class="meta"><a class="label by" href="#/author?w=teodor">Teodor Vance</a><span class="label time">Dec 2</span></p></article>
+    </div>
+    <div class="hub-body">
+      <div class="river">
+        <p class="label mlabel" id="sec-label">Latest in Tech</p>
+        <div class="chips" role="group" aria-label="Filter stories">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="news" aria-pressed="false">News</button>
+          <button class="chip" type="button" data-filter="review" aria-pressed="false">Reviews</button>
+          <button class="chip" type="button" data-filter="feature" aria-pressed="false">Features</button>
+          <button class="chip" type="button" data-filter="quick" aria-pressed="false">Quick posts</button>
+        </div>
+        <div id="river"></div>
+        <p class="empty" data-empty hidden>Nothing in this filter yet. Try another one, or follow the section to hear about new stories.</p>
+        <div class="more"><button class="btn btn-line" id="more" type="button">More stories</button></div>
+      </div>
+      <aside class="rail" aria-label="Most popular"><div class="popular"><span class="vlabel" aria-hidden="true">Most popular</span><p class="label by">Most popular</p><ol data-popular></ol></div></aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== News story ===================== -->
+<article data-view="story" data-head="paper">
+  <header class="wrap news-head">
+    <div class="topics"><button class="topic" type="button" data-follow="policy" aria-pressed="false">Policy</button><button class="topic" type="button" data-follow="ai" aria-pressed="false">AI</button><button class="topic" type="button" data-follow="transit" aria-pressed="false">Transit</button></div>
+    <h1>Halden Bay hands its tram timetable to an AI model, and riders notice</h1>
+    <p class="art-dek">The new scheduler cut average waits by four minutes in its first month. It also sent three trams to the depot at rush hour, and nobody can fully say why.</p>
+    <p class="byline">by <a class="by" href="#/author?w=june"><b>June Okafor</b></a><br>Dec 5, 2026, 8:15 AM</p>
+    <div class="actions"><button class="round" type="button" data-copy aria-label="Copy link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button><button class="round" type="button" data-copy aria-label="Share"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button><a class="bubble" href="#/story?at=talk">38</a><span class="label">Comments</span><span class="label time" data-copied aria-live="polite"></span></div>
+    <figure class="hero-pic"><img data-img="tram" alt="Tram wires and poles against a blue evening sky between apartment blocks with lit windows" width="1440" height="810"><figcaption class="cap">The overhead lines on Line 4 at dusk, the hour the scheduler finds hardest. Image: Overtone Studio</figcaption></figure>
+  </header>
+  <div class="wrap art-body">
+    <div class="prose">
+      <p>For eleven years the tram timetable in Halden Bay lived in a spreadsheet kept by two planners on the fourth floor of the transit office on Ferro Street. Since November 3rd it has been the output of a scheduling model the city licensed for $1.2 million, retrained every night on fare-card taps and track sensors.</p>
+      <p>The first numbers look good. On the four busiest lines, average waits fell from 9.1 minutes to 5.2, according to figures the transit board released on Monday, and late-evening trams running nearly empty dropped by a third.</p>
+      <h2>The rush-hour mystery</h2>
+      <p>Then came Tuesday, November 18th. At 5:40PM the model pulled three trams off Line 2 and sent them to the Eastgate depot. Riders waited 22 minutes in the rain before the planners overrode the change by hand.</p>
+      <blockquote class="pull">We can see what it decided. We cannot always see why.</blockquote>
+      <p>That line, from deputy planner Aiko Brandt, has become the unofficial slogan of a public comment period that has drawn more than 1,400 submissions. Most ask for the same thing: a person who signs off before the model touches the evening peak.</p>
+      <p>The board meets again on Thursday. On the agenda is a rule that any change affecting more than two trams between 4PM and 7PM needs a human approval first, and a promise to publish the model's daily change log.</p>
+      <div class="followbox"><b>Pick the desks and writers below and their next pieces land in your Following feed.</b><div class="topics"><button class="topic" type="button" data-follow="june" aria-pressed="false">June Okafor</button><button class="topic" type="button" data-follow="policy" aria-pressed="false">Policy</button><button class="topic" type="button" data-follow="ai" aria-pressed="false">AI</button></div></div>
+      <a class="btn btn-line comments-btn" id="talk" href="#/subscribe">38 comments: members can join in</a>
+    </div>
+    <aside class="rail" aria-label="Most popular"><div class="popular"><span class="vlabel" aria-hidden="true">Most popular</span><p class="label by">Most popular</p><ol data-popular></ol></div></aside>
+  </div>
+  <section class="band" data-band="policy" aria-label="More stories"></section>
+</article>
+
+<!-- ===================== Review ===================== -->
+<article data-view="review" data-head="lime">
+  <header class="head art-head"><div class="wrap art-grid">
+    <figure><img class="pic" data-img="camera" alt="The Fennick Pocket 3, a compact camera with a silver top plate, on a stone ledge" width="900" height="600"><figcaption class="cap">The Pocket 3 in its graphite finish. Image: Overtone Studio</figcaption></figure>
+    <div>
+      <div class="topics"><button class="topic" type="button" data-follow="reviews" aria-pressed="false">Reviews</button><button class="topic" type="button" data-follow="cameras" aria-pressed="false">Cameras</button><button class="topic" type="button" data-follow="fennick" aria-pressed="false">Fennick</button></div>
+      <h1 class="lined">The Fennick Pocket 3 is a camera for people who miss cameras</h1>
+      <p class="art-dek">A fixed lens, one dial and no app to speak of. It is limited on purpose, and the photos are my best of the year.</p>
+      <p class="byline">by <a class="by" href="#/author?w=teodor"><b>Teodor Vance</b></a><br>Dec 4, 2026, 11:30 AM</p>
+      <div class="actions"><button class="round" type="button" data-copy aria-label="Copy link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button><button class="round" type="button" data-copy aria-label="Share"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button><a class="bubble" href="#/review?at=talk">61</a><span class="label">Comments</span><span class="label" data-copied aria-live="polite"></span></div>
+      <p class="disclose">Retail links on this page can earn Overtone a commission. <a href="#/about?at=review">How we review</a>.</p>
+    </div>
+  </div></header>
+  <div class="wrap"><p class="bio"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a href="#/author?w=teodor">Teodor Vance</a> runs the reviews desk at Overtone and has tested more than 300 cameras, phones and laptops since 2016.</span></p></div>
+  <div class="wrap art-body">
+    <div class="prose">
+      <p class="drop">There is exactly one button on the back of the Fennick Pocket 3, and it deletes photos. Everything else lives on a single dial on top: aperture on the inner ring, shutter speed on the outer one, and a small lever that flips between color and black and white.</p>
+      <p>I carried it for five weeks, through a wet fortnight in the harbor district and two birthday parties, and it changed how I take pictures more than any phone upgrade has in years.</p>
+      <div class="scorecard">
+        <div class="shot"><img data-img="camera-back" alt="The Fennick Pocket 3 from above, showing its single dial" width="900" height="600"><p class="score"><b>8</b>Overtone score</p></div>
+        <p class="sc-name">Fennick Pocket 3<span>$649</span></p>
+        <div class="goodbad">
+          <div><h4>The good</h4><ul><li>Sharp 28mm lens with a near-silent leaf shutter</li><li>Dial-first controls you learn in an afternoon</li><li>About 600 shots per charge</li></ul></div>
+          <div><h4>The bad</h4><ul><li>No weather sealing</li><li>Slow to wake from sleep</li><li>Transfers need a cable or the card</li></ul></div>
+        </div>
+        <div class="buy"><a class="btn btn-buy" href="#/review?at=talk">$649 at Gridline Supply</a><a class="btn btn-buy" href="#/review?at=talk">$649 at Corner Circuit</a></div>
+      </div>
+      <h2>Slow on purpose</h2>
+      <p>The Pocket 3 takes about 1.4 seconds to wake, which is long enough to miss a dog mid-jump. After the first week I stopped minding: I left it on, set the dial before I raised it, and took fewer, better pictures.</p>
+      <blockquote class="pull">It is the first camera in years that made me put my phone away.</blockquote>
+      <p>At $649 it costs more than a mid-range phone and does far less. That is the point, and also the problem. If you want one device for everything, this is not it. If you want a reason to look up, it might be.</p>
+      <div class="followbox"><b>Pick the desks and writers below and their next pieces land in your Following feed.</b><div class="topics"><button class="topic" type="button" data-follow="teodor" aria-pressed="false">Teodor Vance</button><button class="topic" type="button" data-follow="reviews" aria-pressed="false">Reviews</button><button class="topic" type="button" data-follow="cameras" aria-pressed="false">Cameras</button></div></div>
+      <a class="btn btn-line comments-btn" id="talk-review" href="#/subscribe">61 comments: members can join in</a>
+    </div>
+    <aside class="rail" aria-label="Most popular"><div class="popular"><span class="vlabel" aria-hidden="true">Most popular</span><p class="label by">Most popular</p><ol data-popular></ol></div></aside>
+  </div>
+  <section class="band" data-band="reviews" aria-label="More reviews"></section>
+</article>
+
+<!-- ===================== Feature ===================== -->
+<article data-view="feature" data-head="ink">
+  <header class="head feat-head"><div class="wrap">
+    <img class="pic" data-img="mast-collage" alt="Collage: a black-and-white cut-out of a radio mast on lime, violet and mint paper shapes" width="1200" height="800">
+    <div class="topics" style="margin-top:24px"><button class="topic" type="button" data-follow="science" aria-pressed="false">Features</button><button class="topic" type="button" data-follow="science" aria-pressed="false">Science</button><button class="topic" type="button" data-follow="radio" aria-pressed="false">Radio</button></div>
+    <h1>The last tower crew</h1>
+    <p class="art-dek">Every week, a dozen volunteers climb ninety-meter masts so three valley towns keep their radio and phone signal. The spare parts are almost gone.</p>
+    <p class="byline">by <a class="by" href="#/author?w=mika"><b>Mika Ossian</b></a> | Collage by Overtone Studio<br>Nov 28, 2026, 6:00 AM</p>
+    <div class="actions"><button class="round" type="button" data-copy aria-label="Copy link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></button><a class="bubble" href="#/feature?at=talk">214</a><span class="label">Comments</span><span class="label" data-copied aria-live="polite"></span></div>
+  </div></header>
+  <div class="wrap"><p class="bio"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a href="#/author?w=mika">Mika Ossian</a> is Overtone's science editor. She grew up two valleys over from the Cobbler's Ridge mast.</span></p></div>
+  <div class="wrap feat-body">
+    <div class="prose">
+      <p class="drop">At 2AM on a Sunday in October, Hollis Reyne clipped onto the north leg of the Cobbler's Ridge mast and started to climb. It was four degrees, the wind gusted to forty kilometers an hour, and a relay card near the top had stopped answering.</p>
+      <p>The mast carries emergency radio, two community stations and the only mobile backhaul for roughly 6,000 people in the valley below. The company that built it closed in 2009. Since then it has been kept alive by a crew of twelve, most of them retired, none of them paid.</p>
+      <h2>Ninety meters, one ladder</h2>
+      <p>The climb takes Reyne about twenty-five minutes. She carries a spare card in a padded pouch, a torque wrench and a flask of tea she never drinks until she is back on the ground. The card she swaps that night is one of the last four the crew owns.</p>
+      <figure class="fig"><img data-img="mast" alt="The Cobbler's Ridge mast at dusk, its red warning light on above the ridge line" width="900" height="600"><figcaption class="cap">The north leg of the mast faces the valley; the relay card sits just under the warning light.</figcaption></figure>
+      <blockquote class="pull">When the last card goes, we are climbing for nothing.</blockquote>
+      <h2>What happens when the parts run out</h2>
+      <p>The regional council has two quotes on its desk: a new mast at $3.8 million, or a satellite link that costs less up front and $210,000 a year to run. A vote is due in February. Until then the crew trades parts with a volunteer group three valleys over, and keeps climbing.</p>
+      <a class="btn btn-line comments-btn" id="talk-feature" href="#/subscribe">214 comments: members can join in</a>
+    </div>
+  </div>
+  <section class="band" data-band="science" aria-label="More features"></section>
+</article>
+
+<!-- ===================== Author ===================== -->
+<div data-view="author" data-head="violet">
+  <header class="head hub-head"><div class="wrap"><h1 class="mega" id="au-name">Teodor Vance</h1></div></header>
+  <div class="wrap">
+    <div class="person">
+      <div><svg class="portrait avatar" aria-hidden="true"><use href="#face"/></svg><button class="follow" type="button" id="au-follow" data-follow="teodor" aria-pressed="false">Follow</button></div>
+      <div><p class="label by" id="au-role">Reviews editor</p><p id="au-bio">Teodor has run the reviews desk since 2019. Before that he repaired film cameras in a shop on Ferro Street, which explains a lot about his scores.</p>
+        <p class="socials label"><a href="mailto:desk@overtone.example">Email</a><a href="#/newsletters">Newsletter</a><a href="#/search?q=Vance">All stories</a></p></div>
+    </div>
+    <p class="label mlabel" id="au-more">More from Teodor Vance</p>
+    <div class="stack" id="au-stack">
+      <article class="card"><img class="pic" data-img="camera" alt="" width="900" height="600"><h2 class="hl"><a href="#/review">The Fennick Pocket 3 is a camera for people who miss cameras</a></h2><p class="dek">A fixed lens, one dial and no app to speak of.</p><p class="meta"><span class="label time">Dec 4</span></p></article>
+    </div>
+    <div style="height:80px"></div>
+  </div>
+</div>
+
+<!-- ===================== Podcast ===================== -->
+<div data-view="podcast" data-head="violet">
+  <header class="head hub-head"><div class="wrap"><h1 class="mega">Downlink</h1></div></header>
+  <div class="wrap">
+    <div class="hub-intro"><button class="follow" type="button" data-follow="downlink" aria-pressed="false">Follow</button><p>Each episode of <i>Downlink</i> takes one machine apart and asks whoever built it what they would change. Beatrix Onwu hosts, Teodor Vance brings the screwdriver, and new episodes arrive Tuesday and Friday; Wednesday is a single long interview.</p></div>
+    <div class="hub-body">
+      <div class="river" id="episodes">
+        <article class="episode"><p class="who"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a class="label by" href="#/author?w=beatrix">Beatrix Onwu</a><span class="label time">Dec 5</span></span></p><p class="qp"><b>Downlink 412: The camera that deletes your excuses.</b> Teodor defends a $649 camera with one button, and a listener from Halden Bay asks who signs off on the tram timetable.</p><div class="player"><img data-img="camera-back" alt="Episode artwork: the Fennick Pocket 3 from above" width="900" height="600"><button class="play" type="button" aria-label="Play episode 412" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg></button><span class="bar"><i></i></span></div><p class="ep-links"><a href="#/podcast">Watch</a><a href="#/podcast">Listen</a><a href="#/subscribe">Ad-free with membership</a></p></article>
+        <article class="episode"><p class="who"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a class="label by" href="#/author?w=beatrix">Beatrix Onwu</a><span class="label time">Dec 3</span></span></p><p class="qp"><b>Downlink 411: Up the mast with Hollis Reyne.</b> A long talk with the volunteer who keeps the Cobbler's Ridge relay alive, recorded at the foot of the tower.</p><div class="player"><img data-img="mast" alt="Episode artwork: a radio mast at dusk" width="900" height="600"><button class="play" type="button" aria-label="Play episode 411" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg></button><span class="bar"><i></i></span></div><p class="ep-links"><a href="#/podcast">Watch</a><a href="#/podcast">Listen</a><a href="#/subscribe">Ad-free with membership</a></p></article>
+        <article class="episode"><p class="who"><svg class="avatar" aria-hidden="true"><use href="#face"/></svg><span><a class="label by" href="#/author?w=beatrix">Beatrix Onwu</a><span class="label time">Nov 29</span></span></p><p class="qp"><b>Downlink 410: The weekly episode is back.</b> Callum Achebe joins to explain why streaming services stopped dropping whole seasons at once.</p><p class="ep-links"><a href="#/podcast">Watch</a><a href="#/podcast">Listen</a><a href="#/subscribe">Ad-free with membership</a></p></article>
+      </div>
+      <aside class="rail" aria-label="Most popular"><div class="popular"><span class="vlabel" aria-hidden="true">Most popular</span><p class="label by">Most popular</p><ol data-popular></ol></div></aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Search ===================== -->
+<div data-view="search" data-head="paper">
+  <div class="wrap search-head">
+    <h1 class="sr-only">Search Overtone</h1>
+    <div class="searchbox" role="search"><label class="sr-only" for="q">Search every story</label><input id="q" type="search" placeholder="Search every story" autocomplete="off"><button type="button" id="q-go" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button></div>
+  </div>
+  <div class="wrap results"><p class="label mlabel" id="search-count" aria-live="polite">Type a word to search every story</p><div id="search-list"></div></div>
+</div>
+
+<!-- ===================== Membership ===================== -->
+<div data-view="subscribe" data-head="mint">
+  <header class="head sub-head"><div class="wrap" style="text-align:center"><h1 class="mega straddle">Member<wbr>ship</h1></div></header>
+  <div class="wrap">
+    <p class="sub-intro">Membership pays for the reporting and gets you a place at repair night, the reviews desk on call and every story since 2014. It starts at <b>$1.40</b> a week.</p>
+    <div class="plans">
+      <div class="plan" data-plan="monthly"><h3>Monthly</h3><p class="price">$8 a month</p><p class="note">Cancel whenever you like.</p><a class="btn btn-lg" href="#/subscribe?plan=monthly&amp;at=join">Start monthly</a></div>
+      <div class="plan" data-plan="annual"><span class="ribbon">Save 25%</span><h3>Annual</h3><p class="price"><s>$96</s>$72 a year</p><p class="note">Billed once, renews at the same price.</p><a class="btn btn-lg" href="#/subscribe?plan=annual&amp;at=join">Start annual</a></div>
+    </div>
+    <div class="student"><p><b>Teaching or studying?</b>Classroom memberships cost $36 a year; your school library can give you a code.</p><a class="btn btn-line" href="#/contact?topic=education">Ask about it</a></div>
+    <div class="perks">
+      <div><h2>What members get</h2><p>One membership covers the site, the show and the members' newsletters, on every device you own.</p></div>
+      <ul>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A seat at repair night</b><p>Bring a broken device to the Ferro Street workshop on the second Saturday of the month; members get the first twenty places.</p></div></li>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Ask the reviews desk</b><p>Teodor and Sora answer member questions live for an hour every other Thursday.</p></div></li>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Three members' newsletters</b><p>Bench Notes, The Fine Print and Night Shift, from the desks that write them.</p></div></li>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Downlink without ads</b><p>A private feed for any podcast app.</p></div></li>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Two gift links a week</b><p>Send any story to a friend who is not a member.</p></div></li>
+        <li><span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>The whole archive</b><p>Every story since the first post in 2014, searchable.</p></div></li>
+      </ul>
+    </div>
+    <section class="perks" id="join" aria-labelledby="join-title">
+      <div><h2 id="join-title">Join in a minute</h2><p>Pick a plan and leave your email. We send a sign-in link; there is no password to remember.</p></div>
+      <div>
+        <form class="form" data-form="signup" novalidate>
+          <div class="field"><label class="label" for="s-name">Name</label><input id="s-name" name="name" required autocomplete="name" aria-describedby="s-name-err"><p class="err" id="s-name-err" aria-live="polite"></p></div>
+          <div class="field"><label class="label" for="s-email">Email</label><input id="s-email" name="email" type="email" required autocomplete="email" aria-describedby="s-email-err"><p class="err" id="s-email-err" aria-live="polite"></p></div>
+          <div class="field"><label class="label" for="s-plan">Plan</label><select id="s-plan" name="plan"><option value="monthly">Monthly, $8 a month</option><option value="annual">Annual, $72 a year</option><option value="student">Classroom, $36 a year</option></select></div>
+          <label class="check-row"><input type="checkbox" required aria-describedby="s-terms-err"><span>I agree to the <a href="#/privacy?at=terms">terms of membership</a>.</span><span class="err" id="s-terms-err" aria-live="polite"></span></label>
+          <div><button class="btn btn-lg" type="submit">Start membership</button></div>
+        </form>
+        <div class="success" data-success="signup" hidden><h3>Check your inbox.</h3><p>Your sign-in link is on its way. It works for the next 24 hours.</p></div>
+      </div>
+    </section>
+    <section class="faq measure" style="padding:40px 0 88px" aria-labelledby="faq-title">
+      <h2 id="faq-title" style="margin-top:0">Questions</h2>
+      <details><summary>Can I cancel at any time?</summary><p>Yes. Monthly plans stop at the end of the month you are in; annual plans can be refunded for the unused months.</p></details>
+      <details><summary>Does a membership cover the podcast?</summary><p>It does. After you join, your account page shows a private feed address for <i>Downlink</i> without ads.</p></details>
+      <details><summary>Can my newsroom or class get a group plan?</summary><p>Groups of five or more get a lower price. <a href="#/contact?topic=education">Write to us</a> and say how many seats you need.</p></details>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== Newsletters ===================== -->
+<div data-view="newsletters" data-head="paper">
+  <div class="wrap page-head"><h1 class="mega">Newsletters</h1><p class="sub-intro" style="margin:16px 0 0;text-align:left;max-width:52ch">Tick the ones you want, add your email once and we handle the rest. Every issue has a one-click unsubscribe.</p></div>
+  <div class="wrap" style="padding-bottom:88px">
+    <form data-form="newsletters" novalidate>
+      <div data-group aria-describedby="nl-err">
+        <h2 class="nl-sub">Free</h2>
+        <div class="nl-grid">
+          <label class="nl"><span class="tile v">overtone daily</span><div><h3>Overtone Daily</h3><p>The five stories worth your morning, before 7AM on weekdays.</p><span class="label">Weekdays</span></div><input type="checkbox" name="nl" value="daily" checked></label>
+          <label class="nl"><span class="tile m">low orbit</span><div><h3>Low Orbit</h3><p>Launches, telescopes and the people who build them.</p><span class="label">Fridays</span></div><input type="checkbox" name="nl" value="orbit"></label>
+          <label class="nl"><span class="tile l">save point</span><div><h3>Save Point</h3><p>What we are playing, what we finished and the reader mailbag.</p><span class="label">Saturdays</span></div><input type="checkbox" name="nl" value="save"></label>
+        </div>
+        <h2 class="nl-sub">For members</h2>
+        <div class="nl-grid">
+          <label class="nl"><span class="tile k">bench notes</span><div><h3>Bench Notes</h3><p>The reviews desk notebook: what is on test and what failed.</p><span class="label">Members, Wednesdays</span></div><input type="checkbox" name="nl" value="bench"></label>
+          <label class="nl"><span class="tile v">the fine print</span><div><h3>The Fine Print</h3><p>Courts, regulators and the rules for technology, in plain words.</p><span class="label">Members, Tuesdays</span></div><input type="checkbox" name="nl" value="print"></label>
+          <label class="nl"><span class="tile m">night shift</span><div><h3>Night Shift</h3><p>The week's long reads, collected for a slow Sunday.</p><span class="label">Members, Sundays</span></div><input type="checkbox" name="nl" value="night"></label>
+        </div>
+      </div>
+      <p class="err" id="nl-err" aria-live="polite"></p>
+      <div class="form" style="margin-top:12px">
+        <div class="field"><label class="label" for="n-email">Email</label><input id="n-email" type="email" required autocomplete="email" aria-describedby="n-email-err"><p class="err" id="n-email-err" aria-live="polite"></p></div>
+        <div><button class="btn btn-ink btn-lg" type="submit" id="nl-submit">Sign up</button></div>
+      </div>
+    </form>
+    <div class="success" data-success="newsletters" hidden><h3>You are subscribed.</h3><p>Look for a welcome email in the next few minutes. Members' newsletters start once your membership is active.</p></div>
+  </div>
+</div>
+
+<!-- ===================== About ===================== -->
+<div data-view="about" data-head="paper">
+  <div class="wrap page-head"><h1 class="mega">About Overtone</h1></div>
+  <div class="wrap measure" style="padding-bottom:88px">
+    <p>Members pay for most of what you read here, and no advertiser sees a story before it runs. That arrangement is the reason we can tell you a gadget is not worth the money.</p>
+    <p><i>Overtone</i> began in 2014 when two reporters in Halden Bay got tired of a tram app that kept lying to them and started a blog about it. Today sixty people publish around forty stories a day on devices, the firms behind them and the rules that decide what they may do.</p>
+    <h2 id="review">How we review</h2>
+    <p>Every product we score is used for at least two weeks as our main device. We buy or borrow; loan units go back, and anything we keep is donated. Scores run from 1 to 10, and an 8 means we would spend our own money on it.</p>
+    <h2>Who we are</h2>
+    <div class="desks">
+      <div><h3>Editors</h3><ul><li>Editor-in-chief: Noor Castellanos</li><li>Reviews: <a href="#/author?w=teodor">Teodor Vance</a></li><li>Science: <a href="#/author?w=mika">Mika Ossian</a></li></ul></div>
+      <div><h3>Reporters</h3><ul><li>Policy: <a href="#/author?w=june">June Okafor</a></li><li>AI: <a href="#/author?w=ilse">Ilse Marchetti</a></li><li>Games: <a href="#/author?w=rafael">Rafael Dunmore</a></li></ul></div>
+      <div><h3>Culture and audio</h3><ul><li>Culture: <a href="#/author?w=callum">Callum Achebe</a></li><li>Gadgets: <a href="#/author?w=sora">Sora Whitfield</a></li><li>Downlink: <a href="#/author?w=beatrix">Beatrix Onwu</a></li></ul></div>
+    </div>
+    <h2 id="ethics">Ethics</h2>
+    <p>We correct mistakes in the story and note the change at the bottom. We do not accept paid trips, and writers disclose any shares they hold in companies they cover. Spot something wrong? <a href="#/contact?topic=correction">Tell the desk</a>.</p>
+  </div>
+</div>
+
+<!-- ===================== Contact ===================== -->
+<div data-view="contact" data-head="paper">
+  <div class="wrap page-head"><h1 style="font:700 2.75rem/1 var(--sans);letter-spacing:-.01em">Contact</h1></div>
+  <div class="wrap" style="padding-bottom:88px">
+    <form class="form" data-form="contact" novalidate>
+      <div class="field"><label class="label" for="c-topic">What is this about?</label><select id="c-topic" name="topic"><option value="tip">A news tip</option><option value="correction">A correction</option><option value="membership">My membership</option><option value="education">Classroom and group plans</option><option value="other">Something else</option></select></div>
+      <div class="field"><label class="label" for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name" aria-describedby="c-name-err"><p class="err" id="c-name-err" aria-live="polite"></p></div>
+      <div class="field"><label class="label" for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-err"><p class="err" id="c-email-err" aria-live="polite"></p></div>
+      <div class="field"><label class="label" for="c-msg">Message</label><textarea id="c-msg" name="message" required minlength="20" aria-describedby="c-msg-err"></textarea><p class="err" id="c-msg-err" aria-live="polite"></p></div>
+      <label class="check-row"><input type="checkbox" required aria-describedby="c-ok-err"><span>You may reply to me by email. Tips are never published without asking first.</span><span class="err" id="c-ok-err" aria-live="polite"></span></label>
+      <div><button class="btn" type="submit">Send to the desk</button></div>
+    </form>
+    <div class="success" data-success="contact" hidden><h3>Thanks, it is with the desk.</h3><p>Someone from the right team replies within two working days. For anything urgent, add "urgent" to a new message.</p></div>
+  </div>
+</div>
+
+<!-- ===================== Privacy ===================== -->
+<div data-view="privacy" data-head="paper">
+  <div class="wrap page-head"><h1 class="mega">Privacy</h1></div>
+  <div class="wrap measure" style="padding-bottom:88px">
+    <p>This notice explains what Overtone collects when you read, join or write to us. Replace it with your own policy before publishing.</p>
+    <h2 id="cookies">Cookies</h2>
+    <p>We use one cookie to keep you signed in and one to remember your theme. Analytics are counted without cookies and without storing your address.</p>
+    <h2 id="terms">Terms of membership</h2>
+    <p>A membership is personal. Gift links are limited to two a week. We may change prices with thirty days' notice by email.</p>
+  </div>
+</div>
+
+<!-- ===================== 404 ===================== -->
+<div data-view="404" data-head="paper">
+  <div class="wrap err404"><h1 class="mega">Off the map</h1><p>That page moved, never existed or is still being written. The front page has everything that is live.</p><a class="btn btn-lg" href="#/">Back to the front page</a></div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="wordmark" href="#/">overtone<i></i></a>
+      <nav class="social" aria-label="Overtone elsewhere"><a href="#/newsletters" aria-label="Newsletters"><svg aria-hidden="true"><use href="#s-mail"/></svg></a><a href="#/podcast" aria-label="Downlink videos"><svg aria-hidden="true"><use href="#s-video"/></svg></a><a href="#/review" aria-label="Photo reviews"><svg aria-hidden="true"><use href="#s-photo"/></svg></a><a href="#/section?c=tech" aria-label="RSS feeds"><svg aria-hidden="true"><use href="#s-rss"/></svg></a></nav></div>
+    <ul class="foot-links"><li><a href="#/contact">Contact</a></li><li><a href="#/contact?topic=tip">Send a tip</a></li><li><a href="#/about">About</a></li><li><a href="#/about?at=ethics">Ethics</a></li><li><a href="#/about?at=review">How we review</a></li><li><a href="#/podcast">Downlink</a></li><li><a href="#/newsletters">Newsletters</a></li></ul>
+    <ul class="foot-small"><li><a href="#/subscribe">Membership</a></li><li><a href="#/privacy">Privacy</a></li><li><a href="#/privacy?at=cookies">Cookies</a></li><li><a href="#/privacy?at=terms">Terms</a></li><li><a href="#/search">Search</a></li></ul>
+    <p class="foot-legal">&copy; 2026 Overtone Media, 220 Ferro Street, Halden Bay. A sample publication made for this template.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("js");
+  try {
+  const BRAND = "Overtone";
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  /* ---------- Storage (sandbox-safe) ---------- */
+  const memory = new Map();
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return memory.get(key) ?? null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { memory.set(key, value); } },
+  };
+
+  /* ---------- Theme: light, dark or the system setting (the menu offers all three) ---------- */
+  const themeButton = one("#theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  let mode = store.get("overtone-theme") || "system";
+  function applyTheme() {
+    const theme = mode === "system" ? (systemDark.matches ? "dark" : "light") : mode;
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    all("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  }
+  function setMode(next) { mode = next; store.set("overtone-theme", next); applyTheme(); }
+  themeButton.addEventListener("click", () => setMode(root.dataset.theme === "dark" ? "light" : "dark"));
+  all("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  systemDark.addEventListener("change", () => { if (mode === "system") applyTheme(); });
+  applyTheme();
+
+  /* ---------- Content ---------- */
+  const PEOPLE = {
+    teodor: ["Teodor Vance", "Reviews editor", "Teodor has run the reviews desk since 2019. Before that he repaired film cameras in a shop on Ferro Street, which explains a lot about his scores."],
+    mika: ["Mika Ossian", "Science editor", "Mika covers space, energy and the infrastructure nobody notices until it fails. She grew up two valleys over from the Cobbler's Ridge mast."],
+    june: ["June Okafor", "Policy editor", "June reports on city halls, courts and regulators, and reads every public comment so you do not have to."],
+    ilse: ["Ilse Marchetti", "AI reporter", "Ilse writes about the models, the companies training them and the odd places they turn up, from libraries to tram depots."],
+    rafael: ["Rafael Dunmore", "Games reporter", "Rafael edits Save Point and has finished every game in his backlog exactly once."],
+    callum: ["Callum Achebe", "Culture writer", "Callum covers film, television and the internet's stranger corners."],
+    sora: ["Sora Whitfield", "Gadgets writer", "Sora tests the small things: chargers, cables, smart glasses and anything that claims a two-day battery."],
+    beatrix: ["Beatrix Onwu", "Host of Downlink", "Beatrix hosts Downlink and has interviewed more than 400 engineers, founders and repair technicians."],
+  };
+  const SECTIONS = {
+    tech: ["Tech", "Gadgets, apps and the companies behind them, written by people who use the stuff every day and say so when it breaks.", ["tech", "ai", "reviews"]],
+    reviews: ["Reviews", "Everything we tested this year, with a score, a short verdict and where to buy it if it earns a place in your bag.", ["reviews"]],
+    science: ["Science", "Space, climate, energy and health, from the lab bench to the top of the mast.", ["science"]],
+    culture: ["Culture", "Film, television, music and the internet's stranger corners.", ["culture", "games"]],
+    games: ["Games", "Consoles, studios and the games we cannot stop playing.", ["games"]],
+    policy: ["Policy", "Courts, regulators and the rules that decide what technology is allowed to do.", ["policy", "ai"]],
+    ai: ["AI", "Models, the companies training them and the places they turn up uninvited.", ["ai"]],
+  };
+  /* k: news, review, feature or quick. Quick posts carry a bold lead (t), a short note (d), a link (l) and a source (src). */
+  const STORIES = [
+    { k: "news", s: "policy", a: "june", t: "Halden Bay hands its tram timetable to an AI model", d: "Waits fell by four minutes. Then three trams went to the depot at rush hour.", w: "Dec 5", c: 38, img: "tram" },
+    { k: "quick", s: "ai", a: "ilse", t: "The city library is training its own small language model.", d: "It runs on one server in the basement and answers only catalog questions.", l: "Inside the library's catalog bot", src: "Halden Ledger", w: "Dec 5", c: 9 },
+    { k: "news", s: "tech", a: "sora", t: "Lantern Labs pauses its smart glasses after a battery recall", d: "About 4,000 pairs are affected. Owners get a full refund and a prepaid box.", w: "Dec 5", c: 27, img: "glasses" },
+    { k: "news", s: "culture", a: "callum", t: "Streaming services are quietly bringing back the weekly episode", d: "Three of the five biggest now hold back new seasons. Viewers seem to like it.", w: "Dec 5", c: 52, img: "tv" },
+    { k: "review", s: "reviews", a: "teodor", t: "The Fennick Pocket 3 is a camera for people who miss cameras", d: "A fixed lens, one dial and no app to speak of. Score: 8.", w: "Dec 4", c: 61, img: "camera" },
+    { k: "quick", s: "games", a: "rafael", t: "Save Point reached issue 100 this morning.", d: "Forty readers wrote in about the one level nobody can finish.", l: "Read issue 100", src: "Overtone", w: "Dec 4", c: 22 },
+    { k: "news", s: "games", a: "rafael", t: "The console repair shop with a two-year waiting list", d: "Two technicians, 1,900 machines on the shelves and no plan to hire.", w: "Dec 3", c: 45, img: "consoles" },
+    { k: "news", s: "tech", a: "sora", t: "Why your next laptop hinge might be made of wood", d: "Two makers are testing ash and birch hinges that outlast the metal ones.", w: "Dec 3", c: 19, img: "hinge" },
+    { k: "news", s: "science", a: "mika", t: "A satellite startup will sell you an hour of dark sky", d: "It wants to dim its own constellation over observatories, for a fee.", w: "Dec 3", c: 17, img: "darksky" },
+    { k: "review", s: "reviews", a: "teodor", t: "The Brume Air earbuds fix the one thing that bugged me", d: "Better fit, the same sound and a case that finally closes properly. Score: 7.", w: "Dec 2", c: 33, img: "earbuds" },
+    { k: "quick", s: "policy", a: "june", t: "The transit board meets again on Thursday.", d: "Public comment on the tram scheduler stays open until Wednesday night.", l: "Board agenda, December 10", src: "City of Halden Bay", w: "Dec 2", c: 4 },
+    { k: "feature", s: "science", a: "mika", t: "The last tower crew", d: "Volunteers climb ninety-meter masts so three valley towns keep a signal.", w: "Nov 28", c: 214, img: "mast" },
+    { k: "news", s: "science", a: "mika", t: "We lived on rooftop solar for a week in a twelve-story block", d: "The batteries held. The elevator was another story.", w: "Nov 27", c: 88, img: "solar" },
+    { k: "review", s: "reviews", a: "sora", t: "The Quarry Slate 11 is a fine tablet with a strange keyboard", d: "The screen is lovely. The keys are not. Score: 6.", w: "Nov 26", c: 24, img: "tablet" },
+    { k: "news", s: "ai", a: "ilse", t: "Three hospitals stop using an AI note-taker after a pilot", d: "Doctors liked the time it saved and disliked the mistakes it made.", w: "Nov 26", c: 71, img: "recorder" },
+    { k: "feature", s: "culture", a: "callum", t: "The people who still burn mixtapes", d: "A cassette club with 300 members and one rule: no playlists.", w: "Nov 24", c: 40, img: "cassettes" },
+    { k: "review", s: "reviews", a: "teodor", t: "The Kitefin Loop ring tracks sleep well and little else", d: "Comfortable, accurate at night and oddly vague by day. Score: 6.", w: "Nov 21", c: 15, img: "ring" },
+    { k: "news", s: "policy", a: "june", t: "The council that voted to ban autoplay in public screens", d: "Bus shelters and libraries go quiet from January.", w: "Nov 20", c: 66, img: "shelter" },
+  ];
+  const POPULAR = [0, 4, 11, 3, 6];
+  /* Every picture is listed once here and placed by key, so a one-file build embeds each image only once. */
+  const IMAGES = {
+    mast: "images/mast.webp",
+    "mast-collage": "images/mast-collage.webp",
+    tram: "images/tram.webp",
+    camera: "images/camera.webp",
+    "camera-back": "images/camera-back.webp",
+    darksky: "images/darksky.webp",
+    consoles: "images/consoles.webp",
+    glasses: "images/glasses.webp",
+    tv: "images/tv.webp",
+    hinge: "images/hinge.webp",
+    earbuds: "images/earbuds.webp",
+    solar: "images/solar.webp",
+    tablet: "images/tablet.webp",
+    recorder: "images/recorder.webp",
+    cassettes: "images/cassettes.webp",
+    ring: "images/ring.webp",
+    shelter: "images/shelter.webp",
+  };
+  /* Pictures that only hold up small (low resolution, or busy when large). Section leads, bands and the themed group keep them out of large slots; with real photos this is usually empty. */
+  const THUMB_ONLY = new Set(["glasses", "hinge", "shelter", "tv", "consoles"]);
+  const big = (s) => !THUMB_ONLY.has(s.img);
+  all("img[data-img]").forEach((img) => { img.src = IMAGES[img.dataset.img]; });
+  const hrefFor = (s) => (s.k === "review" ? "/review" : s.k === "feature" ? "/feature" : "/story");
+  const talk = '<svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg>';
+  const face = '<svg class="avatar" aria-hidden="true"><use href="#face"/></svg>';
+  const by = (s) => `<a class="label by" href="#/author?w=${s.a}">${PEOPLE[s.a][0]}</a>`;
+  const meta = (s) => `<p class="meta">${by(s)}<span class="label time">${s.w}</span>${s.c ? `<a class="count" href="#${hrefFor(s)}?at=talk">${talk}${s.c}</a>` : ""}</p>`;
+  function render(s, variant, mark = (t) => esc(t)) {
+    if (s.k === "quick") {
+      return `<article class="quick" data-kind="quick"><p class="who">${face}<span>${by(s)}<span class="label time">${s.w}</span></span></p><p class="qp"><b>${mark(s.t)}</b> ${mark(s.d)}</p><a class="qp-link" href="#/story">${esc(s.l)}</a><span class="label src">[${esc(s.src)}]</span><p class="meta"><a class="count" href="#/story?at=talk">${talk}${s.c}</a></p></article>`;
+    }
+    const kicker = s.k === "review" ? '<span class="kicker">Review</span>' : "";
+    if (variant === "row") return `<article class="row" data-kind="${s.k}"><div>${kicker}<h3 class="hl"><a href="#${hrefFor(s)}">${mark(s.t)}</a></h3><p class="dek">${mark(s.d)}</p>${meta(s)}</div><img class="thumb" src="${IMAGES[s.img]}" alt="" width="900" height="600"></article>`;
+    if (variant === "small") return `<article class="card"><img class="pic" src="${IMAGES[s.img]}" alt="" width="900" height="600"><h3 class="hl"><a href="#${hrefFor(s)}">${esc(s.t)}</a></h3>${meta(s)}</article>`;
+    return `<article class="card" data-kind="${s.k}"><img class="pic" src="${IMAGES[s.img]}" alt="" width="900" height="600"><div>${kicker}<h3 class="hl"><a href="#${hrefFor(s)}">${esc(s.t)}</a></h3><p class="dek">${esc(s.d)}</p>${meta(s)}</div></article>`;
+  }
+
+  /* ---------- Rails, bands and front-page rows ---------- */
+  const popularHTML = POPULAR.map((i) => `<li><h3 class="hl"><a href="#${hrefFor(STORIES[i])}">${esc(STORIES[i].t)}</a></h3></li>`).join("");
+  all("[data-popular]").forEach((ol) => { ol.innerHTML = popularHTML; });
+  all("[data-band]").forEach((band) => {
+    const key = band.dataset.band;
+    const [title, , match] = SECTIONS[key];
+    const shown = new Set(all("img[data-img]", band.closest("[data-view]") || document).map((img) => img.dataset.img));
+    const fresh = STORIES.filter((s) => s.k !== "quick" && !shown.has(s.img) && big(s));
+    const picks = [...fresh.filter((s) => match.includes(s.s)), ...fresh.filter((s) => !match.includes(s.s))].slice(0, 3);
+    const tops = STORIES.filter((s) => s.k !== "quick").slice(0, 5);
+    band.innerHTML = `<div class="wrap band-grid"><div><p class="label mlabel"><a href="#/section?c=${key}">More in ${title}</a></p><div class="grid3">${picks.map((s) => render(s, "small")).join("")}</div></div><div class="tops"><p class="label mlabel">Top stories</p><ul>${tops.map((s) => `<li><span class="label">${s.w}</span><h3 class="hl"><a href="#${hrefFor(s)}">${esc(s.t)}</a></h3></li>`).join("")}</ul></div></div>`;
+  });
+  /* Front page: a themed group (one large story, three with thumbnails) and the stories not shown above it */
+  const [groupLead, ...groupRest] = [9, 7, 15, 12].map((i) => STORIES[i]);
+  one("#keep").innerHTML = `<article class="group-lead"><a href="#${hrefFor(groupLead)}" tabindex="-1"><img class="pic" src="${IMAGES[groupLead.img]}" alt="" width="900" height="600"></a><h3 class="hl"><a href="#${hrefFor(groupLead)}">${esc(groupLead.t)}</a></h3><p class="dek">${esc(groupLead.d)}</p>${meta(groupLead)}</article><div class="group-list">${groupRest.map((s) => render(s, "row")).join("")}</div>`;
+  one("#more-desks").innerHTML = [13, 14, 16, 17].map((i) => render(STORIES[i], "row")).join("");
+  /* Front page: the latest three headlines from four desks, text only so no picture repeats */
+  one("#desk-cols").innerHTML = ["tech", "science", "culture", "policy"].map((key) => {
+    const [title, , match] = SECTIONS[key];
+    const items = STORIES.filter((s) => s.k !== "quick" && match.includes(s.s)).slice(0, 3);
+    return `<div class="desk-col"><h2><a href="#/section?c=${key}"><span class="label">Latest from</span>${esc(title)}</a></h2><ul>${items.map((s) => `<li><h3 class="hl"><a href="#${hrefFor(s)}">${esc(s.t)}</a></h3><p class="meta"><span class="label time">${s.w}</span></p></li>`).join("")}</ul></div>`;
+  }).join("");
+
+  /* ---------- Follows: topics, sections and writers, kept between visits ---------- */
+  let follows = new Set();
+  try { follows = new Set(JSON.parse(store.get("overtone-follows") || "[]")); } catch { follows = new Set(); }
+  function paintFollows() {
+    all("[data-follow]").forEach((b) => {
+      const on = follows.has(b.dataset.follow);
+      b.setAttribute("aria-pressed", String(on));
+      if (b.classList.contains("follow")) b.textContent = on ? "Following" : "Follow";
+    });
+    const mine = STORIES.filter((s) => follows.has(s.s) || follows.has(s.a));
+    one("#stream-following").innerHTML = mine.length
+      ? mine.slice(0, 8).map((s) => render(s, "row")).join("")
+      : '<p class="empty">Follow a section, a topic or a writer and their stories land here, newest first.</p><a class="btn btn-line" href="#/section?c=tech">Browse Tech</a>';
+  }
+  document.addEventListener("click", (event) => {
+    const b = event.target.closest("[data-follow]");
+    if (!b) return;
+    const key = b.dataset.follow;
+    if (follows.has(key)) follows.delete(key); else follows.add(key);
+    store.set("overtone-follows", JSON.stringify([...follows]));
+    paintFollows();
+  });
+  paintFollows();
+
+  /* ---------- Front page tabs (stream toggle on desktop, three tabs on phones) ---------- */
+  const home = one("[data-view='home']");
+  function setTab(tab) {
+    home.dataset.tab = tab;
+    all("[data-tab]", home).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === tab || (tab === "top" && b.dataset.tab === "latest" && Boolean(b.closest(".stream-bar"))))));
+    one("#stream-latest").hidden = tab === "following";
+    one("#stream-following").hidden = tab !== "following";
+  }
+  all("[data-tab]", home).forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  setTab("top");
+
+  /* ---------- Menu ---------- */
+  const menu = one("#menu");
+  const scrim = one("#scrim");
+  const opener = one("#menu-open");
+  const menuApi = {
+    get open() { return menu.classList.contains("is-open"); },
+    show() { menu.classList.add("is-open"); scrim.classList.add("is-open"); opener.setAttribute("aria-expanded", "true"); one("#menu-close").focus(); },
+    close() { menu.classList.remove("is-open"); scrim.classList.remove("is-open"); opener.setAttribute("aria-expanded", "false"); opener.focus({ preventScroll: true }); },
+  };
+  opener.addEventListener("click", () => menuApi.show());
+  one("#menu-close").addEventListener("click", () => menuApi.close());
+  scrim.addEventListener("click", () => menuApi.close());
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && menuApi.open) menuApi.close(); });
+  const menuSearch = () => { const q = one("#mq").value.trim(); menuApi.close(); go(`#/search?q=${encodeURIComponent(q)}`); };
+  one("#mq-go").addEventListener("click", menuSearch);
+  one("#mq").addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) menuSearch(); });
+
+  /* ---------- Section hubs: title, leads, river, filter chips and "More stories" ---------- */
+  const river = one("#river");
+  const moreButton = one("#more");
+  let activeFilter = "all";
+  let expanded = false;
+  function setSection(key) {
+    const known = SECTIONS[key] ? key : "tech";
+    const [title, dek, match] = SECTIONS[known];
+    one("#sec-title").textContent = title;
+    one("#sec-dek").textContent = dek;
+    one("#sec-label").textContent = `Latest in ${title}`;
+    one("#sec-follow").dataset.follow = known;
+    const list = STORIES.filter((s) => match.includes(s.s));
+    const leads = list.filter((s) => s.k !== "quick" && big(s)).slice(0, 2);
+    one("#sec-leads").innerHTML = leads.map((s) => render(s, "small").replace("<h3", "<h2").replace("</h3>", `</h2><p class="dek">${esc(s.d)}</p>`)).join("");
+    river.innerHTML = list.filter((s) => !leads.includes(s)).map((s, i) => render(s, "row").replace("<article", i >= 6 ? "<article data-more" : "<article")).join("");
+    expanded = false;
+    applyFilter("all");
+    paintFollows();
+    return title;
+  }
+  function applyFilter(kind) {
+    activeFilter = kind;
+    all("[data-filter]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === kind)));
+    let shown = 0;
+    let waiting = 0;
+    all("[data-kind]", river).forEach((card) => {
+      const match = kind === "all" || card.dataset.kind === kind;
+      const later = card.hasAttribute("data-more") && !expanded;
+      card.hidden = !match || later;
+      if (match && !later) shown += 1;
+      if (match && later) waiting += 1;
+    });
+    one("[data-empty]").hidden = shown > 0;
+    moreButton.hidden = waiting === 0;
+  }
+  all("[data-filter]").forEach((chip) => chip.addEventListener("click", () => applyFilter(chip.dataset.filter)));
+  moreButton.addEventListener("click", () => { expanded = true; applyFilter(activeFilter); });
+
+  /* ---------- Writers ---------- */
+  function setAuthor(key) {
+    const known = PEOPLE[key] ? key : "teodor";
+    const [name, role, bio] = PEOPLE[known];
+    one("#au-name").textContent = name;
+    one("#au-role").textContent = role;
+    one("#au-bio").textContent = bio;
+    one("#au-more").textContent = `More from ${name}`;
+    one("#au-follow").dataset.follow = known;
+    const theirs = STORIES.filter((s) => s.a === known && s.k !== "quick");
+    one("#au-stack").innerHTML = theirs.map((s) => render(s, "card")).join("") || '<p class="empty">New stories from this writer appear here.</p>';
+    paintFollows();
+    return name;
+  }
+
+  /* ---------- Search: titles and summaries, matches in bold ---------- */
+  const searchInput = one("#q");
+  function runSearch(q) {
+    const query = q.trim();
+    searchInput.value = query;
+    const list = one("#search-list");
+    if (!query) { one("#search-count").textContent = "Type a word to search every story"; list.innerHTML = ""; return; }
+    const needle = query.toLowerCase();
+    const found = STORIES.filter((s) => `${s.t} ${s.d} ${PEOPLE[s.a][0]} ${SECTIONS[s.s][0]}`.toLowerCase().includes(needle));
+    const pattern = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+    const mark = (text) => esc(text).replace(pattern, "<mark>$1</mark>");
+    one("#search-count").textContent = `${found.length} result${found.length === 1 ? "" : "s"} for "${query}"`;
+    list.innerHTML = found.map((s) => render(s, "row", mark)).join("") || '<p class="empty">No stories match yet. Try a shorter word, or browse the sections from the menu.</p>';
+  }
+  searchInput.addEventListener("input", () => runSearch(searchInput.value));
+  one("#q-go").addEventListener("click", () => runSearch(searchInput.value));
+
+  /* ---------- Copy link, players ---------- */
+  all("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    const status = one("[data-copied]", b.parentElement);
+    try { navigator.clipboard?.writeText(location.href).catch(() => {}); } catch { /* sandboxed */ }
+    status.textContent = "Link copied";
+    setTimeout(() => { status.textContent = ""; }, 2000);
+  }));
+  all(".play").forEach((b) => b.addEventListener("click", () => {
+    const player = b.closest(".player");
+    const on = !player.classList.contains("is-playing");
+    all(".player.is-playing").forEach((p) => { p.classList.remove("is-playing"); one(".play", p).setAttribute("aria-pressed", "false"); one("use", p).setAttribute("href", "#i-play"); });
+    if (on) { player.classList.add("is-playing"); b.setAttribute("aria-pressed", "true"); one("use", b).setAttribute("href", "#i-pause"); }
+  }));
+
+  /* ---------- Mini bar on story pages ---------- */
+  const minibar = one("#minibar");
+  function updateMinibar() {
+    const reading = ["story", "review", "feature"].includes(root.dataset.page);
+    minibar.classList.toggle("is-on", reading && scrollY > 560);
+  }
+  addEventListener("scroll", updateMinibar, { passive: true });
+
+  /* ---------- Router (hash routes; state first, so it works when the frame refuses URL changes) ---------- */
+  const views = new Map(all("[data-view]").map((el) => [el.dataset.view, el]));
+  const titles = {
+    home: `${BRAND}: technology, science and the culture around them`,
+    story: "Halden Bay hands its tram timetable to an AI model",
+    review: "Fennick Pocket 3 review",
+    feature: "The last tower crew",
+    podcast: "Downlink",
+    search: "Search",
+    subscribe: "Membership",
+    newsletters: "Newsletters",
+    about: "About",
+    contact: "Contact",
+    privacy: "Privacy",
+    "404": "Page not found",
+  };
+  let current = null;
+  function parse(hash) {
+    if (!hash || !hash.startsWith("#/")) return { view: "home", params: new URLSearchParams() };
+    const [path, query = ""] = hash.slice(2).split("?");
+    return { view: path || "home", params: new URLSearchParams(query) };
+  }
+  function show(route, hash, { scroll = true } = {}) {
+    const name = views.has(route.view) ? route.view : "404";
+    if (current) current.classList.remove("is-active");
+    current = views.get(name);
+    current.classList.add("is-active");
+    root.dataset.page = name;
+    if (current.dataset.head) root.dataset.head = current.dataset.head; else delete root.dataset.head;
+    let title = titles[name];
+    if (name === "section") title = setSection(route.params.get("c"));
+    if (name === "author") title = setAuthor(route.params.get("w"));
+    if (name === "search") runSearch(route.params.get("q") ?? "");
+    if (name === "contact") preselect("c-topic", route.params.get("topic"));
+    if (name === "subscribe") {
+      const plan = route.params.get("plan");
+      preselect("s-plan", plan);
+      all("[data-plan]").forEach((card) => card.setAttribute("aria-current", String(card.dataset.plan === plan)));
+    }
+    document.title = name === "home" ? title : `${title} · ${BRAND}`;
+    const h1 = one("h1", current);
+    one("#mini-title").textContent = h1 ? h1.textContent : BRAND;
+    one("#mini-count").textContent = one(".bubble", current)?.textContent || "0";
+    all(".nav a").forEach((a) => { if (a.getAttribute("href") === (hash || "#/")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const at = route.params.get("at");
+    const target = at && (one(`#${CSS.escape(at)}`, current) || one(`[id^="${CSS.escape(at)}"]`, current));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    else if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+    updateMinibar();
+  }
+  function preselect(id, value) {
+    const select = one(`#${id}`);
+    if (value && select.querySelector(`option[value="${CSS.escape(value)}"]`)) select.value = value;
+  }
+  function go(hash) {
+    show(parse(hash), hash);
+    try { if (location.hash !== hash) history.pushState(null, "", hash); } catch { /* sandboxed frame: state only */ }
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("#/")) {
+      event.preventDefault();
+      if (menuApi.open) menuApi.close();
+      go(href);
+    } else if (href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) { event.preventDefault(); target.scrollIntoView({ block: "start" }); target.focus?.({ preventScroll: true }); }
+    }
+  });
+  window.addEventListener("popstate", () => show(parse(location.hash), location.hash));
+
+  /* ---------- Newsletters: the button counts what is picked ---------- */
+  const picks = all("[data-group] input[type=checkbox]");
+  const pickButton = one("#nl-submit");
+  function countPicks() {
+    const n = picks.filter((box) => box.checked).length;
+    pickButton.textContent = n > 0 ? `Sign up (${n})` : "Sign up";
+  }
+  picks.forEach((box) => box.addEventListener("change", () => { countPicks(); checkField(box.closest("[data-group]")); }));
+  countPicks();
+
+  /* ---------- Forms: inline validation, then a success state. Nothing is sent: connect a real endpoint to deliver.
+     The submit button's click is handled (and cancelled) instead of the submit event: a sandbox without allow-forms
+     blocks submission before the submit event fires, while the click still arrives, including the one Enter triggers. ---------- */
+  const messages = { valueMissing: "Please fill this in.", typeMismatch: "Please enter a valid email address.", tooShort: "Please write a little more (20 characters or more)." };
+  function checkField(field) {
+    const error = one(`#${field.getAttribute("aria-describedby")}`);
+    if (!error) return true;
+    if (field.hasAttribute("data-group")) {
+      const ok = Boolean(field.querySelector("input:checked"));
+      error.textContent = ok ? "" : "Pick at least one newsletter.";
+      return ok;
+    }
+    const problem = Object.keys(messages).find((key) => field.validity[key]);
+    error.textContent = problem ? (field.type === "checkbox" ? "Please tick this box to continue." : messages[problem]) : "";
+    field.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  all("form[data-form]").forEach((form) => {
+    const fields = all("input[aria-describedby], textarea[aria-describedby], [data-group]", form);
+    fields.forEach((field) => {
+      if (field.hasAttribute("data-group")) return;
+      field.addEventListener(field.type === "checkbox" ? "change" : "blur", () => checkField(field));
+    });
+    form.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.isComposing) event.preventDefault(); });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const button = one("[type=submit]", form);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const valid = fields.map(checkField).every(Boolean);
+      if (!valid) {
+        const first = fields.find((f) => (f.hasAttribute("data-group") ? !f.querySelector("input:checked") : f.getAttribute("aria-invalid") === "true"));
+        (first?.matches("[data-group]") ? first.querySelector("input") : first)?.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      setTimeout(() => {
+        form.hidden = true;
+        const success = one(`[data-success="${form.dataset.form}"]`, form.parentElement);
+        if (success) { success.hidden = false; success.setAttribute("tabindex", "-1"); success.focus({ preventScroll: true }); }
+      }, 500);
+    });
+  });
+
+  /* ---------- Start ---------- */
+  show(parse(location.hash), location.hash, { scroll: false });
+  } catch (error) {
+    /* A script error must never blank the page: drop the view switching and show every view */
+    root.classList.remove("js");
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>

@@ -39,4 +39,4 @@ No parallax, no auto-advancing carousels, no confetti bursts, no sound, no typin
 - The countdown is a speed bonus, not a time limit: nobody is cut off, the points just shrink from 1,000 toward 500.
 - `prefers-reduced-motion: reduce` makes every animation and transition instant, stops the drifting marks, keeps the timer bar full and still, and skips the observer so reveals show at once.
 - Animate only `opacity` and `transform`. Layout, colours and type sizes never animate.
-- Do not use `position: fixed`, `background-attachment: fixed` or sticky bars at the bottom of the screen: full-page screenshots and some phones paint them only on the first screen. The header is the only sticky element, at the top (on small screens only its white link bar sticks).
+- Do not use `background-attachment: fixed`: full-page screenshots paint it only on the first screen. The header is the only sticky element at the top (on small screens only its white link bar sticks); the phone offer strip (`.dock`) is the only fixed element at the bottom, and it does not move.
