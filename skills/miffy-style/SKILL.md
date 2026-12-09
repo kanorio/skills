@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/m-plus-rounded-1c-latin-800.woff2`: M PLUS Rounded 1c (headings and labels), SIL Open Font License.
 - `assets/fonts/public-sans-latin-wght.woff2`: Public Sans (reading text), SIL Open Font License.
 - `assets/illustrations/mark.svg`, `assets/illustrations/og.svg`: favicon and Open Graph image. All other drawings live in the template's inline sprite.
-- `references/style-guide.md`: tokens, the six colours, type, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, the six colours, type, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the drawing language, the symbol set, how to draw new subjects, and the rules for photos.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the place or shop is, who it is for (ages, and the grown-ups who decide), four to six sections, the real things to show (books, groups, classes, products, play areas), prices, dates and times, how ordering or booking works, four to eight questions grown-ups ask, address, hours and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the place or shop is, who it is for (ages, and the grown-ups who decide), four to six sections, the real things to show (books, groups, classes, products, play areas), prices, dates and times, how ordering or booking works, four to eight questions grown-ups ask, address, hours and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, books, films, events and pairs into typed data, the font comes from `@fontsource/m-plus-rounded-1c` or `next/font/google`, and the sprite becomes SVG components.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the blue canvas wall with flat colour tiles and almost no text, the one-line drawing language, colour bands with a drawing on the edge, lowercase rounded headings and labels over plain reading text, the badge logo with a `menu` button and side drawer at every width, small 6px buttons, flat grey cards with circled arrows, a one-line footer, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the blue canvas wall with flat colour tiles and almost no text, the one-line drawing language, colour bands with a drawing on the edge, lowercase rounded headings and labels over plain reading text, the badge logo with a `menu` button and side drawer at every width, small 6px buttons, flat grey cards with circled arrows, a one-line footer, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, name the nav sections in lowercase, give each a band colour and a drawing, and drop what the brief cannot fill. Long pages (about, a history, how it works) use the about view's table of contents and quote. Header, footer, home, contact, privacy and 404 always ship.
 5. **Build from the template.** Edit the drawer links, the wall tiles, the `BOOKS`, `FILMS` and `PAIRS` data (keep the static first books in step with `BOOKS`), the events and booking options, the views' copy, the `titles` and `sectionOf` maps, the head metadata and Open Graph tags, the logo, and the store keys. Delete unused views together with their drawer links, wall tiles and card links.
 6. **Drawings.** Replace the sample characters and draw the brand's own subjects following `references/images.md`: one 3.5 black line, flat fills from the palette, simple front-facing shapes, one symbol each. Never draw an existing character or a lookalike.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the books and their sample pages, prices and formats, the films, the memory pairs, the events, booking options and "good to know" facts, the FAQ answers, the about story, the page title, description and Open Graph tags, `assets/illustrations/mark.svg` and `og.svg`, the logo drawing, the sample characters (the owl, the snail and the whale), the footer lines and the text of the privacy view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

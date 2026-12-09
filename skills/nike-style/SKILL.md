@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/`: Anton (display) and Hanken Grotesk (variable weight), SIL Open Font License.
 - `assets/images/`: color campaign photo stand-ins (WebP) and drawn product shots (SVG) with the sample brand's mark.
 - `assets/illustrations/`: the favicon mark and the Open Graph image.
-- `references/style-guide.md`: tokens, type, spacing, signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, spacing, signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and class names, and how the bag data works.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photography language, slots and ratios, prompts, and what to do without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Brand name, what they sell or run, the one thing a visitor should do (buy, join, book), the current campaign or product, real products with prices, sizes and colors, delivery and return rules, two or three stories, and any photographs. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Brand name, what they sell or run, the one thing a visitor should do (buy, join, book), the current campaign or product, real products with prices, sizes and colors, delivery and return rules, two or three stories, and any photographs. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, products and stories into typed data, the fonts come from `@fontsource/anton` and `@fontsource-variable/hanken-grotesk` or `next/font/google`, and images stay as static assets.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one display headline in condensed capitals per band, two to six words, 40px on phones and no more than 76px on desktop; photographs full-bleed and in color with white type on a calm lower third; every product on the same gray tile; pills for every button; 24px medium section and page titles; a white footer and no black bands; no brand accent color in the chrome; both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one display headline in condensed capitals per band, two to six words, 40px on phones and no more than 76px on desktop; photographs full-bleed and in color with white type on a calm lower third; every product on the same gray tile; pills for every button; 24px medium section and page titles; a white footer and no black bands; no brand accent color in the chrome; both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief and drop what it cannot fill. Header, footer, home and 404 always ship; the bag ships whenever anything can be bought, the store finder whenever there is a place to visit.
 5. **Build from the template.** Edit the copy in each view, the `titles` map and the `catalog` object in the script, the head metadata and Open Graph tags, and the mark in the sprite and `illustrations/`. Rename the storage keys (`kordo-theme`, `kordo-bag`). Delete unused views together with their links. Keep headline text in normal case; CSS sets the capitals.
 6. **Products.** Every product card on the shop grid carries `data-cat`, `data-sport`, `data-price`, `data-new` and, when discounted, `data-sale`; rename the filter values to the user's categories and keep the filter column in step. Every product that can be added to the bag needs an entry in `catalog`.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the mark in the sprite, the favicon mark and the Open Graph image in the illustrations folder (keep the file names if you like, change what they draw), the product images and their brand mark, every price, size, color and review, the delivery and return rules, the stories, the member perks, the footer line, and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

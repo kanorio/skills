@@ -7,8 +7,9 @@
 //   node scripts/validate.mjs --deployed <page.html>  a page deployed with files beside it (allows network calls such as a real form endpoint)
 //   node scripts/validate.mjs --template <page.html>  the skill's own template (sample brand names are expected there)
 //
+// A DESIGN.md next to the page or in the current folder is checked too: it must describe the user's brand, not the sample.
 // Prints "ok" and exits 0, or lists every problem and exits 1.
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -85,6 +86,11 @@ export function validatePage(html, { mode = "final", samples = [] } = {}) {
   return problems;
 }
 
+/** A DESIGN.md copied into the user's project must name the user's brand: no sample brand names or copy left over */
+export function validateDesignMd(text, { samples = [] } = {}) {
+  return samples.filter((sample) => text.includes(sample)).map((sample) => `DESIGN.md still describes the sample: "${sample}". Rewrite it for the user's brand.`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const mode = args.includes("--template") ? "template" : args.includes("--deployed") ? "deployed" : "final";
@@ -102,6 +108,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     samples = [];
   }
   problems.push(...validatePage(readFileSync(file, "utf8"), { mode, samples }));
+  if (mode !== "template") {
+    for (const designMd of new Set([path.resolve(path.dirname(file), "DESIGN.md"), path.resolve("DESIGN.md")])) {
+      if (existsSync(designMd)) problems.push(...validateDesignMd(readFileSync(designMd, "utf8"), { samples }));
+    }
+  }
   if (problems.length === 0) {
     console.log("ok");
   } else {

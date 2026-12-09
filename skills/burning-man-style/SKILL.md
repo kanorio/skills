@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/work-sans-latin-wght.woff2`: Work Sans, variable weight, SIL Open Font License.
 - `assets/images/`: nine rendered photographs in the style's photographic language (all night scenes; daylight dust scenes fit the style just as well), placeholders for the user's own.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image. Line ornaments and the lantern live in the template's SVG sprite.
-- `references/style-guide.md`: tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photographic language, image slots, prompts, and what to do without an image tool.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name and what the group does; the next event (name, dates, place) or "no single date"; three ways people can take part; upcoming dates and local events; passes or tickets and their sale dates, if any; the program, works or speakers; the group's principles; how giving works, if at all; four to ten FAQ answers; contact addresses. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name and what the group does; the next event (name, dates, place) or "no single date"; three ways people can take part; upcoming dates and local events; passes or tickets and their sale dates, if any; the program, works or speakers; the group's principles; how giving works, if at all; four to ten FAQ answers; contact addresses. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, works, stories, dates and the schedule into typed data, the fonts come from `@fontsource-variable/bitter` and `@fontsource-variable/work-sans` or `next/font/google`, and the torn edge and icons become inline SVG components.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the yellow note strip and the black header with the wide search, chevron links and the outlined Donate button; a night home whose photograph carries no words and is torn by a peach band; white inner pages (in the light theme) under photo strips with a white 48px slab H1; Bitter 700 headlines at the measured sizes with no kickers; black primary buttons on white and peach on night; violet links and grey question boxes; torn edges on bands only; both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the yellow note strip and the black header with the wide search, chevron links and the outlined Donate button; a night home whose photograph carries no words and is torn by a peach band; white inner pages (in the light theme) under photo strips with a white 48px slab H1; Bitter 700 headlines at the measured sizes with no kickers; black primary buttons on white and peach on night; violet links and grey question boxes; torn edges on bands only; both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home, search and 404 always ship.
 5. **Build from the template.** Edit the copy in each view, the `WORKS`, `STORIES`, `EVENTS` and `IMPACT` data, the `titles` map, the countdown date in `data-countdown`, the head metadata and Open Graph tags, the brand mark in the sprite and the store keys. Delete unused views together with their nav, footer and search entries.
 6. **Pictures.** Use the user's photographs, or generate or render new ones following `references/images.md`; keep one photographic language across the set.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the dates, prices and grant amounts, the countdown date, the impact lines, the "at a glance" numbers, the page title, description and Open Graph tags, the two files in assets/illustrations, the brand mark symbol in the sprite, the footer line and the text of the privacy and terms sections.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

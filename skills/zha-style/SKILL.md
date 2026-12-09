@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/hanken-grotesk-latin-wght-normal.woff2`: Hanken Grotesk, variable weight, SIL Open Font License.
 - `assets/images/`: rendered stand-ins for invented buildings: a wave-roofed hall at dusk, an atrium, shells, a stadium, a tower, a pavilion, a concert hall, a bridge, a night plan, a study model, a bench, a facade and a digital room.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and class names, forms, routing and the `PROJECTS` data.
 - `references/motion.md`: what moves, how slowly, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the practice designs or builds, eight to twenty projects with type, place, years, stage and one sentence each, the disciplines, studios and addresses, the people to show (with portraits if they want them), one film or picture sequence, recent news and events, open roles, and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the practice designs or builds, eight to twenty projects with type, place, years, stage and one sentence each, the disciplines, studios and addresses, the people to show (with portraits if they want them), one film or picture sequence, recent news and events, open roles, and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; projects, people, news and roles into typed data; the font comes from `@fontsource-variable/hanken-grotesk` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: black by default; a photo hero with the giant white title at the bottom left on home and every list and content page; the picture band and title panel on detail pages; the label-left split; at most one patina statement per page (none on articles and projects); hairline grids with square pictures and outline tags; dropdown filter boxes; the watch disc on film thumbnails; 4px small-capital buttons; one typeface at regular weight with tight tracking; crumbs and the photo footer; both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: black by default; a photo hero with the giant white title at the bottom left on home and every list and content page; the picture band and title panel on detail pages; the label-left split; at most one patina statement per page (none on articles and projects); hairline grids with square pictures and outline tags; dropdown filter boxes; the watch disc on film thumbnails; 4px small-capital buttons; one typeface at regular weight with tight tracking; crumbs and the photo footer; both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home, projects, one project view and 404 always ship.
 5. **Write the projects as cards.** One `li.card` per project in `#pcards` with `data-id`, `data-type`, `data-stage` and `data-place`, a picture, the name, one sentence in `.cdesc` and two or three tag pills; then one `PROJECTS` entry per id with `client`, `area`, `years`, `tint` (two hues from the project's picture), two `gallery` ids, `heading` and `text`. Rename the filter options to what divides the user's work. The project view, search and crumbs all read the cards. Keep one `.big` card first and one `.wide` further down.
 6. **Set up the films.** Two to four stills per Video band; two to five stills with `data-cap` in the player, one `.seg` per still. A deployed site with real video can put a muted, looping `<video>` in the Video band and a `<video controls>` in the player; keep the "Video" tag, the pause button and the watch disc.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 `Selvane`, `SELVANE`, `selvane-theme`, `selvane.example`, `Halvik`, `Port Selin`, `Avenmoor`, `Tessaro`, `Ropewalk Yard`, `Tidewater Opera`, `Kelso Arena`, `Calder Quarter`, `Meridian Concert Hall`, `Ines Morrow`, `Orrin Works`, `+1 555 0148`.
 
 Also replace the `PROJECTS` data and every project card, the giant titles, the patina statements, the film captions, the carousel slides, the expertise and typology cells, the quotes, the people and their groups, the news cards and the article, the roles and select options, the studios and contacts, the page title, description and Open Graph tags, the two files in assets/illustrations, the stand-in pictures in assets/images, and the text of the legal view.
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

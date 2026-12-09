@@ -5,7 +5,7 @@ Walk through this before you hand a site over. Every item comes from a real mist
 ## Visual
 
 - [ ] One family, one weight (400) everywhere except the sticker. No bold, no serif, no second family.
-- [ ] Display text is in capitals by CSS and at the sizes in the style guide: home rows 104px, every inner list 66px, H1 103px, sub 66px, lead 30px, section titles 30px, body, meta and breadcrumbs 22px, tables and accordions 20px.
+- [ ] Display text is in capitals by CSS and at the sizes in DESIGN.md: home rows 104px, every inner list 66px, H1 103px, sub 66px, lead 30px, section titles 30px, body, meta and breadcrumbs 22px, tables and accordions 20px.
 - [ ] The home page opens with the wordmark across the full width, the tagline in capitals and the tilted yellow sticker; the small wordmark appears in the bar after scrolling.
 - [ ] The page is a stack of rows split by heavy rules (6px desktop, 3px phone), not a grid of cards.
 - [ ] Every row has a real destination and an arrow; captions after the arrow are two short lines.

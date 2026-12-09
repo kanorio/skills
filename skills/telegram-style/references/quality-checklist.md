@@ -5,7 +5,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 ## Look and feel
 
 - [ ] The home page centres the round mark, the name and a lowercase tagline, with the news rail beside them.
-- [ ] Every action is a blue text link, except the pills the style guide lists (form submits, the platform download, the share card, the article's share pills, the phone "Browse all apps") and the outlined pager.
+- [ ] Every action is a blue text link, except the pills DESIGN.md lists (form submits, the platform download, the share card, the article's share pills, the phone "Browse all apps") and the outlined pager.
 - [ ] The header is text tabs with an underline under the current one and no logo.
 - [ ] Inner pages read like documents: a 20px H1, pale blue callouts, link lists, hairline dividers; the handbook outline sits on the right.
 - [ ] Colour comes from the stickers, covers and screenshot panels; the page stays white (or deep blue-grey in dark) except the notices wallpaper.

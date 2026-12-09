@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/rethink-sans-latin-wght-normal.woff2`: Rethink Sans, variable weight, SIL Open Font License.
 - `assets/images/`: flat geometric scenes that stand in for photography in daylight (`coast-day`, `alpine-day`, `city-day`, `desert-day`, `home-day`, `hearth`, `solar`, `interior`), night scenes kept for the studio, energy and black bands (`studio-dark`, `garage-night`, `city-night`, `charging-night`), the `safety` diagram and the drawn `map`.
 - `assets/illustrations/`: the favicon mark and the Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and data attributes, routing and state.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, how the product drawings work, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what is sold (models, products, packages), two to four headline numbers per product, prices and what they include, the options a buyer chooses (colours, sizes, trims, add-ons), how people try or buy (test ride, consultation, showroom, order online), locations and opening hours, four to eight support answers, one help article, contact details, and any current offer for the promo strip. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what is sold (models, products, packages), two to four headline numbers per product, prices and what they include, the options a buyer chooses (colours, sizes, trims, add-ons), how people try or buy (test ride, consultation, showroom, order online), locations and opening hours, four to eight support answers, one help article, contact details, and any current offer for the promo strip. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, products and options into typed data, and the font comes from `@fontsource-variable/rethink-sans` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: product heroes with the name, an underlined sub-link and two 4px buttons at the top; white pages with ash cards and pure black bands; Title Case headings and buttons at weight 500 in one normal-width sans; blue only for ordering and submitting, a dark button for other primary actions and a white one beside blue; 8px corners on in-page pictures and cards; the bottom dock; both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: product heroes with the name, an underlined sub-link and two 4px buttons at the top; white pages with ash cards and pure black bands; Title Case headings and buttons at weight 500 in one normal-width sans; blue only for ordering and submitting, a dark button for other primary actions and a white one beside blue; 8px corners on in-page pictures and cards; the bottom dock; both themes complete.
 4. **Set the data once.** The `MODELS` object in the script feeds the model page, the configurator and the demo-drive picture: name, tag line, drawing (`shape`), scene, default paint and two trims as `[name, price, range, 0-100, top speed, drive]`. Rename the fields to what the product needs (battery capacity, weight, waterproof rating) and update the labels in the markup. `PROMOS`, `DOCK` and `DARK_FOOT` set the promo strip, the dock and the footer per view. Inventory cards carry `data-model`, `data-cond`, `data-price` and `data-range`; locations carry `data-type`, `data-x` and `data-y` (pin position in percent of the map).
 5. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the order of sections, and drop what the brief cannot fill. Header, dock, footer, home, one product page and 404 always ship.
 6. **Build from the template.** Edit the copy in each view, the `titles` map, the head metadata and Open Graph tags, the wordmark, the paint classes (`.paint-*`) and swatches, the options and their `data-price`, the finance rate (`APR`) and the order fee. Delete unused views together with their links in the header, mega panel, menu, dock and footer.
@@ -65,17 +65,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the two files in assets/illustrations, the `MODELS` data, the `PROMOS` lines, the prices, options, finance rate and order fee, the headline numbers and statistics, the inventory cards, the locations and the map, the support answers and the help article, the dock's example question, and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

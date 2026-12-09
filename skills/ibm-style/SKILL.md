@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/dm-mono-latin-400.woff2`: DM Mono regular, SIL Open Font License.
 - `assets/images/`: six drawn stand-ins for the photographs and illustrations (two light pictures, four dark hero pictures); replace them with the brand's own.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, grid, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, grid, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: photo direction, the stand-in pictures, the geometric art, pictograms, mark and Open Graph image.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Organisation name, what it does and for whom, its services or products (three to six, each with what the client gets), real results with numbers if any, prices or engagement models if it publishes them, the questions clients ask first, people, offices, open roles, events and contact channels. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Organisation name, what it does and for whom, its services or products (three to six, each with what the client gets), real results with numbers if any, prices or engagement models if it publishes them, the questions clients ask first, people, offices, open roles, events and contact channels. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, the data arrays into typed content, and the fonts come from `@fontsource-variable/public-sans` and `@fontsource/dm-mono` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: light 300-weight headlines at about 54px with the home hero in blue, blue arrow buttons with 4px corners, outlined cards with the corner arrow, the masthead with its mega menu, section bars with a flush blue action, kickers over split heads, dark photo heroes on story pages, grey next-step bands, blue for actions and purple only for highlights, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: light 300-weight headlines at about 54px with the home hero in blue, blue arrow buttons with 4px corners, outlined cards with the corner arrow, the masthead with its mega menu, section bars with a flush blue action, kickers over split heads, dark photo heroes on story pages, grey next-step bands, blue for actions and purple only for highlights, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep each view's skeleton and section order, and drop what the brief cannot fill. Masthead, Stay connected, footer, home and 404 always ship.
 5. **Compose the pictures.** Replace the stand-ins in `images/` with the brand's photographs and illustrations, or redraw them (`references/images.md`). Rearrange the geometric blocks for the new brand: different shapes, rotations and colour pairs, same ten symbols. Swap the pictograms for ones that fit the brief's services, drawn in the same 1.5px line.
 6. **Build from the template.** Edit the copy in each view, the masthead and mega menu, the section bars, the `titles` map, the head metadata and Open Graph tags, the mark in the sprite, the store key, and the data in the script: `INDUSTRY`, `SERVICE` and `CASES` (the results catalog), `TOPIC` and `POSTS` (field notes), `TEAM` (people), `ROLES` (careers). Keep the filter checkboxes, their counts and the selects in step with the data keys. Delete unused views together with their links.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the six pictures in assets/images, the two files in assets/illustrations, the mark symbol in the sprite, the mega menu and section bars, the hero headline and Latest news, the service names Connect, Monitor, Predict and Automate with their accordion panels and pictograms, the plan names and prices, the FAQ, the industry page, the stats, the steps, the case study and article text, the origin story, the event list and its select options, the assistant's questions, the contact channels and addresses, the footer links, and the text of the legal view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

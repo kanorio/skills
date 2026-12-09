@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/karla-latin-wght-normal.woff2`: Karla, variable weight, SIL Open Font License.
 - `assets/images/`: rendered stand-ins in the style's flash-lit, red-accented night palette (a tower at night, six rooms, a rooftop bar, a diner table, a cocktail, a mirror ball, a stage, a pool, a canal, a record player).
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how fast, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, prompts, and the fallback without an image tool.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, neighbourhood and address, what kind of place it is, the room types (name, side or view, size, beds, sleeps, rate, three or four things inside), the bars and restaurants with hours and a short menu, the next four to eight happenings with dates, any offers, how guests book (request form, booking engine, phone), event spaces with capacities, how to get there, four to eight FAQ answers, and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, neighbourhood and address, what kind of place it is, the room types (name, side or view, size, beds, sleeps, rate, three or four things inside), the bars and restaurants with hours and a short menu, the next four to eight happenings with dates, any offers, how guests book (request form, booking engine, phone), event spaces with capacities, how to get there, four to eight FAQ answers, and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; rooms, happenings, stories and offers into typed data; the fonts come from `@fontsource-variable/oswald` and `@fontsource-variable/karla` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one red and white (night: near-black), heavy condensed headlines, capitals with no extra tracking for nav, labels, hours and the footer, title case on buttons, full-screen photographic pages on home, a photo hero with the title bottom-left on every inner page, photo tiles for lists, the red facts panel on detail pages, the red split panel, white red-framed buttons with a hard offset shadow, a thin red footer bar, square corners everywhere, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one red and white (night: near-black), heavy condensed headlines, capitals with no extra tracking for nav, labels, hours and the footer, title case on buttons, full-screen photographic pages on home, a photo hero with the title bottom-left on every inner page, photo tiles for lists, the red facts panel on detail pages, the red split panel, white red-framed buttons with a hard offset shadow, a thin red footer bar, square corners everywhere, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Write the data.** `ROOMS`, `EVENTS`, `POSTS`, `SPACES` and `OFFERS` at the top of the script drive the tiles, the split panels, the room and happening pages, the slider, the RSVP dialog, related stories and the booking summary. Every picture is a key into `IMAGES` (paths written out in full) and `ALT`. Keep the static rows in the split panels, the room `<select>` options, the hero indexes (`data-index`, `data-kind`), each place's `data-pic` and the plain fallback lists inside `#room-grid`, `#event-list` and `#post-grid` in step with the data: they are what shows without JavaScript.
 6. **Set up booking.** Keep the date rules, the guests stepper and the estimate (`rate` times nights). If the user has a booking engine, point the header "Book" button, the stamp and every "Book" link at it and keep the form as a general request.
@@ -68,17 +68,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every room, rate and description in `ROOMS`, the happenings, stories and offers, the hours and menus, the spaces table, the map and its labels, the article, the FAQ answers, the page title, description and Open Graph tags, the two files in assets/illustrations, the stand-in pictures in assets/images, and the text of the privacy and terms view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

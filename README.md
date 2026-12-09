@@ -2,7 +2,7 @@
 
 Website styles for AI tools, as [Agent Skills](https://agentskills.io). Pick a style, give it to Claude Code, Codex, Cursor, GitHub Copilot or another tool that supports skills, and get a complete website: every page, light and dark themes, phone layouts, and a script that checks the result.
 
-Each style comes with a written design guide, a complete sample site to start from, and open-source fonts. Live previews of every style are at https://kanorio.com/skills.
+Each style comes with a design system in the [DESIGN.md format](https://github.com/google-labs-code/design.md), which your AI copies into your project when the site is done, design tokens in the [W3C Design Tokens format](https://www.designtokens.org/tr/2025.10/format/) (2025.10, light and dark themes through a resolver), a complete sample site to start from, and open-source fonts. Live previews of every style are at https://kanorio.com/skills.
 
 ## Styles
 

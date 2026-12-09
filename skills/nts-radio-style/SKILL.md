@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/archivo-latin-wdth-wght.woff2` (Archivo, variable weight and width): condensed capitals at `font-stretch: 72%`, reading text at 100%, SIL Open Font License.
 - `assets/images/`: original abstract cover artworks (`art-*.svg`, 16:9) standing in for show and host pictures, and flat product drawings (`p-*.svg`, square).
 - `assets/illustrations/`: the favicon (a half-circle on a bar) and the Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: recipes for each kind of site, and every section's anatomy, data shapes and routes.
 - `references/motion.md`: what moves, how fast, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** The station or label name, its channels or rooms and where they broadcast from, the shows with their hosts, cities and how often they air, recent episodes with dates, genres and a line each, tracklists, any non-stop streams, the weekly schedule, membership plans and what they pay for, shop items with prices and sizes, and contact routes. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The station or label name, its channels or rooms and where they broadcast from, the shows with their hosts, cities and how often they air, recent episodes with dates, genres and a line each, tracklists, any non-stop streams, the weekly schedule, membership plans and what they pay for, shop items with prices and sizes, and contact routes. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 11. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, shows, episodes and slots into typed data, and the font comes from `@fontsource-variable/archivo` with the width axis.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the black canvas, condensed bold capitals for every heading and label, the live bar on every page, hairline cards with boxed tags, solid boxes behind any sentence that sits on a picture, square corners, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the black canvas, condensed bold capitals for every heading and label, the live bar on every page, hairline cards with boxed tags, solid boxes behind any sentence that sits on a picture, square corners, both themes complete.
 4. **Plan the views** with `references/pages.md`: which views stay, how many channels the bar shows, what the rail streams, which sections the home page keeps.
 5. **Fill the data.** `SHOWS`, `EPISODES` (and whether the archive generator stays), `CRATE` and `TIMES` for tracklists (or real tracklists per episode), `ROTATIONS`, `SLOTS`, `DAYS` and `NOW`, `PRODUCTS`, and the `IMAGES` and `ALT` maps. Picture paths in data are full quoted strings.
 6. **Set the clock.** The sample freezes "now" in `NOW` so screenshots are stable. For a real station, compute the day and slot from the station's time zone, or read them from its schedule feed.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 `Halfwave`, `HALFWAVE`, `halfwave.example`, `hw-theme`, `hw-follow`, `hw-saved`, `hw-marks`, `hw-bag`, `Tidewater Hour`, `Ines Achterberg`, `Leith studio`, `Rotterdam studio`, `Orla Venn`, `Glass Harbour`, `Listener-funded since 2017`, `The weekly sheet`.
 Also replace every other show, host, city, episode, genre, tracklist, rotation, schedule slot, product, price and description, the funding split, the perks and plans, the questions, the about blocks, the contact lines, the footer's social links and their labels, the form topics and success text, the page title, description and Open Graph tags, the two files in assets/illustrations (mark.svg and og.svg), the stand-in artworks, and the text of the legal view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

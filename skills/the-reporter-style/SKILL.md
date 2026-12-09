@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/noto-serif-latin-wght-400-700.woff2`: Noto Serif, variable weight cut to 400 to 700 and subset to Latin, SIL Open Font License. Headlines, ledes, quotes.
 - `assets/fonts/noto-sans-latin-wght-400-700.woff2`: Noto Sans, variable weight cut to 400 to 700 and subset to Latin, SIL Open Font License. Article text, subheads, interface, labels, meta, captions, forms.
 - `assets/images/`: eleven original photo-like stand-in renders with no people in them (a reservoir in mist, a dried reservoir bed, town lights across a bay, case files on a desk, a road in fog, a clinic corridor, an apartment block at night, a rainy night street, offshore turbines in mist, a utility pole at dusk, a road tunnel); replace them with the newsroom's own photographs before launch.
-- `references/style-guide.md`: tokens, type (including Chinese long-form settings), layout, signature elements, components, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type (including Chinese long-form settings), layout, signature elements, components, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: routes, recipes for other kinds of publication, and every section's anatomy and data keys.
 - `references/motion.md`: what moves, how fast, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name and mission, the sections and sub-topics, eight to thirty stories (title, one-sentence dek, section, date, author, picture, and which series it belongs to), one or more series with their chapters and credits, one long story in full, the people (name, role, one line), the support offer (tiers, amounts, what the money pays for, FAQ), newsletters and contact routes. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name and mission, the sections and sub-topics, eight to thirty stories (title, one-sentence dek, section, date, author, picture, and which series it belongs to), one or more series with their chapters and credits, one long story in full, the people (name, role, one line), the support offer (tiers, amounts, what the money pays for, FAQ), newsletters and contact routes. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; stories, series, sections and people into typed data; the fonts come from `@fontsource-variable/noto-serif` and `@fontsource-variable/noto-sans`, or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: grey page and white cards, serif headlines with a red label above each, red only as marks, bronze links, the narrow reading column (bold grey serif lede, dark sans body) with the meta box and method note, the dark series hero above the brown chapters band, the navy photo essay and photography front, radius 0 except pills, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: grey page and white cards, serif headlines with a red label above each, red only as marks, bronze links, the narrow reading column (bold grey serif lede, dark sans body) with the meta box and method note, the dark series hero above the brown chapters band, the navy photo essay and photography front, radius 0 except pills, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home, story, support and 404 always ship.
 5. **Write the data.** `SECTIONS` (id, name, sub-topics), `STORIES` (id, kind, section, sub-topic, title, dek, date, author key, picture key or chart, series key, tags), `SERIES` (title, intro, picture, date, chapter ids), `PEOPLE` (name, role, bio), `FEATURED` for the editor's picks, and the picks lists at the top of the front-page code. Dates are written like `Dec 4, 2026`; lists sort by them.
 6. **Write the long story.** Replace the static story view: series tag, title, dek, hero caption, meta box, lede, sections with `h2`, one break-out figure, one data figure or none, one pull quote, the method box. Keep the reading column: body text in the sans at 18px (17px on phones), the lede in the serif, bold and lighter than the body.
@@ -57,7 +57,7 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - **Other publications.** A magazine turns series into issues; a research institute turns stories into reports and keeps the method box; a local site turns sections into towns and beats. The components stay; only the words change.
 - **Donations.** Amounts, currency, tax wording and payment provider come from the user; the form here only shows the flow. Say that it needs a real payment backend.
 - **Long names.** Shorten the phrase rather than shrinking the type; headlines keep `text-wrap: balance`.
-- **Other languages.** For Chinese, Japanese or Korean, keep Noto Serif and Noto Sans first for Latin letters and numbers and add the open CJK fonts Noto Serif TC, SC, JP or KR and Noto Sans TC, SC, JP or KR after them (weights 400 and 700, subset). Article text is sans, not serif: 18px with a 38px line (about 2.1), letter-spacing 0.6px, colour #404040, 40px between paragraphs, in a 580px column. Only the title and the lede are serif: title 40px on a 50px line (28/35 on phones), lede 20px on a 34px line, bold, in #808080 so it reads lighter than the body. Subheads are sans bold; the hero caption is 18px (14px on phones). Use the language's own quotation marks and full-width punctuation, and keep chip labels without capitals and tracking. The details are in `references/style-guide.md`.
+- **Other languages.** For Chinese, Japanese or Korean, keep Noto Serif and Noto Sans first for Latin letters and numbers and add the open CJK fonts Noto Serif TC, SC, JP or KR and Noto Sans TC, SC, JP or KR after them (weights 400 and 700, subset). Article text is sans, not serif: 18px with a 38px line (about 2.1), letter-spacing 0.6px, colour #404040, 40px between paragraphs, in a 580px column. Only the title and the lede are serif: title 40px on a 50px line (28/35 on phones), lede 20px on a 34px line, bold, in #808080 so it reads lighter than the body. Subheads are sans bold; the hero caption is 18px (14px on phones). Use the language's own quotation marks and full-width punctuation, and keep chip labels without capitals and tracking. The details are in `references/DESIGN.md`.
 
 ## Replace checklist
 
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every other title, number and sentence in `SECTIONS`, `STORIES`, `SERIES`, `PEOPLE` and `FEATURED`, the static story, series, photo essay, about, support and newsletter copy, the tiers, uses and FAQ, the newsletter names, the page title, description and Open Graph tags, the logo mark symbol and the favicon drawn from it, the stand-in pictures and their captions, and the footer line.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/host-grotesk-latin-wght-normal.woff2`: Host Grotesk, variable weight, SIL Open Font License.
 - `assets/images/`: five rendered stand-in photographs in this style's light.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, prompts, the card and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the product or service does and for whom, the one number or moment that shows it (visits this month, tickets left, next date, time saved), plans or prices the owner confirms, the schedule or list people browse, the story in a few dated facts, the people and open roles if any, four to ten help answers and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the product or service does and for whom, the one number or moment that shows it (visits this month, tickets left, next date, time saved), plans or prices the owner confirms, the schedule or list people browse, the story in a few dated facts, the people and open roles if any, four to ten help answers and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the bands and views as components and real routes in its stack. Tokens go into its styling system; plans, sessions, posts and roles into typed data; the font comes from `@fontsource-variable/host-grotesk` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the full-bleed photo hero with a white display headline, the glass frame with one figure and one white pill, at least one ink band and one set of pill tabs that change something visible, a card or phone mockup, black-and-white pills, weight 500 headlines at the measured sizes (display only on the home hero), sentence-case eyebrows on inner heroes, the charcoal footer with plan cards, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the full-bleed photo hero with a white display headline, the glass frame with one figure and one white pill, at least one ink band and one set of pill tabs that change something visible, a card or phone mockup, black-and-white pills, weight 500 headlines at the measured sizes (display only on the home hero), sentence-case eyebrows on inner heroes, the charcoal footer with plan cards, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the alternation of photo, white, ink and grey bands, and drop what the brief cannot fill. Header, footer, home, legal and 404 always ship.
 5. **Write the frames and mockups.** Each frame shows one label, one figure and one pill that a real customer would see: "Next show / Fri 21:00 / 40 tickets left", "This month / 14 visits / Passes". The card carries the brand name, a tier and a sample member name; phones show three to five real rows of the product. Keep every number consistent with the plans and the copy.
 6. **Fill the data.** Sessions carry `data-kind` (space-separated) and a `data-seat` id that matches an option in `#b-session`. Journal cards carry `data-topic`, link to `#/post?p=<id>`, and need an entry in `POSTS`. Plans that change with the billing tabs carry a `data-pane` per period, and `PRICES` in the script mirrors them for the join card.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every price, plan, limit and comparison row, the facts in the trust row, the frames and the phones, the sessions and their dates, the `POSTS` and `PRICES` data, the help answers, the story and its dates, the roles, the initials in the faces tile, the page title, description and Open Graph tags, the two files in assets/illustrations, the placeholder pictures in assets/images, and the text of the legal view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

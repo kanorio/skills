@@ -28,8 +28,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/illustrations/map.svg`, `paper.svg`: the ink map behind the location pins and the rice-paper texture. Keep the paper; redraw the map for the user's places.
 - `assets/illustrations/mark.svg`, `og.svg`: the sample's seal favicon and Open Graph image. Replace.
 - `assets/images/`: brush-and-wash pictures of dishes, gifts and a shopfront, drawn to float on the paper. Replace with the user's photographs or new drawings.
-- `references/style-guide.md`: tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how slowly, and the fallbacks.
 - `references/images.md`: the picture language, floating dishes and round or plain photos, slots and ratios, drawing and photo prompts, and the fallback without an image tool.
@@ -41,9 +41,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the place serves or teaches and since when, each location with address and hours, how booking works (party sizes, time slots, walk-ins), the menu or services by course with prices and dietary marks, three to five signature items, gifts or takeaway if any, the story in a few facts, four to eight FAQ answers, and contact addresses. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the place serves or teaches and since when, each location with address and hours, how booking works (party sizes, time slots, walk-ins), the menu or services by course with prices and dietary marks, three to five signature items, gifts or takeaway if any, the story in a few facts, four to eight FAQ answers, and contact addresses. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; dishes, houses, gifts and news into typed data; the fonts come from `@fontsource-variable/eb-garamond` and `@fontsource/alegreya-sans` or `next/font/google`; copy the SVG illustrations as static files.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: a full-bleed hero that carries only media and its controls (pause, dots, a round scroll-down button), rice paper and ink below it, split titles with a gloss line under every section title and inner page head, the red tag flush with the left edge, ink at the edges of sections (a crag, a plum branch, birds or the lotus, one per section and never the same full-width band everywhere), gold only on actions, prices and dates, dishes floating on the paper, cinnabar only for the tag, the seal, pins and "hot", slow fades, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: a full-bleed hero that carries only media and its controls (pause, dots, a round scroll-down button), rice paper and ink below it, split titles with a gloss line under every section title and inner page head, the red tag flush with the left edge, ink at the edges of sections (a crag, a plum branch, birds or the lotus, one per section and never the same full-width band everywhere), gold only on actions, prices and dates, dishes floating on the paper, cinnabar only for the tag, the seal, pins and "hot", slow fades, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Write the menu as data.** One `.course` per course with `data-course`, dishes as `.dish` rows with a name, a dotted leader, a price and one sentence; `data-veg` on vegetarian dishes; tags only for real facts (vegetarian, hot, seasonal). Keep the course chips in step with the courses; with one short menu, drop the chips and keep the toggle.
 6. **Set up houses and booking.** One `.house` row per location (a `.shot` photo first) with `data-town`, `data-open`, `data-close` and, if needed, `data-closed-day` (0 is Sunday); one pin per house on the map at `--x` and `--y`; the same values in the booking and gift-order selects; the time slots the user actually offers. With a single location, follow the single-house recipe.
@@ -71,17 +71,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every dish, price and description on the menu and in the dish tabs, the dish page facts and steps, the hero slides, the dish reel, the house rows, photos, hours and map pins, the booking time slots and select options, the gifts and their prices, the story, the film band, steps and timeline, the `NEWS` list and the article, the FAQ answers, the page title, description and Open Graph tags, the two files `assets/illustrations/mark.svg` and `assets/illustrations/og.svg`, the pictures in `assets/images`, and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

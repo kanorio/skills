@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/outfit-latin-wght.woff2`: Outfit, variable weight, SIL Open Font License.
 - `assets/images/`: flat SVG placeholder pictures for exhibitions, events, the building and the dark hero (`atrium.svg`).
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, the palette and its trios, the measured type ladder, the stripe grid, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, the palette and its trios, the measured type ladder, the stripe grid, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, how the wordmark draws, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the place or programme is, address and opening hours, three things on now (title, dates, one line each), three to six events with dates and times, ticket prices, membership or plans if any, four questions with answers, and how to get there. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the place or programme is, address and opening hours, three things on now (title, dates, one line each), three to six events with dates and times, ticket prices, membership or plans if any, four questions with answers, and how to get there. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the sections and pages as components and real routes in its stack. Tokens go into its styling system, each route sets its stripe trio on the root, listings go into typed data, and the font comes from `@fontsource-variable/outfit` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: three full-height stripes with a trio per page, white type on them, title plates at the top left of every inner page, outlined ovals for actions and pills in the header, 24px date plates, 2px rules, square corners, a white reading surface for long text, and the big link rows at the foot.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: three full-height stripes with a trio per page, white type on them, title plates at the top left of every inner page, outlined ovals for actions and pills in the header, 24px date plates, 2px rules, square corners, a white reading surface for long text, and the big link rows at the foot.
 4. **Choose the palette.** Nine hues far apart (warm, middle, cool) at 55 to 58% OKLCH lightness for day and about 33% for night, so white text passes 4.5:1 on each. Start from the brand's main color as one of them. Give each view a trio and check white 16px text on all nine.
 5. **Draw the wordmark.** Replace the `#wordmark` symbol and the hero's inline copy with the brand's name as SVG paths, one path per letter with its counters (see `references/images.md`). Long names: outline the initials or the first word.
 6. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
@@ -65,17 +65,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the wordmark paths (the `#wordmark` symbol and the hero's inline copy), the two files in assets/illustrations, the placeholder pictures in assets/images (including the hero `atrium.svg`), the prices, dates and hours, the `titles` and `moreRows` maps, and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

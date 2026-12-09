@@ -23,8 +23,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/template.html`: the source page, filled with a fictional sample practice (Quornel, three studios on a stretch of coast) that you replace.
 - `assets/fonts/schibsted-grotesk-latin-400-normal.woff2`: Schibsted Grotesk at 400, Latin subset (about 20 KB), SIL Open Font License; the only face.
 - `assets/images/`: thirteen original stand-ins without people: model photographs for unbuilt work (the ferry hall model at deck height and from above, a large timber model of its waiting hall, a kiln library, five market barns, a lakeside district, models on a studio table) and photographs for finished work (a water tower with homes, concrete steps into still water, a timber colonnade, a pleated pendant, a country rail halt, a lit bench), plus `mark.svg`, the favicon. About 340 KB together. Reuse them by default.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of practice, and every view's anatomy and class names.
 - `references/motion.md`: what moves, how fast, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, the project marks and the wordmark, prompts, and what to do without an image tool.
@@ -36,9 +36,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name of the practice, its studios with addresses, the project list (name, place, main material, stage, size, client, year, two to four paragraphs, a quote with its speaker, the team and collaborators, the pictures), a few journal entries with dates, how the practice works in two or three paragraphs, what it commits to (carbon, research, community), the people with role, discipline and studio, open roles with level, and contact addresses. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name of the practice, its studios with addresses, the project list (name, place, main material, stage, size, client, year, two to four paragraphs, a quote with its speaker, the team and collaborators, the pictures), a few journal entries with dates, how the practice works in two or three paragraphs, what it commits to (carbon, research, community), the people with role, discipline and studio, open roles with level, and contact addresses. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; projects, news, people and roles into typed data; the font comes from `@fontsource/schibsted-grotesk` (weight 400) or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the white page and one grotesk at 400, the centred single column with the caption hanging left, a black square with a line mark for every project, the wordmark that becomes three bars and the push menu, tiny grey uppercase navigation, huge uppercase titles on inner pages, the sideways project reel on wide screens, and the four footer accordions.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the white page and one grotesk at 400, the centred single column with the caption hanging left, a black square with a line mark for every project, the wordmark that becomes three bars and the push menu, tiny grey uppercase navigation, huge uppercase titles on inner pages, the sideways project reel on wide screens, and the four footer accordions.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the order inside each view, and drop what the brief cannot fill. Header, menu, stream, project, footer and 404 always ship.
 5. **Write the data.** Decide how the work is sorted (see `references/pages.md`); the sample uses material and stage. Each project is one `<li>` in `#stream` with `data-slug`, `data-material`, `data-stage` and `data-tags`, a line mark (`#ic-*`), a name, a place and its picture. The first project's reel is written out in `#proj`; every other project is built from `PROJECTS`, the first object in the script (size, client, paragraphs, quote, team). Materials live in the `.cats` markup and `MATERIALS`; stages in the `.subs` rows and `STAGES`; journal years in the side index and `YEARS`; disciplines in `FIELDS`; the rotating search examples in `ROTATE`.
 6. **Draw the marks.** One conceptual drawing per project in fine white lines (1.25px, anti-aliased) with at most two solid planes, on the black square, as a `<symbol id="ic-name" viewBox="0 0 38 38">` in the hidden sprite that opens the body; plus the practice mark `ic-mark` for the favicon, the success panel and the 404. Follow the rules in `references/images.md`: draw the project's one idea in two to five strokes; no pixel grids, letters, stars, ellipses or arrows; never copy another practice's icons.
@@ -64,17 +64,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 `Quornel`, `quornel-theme`, `quornel.example`, `Skerrow Coast`, `Callow Quay`, `Saltrey Point`, `Sailmaker Row`, `Larkspit Ferry Hall`, `Sigrun Ottley`, `Agathe Treloar`, `+00 21 555 0140`.
 Also replace the lowercase wordmark outline, every project in the stream and in PROJECTS (names, places, materials, stages, sizes, clients, paragraphs, quotes, teams), the project marks and the practice mark, the featured reel and its site diagram, the journal entries and their dates, the method, ledger and legal copy, the people and their bios, the roles, the rotating search examples, the footer addresses, the page title, description and Open Graph tags, images/mark.svg, and the stand-in pictures in assets/images/ (or their names and alt text).
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

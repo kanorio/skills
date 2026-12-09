@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/quicksand-latin-wght.woff2`: Quicksand, the rounded text face, SIL Open Font License.
 - `assets/images/`: photo-like stand-ins made for this skill: four scenes (hero, sky, kites, crate, picnic), cut-out fruit, bottles and cans with transparent backgrounds, and two cut-out objects (the can phone and the skateboard).
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, bands, tiles, signature elements, components, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, bands, tiles, signature elements, components, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photographic language, slots, the stand-ins and how to make more.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what they make and for whom, the one promise they care about most, three to twelve products with sizes, ingredients and nutrition per 100 ml or 100 g, a short story with a few dated moments, any campaign or event, four to ten FAQ answers, contact details and opening hours. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what they make and for whom, the one promise they care about most, three to twelve products with sizes, ingredients and nutrition per 100 ml or 100 g, a short story with a few dated moments, any campaign or event, four to ten FAQ answers, contact details and opening hours. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system, products, posts and recipes into typed data, the fonts come from Fontsource or `next/font/google` (Baloo 2 700 and 800, Quicksand 500 to 700), and the tile, band and tab patterns become small components.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: cream pages, lowercase rounded headlines, the hanging menu tab and its tall green menu, cut-out photos on tilted paper tiles, torn-edge bands, hand-drawn capsule buttons outlined in the section's colour (the first button on a view filled green), the pen loop around the selected tab, the green torn-edge footer with a "back to the top" object, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: cream pages, lowercase rounded headlines, the hanging menu tab and its tall green menu, cut-out photos on tilted paper tiles, torn-edge bands, hand-drawn capsule buttons outlined in the section's colour (the first button on a view filled green), the pen loop around the selected tab, the green torn-edge footer with a "back to the top" object, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the site and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Build from the template.** Edit the copy in each view, the product rows in `#products` (each row's `data-cat`, `data-size` and `data-nutri`), the cards in `#post-list` and the `POSTS` map, the recipe tiles and the `RECIPES` map, the `STORY` slides, the `titles` map, the head metadata and the brand mark in the sprite. The script's helpers are `one()` (first match or null) and `all()` (an array); keep that difference. Delete unused views together with their menu and footer links.
 6. **Pictures.** Follow `references/images.md`: cut-out photographs on transparent backgrounds for products and fruit, wide photographs for heroes and tiles. By default reuse the stand-in files that ship with the template (rename them, rewrite the `alt` and captions), even when the subject is not an exact match. If you do make new pictures, finish them in the same turn and confirm each file exists before the page refers to it; never hand image work to a background job or a sub-agent. If a picture cannot be made, use a neutral colour block with a caption instead. Before delivery, check that every image the page refers to exists. Write each image file once: the first `<img>` with a given `data-img` key carries `src`, every later copy has only `data-img` and the script fills it in.
@@ -65,17 +65,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every other product, recipe, post and role, the nutrition data, the story slides, the promise numbers, the FAQ answers, the footer small print, the page title, description and Open Graph tags, the two files in assets/illustrations, the brand mark symbol in the sprite, the stand-in photos, and the text of the legal view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

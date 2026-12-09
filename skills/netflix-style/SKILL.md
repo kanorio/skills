@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/league-gothic-latin-wdth.woff2`: League Gothic, SIL Open Font License, for the wordmark, title treatments and journal headlines only.
 - `assets/images/`: one flat SVG key art per sample title, 16:9, no text.
 - `assets/illustrations/`: the sample's monogram mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and class names, routing, data and the player.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the key art language, crops and slots, prompts, and how to draw art without an image tool.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what people watch (series, courses, films, talks), every title with its kind, year, topics, one-line blurb, maker or speaker, episodes or lessons with real lengths, trailers or previews, how people pay (plans with real prices, or free), stories for the journal, and who runs it. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what people watch (series, courses, films, talks), every title with its kind, year, topics, one-line blurb, maker or speaker, episodes or lessons with real lengths, trailers or previews, how people pay (plans with real prices, or free), stories for the journal, and who runs it. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as real routes and components in its stack. Tokens go into its styling system, titles and episodes into typed data, the poster card into one component used by rows, grids and More like this, the header into one component with a variant per page, and the fonts come from `@fontsource-variable/dm-sans` and `@fontsource-variable/league-gothic` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: dark by default on a neutral near-black, the poster wall with the centered headline and email start, the glowing arc over an indigo haze, curved-screen panels with a red Join Now pill on catalog and title pages, outlined rank numbers, posters with captions and red badges, one red for every start action, white paper pages for sign-up, help and the journal, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: dark by default on a neutral near-black, the poster wall with the centered headline and email start, the glowing arc over an indigo haze, curved-screen panels with a red Join Now pill on catalog and title pages, outlined rank numbers, posters with captions and red badges, one red for every start action, white paper pages for sign-up, help and the journal, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Make the key art.** One 16:9 picture per title following `references/images.md`, subject in the central third, nothing lettered in.
 6. **Build from the template.** Edit the copy in each view, the head metadata and Open Graph tags, the wordmark, the `#mono` monogram and `illustrations/`, the catalog cards (`data-id`, `data-kind`, `data-topics`, `data-year`, `data-by`, the image, the title treatment, the badges and the caption), the numbered posters, `TITLES` and `ROWS` in the script, the plans in the plans view and in `#plans-tpl`, the static title page (the no-JavaScript fallback of the first title), the help topics and the journal stories. Keep ids in step between cards, posters, `TITLES` and links. Delete unused views together with their menu and footer links.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the wordmark, the `#mono` monogram and the two files in assets/illustrations, every key art file, the title ids in cards, posters, links and the script, the blurbs, episode and lesson names and lengths in `TITLES` and in the static title page, the extras labels, the hero headline and prompt, the reason cards, the FAQ and help answers, the plan names, limits and prices in both plan sets, the contact addresses, the journal and article stories and byline, the about copy, the footer line and the text of the privacy and terms view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

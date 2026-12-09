@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/cardo-latin-400-normal.woff2`, `assets/fonts/cardo-latin-400-italic.woff2`: Cardo, regular and italic, SIL Open Font License. Reading text, page titles in tracked capitals, section headings in italic, labels and the wordmark.
 - `assets/fonts/work-sans-latin-wght-normal.woff2`: Work Sans, variable weight, SIL Open Font License, set at one weight, 470. Menu, notices, calendar, lists of titles, forms and big sentences.
 - `assets/illustrations/`: original drawings standing in for photographs (the atrium, a gallery, a sculpture room, the print shop, a gallery window, an exhibition poster, a figure drawing, a lecture hall, a faculty website), the favicon mark and the Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of school, and every section's anatomy, class names and routes.
 - `references/motion.md`: what moves, how fast, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** The school's name and what it teaches, its programs or departments (title, a paragraph, credits, plan of study, admission requirements), the people (name, role, department), students by year if they may be listed, upcoming events with dates, places and audiences, exhibitions with dates, a few news items, how to apply and the deadlines, the address and how to get there. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The school's name and what it teaches, its programs or departments (title, a paragraph, credits, plan of study, admission requirements), the people (name, role, department), students by year if they may be listed, upcoming events with dates, places and audiences, exhibitions with dates, a few news items, how to apply and the deadlines, the address and how to get there. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 11. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; programs, events, exhibitions, posts and people into typed data; the fonts come from `@fontsource/cardo` and `@fontsource-variable/work-sans` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: a white page with one centred serif column, page titles in small tracked capitals, italic section headings and red group labels, blue links and red counts, the red Menu and its grey panel, the notice column with at least the calendar notice, square corners everywhere except the calendar and browser notices, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: a white page with one centred serif column, page titles in small tracked capitals, italic section headings and red group labels, blue links and red counts, the red Menu and its grey panel, the notice column with at least the calendar notice, square corners everywhere except the calendar and browser notices, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, menu, footer, home, calendar and 404 always ship.
 5. **Write the events.** Every event is one `<li>` in `#cal-list` with `data-id`, `data-d` (and `data-end` for a run of days), `data-dept`, `data-aud` and an optional `data-host`, then its category, title, subtitle, place and a human date line. The month grid, the event card, the notice cards and the deep links (`#/calendar/<id>`) are all drawn from that list, so it stays readable without JavaScript. Set `TODAY` to `new Date()` once the events are real.
 6. **Write the rest of the data.** `PROGRAMS` (title, department key, intro), `POSTS` (picture key and paragraphs, matched to the rows of `#news-list`), `BIOS` for the people who have one, `SHOW_NOTES` for exhibitions with more to say, `DEPTS`, `IMAGES` and `CAT_IMAGE`. Department keys (`painting`, `print`…) must match the `data-dept` of the people and student groups and the `data-disc` of the exhibitions.
@@ -68,17 +68,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every other name, event, exhibition, news item and student in the lists, `PROGRAMS`, `POSTS`, `BIOS` and `SHOW_NOTES`, the notices and the ticker, the places to stay, the page title, description and Open Graph tags, the two files in assets/illustrations that carry the brand (mark.svg and og.svg), and the stand-in pictures.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

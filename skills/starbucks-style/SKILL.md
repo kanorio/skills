@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/nunito-sans-latin-wght-normal.woff2`: Nunito Sans, variable weight, SIL Open Font License.
 - `assets/images/`: rendered stand-in photographs: seven studio scenes for split blocks and fourteen transparent product cut-outs for the circles.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the photographic language, picture slots and ratios, cut-outs, prompts, and the fallback without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the place serves, each location with its address, opening hours and services (order ahead, drive-thru, seating), the menu by category with names, prices, calories and allergens the owner confirms, sizes and options, how the rewards program works (points name, earning rate, tiers, rewards by cost) if there is one, gift cards, the story in a few facts, four to eight FAQ answers and contact details. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the place serves, each location with its address, opening hours and services (order ahead, drive-thru, seating), the menu by category with names, prices, calories and allergens the owner confirms, sizes and options, how the rewards program works (points name, earning rate, tiers, rewards by cost) if there is one, gift cards, the story in a few facts, four to eight FAQ answers and contact details. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the sections and pages as components and real routes in its stack. Tokens go into its styling system; menu items, cafés, tiers and gift designs into typed data; the font comes from `@fontsource-variable/nunito-sans` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the white header with caps navigation, the green tab and black sign-in pills, the one-line green strip, split blocks that alternate sides with centred copy, headings at 700 to 800 with green display titles tracked open, pill buttons for every action, products in circles on the menu, the pickup bar fixed to the bottom of the menu and drink pages, rewards and the café finder one click away, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the white header with caps navigation, the green tab and black sign-in pills, the one-line green strip, split blocks that alternate sides with centred copy, headings at 700 to 800 with green display titles tracked open, pill buttons for every action, products in circles on the menu, the pickup bar fixed to the bottom of the menu and drink pages, rewards and the café finder one click away, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Write the menu as data.** Every item lives once, in the `items` object in the script (name, category `at`, `group`, `kind`, calories, price, reward cost, nutrition, ingredients, allergens, `isNew`), with its picture path written out in full in the `IMAGES` map (`"images/latte.webp"`) so `inline.mjs` can embed it. `kind` is `drink`, `food` or `home`. The `cats` map names the categories; the menu view links one circle per category to `#/category?c=<id>`, and the category view groups that category's items by `group`. The markup of the category view shows one category, so the menu still reads without JavaScript.
 6. **Set up the cafés.** One `.store` card and one `.pin` per location with the same id, the `cafes` map in the script, and the options of the pickup bar's select. Move the pins with `left` and `top` percentages. With a single location, follow the single-café recipe instead.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the tier names (Sprout, Grove, Canopy), the points name (leaves), every menu item, category, price, calorie, reward cost and nutrition figure, the opening hours and distances, the gift design names and rows, the featured cards, the timeline, the page title, description and Open Graph tags, the two files in assets/illustrations, the `#i-mark` symbol, the placeholder pictures in assets/images, and the text of the privacy and terms view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

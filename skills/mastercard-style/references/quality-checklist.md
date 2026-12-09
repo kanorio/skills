@@ -10,7 +10,7 @@ Walk this list after `node scripts/validate.mjs` prints `ok` and you have looked
 - [ ] Almost every headline has an orange-dot eyebrow in small bold capitals.
 - [ ] Orange is flat only as dots, thin lines, outlines and underlines; large orange appears only inside the ember band, promo cards and the product stadium; primary buttons are ink pills (white pills on photos).
 - [ ] Every control is a 44px pill or a circle; cards and rounded photos have 32px radii, the ink band 40px; only full-bleed heads have hard edges.
-- [ ] No emoji, bold display type, overlapping-circle marks, or glass and gradients outside the places the style guide lists.
+- [ ] No emoji, bold display type, overlapping-circle marks, or glass and gradients outside the places DESIGN.md lists.
 - [ ] Copy is plain and warm, free of hype words, exclamation marks, em dashes and lorem ipsum.
 
 ## Pictures

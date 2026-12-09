@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/spectral-latin-400-normal.woff2`: Spectral, the serif for the wordmark only, SIL Open Font License.
 - `assets/images/`: rendered stand-ins for installation photographs, pages and books (twenty-three WebP files).
 - `assets/illustrations/`: the floating paper object (`paper.svg`), the favicon mark and the Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: routes, recipes for each kind of practice, and every section's anatomy and IDs.
 - `references/motion.md`: what moves, how slowly, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, credits, and what to do without photographs.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the person or studio makes, where they work, 6 to 30 works (title, year, materials, where it was shown, a few sentences, pictures and the photographer's name), news items for the home page, exhibitions with places and dates, texts if any, the people if they should be shown, contact details. Rough notes are enough: draft missing captions in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the person or studio makes, where they work, 6 to 30 works (title, year, materials, where it was shown, a few sentences, pictures and the photographer's name), news items for the home page, exhibitions with places and dates, texts if any, the people if they should be shown, contact details. Rough notes are enough: draft missing captions in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 11. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; works, exhibitions and texts into typed data; the fonts come from `@fontsource-variable/figtree` and `@fontsource/spectral` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one type size on the home page and lists, 600 only for cover titles, neutral greys only, one picture per band on the home page at one width, the breadcrumb header, the menu drawer, the four-band detail page, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: one type size on the home page and lists, 600 only for cover titles, neutral greys only, one picture per band on the home page at one width, the breadcrumb header, the menu drawer, the four-band detail page, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill.
 5. **Write the works.** One tile per work in `#tiles`, newest first, with `data-slug`, `data-media` (filter keys) and `data-year`, a descriptive `alt` and `data-img` on the picture. Add the same slug to `WORKS` with `pics` (six to twelve per work if the user has them: picture key, place and year, photographer), `facts`, `text`, `keys`, `tint` (a hue from the work's main colour) and `shows`; pictures that appear nowhere in the markup go into `IMAGES` with their full path. Do the same for exhibitions in `#shows` and `SHOWS` (with `years` and `works`). Rewrite the filter buttons for the user's materials, genres or places. Fill the static detail view with the first work.
 6. **Write the home feed.** Six to ten `.drift` posts, newest first, each one picture with `style="--x:NN"` (its left edge, 0 to 47; vary it widely); mark the older ones `.later` so they wait behind "Older". Long captions: a quoted statement or two or three sentences, the place and dates, the photographer, then `p.when > time[datetime]`.
@@ -68,17 +68,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every other work, exhibition, text and caption, the `WORKS`, `SHOWS` and `POSTS` data, the filter words, the studio paragraph, team list and positions, the contact addresses and topics, the drawer's groups, the page title, description and Open Graph tags, the two files in assets/illustrations that carry the identity (mark.svg and og.svg), the floating object if it does not suit the work, the stand-in pictures, and the text of the legal view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

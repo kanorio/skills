@@ -36,7 +36,7 @@ Photographs take longer than words: a plate's picture settles over 2.4s.
 | Rail | scrolls by one screen of tiles | arrow buttons, swipe |
 | Pins | the chosen pin grows | list or pin click |
 
-No auto-advancing carousels, no parallax, no scroll-jacking, no animated text. A plate film (see the style guide) is the only thing that may move by itself, and it always has a pause control.
+No auto-advancing carousels, no parallax, no scroll-jacking, no animated text. A plate film (see DESIGN.md) is the only thing that may move by itself, and it always has a pause control.
 
 ## Fallbacks
 

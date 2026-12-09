@@ -1,6 +1,6 @@
 # Web platform standards
 
-These apply to every Kanorio style skill, in any stack. The style guide decides how things look; this file decides how they are built.
+These apply to every Kanorio style skill, in any stack. `references/DESIGN.md` decides how things look; this file decides how they are built.
 
 ## Structure
 

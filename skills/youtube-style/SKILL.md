@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/inter-latin-wght.woff2`: Inter, variable weight, SIL Open Font License.
 - `assets/images/`: flat overhead illustrations used as the sample thumbnails, plus the channel banner and avatar.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the thumbnail language, slots and ratios, prompts, and how to draw thumbnails without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** The channel or brand name and handle, what the videos are about, the topics or series, a list of videos (title, length, date, a one-line description, and counts only if the user has them), any short vertical clips, courses or playlists with lessons and prices, live or premiere dates, membership tiers, who makes it, and the one action that matters (subscribe, join, enroll, book a sponsorship). Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The channel or brand name and handle, what the videos are about, the topics or series, a list of videos (title, length, date, a one-line description, and counts only if the user has them), any short vertical clips, courses or playlists with lessons and prices, live or premiere dates, membership tiers, who makes it, and the one action that matters (subscribe, join, enroll, book a sponsorship). Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack (`/`, `/videos`, `/watch/[id]`, `/courses/[slug]`). Tokens go into its styling system, videos, clips, courses and streams into typed data, and the font comes from `@fontsource-variable/inter` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the app shell (top bar with pill search, sidebar, the phone tab bar), the channel header above every channel tab, frameless thumbnails with duration badges and two-line titles, shelves divided by hairlines, the vertical clips row and clip player, ink pill buttons with red kept for progress and live, blue only on the membership offer, Inter at 400, 500 and 700, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the app shell (top bar with pill search, sidebar, the phone tab bar), the channel header above every channel tab, frameless thumbnails with duration badges and two-line titles, shelves divided by hairlines, the vertical clips row and clip player, ink pill buttons with red kept for progress and live, blue only on the membership offer, Inter at 400, 500 and 700, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. The top bar, sidebar, footer, home and 404 always ship.
 5. **Fill the data.** Each video is one `.vc` card in `[data-video-list]` with `data-id`, `data-topic`, `data-views` (a number, for sorting), `data-date` and `data-desc`; the watch page, search, the related list and the home shelves all read from these cards, so a video is written once. Match the topic chips to `data-topic`. Give the video with chapters `data-chapters-for` and its chapter buttons times (`data-t`, seconds) and caption lines (`data-cap`).
 6. **Build from the template.** Edit the copy in each view, the `titles` map in the script, the head metadata and Open Graph tags, and the `#mark` symbol. Delete unused views together with their sidebar, tab, tab bar and footer links, and the view's name in `CHANNEL_VIEWS` in the script. The channel header is written once above the views. Home shelves use `data-clone` to copy items from other views; change their selectors if you reorder.
@@ -65,17 +65,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the mark symbol in the sprite and the two files in the illustrations folder, the banner, avatar and thumbnails in the images folder, every video title, description, duration, count and date, the chapters and captions, the comments and replies, the clips, the channels you follow, courses, lessons, prices, streams, the membership offer and plans, the team, the location, the contact addresses and the text of the privacy and terms view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

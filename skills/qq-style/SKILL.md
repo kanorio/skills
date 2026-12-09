@@ -23,8 +23,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/template.html`: the source page, filled with a fictional sample product (an ambient sound app that also hosts listening nights) that you replace.
 - `assets/fonts/sora-latin-wght-normal.woff2`: Sora, variable weight, SIL Open Font License.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens and palettes, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens and palettes, type, spacing, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: building and recolouring aurora surfaces, frosted shapes, when and how to use photographs, icons and the share image.
@@ -36,9 +36,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what it is and for whom, the one action the first screen asks for (download, listen, book, buy tickets), the short title for the hero (two to four words) and the line under the pill, the quick links for the foot of the hero (platforms, days, venues, channels), the platforms or builds with versions, release notes, events or dates, stories or news grouped into two or three sections, plans with real prices, help questions by topic, and the people. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what it is and for whom, the one action the first screen asks for (download, listen, book, buy tickets), the short title for the hero (two to four words) and the line under the pill, the quick links for the foot of the hero (platforms, days, venues, channels), the platforms or builds with versions, release notes, events or dates, stories or news grouped into two or three sections, plans with real prices, help questions by topic, and the people. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the sections and pages as components and real routes in its stack. Tokens and the aurora classes go into its styling system, events, stories, versions and plans into typed data, and the font comes from `@fontsource-variable/sora` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the home page is one screen (glowing title, white pill, version line, quick links, footer on the glass) with nothing below it; the night aurora and the glow only there and on the 404; pale ice or dawn glass with dark text on inner heads and one-screen inner views; the azure pill on white and pale glass, never on the night; full-width 12px form buttons; the centred one-line footer; both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the home page is one screen (glowing title, white pill, version line, quick links, footer on the glass) with nothing below it; the night aurora and the glow only there and on the 404; pale ice or dawn glass with dark text on inner heads and one-screen inner views; the azure pill on white and pale glass, never on the night; full-width 12px form buttons; the centred one-line footer; both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Choose palettes.** Keep `au-night` for the home hero and 404, `au-ice` for download, sign-up and help or event heads, `au-dawn` for the stories banner and soft heads; covers take `au-tide`, `au-ember` or `au-lilac`. Recolour for the brand by changing only the seven stops (`references/images.md`). Add `.fade` to bands that end in the page.
 6. **Build from the template.** Edit the copy in each view, the `titles`, `navOf` and `SOLO` maps, the head metadata and Open Graph tags, the mark in the sprite, the store key, the `SITE` address, the `PLATFORMS`, `VERSIONS` and `STORIES` arrays, the story sections and their `data-stories` tags, the event rows, the plans and `data-m`/`data-y` prices, the help topics. Replace or remove the placeholder scan code (`#qr`). Delete unused views together with their header, sheet and footer links.
@@ -64,17 +64,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the two files in assets/illustrations, the `#mark` symbol and the placeholder `#qr` code in the sprite, the hero title and version line, the `PLATFORMS`, `VERSIONS` and `STORIES` data, the stories banner and the story page panels, the event rows, the plans, prices and comparison table, the help topics and answers, the team, and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/unbounded-latin-wght.woff2`: Unbounded, variable weight, SIL Open Font License, for display headlines only.
 - `assets/images/`: one isometric block diorama per sample project, SVG, 16:9, no text. The shop items are flat drawings kept as `<symbol>`s in the template's sprite.
 - `assets/illustrations/`: the sample's mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, components, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, components, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and class names, the data and the play stage.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the diorama language, crops and slots, prompts, and how to draw dioramas in SVG without an image tool.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the site is for (a club, a camp, a studio, a community), who it is for and their ages, every project or game with its maker, genre and one-line description, events with real dates, what the sign-up card should collect, and who runs it. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the site is for (a club, a camp, a studio, a community), who it is for and their ages, every project or game with its maker, genre and one-line description, events with real dates, what the sign-up card should collect, and who runs it. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as real routes and components in its stack. Tokens go into its styling system, projects, events and shop items into typed data, the wall, the card, the shelf, the tile, the plan card and the item into components, and the fonts come from `@fontsource-variable/lexend` and `@fontsource-variable/unbounded` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the dark tilted wall with colored outlines behind the tiles and the header sitting on it on home, one dark centered card on it, square tiles in sideways shelves between pale arrow bars with a stats line, one blue that means go (white on the wall), bold Lexend page titles and the wide display face only for marketing headlines, uppercase card and event titles, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the dark tilted wall with colored outlines behind the tiles and the header sitting on it on home, one dark centered card on it, square tiles in sideways shelves between pale arrow bars with a stats line, one blue that means go (white on the wall), bold Lexend page titles and the wide display face only for marketing headlines, uppercase card and event titles, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship. Drop membership or the shop when the brief sells nothing.
 5. **Make the art.** One 16:9 picture per project following `references/images.md`, subject in the central square, nothing lettered in. Without an image tool, draw block dioramas in SVG as the guide describes. Shop items get one square drawing or product photo each.
 6. **Build from the template.** Edit the copy in each view, the head metadata and Open Graph tags, the mark in the sprite and in `illustrations/`, the tiles in `#grid` (`data-id`, `data-genre`, `data-likes`, `data-plays`, `data-maker`, `data-shelves`, the image, the title and the stats line), `PROJECTS`, `BADGES`, `SHELVES`, `GENRES`, `ITEMS` and `POSTS` in the script, the genre and category options, the events, the plans and packs, the items in `#items` (`data-id`, `data-cat`, `data-price`, the drawing, the name, the maker and the price), the static project, item and post (the no-JavaScript fallbacks of the first entries), and the twelve static wall images. Keep ids in step between tiles, data and links. Delete unused views together with their nav and footer links.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the mark in the sprite and the two files in assets/illustrations, every project picture, the project ids in tiles, links and the script, the descriptions, logs and credits in `PROJECTS`, the badges in `BADGES`, the shelves in `SHELVES`, the hero headline and card fields, the badges, the at-a-glance facts, the events and their dates, the plans, packs, prices and gift band, the shop items, their drawings and `ITEMS`, the parents' boxes and FAQ, the posts, the about copy and mentors, the contact desks and their email addresses, the footer line and the text of the privacy and rules view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

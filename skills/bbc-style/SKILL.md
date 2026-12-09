@@ -25,8 +25,8 @@ Replace the content and the data, delete what you do not need, and keep the mach
 - `assets/fonts/source-sans-3-latin-wght.woff2`: Source Sans 3, variable weight, for the interface: section row, labels, meta lines, buttons and forms (SIL Open Font License).
 - `assets/images/`: original placeholder news pictures (muted documentary scenes, 16:9) used by the sample stories, the weather head and the newsletter rows.
 - `assets/illustrations/`: the sample's favicon and Open Graph image.
-- `references/style-guide.md`: tokens, type, the grid, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, the grid, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, every section's anatomy and class names, and how the data drives the script.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, prompts, and the fallback without an image tool.
@@ -38,9 +38,9 @@ Replace the content and the data, delete what you do not need, and keep the mach
 
 ## Workflow
 
-1. **Gather the brief.** The publication's name and what it covers, its sections (four to eight), eight to twenty real headlines with a one-line summary and a time each, the people who write, whether there is video, audio or live coverage, the newsletters, and how readers reach the newsroom. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The publication's name and what it covers, its sections (four to eight), eight to twenty real headlines with a one-line summary and a time each, the people who write, whether there is video, audio or live coverage, the newsletters, and how readers reach the newsroom. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack (story, section and author pages generated from data). Tokens go into its styling system and the fonts come from `@fontsource-variable/literata` and `@fontsource-variable/source-sans-3`, or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the centred wordmark plate and the underlined section row, the three-column front with the lead in the middle, serif headlines over a "time | section" line, 2px rules over capital section labels, the ringed red Live and red only for live, the dated list with numbered pages, one-column articles, 16:9 pictures with badges and credits, dark bands for video, a white footer, square corners.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the centred wordmark plate and the underlined section row, the three-column front with the lead in the middle, serif headlines over a "time | section" line, 2px rules over capital section labels, the ringed red Live and red only for live, the dated list with numbered pages, one-column articles, 16:9 pictures with badges and credits, dark bands for video, a white footer, square corners.
 4. **Name the publication.** Replace the plate text (one word of four to eight capitals) in the header, menu and footer, the `BRAND` constant, the favicon and the Open Graph image.
 5. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the order, and drop what the brief cannot fill. Header, section row, footer, front page, a section page, one article, search, the 404 and privacy always ship; live, watch, sport, scores and weather only when the user has that kind of coverage, together with their links in the section row, menu and footer.
 6. **Write the data.** Replace `SECTIONS`, `TOWNS` (or whatever the sub-row filters by: regions, beats, desks), `TOPICS`, `TAGS`, `AUTHORS`, `STORIES`, `MEDIA`, `MOST`, `DESKS`, the live arrays, and, when kept, `TEAMS`, `MATCHES`, `TABLE`, `DAYS`, `WX_DAYS` and `WX_TOWNS`; then the first screen of each view in the HTML, which must match the data. Add every picture once to `<template id="pics">`.
@@ -66,17 +66,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the favicon (`illustrations/mark.svg`), `illustrations/og.svg`, the placeholder pictures in `assets/images`, every headline, summary, time and quote, the live posts, the media list, the matches, table and forecasts, the about facts, the contact addresses and the text of the privacy view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

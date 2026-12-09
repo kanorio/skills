@@ -25,8 +25,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/figtree-latin-wght.woff2`: Figtree, variable weight, SIL Open Font License.
 - `assets/images/`: rendered stand-ins: film stills (gallery, silk, night silk, garden, fragrance, runway, tailoring, evening, atelier, salon) and transparent product pictures.
 - `assets/illustrations/`: the sample's favicon and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of site, and every section's anatomy and class names.
 - `references/motion.md`: the films, what else moves, and the fallbacks.
 - `references/images.md`: the two picture languages (films and products), slots and ratios, prompts, the ornament rule, and the fallback without an image tool.
@@ -38,9 +38,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Name, what the house makes (ready-to-wear, couture, bridal, fragrance, jewellery), the pieces with names, prices, sizes and one line each, the current collection or season, the films or campaigns, salons, counters or stockists with addresses and hours, how clients buy (online, appointment, enquiry), events, four to eight answers for client services, and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Name, what the house makes (ready-to-wear, couture, bridal, fragrance, jewellery), the pieces with names, prices, sizes and one line each, the current collection or season, the films or campaigns, salons, counters or stockists with addresses and hours, how clients buy (online, appointment, enquiry), events, four to eight answers for client services, and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack. Tokens go into its styling system; products, films and dates into typed data; the fonts come from `@fontsource-variable/newsreader` and `@fontsource-variable/figtree` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the lone menu button and the centred mixed-case serif wordmark, films full-bleed and inset with small words at their foot and the pause square, small calm serif titles and no tracked capitals, products alone on grey in a wide grid, slate rectangular buttons, the floating menu panel, the services strip in the footer, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the lone menu button and the centred mixed-case serif wordmark, films full-bleed and inset with small words at their foot and the pause square, small calm serif titles and no tracked capitals, products alone on grey in a wide grid, slate rectangular buttons, the floating menu panel, the services strip in the footer, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home and 404 always ship.
 5. **Write the products as tiles.** One `a.tile` per product in `#products` with its `data-*` record (id, category, kind, price, sizes, colour, four "worn with" ids, description). Rename the categories (the cut-out row, the floating bar and the panel share `data-value`s) and the `data-cat` values to whatever divides the user's range; the product page, "New in", "You may also like" and the selection all read the tiles. Keep a multiple of four tiles so rows close evenly; the editorial row sits after the eighth.
 6. **Set up the films.** Two to four stills per film, the first with `.on`, `--fx` on stills whose subject is off-centre, `data-cap` on the film page stills and `data-length` (seconds) on the film page. A brand with no campaign pictures can keep one still per film and drop `.film-btn`.
@@ -69,17 +69,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace every product name, price, size and description, the film titles, dates and chapter captions, the shows, the salons and their hours, the timeline, the FAQ answers, the page title, description and Open Graph tags, the two files in assets/illustrations, the stand-in pictures in assets/images, and the text of the privacy and terms view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

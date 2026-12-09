@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/red-hat-display-latin-wght.woff2`: Red Hat Display, variable weight, SIL Open Font License, a round geometric sans for headings, navigation, tabs and cover lettering.
 - `assets/fonts/red-hat-text-latin-wght.woff2`: Red Hat Text, variable weight, SIL Open Font License, for everything you read.
 - `assets/illustrations/`: the sample's mark and Open Graph image. The sample cover art is drawn inline as SVG symbols in the template.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of shop, the catalog row attributes, every section's anatomy and class names.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the cover art language, slots and ratios, using real covers and screenshots, prompts, and drawing art without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** Shop name, what it sells (games, downloads, boxed goods, courses), every item with its title, maker, tags, price and any real discount, release date, platforms or formats, a one-line pitch and a longer description, add-ons, and who runs the shop. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** Shop name, what it sells (games, downloads, boxed goods, courses), every item with its title, maker, tags, price and any real discount, release date, platforms or formats, a one-line pitch and a longer description, add-ons, and who runs the shop. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as real routes and components in its stack. Tokens go into its styling system, items into typed data with the same fields as the catalog rows, the price block and the row into one component each, and the fonts come from `@fontsource-variable/red-hat-display` and `@fontsource-variable/red-hat-text` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: deep blue page with the top light, the dark bar over the blue store bar, cover art in every slot, the price block with lime percentage and struck old price, green only for buying and bright blue for the main action that spends nothing, hub banners in heavy capitals over dimmed art, the featured carousel, the discounts mosaic, the tabbed list with preview, the buy panel with the hanging price group, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: deep blue page with the top light, the dark bar over the blue store bar, cover art in every slot, the price block with lime percentage and struck old price, green only for buying and bright blue for the main action that spends nothing, hub banners in heavy capitals over dimmed art, the featured carousel, the discounts mosaic, the tabbed list with preview, the buy panel with the hanging price group, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the section order, and drop what the brief cannot fill. Header, footer, home, legal and 404 always ship; product page and cart whenever anything can be bought.
 5. **Make the art.** One wide cover per item and four screenshots following `references/images.md`; without images, draw a cover symbol per item the way the sample does.
 6. **Build from the template.** Edit the catalog rows in `#catalog` (they feed every card, list and page), `STORE_NAME`, `FEATURED`, the discount labels (`LABELS`), the featured tag lists, the category tiles, the chart rows (real sales only), the tab labels, the static first slide and the static product page (the no-JavaScript fallback of the first item), the news list, articles and their `<template>` bodies, the forms' copy, support answers, the about hero, feature rows and promises, legal, the head metadata and Open Graph tags, the mark in the sprite and in `illustrations/`. A new product field is a `data-*` attribute on the rows plus a `data-g` slot on the product page filled through `G()`; never query a row attribute globally (it finds the first row). Delete unused views together with their nav, menu and footer links.
@@ -64,17 +64,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the mark in the sprite and the two files in assets/illustrations, every cover symbol (`cv-…`) or the images that replace them, the item ids in rows, links, the featured list and news items, the order number prefix in the checkout script, the hero reason labels, discount labels, featured tags, tiles and tab labels, the chart rows, the news posts and their bodies, the review cards, the support answers and refund rules, the about hero, feature rows and promises, the footer line and the privacy and terms text.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

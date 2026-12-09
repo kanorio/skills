@@ -24,8 +24,8 @@ Replace the content and data, delete what you do not need, and keep the machiner
 - `assets/fonts/albert-sans-latin-wght-normal.woff2`: Albert Sans, variable weight, SIL Open Font License.
 - `assets/images/`: original rendered stand-in photographs: ten tall scenes and eight product shots.
 - `assets/illustrations/`: the sample's favicon mark and Open Graph image.
-- `references/style-guide.md`: tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, layout, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: recipes for each kind of site, and every section's anatomy, class names and data attributes.
 - `references/motion.md`: what moves, the story viewer's timing, and the fallbacks.
 - `references/images.md`: the photographic language, slots and ratios, prompts, and stand-ins without an image tool.
@@ -37,9 +37,9 @@ Replace the content and data, delete what you do not need, and keep the machiner
 
 ## Workflow
 
-1. **Gather the brief.** The name, what the visitor should do first (the join column's job: a guest list, alerts, a booking, a trial), four things worth a story card, the events or sessions with dates, times and prices, stories or moments (a title, two to four short snaps, a sentence, who posted it), any course with levels and weeks, products with prices and sizes, the people, the address and hours, questions people ask, and contact details. Rough notes are enough: draft missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The name, what the visitor should do first (the join column's job: a guest list, alerts, a booking, a trial), four things worth a story card, the events or sessions with dates, times and prices, stories or moments (a title, two to four short snaps, a sentence, who posted it), any course with levels and weeks, products with prices and sizes, the people, the address and hours, questions people ask, and contact details. Rough notes are enough: draft missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 10. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack (`/`, `/nights`, `/stories`, `/stories/[id]`, `/crew/[id]`, `/pass`, `/app`, `/shop/[id]`). Tokens go into its styling system, nights, stories and products into typed data, and the font comes from `@fontsource-variable/albert-sans` or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the split home with the sticky join column and the directory in the card column, tall 4:7 story cards with a short white sentence and a glass pill, headings at 600 to 700 with no negative tracking, icon-over-label navigation with small pills, outline filter pills and grey tag pills, yellow badges beside page titles, one yellow action per screen, blue only for submits and links, the grey link footer and black legal bar, Albert Sans, both themes complete.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the split home with the sticky join column and the directory in the card column, tall 4:7 story cards with a short white sentence and a glass pill, headings at 600 to 700 with no negative tracking, icon-over-label navigation with small pills, outline filter pills and grey tag pills, yellow badges beside page titles, one yellow action per screen, blue only for submits and links, the grey link footer and black legal bar, Albert Sans, both themes complete.
 4. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief and drop what the brief cannot fill. The split home, one inner page with filter pills, and the 404 always ship; keep the pass page only for a real membership, and the app page only for a real app.
 5. **Fill the data.** Tiles are both the content and the data. Each event is an `article.night` with `data-cat` and a `data-spot` id; each story an `a.lens` with `data-id`, `data-cat`, `data-u`, `data-date`, `data-caps` (snaps separated by `|`), `data-text`, `data-place`, `data-sound` and optional `data-likes`; each product an `a.prod` with `data-id`, `data-cat`, `data-price`, `data-sizes` and `data-text`. People are the `PEOPLE` object in the script (name, initials, role, place, bio) and the `--av-*` colours; nights carry `data-host` so each profile lists the nights its person runs. Filter pills' `data-value`s match the tiles' `data-cat`s.
 6. **Build from the template.** Edit the copy in each view, the `titles` map and `BRAND` and `KEY` in the script, the head metadata and Open Graph tags, the `#mark` symbol, the nav and menu tiles, the four story cards, the directory, the banner, the pass perks and price, the app blocks and store links, the footer's safety line, link columns and legal bar, and the static first story, profile and product (they show without JavaScript). Delete unused views together with their nav items, menu tiles and directory links.
@@ -69,17 +69,29 @@ The season pass (perks, price) and the app page (store links, the ticket stub) a
 
 Also replace the page title, description and Open Graph tags, the mark symbol in the sprite and the two files in the illustrations folder, the photographs in the images folder, the four story cards, the display line, the banner, the directory, every night (date, title, time, price, sentence), every story (title, snaps, sentence, place, sound, date, likes), the static first story, the course levels, weeks, price and dates, every product (name, price, sizes, text) and the static first product, the about story, numbers, crew and hours, the static profile, the pass perks and price, the app blocks, the questions, the contact topics, the footer's safety line and link columns, the `PEOPLE` object, the `#face-*` symbols, the crew comments in `NOTES`, the phone app prompt on home and the text of the privacy and terms views.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints

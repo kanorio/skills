@@ -26,8 +26,8 @@ Replace the content and the data, delete what you do not need, and keep the mach
 - `assets/fonts/barlow-condensed-latin-600-normal.woff2`, `-700-normal.woff2`, `-700-italic.woff2`: Barlow Condensed for the name block, big scores, section heads, stat numbers, prices and pull quotes (SIL Open Font License).
 - `assets/images/`: original placeholder pictures (pictogram athletes on an arena-lit court, 16:9) used by the sample stories, the game page and the watch page.
 - `assets/illustrations/`: the sample's favicon and Open Graph image.
-- `references/style-guide.md`: tokens, type, the grid, surfaces, the signature elements, component anatomy, do and don't, voice.
-- `references/tokens.json`: the same tokens as data, in the shared Kanorio style format.
+- `references/DESIGN.md`: the design system in the open DESIGN.md format, with tokens, type, the grid, surfaces, the signature elements, component anatomy, do and don't, voice.
+- `references/tokens/`: the same values as W3C design tokens (DTCG 2025.10): `base.tokens.json`, `light.tokens.json`, `dark.tokens.json` and `style.resolver.json`. The template's token block and the colors in DESIGN.md are generated from them.
 - `references/pages.md`: page recipes for each kind of sports site, every section's anatomy and class names, and how the data drives the script.
 - `references/motion.md`: what moves, how long, and the fallbacks.
 - `references/images.md`: the picture language, slots and ratios, prompts, and the fallback without an image tool.
@@ -39,9 +39,9 @@ Replace the content and the data, delete what you do not need, and keep the mach
 
 ## Workflow
 
-1. **Gather the brief.** The competition or club and its sport, the teams or squads (name, town or group, colour, home venue), recent results and upcoming fixtures with dates and times, the table if there is one, a handful of stories with a one-line summary each, who writes them, ticket or membership prices, how people join, and how to reach the organisers. Rough notes are enough: draft the missing copy in the voice from the style guide and list every drafted fact in your final reply.
+1. **Gather the brief.** The competition or club and its sport, the teams or squads (name, town or group, colour, home venue), recent results and upcoming fixtures with dates and times, the table if there is one, a handful of stories with a one-line summary each, who writes them, ticket or membership prices, how people join, and how to reach the organisers. Rough notes are enough: draft the missing copy in the voice from DESIGN.md and list every drafted fact in your final reply.
 2. **Choose the deliverable.** No project: copy `assets/` into a working folder, build `index.html` from the template, and make one file in step 9. Do not ask which stack. A project exists: inspect `package.json` and the folders first, keep unrelated files, and build the views as components and real routes in its stack (team, game and story pages generated from data). Tokens go into its styling system and the fonts come from `@fontsource-variable/libre-franklin` and `@fontsource/barlow-condensed`, or `next/font/google`.
-3. **Read `references/style-guide.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the dark bar with the slanted name block on every page and the score strip above it on wide screens (phones get a Scores link in the bar instead, with the menu button inside the red block; the watch page has no strip), the white context bar or page head with tabs on inner pages, white 10px cards on the grey page, 32px pills, the lead card with picture, play button and duration chip, small tabular sans numbers in tables and the strip with the condensed face for big scores and stat numbers, line scores with the winner in ink, dense standings with a tinted sort column, a light footer card, red only for the name block, live clocks and the current underline.
+3. **Read `references/DESIGN.md`, `references/motion.md` and `references/web-standards.md`** before writing markup. The last one holds the rules the validator cannot check (a script error must never blank the page, `pattern` syntax, sandboxed forms). Non-negotiables: the dark bar with the slanted name block on every page and the score strip above it on wide screens (phones get a Scores link in the bar instead, with the menu button inside the red block; the watch page has no strip), the white context bar or page head with tabs on inner pages, white 10px cards on the grey page, 32px pills, the lead card with picture, play button and duration chip, small tabular sans numbers in tables and the strip with the condensed face for big scores and stat numbers, line scores with the winner in ink, dense standings with a tinted sort column, a light footer card, red only for the name block, live clocks and the current underline.
 4. **Name the site.** Replace the block text (one word of four to ten capitals) in the bar, the menu and the footer, the `BRAND` constant, the storage keys, the favicon and the Open Graph image.
 5. **Plan the pages** with `references/pages.md`. Pick the recipe closest to the brief, keep the order, and drop what the brief cannot fill. Strip, bar, footer, front page, scores, one story, the 404 and privacy always ship; standings only when there is a table, tickets and join only when they exist.
 6. **Write the data.** Replace `TEAMS` (with a `.t-<id>` colour class per team), `ROSTERS` (with season averages), `GAMES`, `STORIES` and `IMAGES` in the script; then the first screen of each view in the HTML (the first game of the default day, the game page, the standings rows, the first team and player, the first news rows, the story, the watch hero and first row, the default search), which must match the data. Rename the sport's words: periods, innings, sets, laps, frags.
@@ -67,17 +67,29 @@ Sample identity that must not survive in a finished page; the validator fails wh
 
 Also replace the page title, description and Open Graph tags, the favicon (`illustrations/mark.svg`), `illustrations/og.svg`, the placeholder pictures in `assets/images`, the team nicknames and colour classes, every score, record, statistic, headline, summary and quote, the rosters, the ticket prices, the about facts, the contact details and the text of the privacy view.
 
+<!-- generated:design-md:start -->
+## Handing over the design system
+
+When the site is finished, give the user a `DESIGN.md` that describes it, so later AI sessions and design tools keep the same look:
+
+- Copy `references/DESIGN.md` to the root of the user's project, or next to the finished page when there is no project.
+- Make it the user's: set `name` in the YAML at the top to their brand, rewrite `description` in one sentence, and replace every sample name, product and fact in the text.
+- If you changed colors, fonts, sizes or radii for the brand, change the same values in the YAML and in the color table under `## Colors`, so the file matches the site.
+- Keep the section names: they follow the open DESIGN.md format (https://github.com/google-labs-code/design.md).
+- `node scripts/validate.mjs <page>` also checks a `DESIGN.md` next to the page or in the current folder, and fails while sample names remain.
+<!-- generated:design-md:end -->
+
 <!-- generated:mixing:start -->
 ## Mixing with other styles
 
 When the user wants to combine this style with another style skill (for example "this layout with that color palette"):
 
 - Pick one skill as the primary. Its layout, signature elements and section anatomy stay.
-- From the others, borrow only what the user named, through their `references/tokens.json`: `color`, `font`, `typeScale` or `motion`.
+- From the others, borrow only what the user named, through the design tokens in their `references/tokens/`: the `role.color`, `role.font`, `role.typeScale` or `role.motion` group in `base.tokens.json`. Each role is an alias: follow it to the value, and take colors from both `light.tokens.json` and `dark.tokens.json`.
 - When rules conflict, the primary skill wins.
 - List in your reply what you borrowed and from which skill.
 
-Every Kanorio style skill uses the same `tokens.json` format (`kanorio-style-tokens/1`), so these keys line up. More styles: https://kanorio.com/skills
+Every Kanorio style skill stores its tokens in the W3C Design Tokens format (2025.10, with a resolver for light and dark) and uses the same role names, so these groups line up. More styles: https://kanorio.com/skills
 <!-- generated:mixing:end -->
 
 ## Constraints
