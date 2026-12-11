@@ -5,7 +5,7 @@ These apply to every Kanorio style skill, in any stack. `references/DESIGN.md` d
 ## Structure
 
 - Use landmarks (`header`, `nav`, `main`, `footer`) and one `h1` per page or view; headings go down one level at a time.
-- Set `lang` on `<html>`, a specific `<title>` and `<meta name="description">`, and Open Graph tags (`og:title`, `og:description`, `og:image`).
+- Set `lang` on `<html>`, a specific `<title>` and `<meta name="description">`, a favicon from the brand mark (`<link rel="icon">`), and Open Graph tags (`og:title`, `og:description`, `og:image`).
 - Every link goes somewhere real: a route, a section ID or an external page. Never `href="#"`.
 - Content is readable without JavaScript. Reveal effects hide content only under a class that JavaScript adds, with a timed fallback.
 - A script error must never leave the page blank. When JavaScript adds a class (for example `js` on `<html>`) that hides views, sections or reveal content, wrap start-up in `try`/`catch`, listen for `error` until the first view has rendered, and remove that class on failure so every section shows. Name element helpers so one and many cannot be confused (`one()` returns an element, `all()` returns an array); do not reuse jQuery's `$` for something that is not jQuery.

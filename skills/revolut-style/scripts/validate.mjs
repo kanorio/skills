@@ -60,6 +60,8 @@ export function validatePage(html, { mode = "final", samples = [] } = {}) {
 
   if (!/<html\b[^>]*\blang\s*=\s*["'][^"']+["']/i.test(html)) problems.push("<html> has no lang attribute.");
   if (!/<title>[^<]+<\/title>/i.test(html)) problems.push("No <title>.");
+  // Without one the browser requests /favicon.ico and logs a 404
+  if (!/<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["']/i.test(html)) problems.push('No <link rel="icon">. Use the brand mark (an SVG file or a data:image/svg+xml URI).');
   if (!/<meta\b[^>]*name\s*=\s*["']description["']/i.test(html)) problems.push('No <meta name="description">.');
   if (!/<meta\b[^>]*name\s*=\s*["']color-scheme["']/i.test(html)) problems.push('No <meta name="color-scheme">.');
   if (!/prefers-reduced-motion/.test(html)) problems.push("No prefers-reduced-motion rule.");
