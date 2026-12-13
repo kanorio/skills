@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Turns a page that references local files (fonts/, images/, illustrations/) into one self-contained HTML file.
-// Every local file referenced from src=, href= (stylesheets, icons, preloads), CSS url() or a quoted path in a script
+// Every local file referenced from src=, href= (stylesheets, icons), CSS url() or a quoted path in a script
 // ("images/photo.webp" in a data object) is embedded as a data URI. A path assembled in JavaScript
 // (`images/${id}.webp`) cannot be resolved here: write each path out in full instead, and this script names any it finds.
+// Preload links to local files are dropped: the file is already in the page, and embedding the preload too would
+// put the same bytes in the file twice.
 // It only reads local files and writes the output file: no network, no dependencies.
 //
 // Usage: node scripts/inline.mjs <source.html> <output.html>
@@ -57,7 +59,11 @@ export function inlinePage(html, baseDir) {
     cache.set(file, uri);
     return uri;
   };
-  let out = outsideComments(html, (part) => part.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (whole, quote, ref) => {
+  let out = outsideComments(html, (part) => part.replace(/<link\b[^>]*\brel\s*=\s*(["']?)preload\1[^>]*>[ \t]*\n?/gi, (tag) => {
+    const href = tag.match(/\shref\s*=\s*(["'])([^"']+)\1/i)?.[2];
+    return href && isLocal(href) ? "" : tag;
+  }));
+  out = outsideComments(out, (part) => part.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (whole, quote, ref) => {
     if (!isLocal(ref)) return whole;
     const uri = dataUri(ref);
     return uri ? `url("${uri}")` : whole;
